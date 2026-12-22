@@ -947,8 +947,6 @@
   margin-left: 0;
 }
 
-/* ---------------------------------------------------------------- Additions for face recognition */
-
 /* Cards, capabilities and endpoints written in Markdown, so that the strict build checks their links. */
 .md-typeset .ek-cards > p,
 .md-typeset .ek-endpoints > p {
@@ -1069,6 +1067,210 @@
   display: none;
 }
 
+/* ---------------------------------------------------------------- Encyclopedia pages */
+
+/* Charts: one SVG per colour mode. On a phone they scroll instead of shrinking the labels. */
+.md-typeset figure.ek-chart {
+  display: block;
+  width: auto;
+  max-width: none;
+  margin: 1.2rem 0 1.5rem;
+  padding: 1.1rem 1.1rem 0.9rem;
+  overflow-x: auto;
+  text-align: center;
+  background: var(--ek-surface);
+  border: 1px solid var(--ek-border);
+  border-radius: var(--ek-radius);
+}
+
+.md-typeset .ek-chart img {
+  width: 100%;
+  min-width: 25rem;
+  max-width: 32rem;
+  height: auto;
+}
+
+.md-typeset .ek-chart > p {
+  margin: 0;
+}
+
+.md-typeset .ek-chart figcaption {
+  max-width: none;
+  margin: 0.8rem 0 0;
+  font-size: 0.7rem;
+  font-style: normal;
+  line-height: 1.5;
+  text-align: left;
+  color: var(--ek-muted);
+}
+
+/* Dates down the left side, one event per row. */
+.md-typeset ol.ek-timeline {
+  margin: 1rem 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+[dir] .md-typeset ol.ek-timeline {
+  margin-left: 0;
+}
+
+.md-typeset ol.ek-timeline > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6.2rem minmax(0, 1fr);
+  gap: 0 1.9rem;
+  margin: 0;
+  padding: 0 0 0.85rem;
+  font-size: 0.74rem;
+  line-height: 1.55;
+}
+
+.md-typeset .ek-timeline > li > b {
+  font-weight: 650;
+  text-align: right;
+  color: var(--ek-indigo);
+}
+
+.md-typeset .ek-timeline > li::before {
+  content: "";
+  position: absolute;
+  top: 0.38rem;
+  left: 6.85rem;
+  z-index: 1;
+  width: 0.6rem;
+  height: 0.6rem;
+  background: var(--ek-indigo);
+  border-radius: 50%;
+}
+
+.md-typeset .ek-timeline > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 0.8rem;
+  bottom: -0.4rem;
+  left: 7.1rem;
+  width: 2px;
+  background: var(--ek-border-strong);
+}
+
+.md-typeset .ek-timeline > li.ek-timeline__next::before {
+  background: var(--md-default-bg-color);
+  border: 2px solid var(--ek-indigo);
+}
+
+/* Machine-readable zone with coloured fields. */
+.md-typeset .ek-mrz {
+  margin: 1rem 0 0.9rem;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  font-family: var(--md-code-font-family);
+  font-size: 0.74rem;
+  line-height: 2;
+  white-space: nowrap;
+  background: var(--ek-surface);
+  border: 1px solid var(--ek-border);
+  border-radius: var(--ek-radius);
+}
+
+.md-typeset .ek-mrz span,
+.md-typeset .ek-key {
+  padding: 0.15rem 0;
+  border-bottom: 3px solid var(--ek-mark, transparent);
+}
+
+.md-typeset .ek-key {
+  padding: 0 0.1rem;
+  font-family: var(--md-code-font-family);
+  font-size: 0.9em;
+}
+
+.md-typeset .ek-m1 { --ek-mark: #4f46e5; }
+.md-typeset .ek-m2 { --ek-mark: #0d9488; }
+.md-typeset .ek-m3 { --ek-mark: #d97706; }
+.md-typeset .ek-m4 { --ek-mark: #db2777; }
+.md-typeset .ek-m5 { --ek-mark: #0284c7; }
+.md-typeset .ek-m6 { --ek-mark: #65a30d; }
+.md-typeset .ek-m7 { --ek-mark: #94a3b8; }
+
+/* A few key numbers in a row. */
+.md-typeset ul.ek-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.7rem;
+  margin: 1rem 0 1.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+[dir] .md-typeset ul.ek-stats,
+[dir] .md-typeset .ek-stats li {
+  margin-left: 0;
+}
+
+.md-typeset .ek-stats li {
+  margin: 0;
+  padding: 0.75rem 0.9rem 0.8rem;
+  font-size: 0.7rem;
+  line-height: 1.45;
+  color: var(--ek-muted);
+  background: var(--ek-surface);
+  border: 1px solid var(--ek-border);
+  border-radius: var(--ek-radius);
+}
+
+.md-typeset .ek-stats li strong {
+  display: block;
+  margin-bottom: 0.1rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--md-default-fg-color);
+}
+
+/* Four-step flows and longer text in outcome cards. */
+.md-typeset .ek-outcomes--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.md-typeset .ek-outcome ul {
+  margin: 0.2rem 0 0 1rem;
+}
+
+.md-typeset .ek-outcome li {
+  margin: 0 0 0.2rem;
+}
+
+.md-typeset p.ek-sources {
+  margin: 1.4rem 0 0;
+  font-size: 0.68rem;
+  color: var(--ek-muted);
+}
+
+.md-typeset .ek-next::before {
+  content: "Related";
+  align-self: center;
+  margin-right: 0.2rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ek-muted);
+}
+
+.md-typeset .ek-next a {
+  font-weight: 500;
+}
+
+.md-typeset .ek-next a::after {
+  content: none;
+}
+
+.md-typeset .mermaid {
+  text-align: center;
+}
+
 /* ---------------------------------------------------------------- Responsive */
 
 @media screen and (max-width: 60em) {
@@ -1172,5 +1374,28 @@
 @media screen and (max-width: 30em) {
   .md-typeset .ek-figs--two {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media screen and (max-width: 48em) {
+  .md-typeset .ek-outcomes--two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .md-typeset ol.ek-timeline > li {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 1.4rem;
+  }
+
+  .md-typeset .ek-timeline > li > b {
+    text-align: left;
+  }
+
+  .md-typeset .ek-timeline > li::before {
+    left: 0;
+  }
+
+  .md-typeset .ek-timeline > li:not(:last-child)::after {
+    left: 0.25rem;
   }
 }

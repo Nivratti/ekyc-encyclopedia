@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 246" role="img">
+<path d="M46 206L91.9 202.8A46 46 0 0 0 71.0 167.4Z" fill="#0d9488" fill-opacity="0.2"/>
+<path d="M46 206L195.635 195.537" stroke="#4f46e5" stroke-width="2.5" fill="none" stroke-linecap="round" /><path d="M188.6 201.1L195.635 195.537L187.9 191.0" stroke="#4f46e5" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46 206L127.41 80.0142" stroke="#0d9488" stroke-width="2.5" fill="none" stroke-linecap="round" /><path d="M127.6 89.0L127.41 80.0142L119.1 83.5" stroke="#0d9488" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="205.635" y="200.537" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#1e293b" text-anchor="start">ID photo</text>
+<text x="137.41" y="85.0142" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#1e293b" text-anchor="start">Selfie</text>
+<text x="40" y="22" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="15" font-weight="600" fill="#1e293b" text-anchor="start">Same person</text>
+<text x="140" y="116" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#1e293b" text-anchor="start">53°  →  cosine 0.60</text>
+<text x="40" y="236" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="start">small angle, high score</text>
+<path d="M351 206L396.9 202.8A46 46 0 0 0 350.1 160.0Z" fill="#d97706" fill-opacity="0.2"/>
+<path d="M351 206L500.635 195.537" stroke="#4f46e5" stroke-width="2.5" fill="none" stroke-linecap="round" /><path d="M493.6 201.1L500.635 195.537L492.9 191.0" stroke="#4f46e5" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M351 206L348.031 56.0294" stroke="#d97706" stroke-width="2.5" fill="none" stroke-linecap="round" /><path d="M353.3 63.4L348.031 56.0294L343.1 63.6" stroke="#d97706" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="510.635" y="200.537" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#1e293b" text-anchor="start">ID photo</text>
+<text x="358.031" y="61.0294" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#1e293b" text-anchor="start">Selfie</text>
+<text x="345" y="22" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="15" font-weight="600" fill="#1e293b" text-anchor="start">Different people</text>
+<text x="445" y="128" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#1e293b" text-anchor="start">87°  →  cosine 0.05</text>
+<text x="345" y="236" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="start">wide angle, score near 0</text>
+</svg>

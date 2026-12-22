@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 236" role="img">
+<rect x="2.0" y="75.1" width="147.2" height="92.9" rx="6" fill="#1c1e2b" stroke="#818cf8" stroke-width="2"/>
+<path d="M11.0 139.0H140.2" stroke="#a8adc4" stroke-width="4" stroke-dasharray="2.2 1.6"/>
+<path d="M11.0 148.0H140.2" stroke="#a8adc4" stroke-width="4" stroke-dasharray="2.2 1.6"/>
+<path d="M11.0 157.0H140.2" stroke="#a8adc4" stroke-width="4" stroke-dasharray="2.2 1.6"/>
+<text x="75.616" y="105.12" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#a8adc4" text-anchor="middle">MRZ on the back</text>
+<text x="2" y="192" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#e7e9f3" text-anchor="start">TD1 · 85.6 × 54 mm</text>
+<text x="2" y="211" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#a8adc4" text-anchor="start">most ID cards</text>
+<text x="2" y="229" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#a8adc4" text-anchor="start">MRZ: 3 × 30 characters</text>
+<rect x="183.2" y="40.7" width="180.6" height="127.3" rx="6" fill="#1c1e2b" stroke="#818cf8" stroke-width="2"/>
+<path d="M192.2 148.0H354.8" stroke="#a8adc4" stroke-width="4" stroke-dasharray="2.2 1.6"/>
+<path d="M192.2 157.0H354.8" stroke="#a8adc4" stroke-width="4" stroke-dasharray="2.2 1.6"/>
+<text x="183.232" y="192" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#e7e9f3" text-anchor="start">TD2 · 105 × 74 mm</text>
+<text x="183.232" y="211" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#a8adc4" text-anchor="start">older ID cards, some visas</text>
+<text x="183.232" y="229" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#a8adc4" text-anchor="start">MRZ: 2 × 36 characters</text>
+<rect x="397.8" y="16.6" width="215.0" height="151.4" rx="6" fill="#1c1e2b" stroke="#818cf8" stroke-width="2"/>
+<path d="M406.8 148.0H603.8" stroke="#a8adc4" stroke-width="4" stroke-dasharray="2.2 1.6"/>
+<path d="M406.8 157.0H603.8" stroke="#a8adc4" stroke-width="4" stroke-dasharray="2.2 1.6"/>
+<text x="397.832" y="192" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#e7e9f3" text-anchor="start">TD3 · 125 × 88 mm</text>
+<text x="397.832" y="211" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#a8adc4" text-anchor="start">passport page</text>
+<text x="397.832" y="229" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#a8adc4" text-anchor="start">MRZ: 2 × 44 characters</text>
+</svg>
