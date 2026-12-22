@@ -1,103 +1,59 @@
-# Re-KYC — Periodic re-verification
+# Re-KYC - keeping customer data current
 
-**Re-KYC** is the mandatory process of periodically updating and re-verifying a customer's KYC information to ensure it remains current, accurate, and aligned with the customer's risk profile. It is a critical component of the ongoing monitoring pillar of KYC compliance.
+**Re-KYC** checks and refreshes customer data after onboarding. People move, change names and jobs, and documents expire. Old data makes every later control weaker.
 
-## Why re-KYC is necessary
+## When to refresh
 
-Customer circumstances change over time:
+<div class="ek-outcomes ek-outcomes--two">
+<div class="ek-outcome ek-outcome--info"><span class="ek-outcome__title">On a schedule</span><p>A review date that depends on the risk level.</p></div>
+<div class="ek-outcome ek-outcome--warn"><span class="ek-outcome__title">After an event</span><p>New name or address, change of ownership, new PEP or sanctions hit, unusual activity, expired document.</p></div>
+</div>
 
-| Change Type | KYC Impact | Risk Implication |
-|-------------|-----------|------------------|
-| **Address change** | Correspondence may not reach customer | Geo-risk may change |
-| **Name change** | Marriage, legal change | Identity records mismatch |
-| **Employment change** | New occupation, new income | Transaction pattern changes |
-| **Business change** | New ownership, new activities | Risk profile changes |
-| **PEP status change** | Customer becomes politically exposed | Requires upgrade to EDD |
-| **Sanctions listing** | Customer added to sanctions list | Immediate action required |
-| **Adverse media** | Negative news about customer | Risk reassessment needed |
-| **Document expiry** | Passport, DL expires | Document on file no longer valid |
+Events matter more than dates. A customer whose behavior changes today should not wait eight years for a review.
 
-## Re-KYC frequency by jurisdiction
+## How often
 
-| Jurisdiction | High Risk | Medium Risk | Low Risk |
-|-------------|-----------|------------|----------|
-| **India (RBI)** | Every 2 years | Every 8 years | Every 10 years |
-| **EU (AMLD)** | Risk-based (no fixed period) | Risk-based | Risk-based |
-| **USA** | Risk-based | Risk-based | Risk-based |
-| **Singapore (MAS)** | Annual | Every 3 years | Event-triggered |
-| **UAE** | Every 2 years | Every 3 years | Every 5 years |
+| Country | High risk | Medium risk | Low risk |
+|---------|-----------|-------------|----------|
+| **India (RBI)** | At least every 2 years | Every 8 years | Every 10 years |
+| **EU from July 2027** | At least every year | At least every 5 years | At least every 5 years |
+| **USA, UK, Singapore** | No fixed interval. The bank sets it by risk | | |
 
-## Re-KYC process
+## How it works in India
 
-```mermaid
-graph TD
-    A[Re-KYC Trigger] --> B{Trigger Type}
-    B -->|Scheduled| C[Periodic review due]
-    B -->|Event-driven| D[Risk indicator change]
-    B -->|Regulatory| E[New regulation requires update]
+1. **Before the due date:** at least three notices, one of them by letter.
+2. **No change:** the customer confirms with a simple self-declaration through the app, an ATM, email or phone number on record. No new documents.
+3. **New address:** the customer declares it, and the bank confirms it within two months.
+4. **Expired document or changed details:** a full check as for a new customer, also possible by [Video KYC](vkyc-video-kyc.md) or Aadhaar e-KYC.
+5. **After the due date:** at least three reminders, one of them by letter.
+6. **Low-risk individuals** may keep using the account for up to one year after the due date while the bank monitors it.
 
-    C & D & E --> F[Notify Customer]
-    F --> G{Customer Response}
+Update the [central KYC record](ckyc-central-kyc.md) when something changes.
 
-    G -->|Updates via app/eKYC| H[Digital Re-Verification]
-    G -->|No response| I[Reminder → Escalation]
-    G -->|Branch visit| J[In-Person Update]
+## Make it easy
 
-    H & J --> K[Verify Updated Information]
-    K --> L[Update Risk Assessment]
-    L --> M[Update cKYC Registry]
+| Situation | Best route |
+|-----------|------------|
+| Nothing changed | One tap to confirm in the app |
+| New address or document | Upload or fetch from DigiLocker |
+| Account inactive or details suspicious | Fresh selfie with liveness, compared with the original photo |
+| No smartphone | Branch, agent or business correspondent |
 
-    I -->|After grace period| N[Account Restrictions]
-    N --> O[Partial freeze → Full freeze]
+A new selfie also shows whether the person who uses the account is still the person who opened it.
 
-    style A fill:#6366f126,stroke:#6366f1
-    style N fill:#f43f5e26,stroke:#f43f5e
-```
-
-### Account restriction on re-KYC failure
-
-In India, RBI mandates progressive account restrictions if re-KYC is not completed:
-
-| Stage | Timeline | Restriction |
-|-------|----------|-------------|
-| **Reminder** | 6 months before due | SMS/email/app notification |
-| **Warning** | 3 months before due | Repeated notifications |
-| **Partial freeze** | Re-KYC due date passed | Credits allowed, debits restricted |
-| **Full freeze** | Grace period expired | All transactions blocked |
-| **Account closure** | Extended non-compliance | Dormant → eventual closure |
-
-## Digital re-KYC methods
-
-| Method | Process | Speed |
-|--------|---------|-------|
-| **App-based self-update** | Customer updates info + fresh selfie in banking app | 2-5 minutes |
-| **OTP-based verification** | Customer confirms existing data via OTP | 1 minute |
-| **DigiLocker refresh** | Pull updated documents from DigiLocker | 2 minutes |
-| **cKYC refresh** | Download updated record from central registry | Instant |
-| **Video Re-KYC** | Abbreviated V-KYC call for significant changes | 3-5 minutes |
-| **Aadhaar re-authentication** | Re-verify via Aadhaar OTP/biometric | 30 seconds |
-
-## The re-KYC challenge at scale
-
-| Bank Size | Customers | Re-KYC per Year | Challenge |
-|-----------|-----------|-----------------|-----------|
-| **Small bank** | 1 million | ~100K-200K | Manageable with digital |
-| **Large bank** | 50 million | 5-10 million | Massive operational load |
-| **Mega bank (SBI)** | 500 million | 50-100 million | Requires fully automated digital re-KYC |
-
-!!! info "The Opportunity"
-    Re-KYC at scale is a massive pain point for banks — and a massive opportunity for eKYC technology providers. Banks need solutions that can process millions of re-KYC requests with minimal manual intervention.
+!!! warning "Re-KYC messages are a favorite disguise for phishing"
+    "Update your KYC or your account will be blocked" is one of the most common scam messages. Never send links that ask for a password, PIN or OTP. Ask customers to open the app themselves.
 
 !!! success "Key takeaways"
-    - Re-KYC is **mandatory** — failure to re-verify leads to account restrictions and regulatory penalties
-    - **Frequency depends on risk level** — high-risk every 2 years, low-risk every 10 years (India)
-    - **Digital re-KYC** is essential for scale — app-based self-update, OTP verification, DigiLocker refresh
-    - **Account restrictions** are progressively applied if re-KYC isn't completed
-    - Re-KYC at scale (millions/year) is a **major operational challenge** and technology opportunity
+    - Review by risk level, and at once after an important event.
+    - Ask only for what changed.
+    - Give enough notice and more than one channel before you restrict an account.
+
+<p class="ek-sources" markdown="span">**Sources:** [KYC requirements in India, December 2026](https://complead.ai/blog/kyc-requirements-in-india), [Regulation (EU) 2024/1624, Article 26](https://eur-lex.europa.eu/eli/reg/2024/1624/oj).</p>
 
 <div class="ek-next" markdown>
-[Central KYC (cKYC)](ckyc-central-kyc.md)
-[KYB — Know Your Business](kyb-know-your-business.md)
-[KYC Deep Dive](kyc-know-your-customer.md)
-[Customer Due Diligence (CDD)](cdd-customer-due-diligence.md)
+[KYC in depth](kyc-know-your-customer.md)
+[Central KYC](ckyc-central-kyc.md)
+[Video KYC](vkyc-video-kyc.md)
+[India - RBI KYC](../07-regulations-standards/rbi-kyc-master-direction.md)
 </div>

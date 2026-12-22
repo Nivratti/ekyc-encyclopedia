@@ -1,86 +1,71 @@
 # Anti-money laundering (AML)
 
-**AML (Anti-Money Laundering)** refers to the set of laws, regulations, procedures, and technologies designed to prevent criminals from disguising illegally obtained money as legitimate income. KYC/eKYC is the **first line of defense** in the AML framework.
+**Anti-money laundering (AML)** covers the laws and controls that stop criminals from turning illegal money into money that looks legal. KYC is the first control: without a known customer, no later check has any value.
 
 ## The three stages of money laundering
 
-```mermaid
-graph LR
-    A["1. Placement<br/>Introduce dirty money<br/>into financial system"] --> B["2. Layering<br/>Move money through<br/>complex transactions"]
-    B --> C["3. Integration<br/>Money appears<br/>legitimate"]
+<ol class="ek-flow ek-flow--numbered">
+<li><strong>Placement</strong>Criminal cash enters the financial system: many small deposits, currency exchange, mule accounts.</li>
+<li><strong>Layering</strong>The money moves through many accounts, companies and countries to hide its origin.</li>
+<li><strong>Integration</strong>It comes back as something that looks normal: property, a business, a loan.</li>
+</ol>
 
-    A --> A1[Cash deposits, smurfing,<br/>currency exchange]
-    B --> B1[Wire transfers, shell companies,<br/>trade-based laundering]
-    C --> C1[Real estate, luxury goods,<br/>business investment]
+Real cases often skip a stage. Money stolen online is already inside the banking system, so it starts with layering.
 
-    style A fill:#f43f5e26,stroke:#f43f5e
-    style B fill:#f59e0b26,stroke:#f59e0b
-    style C fill:#10b98126,stroke:#10b981
-```
+## What an AML program contains
 
-## AML framework components
+| Part | What it means | Where eKYC helps |
+|------|---------------|------------------|
+| **Risk assessment** | Know which customers, products and countries are risky | Structured data about every customer |
+| **Customer due diligence** | Identify, verify, understand | Document, face and data checks |
+| **Screening** | Sanctions, PEPs, adverse media | Clean names and dates of birth from the ID |
+| **Monitoring** | Compare activity with what is expected | A reliable starting profile |
+| **Reporting** | Tell the financial intelligence unit about suspicions | Evidence is ready to attach |
+| **Records** | Keep files for at least five years in most countries | Images, scores and timestamps in one place |
+| **People** | A responsible officer, training, independent audit | Repeatable rules that can be audited |
 
-```mermaid
-graph TD
-    AML[AML Program] --> A[KYC/CDD<br/>Customer identification & verification]
-    AML --> B[Transaction Monitoring<br/>Detect suspicious patterns]
-    AML --> C[Sanctions Screening<br/>Check against prohibited lists]
-    AML --> D[SAR Filing<br/>Report suspicious activity]
-    AML --> E[Record Keeping<br/>Maintain audit trail]
-    AML --> F[Training<br/>Staff awareness]
-    AML --> G[Independent Audit<br/>Regular program review]
-    AML --> H[MLRO/CCO<br/>Designated compliance officer]
+## Who supervises
 
-    style AML fill:#6366f126,stroke:#6366f1
-```
+| Region | Main law | Supervisor | Reports go to |
+|--------|----------|------------|---------------|
+| **India** | PMLA 2002 | RBI, SEBI, IRDAI | FIU-IND |
+| **USA** | Bank Secrecy Act | Federal bank regulators, FinCEN | FinCEN |
+| **EU** | Directives now, Regulation (EU) 2024/1624 from July 2027 | National authorities, AMLA from 2028 for selected firms | National FIUs |
+| **UK** | Money Laundering Regulations 2017, Proceeds of Crime Act 2002 | FCA and others | National Crime Agency |
+| **Singapore** | CDSA and MAS notices | MAS | Suspicious Transaction Reporting Office |
 
-### How eKYC supports AML
+All of them follow the [FATF Recommendations](fatf-financial-action-task-force.md).
 
-| AML Component | eKYC Role |
-|--------------|-----------|
-| **Customer identification** | Document verification, biometric matching |
-| **Risk assessment** | Automated risk scoring based on customer attributes |
-| **Sanctions screening** | Real-time API checks against global sanctions lists |
-| **PEP identification** | Automated screening against PEP databases |
-| **Adverse media** | NLP-powered negative news scanning |
-| **Ongoing monitoring** | Transaction pattern analysis |
-| **Deduplication** | Face-based 1:N search to prevent multiple accounts |
-| **Record keeping** | Digital audit trail with images, scores, timestamps |
+## Reporting a suspicion
 
-## Global AML regulatory landscape
+- **India:** a suspicious transaction report (STR) within seven working days after the suspicion is confirmed.
+- **USA:** a suspicious activity report (SAR) generally within 30 days after detection.
+- **EU and UK:** promptly, before the transaction where possible.
 
-| Jurisdiction | Primary Law | Supervisory Authority | Key Feature |
-|-------------|-----------|---------------------|-------------|
-| **Global** | FATF 40 Recommendations | FATF | International standard-setter |
-| **USA** | Bank Secrecy Act, PATRIOT Act | FinCEN, OCC, Fed | CTR/SAR filing system |
-| **EU** | AML Directives (6AMLD) + AMLR | National FIUs + AMLA (from 2025) | Risk-based, public UBO registers |
-| **UK** | MLR 2017, POCA 2002 | FCA, NCA | Suspicious Activity Reports |
-| **India** | PMLA 2002 | FIU-IND, ED | Aadhaar-enabled verification |
-| **Singapore** | CDSA, TSOFA | MAS | Risk-based, MyInfo integration |
+Never tell the customer. **Tipping off** is an offence in most countries.
 
-## AML penalties (recent major fines)
+## What failure costs
 
-| Institution | Year | Fine | Violation |
-|------------|------|------|-----------|
-| **BNP Paribas** | 2014 | $8.9B | Sanctions violations |
-| **Danske Bank** | 2022 | $2.0B | €200B suspicious flow through Estonian branch |
-| **HSBC** | 2012 | $1.9B | Mexican cartel money laundering |
-| **Westpac** | 2020 | $1.3B | 23M AML/CTF breaches |
-| **Capital One** | 2021 | $390M | Willful BSA violations |
-| **Deutsche Bank** | 2023 | $186M | AML control failures |
+| Institution | Year | Amount | Reason |
+|-------------|------|--------|--------|
+| BNP Paribas | 2014 | $8.9 billion | Sanctions violations |
+| Binance | 2023 | $4.3 billion | AML and sanctions violations |
+| TD Bank | 2024 | $3.1 billion | Weak monitoring let criminal networks operate |
+| Danske Bank | 2022 | $2.0 billion | Suspicious money through its Estonian branch |
+| HSBC | 2012 | $1.9 billion | Drug cartel money and sanctions failures |
+| Westpac | 2020 | A$1.3 billion | More than 23 million breaches of reporting duties |
+
+Fines are only part of it. Growth limits, monitors and lost partner banks often cost more.
 
 !!! success "Key takeaways"
-    - AML is the **overarching framework** — KYC/eKYC is a critical component within it
-    - Money laundering happens in **three stages**: placement, layering, integration
-    - An AML program includes: KYC, transaction monitoring, sanctions screening, SAR filing, record keeping, training, and audit
-    - **eKYC automates and strengthens** most AML components — identity verification, screening, risk scoring
-    - AML fines run into **billions of dollars** — compliance is not optional
-    - The trend is toward **real-time, AI-powered AML** replacing batch processing and manual review
+    - AML is the whole system. KYC is its first part.
+    - The program needs people, rules and records, not only software.
+    - A good profile at onboarding is what makes later monitoring work.
+    - Report suspicions on time and never warn the customer.
 
 <div class="ek-next" markdown>
-[Simplified Due Diligence (SDD)](sdd-simplified-due-diligence.md)
-[Combating Financing of Terrorism (CFT)](cft-combating-financing-of-terrorism.md)
-[FATF](fatf-financial-action-task-force.md)
-[Sanctions Screening](sanctions-screening.md)
-[KYT — Know Your Transaction](kyt-know-your-transaction.md)
+[Customer due diligence](cdd-customer-due-diligence.md)
+[Know Your Transaction](kyt-know-your-transaction.md)
+[Terrorism financing](cft-combating-financing-of-terrorism.md)
+[Compliance program](../07-regulations-standards/building-compliance-program.md)
 </div>

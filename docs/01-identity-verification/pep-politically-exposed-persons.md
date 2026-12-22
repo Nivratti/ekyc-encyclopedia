@@ -1,112 +1,64 @@
 # Politically exposed persons (PEP)
 
-A **PEP (Politically Exposed Person)** is an individual who holds or has held a prominent public function, making them a higher risk for potential involvement in bribery, corruption, or money laundering. Financial institutions must apply **Enhanced Due Diligence (EDD)** when dealing with PEPs.
+A **politically exposed person (PEP)** holds, or recently held, an important public function. The position gives access to public money and influence, so the risk of bribery is higher. Being a PEP is not an accusation. It means more questions, not a refusal.
 
-## PEP categories
+## Who counts
 
-```mermaid
-graph TD
-    A[PEP Types] --> B[Foreign PEP<br/>Political figure in another country]
-    A --> C[Domestic PEP<br/>Political figure in own country]
-    A --> D[International Org PEP<br/>Senior role in intl organization]
-    A --> E[Family Member<br/>Close family of any PEP]
-    A --> F[Close Associate<br/>Known associate of PEP]
+| Group | Examples |
+|-------|----------|
+| **Government** | Heads of state, ministers, members of parliament |
+| **Courts** | Judges of supreme and constitutional courts |
+| **Military** | Generals and other senior officers |
+| **State companies and central banks** | Board members, governors |
+| **Diplomacy** | Ambassadors |
+| **Parties** | Leaders of political parties |
+| **International organizations** | Directors and board members |
+| **Family** | Spouse or partner, children and their spouses, parents |
+| **Close associates** | Business partners, joint owners of a company |
 
-    B --> G[Always EDD]
-    C --> H[EDD - risk-based]
-    D --> G
-    E --> G
-    F --> G
+Middle-ranking and junior officials are not PEPs.
 
-    style A fill:#6366f126,stroke:#6366f1
-    style G fill:#f43f5e26,stroke:#f43f5e
-```
+## What the rules ask for
 
-### Who qualifies as a PEP
+| Type | FATF standard | EU | UK | India (RBI) |
+|------|---------------|----|----|-------------|
+| **Foreign PEP** | Always enhanced checks | Always | Always | Always |
+| **Domestic PEP** | When the relationship is higher risk | Always | Starts at a lower risk than foreign PEPs | Not covered by the definition, which names functions in a foreign country |
+| **International organization** | When the relationship is higher risk | Always | Always | Follow your risk policy |
 
-| Category | Examples |
-|----------|---------|
-| **Heads of State/Government** | Presidents, Prime Ministers, Monarchs |
-| **Senior politicians** | Cabinet ministers, parliamentarians, senators |
-| **Senior judicial** | Supreme/High Court judges, constitutional court members |
-| **Senior military** | Generals, admirals, chiefs of staff |
-| **State-owned enterprise leaders** | CEOs/directors of major SOEs |
-| **Central bank officials** | Governors, board members |
-| **Ambassadors** | Senior diplomatic representatives |
-| **Senior party officials** | Leaders of major political parties |
-| **International organizations** | UN Secretary-General, World Bank President, EU Commissioners |
+Enhanced checks mean approval by senior management, evidence for the [source of funds and wealth](sof-sow-source-of-funds-wealth.md) and closer monitoring.
 
-### Family members & close associates
-
-| Relationship | Examples |
-|-------------|---------|
-| **Spouse/partner** | Husband, wife, civil partner |
-| **Children** | Sons, daughters (and their spouses) |
-| **Parents** | Mother, father |
-| **Siblings** | Brothers, sisters (in some jurisdictions) |
-| **Close associate** | Business partners, joint beneficial owners, close personal advisors |
-
-## PEP screening in eKYC
-
-### How it works
+## Screening
 
 ```mermaid
-graph TD
-    A[Customer Name + DOB + Nationality] --> B[Fuzzy Name Matching Engine]
-    B --> C[Search PEP Databases]
-
-    C --> D[Dow Jones Risk & Compliance]
-    C --> E[Refinitiv World-Check]
-    C --> F[ComplyAdvantage]
-    C --> G[LexisNexis]
-
-    D & E & F & G --> H{Match Found?}
-    H -->|No match| I[Clear - proceed with standard CDD]
-    H -->|Potential match| J[Analyst reviews match quality]
-    H -->|Confirmed PEP| K[Apply EDD]
-
-    J -->|False positive| I
-    J -->|True positive| K
-
-    K --> L[Senior management approval]
-    K --> M[Source of wealth investigation]
-    K --> N[Enhanced ongoing monitoring]
-
-    style K fill:#f43f5e26,stroke:#f43f5e
-    style I fill:#10b98126,stroke:#10b981
+graph LR
+    A["Name, date of birth,<br/>country"] --> B["Compare with<br/>PEP data"]
+    B -->|"no match"| C["Standard check"]
+    B -->|"possible match"| D["Compare details<br/>and photo"]
+    D -->|"other person"| C
+    D -->|"confirmed"| E["Enhanced check<br/>and approval"]
+    style C fill:#10b98126,stroke:#10b981
+    style E fill:#f59e0b26,stroke:#f59e0b
 ```
 
-### PEP screening challenges
+Also ask the customer directly. A simple question during onboarding finds people that no list contains, above all family members.
 
-| Challenge | Details |
-|-----------|---------|
-| **Name transliteration** | Arabic/Chinese/Cyrillic names have multiple English spellings |
-| **Common names** | "Mohammed Ali" or "John Smith" generates many false positives |
-| **Data quality** | PEP lists may be outdated or incomplete |
-| **Scope of family** | How far to extend family/associate screening? |
-| **De-PEP timing** | When does someone stop being a PEP? (typically 1-2 years after leaving office) |
-| **False positive rate** | Can be 90%+ — overwhelming review teams |
+## Common problems
 
-### PEP data providers
-
-| Provider | Coverage | Key Feature |
-|----------|----------|-------------|
-| **Dow Jones Risk & Compliance** | 2.8M+ profiles | Manually curated by journalists |
-| **Refinitiv World-Check** | 4.8M+ profiles | Broadest coverage |
-| **ComplyAdvantage** | AI-curated, real-time | Lower false positive rate |
-| **LexisNexis** | Extensive US/EU coverage | Combined identity + screening |
+- **Similar names.** Most hits are other people. Date of birth and place of birth remove many of them.
+- **Different spellings.** One Arabic, Russian or Chinese name has many spellings in Latin letters. Use tolerant matching.
+- **Status changes.** People are elected and leave office every week. Screen existing customers again, not only new ones.
+- **When it ends.** The EU and the UK ask for at least 12 more months of special care after the person leaves office. After that the risk decides, not a fixed date.
 
 !!! success "Key takeaways"
-    - PEPs are **higher risk** due to potential corruption and bribery — **EDD is always required**
-    - PEP status extends to **family members and close associates**
-    - **Fuzzy name matching** is essential — transliteration and common names make exact matching insufficient
-    - **False positive rates are very high** (90%+) — requiring significant manual review
-    - PEP status doesn't mean the person is criminal — it means **higher scrutiny is warranted**
-    - **De-PEP**: Generally considered PEP for 1-2 years after leaving office (varies by jurisdiction)
+    - PEP status raises the level of care. It is not a reason to refuse.
+    - Family members and close associates count too.
+    - Foreign PEPs always need enhanced checks. For domestic PEPs the rules differ.
+    - Combine screening with a direct question.
 
 <div class="ek-next" markdown>
-[FATF](fatf-financial-action-task-force.md)
-[Sanctions Screening](sanctions-screening.md)
-[Enhanced Due Diligence (EDD)](edd-enhanced-due-diligence.md)
-[Adverse Media Screening](adverse-media-screening.md)
+[Enhanced due diligence](edd-enhanced-due-diligence.md)
+[Sanctions screening](sanctions-screening.md)
+[Adverse media](adverse-media-screening.md)
+[Source of funds and wealth](sof-sow-source-of-funds-wealth.md)
 </div>

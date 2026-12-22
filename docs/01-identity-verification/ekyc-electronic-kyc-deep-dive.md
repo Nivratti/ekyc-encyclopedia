@@ -1,163 +1,83 @@
-# eKYC — Electronic KYC (regulatory deep dive)
+# eKYC rules by country
 
-This article focuses on the **regulatory and compliance aspects** of eKYC — how different jurisdictions legally define it, what's permissible, what's restricted, and the specific compliance obligations that come with performing identity verification digitally. For the technical overview, see [What is eKYC (Foundations)](../00-foundations/what-is-ekyc.md).
+Most countries accept electronic identity checks, but they regulate them in different ways. Some list the exact methods. Others only describe the result and leave the method to you. For the technology, start with [What is eKYC](../00-foundations/what-is-ekyc.md).
 
-## Legal status of eKYC by jurisdiction
+## Two styles of regulation
 
-### Where eKYC is legally equivalent to in-person KYC
+<div class="ek-outcomes ek-outcomes--two">
+<div class="ek-outcome ek-outcome--info"><span class="ek-outcome__title">Methods are listed</span><p>The rule names the permitted methods and their steps. You follow the list. India, Japan, Germany.</p></div>
+<div class="ek-outcome ek-outcome--info"><span class="ek-outcome__title">Results are described</span><p>The rule asks for a reasonable level of certainty. You choose the method and justify it. USA, UK, Singapore.</p></div>
+</div>
 
-| Jurisdiction | Legal Basis | Conditions |
-|-------------|------------|------------|
-| **India** | RBI Master Direction on KYC (2016, amended) | Aadhaar-based, V-KYC, or digital KYC with OVD |
-| **Singapore** | MAS Notice 626/824 | MyInfo-based or non-face-to-face with enhanced controls |
-| **Estonia** | eIDAS + national law | eID/Smart-ID authentication accepted |
-| **Germany** | BaFin Circular, GwG | VideoIdent or eID accepted |
-| **UK** | MLR 2017 + JMLSG Guidance | Electronic verification accepted with risk-based approach |
-| **UAE** | CBUAE regulations | Emirates ID + biometric accepted |
-| **USA** | BSA/CIP (no explicit eKYC framework) | "Reasonable belief" of identity — method not prescribed |
-| **EU (broad)** | 5AMLD/6AMLD + member state law | Remote identification accepted under conditions |
+## Country overview
 
-### Where eKYC is restricted or conditional
+| Country | Basis | What is accepted |
+|---------|-------|------------------|
+| **India** | RBI KYC Directions, 2025, one for each type of institution | Listed methods, see below |
+| **USA** | CIP rule: a "reasonable belief" about the identity | Documents, data matching or both. No method is prescribed |
+| **UK** | Money Laundering Regulations 2017, industry guidance (JMLSG) | Electronic verification from reliable, independent sources |
+| **EU** | National laws until July 2027, then Regulation (EU) 2024/1624 | An identity document, or an e-ID at level substantial or high |
+| **Germany** | Anti-money laundering act and BaFin circular 3/2017 | ID card chip, video identification, post office |
+| **Singapore** | MAS Notice 626 and related guidance | Myinfo, or remote checks with extra controls |
+| **Japan** | Rules under the Act on Prevention of Transfer of Criminal Proceeds | From April 2027 chip reading or the digital certificate, no more document photos |
+| **UAE** | Central Bank rules | Emirates ID with digital verification |
 
-| Jurisdiction | Restriction |
-|-------------|-------------|
-| **Japan** | eKYC accepted but specific methods prescribed (photo ID + selfie, NFC, etc.) |
-| **China** | Face recognition mandatory for financial accounts, subject to PIPL data protection |
-| **Brazil** | BCB allows digital, but specific biometric requirements being developed |
-| **Some African countries** | No formal eKYC framework yet — in-person remains default |
+The EU banking authorities have also drafted detailed rules on remote checks. The draft puts e-IDs first and asks firms to justify other remote methods. It was sent to the European Commission in autumn 2026 and was not yet in force in December 2026.
 
-## eKYC regulatory models
+## India in detail
 
-```mermaid
-graph TD
-    A[eKYC Regulatory Models] --> B[Prescriptive<br/>Specific methods mandated]
-    A --> C[Principles-Based<br/>Outcome-focused, method-agnostic]
-    A --> D[Hybrid<br/>Principles + approved methods]
+| Method | How it works | Limits |
+|--------|--------------|--------|
+| **Aadhaar e-KYC with biometrics** | Fingerprint, iris or face, checked by UIDAI | Only for permitted entities. Biometrics are never stored |
+| **Aadhaar e-KYC with OTP** | Code sent to the registered phone | Balance up to ₹1 lakh, credits up to ₹2 lakh a year, term loans up to ₹60,000 a year, full KYC within one year |
+| **Offline Aadhaar** | Signed file or Secure QR code shared by the customer | The signature must be checked |
+| **Video KYC (V-CIP)** | Live call with a trained official | Counts as face to face. See [Video KYC](vkyc-video-kyc.md) |
+| **Digital KYC** | An officer photographs the customer and the original ID, with location stamp | Needs an officer on site |
+| **DigiLocker documents** | Digitally signed documents from the issuer | Signature must be checked |
+| **Central KYC record** | Download with the KYC identifier and consent | Must be current. See [cKYC](ckyc-central-kyc.md) |
 
-    B --> B1["India: Aadhaar OTP/Biometric,<br/>V-KYC with specific rules"]
-    B --> B2["Germany: VideoIdent with<br/>specific agent requirements"]
-    B --> B3["Japan: Prescribed photo ID<br/>methods in JFSA rules"]
+**Aadhaar is voluntary for bank customers.** The Supreme Court limited its use by private companies in 2018. A law from 2019 allows banks and some others to offer it as an option, and since 2025 further private entities can apply for permission. Always offer another ID.
 
-    C --> C1["USA: 'Reasonable belief'<br/>of identity — any method"]
-    C --> C2["UK: Risk-based, flexible<br/>methods with JMLSG guidance"]
+## Duties that come with eKYC
 
-    D --> D1["EU: Risk-based approach<br/>+ qualified trust services"]
-    D --> D2["Singapore: Principles +<br/>MyInfo approved method"]
+### Biometric data
 
-    style B fill:#f43f5e26,stroke:#f43f5e
-    style C fill:#10b98126,stroke:#10b981
-    style D fill:#f59e0b26,stroke:#f59e0b
-```
+| Region | Main points |
+|--------|-------------|
+| **EU** | Special category under GDPR Article 9: explicit consent or a law that allows it, an impact assessment, and in practice an alternative for people who refuse |
+| **India** | DPDP Act: clear notice, consent or another lawful ground, security, deletion when no longer needed |
+| **Illinois, USA** | BIPA: written notice and consent before collection. Facebook paid $650 million in 2021 |
+| **Texas, USA** | State biometric law, enforced by the attorney general. Meta agreed to pay $1.4 billion in 2024 |
 
-## India's eKYC regulatory framework (detailed)
+### Records
 
-India has the most detailed eKYC regulatory framework globally:
+| Region | Keep for |
+|--------|----------|
+| **India** | Five years after the relationship ends |
+| **EU and UK** | Five years after the relationship ends. Some EU countries extend it |
+| **USA** | Five years after the account closes for identity data |
 
-### Accepted eKYC methods under RBI
+Keep what the law asks for and delete the rest. A stored selfie video that nobody needs is only a risk.
 
-| Method | Legal Basis | Requirements | Assurance Level |
-|--------|-----------|--------------|-----------------|
-| **Aadhaar OTP** | Section 11A of PML Act | Customer consent, OTP on registered mobile | Medium |
-| **Aadhaar Biometric** | Section 11A of PML Act | Fingerprint/iris scan at certified device | High |
-| **Offline Aadhaar (XML)** | RBI circular 2019 | Downloaded XML with QR + digital signature | Medium |
-| **Video KYC (V-KYC)** | RBI Master Direction Jan 2020 | Live video, trained agent, geo-tagging, recording | High |
-| **Digital KYC (DigiLocker)** | RBI Master Direction | DigiLocker-fetched documents accepted as OVDs | Medium |
-| **cKYC download** | RBI Master Direction | Download verified KYC from central registry | High |
-| **OVD-based digital** | RBI Master Direction 2023 | Photo of OVD + live selfie + verification | Medium |
+## Match the method to the risk
 
-### V-KYC specific requirements (RBI)
+There is no worldwide list of eKYC levels for banks. Decide by risk, and write the reasoning down:
 
-| Requirement | Details |
-|-------------|---------|
-| **Agent** | Must be trained bank/RE official |
-| **Video** | Live, real-time video call (not pre-recorded) |
-| **Recording** | Entire session must be recorded and stored |
-| **Geo-tagging** | GPS coordinates of customer captured |
-| **Document display** | Customer must display original documents on camera |
-| **OTP** | Aadhaar OTP verified during call |
-| **Face match** | Live face matched with ID photo (AI-assisted) |
-| **Randomized questions** | Agent asks random verification questions |
-| **Bandwidth** | Minimum video quality must be maintained |
-| **Audit trail** | Complete log with timestamps |
-
-### Post-Supreme Court Aadhaar ruling (2018)
-
-The landmark Puttaswamy judgment impacted eKYC:
-
-| Before Ruling | After Ruling |
-|--------------|-------------|
-| Aadhaar mandatory for bank accounts | Aadhaar voluntary for banks (but most popular method) |
-| Private entities could use Aadhaar freely | Private use requires specific authorization |
-| Biometric sharing with banks | Only yes/no response shared (not raw biometrics) |
-| Banks stored Aadhaar data | Restrictions on Aadhaar data storage |
-
-## Compliance obligations for eKYC providers
-
-### Data protection
-
-| Obligation | GDPR (EU) | DPDP Act (India) | CCPA (US) |
-|-----------|-----------|-------------------|-----------|
-| **Consent** | Explicit consent for biometrics | Purpose-specific consent | Notice at collection |
-| **Data minimization** | Collect only what's needed | Collect only for stated purpose | — |
-| **Storage limitation** | Delete when purpose fulfilled | Retain only as long as needed | Consumer right to delete |
-| **Data portability** | Right to receive data | — | Right to know data collected |
-| **DPIA** | Required for biometric processing | — | — |
-| **Breach notification** | 72 hours to DPA | Notify DPB without delay | "Expedient" notification |
-| **Cross-border transfer** | Adequacy decision or SCCs | Restrictions being finalized | — |
-
-### Biometric data — Special considerations
-
-!!! warning "Biometrics = High Sensitivity"
-    Under GDPR, biometric data is a **"special category"** requiring:
-
-    - **Explicit consent** (not just legitimate interest)
-    - **Data Protection Impact Assessment (DPIA)** before processing
-    - **Purpose limitation** — cannot reuse for other purposes
-    - **Enhanced security** — encryption, access controls, pseudonymization
-    - **No mandatory processing** — user must have alternative options
-
-    In the US, **BIPA (Illinois Biometric Information Privacy Act)** requires informed consent and has generated billions in class-action settlements (Meta: $1.4B, Google, TikTok).
-
-### Audit & record requirements
-
-| Jurisdiction | What Must Be Stored | Retention | Accessibility |
-|-------------|-------------------|-----------|---------------|
-| **India (RBI)** | KYC records, verification results, V-KYC recordings | 5 years post-relationship | Must be available for RBI inspection |
-| **EU (AMLD)** | CDD documentation, copies/references of ID, transaction records | 5 years (extendable to 10) | Available for FIU/supervisory requests |
-| **USA (BSA)** | CIP records, SARs, CTRs | 5 years | Available for FinCEN/examiner review |
-
-## eKYC acceptance levels
-
-Different activities may require different eKYC assurance levels:
-
-```mermaid
-graph TD
-    A[eKYC Assurance Levels] --> B[Level 1: Basic<br/>Low-risk, low-value]
-    A --> C[Level 2: Standard<br/>Normal accounts]
-    A --> D[Level 3: Enhanced<br/>High-value, high-risk]
-
-    B --> B1["Methods: Database check, OTP<br/>Use: Prepaid wallets < $200, basic SIM"]
-    C --> C1["Methods: Document + selfie + liveness<br/>Use: Bank accounts, lending, insurance"]
-    D --> D1["Methods: V-KYC, NFC, or in-person<br/>Use: Private banking, large loans, PEPs"]
-
-    style B fill:#10b98126,stroke:#10b981
-    style C fill:#6366f126,stroke:#6366f1
-    style D fill:#0ea5e926,stroke:#0ea5e9
-```
+- **Lower risk:** e-ID, or document and selfie, with low account limits
+- **Normal risk:** document or chip, liveness, face match, one independent data source
+- **Higher risk:** add chip reading, a video call or a personal meeting, and [source of funds](sof-sow-source-of-funds-wealth.md)
 
 !!! success "Key takeaways"
-    - **eKYC's legal status varies significantly** — from fully equivalent (India, Singapore, UK) to conditionally accepted (Japan, Brazil)
-    - **India has the most detailed eKYC regulations** — 7+ accepted methods, specific V-KYC requirements, cKYC mandate
-    - **Biometric data triggers special compliance obligations** — GDPR special category, BIPA consent, DPIA requirements
-    - **Record-keeping is non-negotiable** — 5+ years of storage with accessibility for regulators
-    - **The trend is toward acceptance** — regulators globally are moving from restricting eKYC to actively enabling it
-    - **Data protection and AML are often in tension** — eKYC providers must navigate both simultaneously
+    - First find out whether your regulator lists methods or describes results.
+    - In India, OTP-based accounts are limited until full KYC is done.
+    - EU rules are moving towards e-IDs, Japan towards chips.
+    - Biometric data brings its own duties, separate from the banking rules.
+
+<p class="ek-sources" markdown="span">**Sources:** [KYC requirements in India, December 2026](https://complead.ai/blog/kyc-requirements-in-india), [Regulation (EU) 2024/1624](https://eur-lex.europa.eu/eli/reg/2024/1624/oj), [Japan's change in 2027](https://www.biometricupdate.com/202506/japan-tightens-rules-for-remote-bank-account-openings-mandates-ic-chip-based-idv).</p>
 
 <div class="ek-next" markdown>
-[KYC Deep Dive](kyc-know-your-customer.md)
-[Video KYC (V-KYC)](vkyc-video-kyc.md)
-[What is eKYC (Foundations)](../00-foundations/what-is-ekyc.md)
-[GDPR and eKYC](../07-regulations-standards/gdpr-ekyc.md)
-[DPDP Act India](../07-regulations-standards/india-dpdp-act.md)
-[RBI KYC Master Direction](../07-regulations-standards/rbi-kyc-master-direction.md)
+[India - RBI KYC](../07-regulations-standards/rbi-kyc-master-direction.md)
+[EU - AML rules](../07-regulations-standards/eu-aml-regulations.md)
+[Other regions](../07-regulations-standards/regional-kyc-regulations.md)
+[Privacy laws](../07-regulations-standards/global-privacy-laws-ekyc.md)
 </div>

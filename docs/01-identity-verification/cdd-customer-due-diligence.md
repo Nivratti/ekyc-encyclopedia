@@ -1,100 +1,67 @@
 # Customer due diligence (CDD)
 
-**CDD (Customer Due Diligence)** is the core process within KYC where a financial institution verifies customer identity, assesses risk, and understands the purpose and intended nature of the business relationship. CDD is the **standard level** of due diligence — applied to most customers by default.
+**Customer due diligence (CDD)** is the standard set of checks a regulated business performs on every customer: who are they, who owns them, what do they want to do, and does it still make sense later? The depth depends on the risk.
 
-## The three CDD levels
+## Three levels
 
 ```mermaid
 graph LR
-    A[Risk Assessment] --> B{Risk Level}
-    B -->|Low| C["SDD<br/>Simplified Due Diligence"]
-    B -->|Normal| D["Standard CDD<br/>Default level"]
-    B -->|High| E["EDD<br/>Enhanced Due Diligence"]
-
+    A["Risk assessment"] --> B{"Risk level"}
+    B -->|Proven low| C["Simplified (SDD)<br/>fewer or later checks"]
+    B -->|Normal| D["Standard (CDD)<br/>the default"]
+    B -->|High| E["Enhanced (EDD)<br/>more evidence, senior approval"]
     style C fill:#10b98126,stroke:#10b981
     style D fill:#6366f126,stroke:#6366f1
     style E fill:#f43f5e26,stroke:#f43f5e
 ```
 
-## Standard CDD — What's required
+Read more about [simplified](sdd-simplified-due-diligence.md) and [enhanced](edd-enhanced-due-diligence.md) due diligence.
 
-### The five pillars of CDD
+## What CDD covers
 
-| Pillar | What It Involves | eKYC Implementation |
-|--------|-----------------|-------------------|
-| **1. Identity verification** | Verify customer's name, DOB, address using reliable documents | Document capture + OCR + database check |
-| **2. Beneficial ownership** | Identify who owns/controls the entity (for companies) | UBO declaration + ownership chain tracing |
-| **3. Purpose of relationship** | Understand why the customer wants the account | Onboarding questionnaire |
-| **4. Risk assessment** | Categorize customer as low/medium/high risk | Risk scoring engine |
-| **5. Ongoing monitoring** | Monitor transactions and update information | KYT + periodic re-KYC |
+| Element | The question | How eKYC answers it |
+|---------|--------------|---------------------|
+| **Identify and verify the customer** | Is this person or company who it claims to be? | Document, face and register checks |
+| **Beneficial owner** | Who really owns or controls it? | [Ownership checks](ubo-ultimate-beneficial-owner.md) |
+| **Purpose** | Why do they want this account, and what will they do with it? | Short questions during onboarding |
+| **Ongoing monitoring** | Does the activity still fit the picture? | [Transaction monitoring](kyt-know-your-transaction.md) and [re-KYC](re-kyc-periodic-reverification.md) |
 
-### CDD timing
+These four elements come from FATF Recommendation 10 and appear in almost every national law.
 
-| When CDD Must Be Performed | Details |
-|---------------------------|---------|
-| **Before establishing relationship** | Standard — verify before opening account |
-| **During establishment** | Allowed if needed for business flow, but complete ASAP |
-| **Existing customers** | At trigger events or periodic re-KYC dates |
-| **Occasional transactions** | Above threshold (€15,000 in EU) even without ongoing relationship |
-| **Suspicion of ML/TF** | Regardless of thresholds or exemptions |
+## When it is required
 
-## CDD in practice — The eKYC implementation
+- **Before or while** a business relationship starts
+- **For one-off transactions above a limit:** €15,000 under current EU rules, €10,000 under the EU regulation from July 2027, ₹50,000 in India
+- **When there is any suspicion** of money laundering or terrorism financing, whatever the amount
+- **When earlier information looks wrong**
+- **For existing customers,** when their situation changes and at regular intervals
 
-```mermaid
-graph TD
-    A[Customer Onboarding] --> B[Step 1: Collect Information]
-    B --> B1[Identity document capture]
-    B --> B2[Selfie + liveness]
-    B --> B3[Contact details]
-    B --> B4[Purpose of account]
-    B --> B5[Expected transaction volume]
+## The process
 
-    B1 & B2 & B3 & B4 & B5 --> C[Step 2: Verify]
-    C --> C1[Document authenticity check]
-    C --> C2[Face matching]
-    C --> C3[Database verification]
-    C --> C4[Sanctions/PEP screening]
+<ol class="ek-flow ek-flow--numbered">
+<li><strong>Collect</strong>ID, selfie, contact details, purpose, expected activity.</li>
+<li><strong>Verify</strong>Document, face, registers, sanctions and PEP lists.</li>
+<li><strong>Assess</strong>Risk from customer, country, product and channel.</li>
+<li><strong>Decide</strong>Set the level, the limits and the next review date.</li>
+</ol>
 
-    C1 & C2 & C3 & C4 --> D[Step 3: Assess Risk]
-    D --> D1[Customer risk factors]
-    D --> D2[Geographic risk]
-    D --> D3[Product risk]
-    D --> D4[Channel risk]
+If CDD cannot be completed, do not open the account or carry out the transaction, end the relationship where the law requires it, and consider a suspicious transaction report.
 
-    D1 & D2 & D3 & D4 --> E[Step 4: Decision]
-    E --> F{Risk Category}
-    F -->|Low → SDD| G[Simplified monitoring]
-    F -->|Medium → Standard| H[Normal monitoring]
-    F -->|High → EDD| I[Enhanced investigation]
+## Common mistakes
 
-    style A fill:#6366f126,stroke:#6366f1
-```
-
-## When CDD is not required (exemptions)
-
-Limited exemptions exist in some jurisdictions:
-
-| Exemption | Jurisdiction | Condition |
-|-----------|-------------|-----------|
-| **Low-value e-money** | EU | < €150, non-reloadable, limited use |
-| **Government entities** | Various | Government accounts (low risk by nature) |
-| **Listed companies** | EU | Subject to public disclosure requirements |
-| **Pooled accounts** | Some | Managed by regulated entity with its own CDD |
-
-!!! warning "Exemptions Are Limited"
-    Even when exemptions apply, CDD must be performed if there is **any suspicion of money laundering or terrorist financing**, regardless of the exemption.
+- Treating CDD as finished once the account is open
+- Copying the customer's answer about purpose without checking whether it is plausible
+- Giving every customer the same risk level
+- Letting an exemption switch off checks even though something looks suspicious
 
 !!! success "Key takeaways"
-    - CDD is the **default, standard level** of due diligence applied to most customers
-    - **Five pillars**: identity verification, beneficial ownership, purpose, risk assessment, ongoing monitoring
-    - CDD must be performed **before** establishing a business relationship (with limited exceptions)
-    - **Risk assessment** during CDD determines whether SDD or EDD is appropriate
-    - eKYC automates most CDD steps — document verification, face matching, database checks, screening
+    - CDD has four elements: identity, ownership, purpose and ongoing monitoring.
+    - Risk decides the depth. Suspicion always overrides an exemption.
+    - Record why you chose the level, not only the level.
 
 <div class="ek-next" markdown>
-[KYT — Know Your Transaction](kyt-know-your-transaction.md)
-[Enhanced Due Diligence (EDD)](edd-enhanced-due-diligence.md)
-[Simplified Due Diligence (SDD)](sdd-simplified-due-diligence.md)
-[KYC Deep Dive](kyc-know-your-customer.md)
-[Risk Scoring Engines](../06-fraud-risk/risk-scoring-engines.md)
+[KYC in depth](kyc-know-your-customer.md)
+[Enhanced due diligence](edd-enhanced-due-diligence.md)
+[Beneficial owners](ubo-ultimate-beneficial-owner.md)
+[Re-KYC](re-kyc-periodic-reverification.md)
 </div>
