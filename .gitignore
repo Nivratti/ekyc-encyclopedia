@@ -1,6 +1,10 @@
-# .gitignore
+# Python
 __pycache__/
 *.pyc
-.DS_Store
+.venv/
 
+# Zensical build output
 site/
+.cache/
+
+.DS_Store
