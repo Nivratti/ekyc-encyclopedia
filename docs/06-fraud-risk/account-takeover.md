@@ -1,12 +1,8 @@
-# Account Takeover (ATO)
-
-## Definition
+# Account takeover (ATO)
 
 **Account takeover** occurs when a fraudster gains unauthorized access to an existing, legitimately verified account — bypassing the initial eKYC by compromising the account after onboarding.
 
----
-
-## ATO Methods
+## ATO methods
 
 | Method | How It Works | Prevalence |
 |--------|-------------|-----------|
@@ -26,20 +22,14 @@
 | **SIM swap detection** | Check if phone number recently ported before OTP-based verification |
 | **Behavioral biometrics** | Detect if account user's behavior pattern suddenly changes |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - ATO is a **post-onboarding** threat — eKYC prevents it only if re-authentication is triggered
     - **SIM swapping** specifically undermines OTP-based verification — critical for eKYC
     - **Behavioral biometrics** and **re-authentication** are the primary defenses
     - eKYC providers increasingly offer **continuous authentication** products alongside onboarding
 
----
-
-## Related Articles
-
-- [Identity Fraud Overview](identity-fraud-overview.md)
-- [Behavioral Biometrics](../02-biometrics-face/behavioral-biometrics.md)
-- [Re-KYC](../01-identity-verification/re-kyc-periodic-reverification.md)
+<div class="ek-next" markdown>
+[Identity Fraud Overview](identity-fraud-overview.md)
+[Behavioral Biometrics](../02-biometrics-face/behavioral-biometrics.md)
+[Re-KYC](../01-identity-verification/re-kyc-periodic-reverification.md)
+</div>

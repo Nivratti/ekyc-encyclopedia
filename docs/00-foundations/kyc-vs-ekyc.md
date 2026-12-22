@@ -1,12 +1,8 @@
-# KYC vs eKYC — A Comprehensive Comparison
-
-## Overview
+# KYC vs eKYC — A comprehensive comparison
 
 KYC (Know Your Customer) and eKYC (Electronic Know Your Customer) share the same goal — verifying customer identity — but differ fundamentally in **how** they achieve it. This article provides a detailed, side-by-side comparison across every dimension.
 
----
-
-## The Fundamental Difference
+## The fundamental difference
 
 ```mermaid
 graph LR
@@ -22,15 +18,13 @@ graph LR
         G -->|Seconds| H[Account Opened]
     end
 
-    style B fill:#e53935,color:#fff
-    style F fill:#2E7D32,color:#fff
+    style B fill:#f43f5e26,stroke:#f43f5e
+    style F fill:#10b98126,stroke:#10b981
 ```
 
----
+## Detailed comparison table
 
-## Detailed Comparison Table
-
-### Process & Operations
+### Process & operations
 
 | Dimension | Traditional KYC | eKYC |
 |-----------|----------------|------|
@@ -47,7 +41,7 @@ graph LR
 | **Audit trail** | Paper records, photocopies | Full digital log with timestamps, scores, images |
 | **Storage** | Physical document archives | Cloud/digital storage with encryption |
 
-### Performance Metrics
+### Performance metrics
 
 | Metric | Traditional KYC | eKYC |
 |--------|----------------|------|
@@ -60,7 +54,7 @@ graph LR
 | **Conversion rate** | 50-70% (many abandon mid-process) | 80-95% (single-session completion) |
 | **Re-verification speed** | Days (schedule appointment, visit) | Minutes (re-submit digitally) |
 
-### Customer Experience
+### Customer experience
 
 | Aspect | Traditional KYC | eKYC |
 |--------|----------------|------|
@@ -73,7 +67,7 @@ graph LR
 | **Retry on failure** | Must revisit branch | Instant retry from phone |
 | **Status tracking** | Call the branch | Real-time status in app |
 
-### Security & Compliance
+### Security & compliance
 
 | Aspect | Traditional KYC | eKYC |
 |--------|----------------|------|
@@ -86,9 +80,7 @@ graph LR
 | **Biometric data concerns** | Minimal (no biometric storage) | Significant (face data storage/processing) |
 | **Consent management** | Paper consent forms | Digital consent with timestamp proof |
 
----
-
-## Where Traditional KYC Still Wins
+## Where traditional KYC still wins
 
 Despite eKYC's advantages, there are scenarios where traditional KYC is still preferred or required:
 
@@ -100,9 +92,7 @@ Despite eKYC's advantages, there are scenarios where traditional KYC is still pr
     5. **Elderly/non-digital populations** — Customers who cannot use smartphones or webcams
     6. **NFC-only documents** — Some secure verifications require physical chip reading in a controlled environment
 
----
-
-## Where eKYC is Clearly Superior
+## Where eKYC is clearly superior
 
 !!! success "eKYC Advantages"
     1. **Scale** — Can handle millions of verifications simultaneously
@@ -116,9 +106,7 @@ Despite eKYC's advantages, there are scenarios where traditional KYC is still pr
     9. **Global reach** — Single platform can verify IDs from 190+ countries
     10. **Continuous improvement** — ML models get better with more data; humans plateau
 
----
-
-## The Hybrid Approach
+## The hybrid approach
 
 In practice, most organizations use a **hybrid model** combining the best of both:
 
@@ -127,9 +115,9 @@ graph TD
     A[Customer Onboarding Request] --> B[eKYC Attempt]
     B --> C{eKYC Result}
 
-    C -->|✅ Auto-Approved| D[Account Opened]
-    C -->|⚠️ Flagged/Uncertain| E[Manual Review Queue]
-    C -->|❌ Failed| F[Video KYC / In-Person]
+    C -->|Auto-Approved| D[Account Opened]
+    C -->|Flagged/Uncertain| E[Manual Review Queue]
+    C -->|Failed| F[Video KYC / In-Person]
 
     E --> G{Human Decision}
     G -->|Approved| D
@@ -140,9 +128,9 @@ graph TD
     I -->|Yes| D
     I -->|No| J[Rejected]
 
-    style D fill:#2E7D32,color:#fff
-    style J fill:#e53935,color:#fff
-    style E fill:#F57F17,color:#000
+    style D fill:#10b98126,stroke:#10b981
+    style J fill:#f43f5e26,stroke:#f43f5e
+    style E fill:#f59e0b26,stroke:#f59e0b
 ```
 
 **Typical distribution in a mature eKYC system:**
@@ -154,11 +142,9 @@ graph TD
 | Escalated to Video KYC / in-person | 3-8% | Hybrid |
 | Rejected | 2-5% | Automated or human |
 
----
+## Cost comparison (realistic breakdown)
 
-## Cost Comparison (Realistic Breakdown)
-
-### Traditional KYC Cost Per Verification
+### Traditional KYC cost per verification
 
 | Cost Component | Amount |
 |---------------|--------|
@@ -171,7 +157,7 @@ graph TD
 | Courier/logistics (if needed) | $2.00 |
 | **Total** | **$15-$25** |
 
-### eKYC Cost Per Verification
+### eKYC cost per verification
 
 | Cost Component | Amount |
 |---------------|--------|
@@ -187,9 +173,7 @@ graph TD
 !!! info "Volume Matters"
     eKYC costs drop significantly at scale. A provider processing 1 million verifications/month can achieve costs as low as $0.30-$0.50 per verification, while traditional KYC costs remain relatively fixed regardless of volume.
 
----
-
-## Migration Path: KYC → eKYC
+## Migration path: KYC → eKYC
 
 For organizations transitioning from traditional to electronic KYC:
 
@@ -221,18 +205,14 @@ graph TD
     E --> E2[Conversion rate optimization]
     E --> E3[Cross-border expansion]
 
-    style A fill:#90CAF9,color:#000
-    style B fill:#64B5F6,color:#000
-    style C fill:#42A5F5,color:#fff
-    style D fill:#1E88E5,color:#fff
-    style E fill:#1565C0,color:#fff
+    style A fill:#0ea5e926,stroke:#0ea5e9
+    style B fill:#0ea5e926,stroke:#0ea5e9
+    style C fill:#0ea5e926,stroke:#0ea5e9
+    style D fill:#6366f126,stroke:#6366f1
+    style E fill:#6366f126,stroke:#6366f1
 ```
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - eKYC is **not a replacement** for KYC — it's a **digital execution** of the same regulatory requirement
     - eKYC is **5-50x cheaper**, **100-1000x faster**, and **more accurate** than traditional KYC
     - **Hybrid models** are the reality — most organizations use eKYC as the primary path with human fallbacks
@@ -240,13 +220,11 @@ graph TD
     - **Migration is gradual** — organizations typically move through phases over 1-3 years
     - **ROI is compelling** — even partial eKYC adoption shows significant cost savings and conversion improvements
 
----
-
-## Related Articles
-
-- **Previous**: [← What is eKYC](what-is-ekyc.md)
-- **Next**: [Why eKYC Matters →](why-ekyc-matters.md)
-- [What is KYC](what-is-kyc.md)
-- [eKYC End-to-End Flow](ekyc-end-to-end-flow.md)
-- [eKYC Challenges & Limitations](ekyc-challenges-and-limitations.md)
-- [eKYC System Architecture](../09-infrastructure/ekyc-system-architecture.md)
+<div class="ek-next" markdown>
+[What is eKYC](what-is-ekyc.md)
+[Why eKYC Matters](why-ekyc-matters.md)
+[What is KYC](what-is-kyc.md)
+[eKYC End-to-End Flow](ekyc-end-to-end-flow.md)
+[eKYC Challenges & Limitations](ekyc-challenges-and-limitations.md)
+[eKYC System Architecture](../09-infrastructure/ekyc-system-architecture.md)
+</div>

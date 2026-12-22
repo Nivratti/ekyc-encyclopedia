@@ -1,12 +1,8 @@
-# Money Mule Detection
-
-## Definition
+# Money mule detection
 
 A **money mule** is a person (witting or unwitting) who opens legitimate accounts and then allows them to be used to move illicit funds — a critical link in money laundering chains.
 
----
-
-## Mule Types
+## Mule types
 
 | Type | Awareness | Recruitment | Detection Difficulty |
 |------|-----------|-------------|---------------------|
@@ -15,7 +11,7 @@ A **money mule** is a person (witting or unwitting) who opens legitimate account
 | **Professional mule** | Experienced, manages multiple accounts | Organized crime | Hard — sophisticated behavior |
 | **Synthetic mule** | Fake identity created specifically as mule | Synthetic identity fraud | Very hard — no real person |
 
-## eKYC Relevance
+## eKYC relevance
 
 | Signal | What It Indicates |
 |--------|-----------------|
@@ -24,19 +20,13 @@ A **money mule** is a person (witting or unwitting) who opens legitimate account
 | **Account opened in high-fraud demographics** | Young adults targeted for mule recruitment |
 | **Rapid transaction patterns** | Money in-and-out quickly, doesn't match profile |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Money mules **pass eKYC legitimately** — the fraud happens in how the account is used
     - Detection requires **KYT (transaction monitoring)** combined with eKYC data
     - **Cross-institution data sharing** helps identify mules operating across banks
     - **SAR filing** is required when mule activity is detected
 
----
-
-## Related Articles
-
-- [KYT (Know Your Transaction)](../01-identity-verification/kyt-know-your-transaction.md)
-- [AML (Anti-Money Laundering)](../01-identity-verification/aml-anti-money-laundering.md)
+<div class="ek-next" markdown>
+[KYT (Know Your Transaction)](../01-identity-verification/kyt-know-your-transaction.md)
+[AML (Anti-Money Laundering)](../01-identity-verification/aml-anti-money-laundering.md)
+</div>

@@ -1,12 +1,8 @@
-# Face Anti-Spoofing Feature Extraction
-
-## Definition
+# Face anti-spoofing feature extraction
 
 This article covers the specific features and cues that liveness detection models use to distinguish real faces from spoofs — texture, frequency, depth, reflection, and temporal features.
 
----
-
-## Feature Categories
+## Feature categories
 
 | Feature Type | What It Captures | Detection Target |
 |-------------|-----------------|-----------------|
@@ -18,9 +14,7 @@ This article covers the specific features and cues that liveness detection model
 | **Temporal** | Motion patterns, flickering, blinking | Video replay, deepfake inconsistency |
 | **Contextual** | Background, edges, device frame | Screen bezel, paper edges |
 
----
-
-## Texture Features
+## Texture features
 
 | Technique | How It Works |
 |-----------|-------------|
@@ -29,7 +23,7 @@ This article covers the specific features and cues that liveness detection model
 | **Gabor filters** | Multi-scale, multi-orientation texture analysis |
 | **Deep CNN features** | Learned texture representations from convolutional layers |
 
-## Frequency Features
+## Frequency features
 
 | Technique | How It Works |
 |-----------|-------------|
@@ -37,7 +31,7 @@ This article covers the specific features and cues that liveness detection model
 | **Wavelet decomposition** | Multi-resolution frequency analysis |
 | **High-frequency analysis** | Real faces have fine detail; prints/screens lose high-frequency information |
 
-## Depth Features
+## Depth features
 
 | Technique | How It Works |
 |-----------|-------------|
@@ -45,21 +39,15 @@ This article covers the specific features and cues that liveness detection model
 | **Structured light** | Project pattern, measure distortion for depth (iPhone FaceID) |
 | **Stereo depth** | Two cameras compute depth via parallax |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Multiple feature types work together — no single feature catches all attacks
     - **Texture + depth** is the most effective combination for RGB-only systems
     - **Central Difference Convolution** is the key architectural innovation for fine-grained texture
     - **Frequency analysis** is particularly effective against print attacks (moiré detection)
     - **Temporal features** add significant value when video is available
 
----
-
-## Related Articles
-
-- [Liveness Model Architectures](liveness-model-architectures.md)
-- [Face Liveness Detection Overview](face-liveness-detection-overview.md)
-- [Multi-Spectral Liveness](multi-spectral-liveness.md)
+<div class="ek-next" markdown>
+[Liveness Model Architectures](liveness-model-architectures.md)
+[Face Liveness Detection Overview](face-liveness-detection-overview.md)
+[Multi-Spectral Liveness](multi-spectral-liveness.md)
+</div>

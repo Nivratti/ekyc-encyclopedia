@@ -1,12 +1,8 @@
-# Conversion Optimization
-
-## Definition
+# Conversion optimization
 
 **Conversion optimization** in eKYC focuses on maximizing the percentage of users who start the verification process and successfully complete it — balancing security requirements with user experience.
 
----
-
-## Key Metrics
+## Key metrics
 
 | Metric | Definition | Good Target |
 |--------|-----------|-------------|
@@ -17,9 +13,7 @@
 | **Drop-off per step** | % abandoning at each step | < 10% per step |
 | **Retry rate** | % needing to retry a step | < 20% |
 
----
-
-## Drop-Off Analysis
+## Drop-off analysis
 
 | Drop-Off Point | Common Cause | Fix |
 |---------------|-------------|-----|
@@ -29,9 +23,7 @@
 | **Processing wait** | Too slow, user navigates away | Show progress, async with notification |
 | **Rejection** | Too strict thresholds | Tune thresholds, add retry path |
 
----
-
-## Optimization Levers
+## Optimization levers
 
 | Lever | Impact | Risk |
 |-------|--------|------|
@@ -42,21 +34,15 @@
 | **Auto-retry with guidance** | Recover failed attempts | Longer total time |
 | **Progressive disclosure** | Simpler initial flow | May need follow-up for EDD |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Completion rate** is the single most important business metric for eKYC
     - Every step in the flow loses 5-15% of users — **minimize steps**
     - **Threshold tuning** is the most powerful lever — balance FAR/FRR against conversion
     - **A/B test everything** — small UX changes can have large conversion impacts
     - Conversion optimization must be balanced with security — regulators audit acceptance quality
 
----
-
-## Related Articles
-
-- [eKYC UX Best Practices](ekyc-ux-best-practices.md)
-- [A/B Testing for eKYC](ab-testing-ekyc.md)
-- [Face Matching & Thresholds](../02-biometrics-face/face-matching-thresholds.md)
+<div class="ek-next" markdown>
+[eKYC UX Best Practices](ekyc-ux-best-practices.md)
+[A/B Testing for eKYC](ab-testing-ekyc.md)
+[Face Matching & Thresholds](../02-biometrics-face/face-matching-thresholds.md)
+</div>

@@ -1,12 +1,8 @@
-# AI-Powered Fraud
-
-## Definition
+# AI-powered fraud
 
 **AI-powered fraud** uses artificial intelligence tools — deepfakes, generative AI, and large language models — to create more convincing and scalable identity fraud attacks.
 
----
-
-## AI Fraud Capabilities
+## AI fraud capabilities
 
 | AI Tool | Fraud Application | Availability |
 |---------|------------------|-------------|
@@ -17,7 +13,7 @@
 | **LLM-assisted social engineering** | Generate convincing phishing/pretexting | Free (ChatGPT, open-source LLMs) |
 | **Automated form filling** | Bots that navigate eKYC flows | Free tools available |
 
-## The AI Fraud Escalation
+## The AI fraud escalation
 
 | Year | Attack Capability | Defense Gap |
 |------|------------------|------------|
@@ -26,9 +22,7 @@
 | **2024** | Near-perfect deepfakes, AI documents, multi-modal | Significant |
 | **2026+** | Full synthetic identity pipeline (AI face + AI document + AI voice) | Critical |
 
----
-
-## Defense Strategies
+## Defense strategies
 
 | Defense | What It Counters |
 |---------|-----------------|
@@ -39,21 +33,15 @@
 | **Behavioral analytics** | AI-driven sessions have unnatural behavioral patterns |
 | **Network analysis** | AI-generated identities still share devices/IPs |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **AI dramatically lowers the barrier** to sophisticated identity fraud — free tools, minimal skill needed
     - **Real-time face swap + virtual camera** is the most dangerous current combination
     - **Injection prevention** (not just liveness detection) is the critical defense
     - **C2PA / cryptographic image provenance** is the long-term solution
     - This is the **defining security challenge** for eKYC in the next 5 years
 
----
-
-## Related Articles
-
-- [Deepfake Detection](../02-biometrics-face/deepfake-detection.md)
-- [Injection Attacks](../02-biometrics-face/injection-attack.md)
-- [Fraud-as-a-Service](fraud-as-a-service.md)
+<div class="ek-next" markdown>
+[Deepfake Detection](../02-biometrics-face/deepfake-detection.md)
+[Injection Attacks](../02-biometrics-face/injection-attack.md)
+[Fraud-as-a-Service](fraud-as-a-service.md)
+</div>

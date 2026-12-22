@@ -1,12 +1,8 @@
-# Cloud Architecture for eKYC
-
-## Definition
+# Cloud architecture for eKYC
 
 Cloud-specific reference architectures for deploying eKYC systems on AWS, GCP, and Azure — leveraging managed services for scalability, reliability, and security.
 
----
-
-## AWS Reference Architecture
+## AWS reference architecture
 
 | Component | AWS Service |
 |-----------|-----------|
@@ -21,7 +17,7 @@ Cloud-specific reference architectures for deploying eKYC systems on AWS, GCP, a
 | **Monitoring** | CloudWatch, X-Ray |
 | **Key Management** | KMS |
 
-## GCP Reference
+## GCP reference
 
 | Component | GCP Service |
 |-----------|-----------|
@@ -31,19 +27,13 @@ Cloud-specific reference architectures for deploying eKYC systems on AWS, GCP, a
 | **ML Serving** | Vertex AI Endpoints, Triton on GKE |
 | **Vector Search** | Vertex AI Matching Engine |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - All major clouds support eKYC workloads — **AWS** has the broadest GPU instance selection
     - **Managed Kubernetes (EKS/GKE/AKS)** + Triton is the most flexible GPU serving approach
     - **Multi-region deployment** required for global eKYC — data sovereignty regulations vary
     - **Managed services** reduce operational burden but increase vendor lock-in
 
----
-
-## Related Articles
-
-- [eKYC System Architecture](ekyc-system-architecture.md)
-- [On-Premise vs Cloud](on-premise-vs-cloud.md)
+<div class="ek-next" markdown>
+[eKYC System Architecture](ekyc-system-architecture.md)
+[On-Premise vs Cloud](on-premise-vs-cloud.md)
+</div>

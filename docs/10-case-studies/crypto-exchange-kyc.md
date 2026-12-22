@@ -1,12 +1,8 @@
-# Cryptocurrency Exchange KYC
-
-## Overview
+# Cryptocurrency exchange KYC
 
 Crypto exchanges face unique KYC challenges — global user base, regulatory patchwork, high fraud rates, and resistance from privacy-focused users.
 
----
-
-## Crypto KYC Challenges
+## Crypto KYC challenges
 
 | Challenge | Details |
 |-----------|---------|
@@ -16,7 +12,7 @@ Crypto exchanges face unique KYC challenges — global user base, regulatory pat
 | **User resistance** | Crypto culture values privacy — friction causes churn |
 | **Travel Rule** | FATF Travel Rule requires sender/receiver identification for transfers |
 
-## Tiered KYC Approach
+## Tiered KYC approach
 
 | Tier | Limits | Verification |
 |------|--------|-------------|
@@ -24,19 +20,13 @@ Crypto exchanges face unique KYC challenges — global user base, regulatory pat
 | **Standard** | Medium limits | Document + selfie |
 | **Advanced** | Full limits | Document + selfie + address proof + source of funds |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Tiered KYC** balances user acquisition with compliance — basic for onboarding, upgrade for higher limits
     - **FATF Travel Rule** is driving KYC adoption across the crypto industry
     - **EU AMLR 2024** subjects all CASPs to full bank-equivalent KYC
     - High document diversity (190+ countries) makes broad document coverage essential
 
----
-
-## Related Articles
-
-- [EU AML Regulations](../07-regulations-standards/eu-aml-regulations.md)
-- [Document Classification](../03-document-verification/document-classification.md)
+<div class="ek-next" markdown>
+[EU AML Regulations](../07-regulations-standards/eu-aml-regulations.md)
+[Document Classification](../03-document-verification/document-classification.md)
+</div>

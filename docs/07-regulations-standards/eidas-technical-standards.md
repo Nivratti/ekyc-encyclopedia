@@ -1,12 +1,8 @@
-# eIDAS Technical Standards
-
-## Definition
+# eIDAS technical standards
 
 Technical standards underpinning the **eIDAS regulation** — trust services, qualified electronic signatures, and the assurance level framework for electronic identification.
 
----
-
-## Key Standards
+## Key standards
 
 | Standard | What It Covers |
 |----------|---------------|
@@ -16,7 +12,7 @@ Technical standards underpinning the **eIDAS regulation** — trust services, qu
 | **ISO 29115** | Entity authentication assurance framework (basis for eIDAS LoA) |
 | **ETSI TS 119 461** | Electronic identity proofing — **directly covers eKYC methods** |
 
-## ETSI TS 119 461 (Identity Proofing)
+## ETSI TS 119 461 (identity proofing)
 
 Directly relevant to eKYC — defines acceptable methods for remote identity proofing:
 
@@ -27,19 +23,13 @@ Directly relevant to eKYC — defines acceptable methods for remote identity pro
 | **Video identification (V-KYC)** | Substantial-High |
 | **Qualified electronic signature** | High |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **ETSI TS 119 461** is the most relevant eIDAS technical standard for eKYC
     - Maps eKYC methods to eIDAS assurance levels (Low/Substantial/High)
     - **NFC chip + biometric** achieves "High" assurance — the gold standard
     - These standards will govern **EUDI Wallet** credential issuance requirements
 
----
-
-## Related Articles
-
-- [eIDAS & EU Digital Identity](../04-digital-identity/eidas-eu-digital-identity.md)
-- [Identity Assurance Levels](../04-digital-identity/identity-assurance-levels.md)
+<div class="ek-next" markdown>
+[eIDAS & EU Digital Identity](../04-digital-identity/eidas-eu-digital-identity.md)
+[Identity Assurance Levels](../04-digital-identity/identity-assurance-levels.md)
+</div>

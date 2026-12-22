@@ -1,12 +1,8 @@
-# A/B Testing for eKYC
-
-## Definition
+# A/B testing for eKYC
 
 **A/B testing** in eKYC compares two variants of a flow, threshold, or UI element to determine which performs better on key metrics (completion rate, accuracy, user satisfaction).
 
----
-
-## What to A/B Test
+## What to A/B test
 
 | Element | Variant A | Variant B | Metric |
 |---------|-----------|-----------|--------|
@@ -17,7 +13,7 @@
 | **Flow order** | Document first | Selfie first | Drop-off rate |
 | **Quality threshold** | Strict (blur < 50) | Relaxed (blur < 100) | Completion vs OCR accuracy |
 
-## Important Considerations
+## Important considerations
 
 | Consideration | Details |
 |--------------|---------|
@@ -26,19 +22,13 @@
 | **Equal distribution** | Random assignment, no selection bias |
 | **Monitor for harm** | Stop test if one variant has significantly worse fraud rate |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - A/B testing is **essential** for optimizing eKYC — small changes have large impact
     - **Threshold A/B tests** directly impact the FAR/FRR/STP balance
     - Both variants must meet **minimum regulatory requirements** — can't A/B test compliance away
     - Need **thousands of sessions** per variant for statistical significance
 
----
-
-## Related Articles
-
-- [Conversion Optimization](conversion-optimization.md)
-- [Face Matching & Thresholds](../02-biometrics-face/face-matching-thresholds.md)
+<div class="ek-next" markdown>
+[Conversion Optimization](conversion-optimization.md)
+[Face Matching & Thresholds](../02-biometrics-face/face-matching-thresholds.md)
+</div>

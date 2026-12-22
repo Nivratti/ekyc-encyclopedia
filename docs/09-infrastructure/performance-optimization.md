@@ -1,12 +1,8 @@
-# Performance Optimization
-
-## Definition
+# Performance optimization
 
 Reducing end-to-end verification latency and maximizing throughput — from SDK capture to final decision.
 
----
-
-## Latency Budget
+## Latency budget
 
 | Stage | Target | Optimization |
 |-------|--------|-------------|
@@ -19,30 +15,24 @@ Reducing end-to-end verification latency and maximizing throughput — from SDK 
 | **Webhook delivery** | < 200ms | Async, non-blocking |
 | **Total server** | < 3s | Pipeline parallelism |
 
-## Optimization Techniques
+## Optimization techniques
 
 | Technique | Impact |
 |-----------|--------|
-| **Pipeline parallelism** | Run face + document + screening concurrently | 
+| **Pipeline parallelism** | Run face + document + screening concurrently |
 | **GPU batching** | Process multiple images in single GPU call |
 | **Pre-signed upload** | Skip API server for image upload → direct to S3 |
 | **Connection pooling** | Reuse DB/API connections |
 | **Result caching** | Cache screening results for same-day re-checks |
 | **CDN for SDK** | Fast SDK delivery globally |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Target: **< 3 seconds** server-side processing (< 5 seconds total including upload)
     - **Pipeline parallelism** is the biggest win — face, document, and screening run concurrently
     - **GPU optimization** (TensorRT, INT8, batching) directly reduces the processing bottleneck
     - Pre-signed uploads bypass API server — reduces latency and API server load
 
----
-
-## Related Articles
-
-- [Model Optimization & Quantization](../08-ai-ml-techniques/model-optimization-quantization.md)
-- [GPU Infrastructure](gpu-infrastructure.md)
+<div class="ek-next" markdown>
+[Model Optimization & Quantization](../08-ai-ml-techniques/model-optimization-quantization.md)
+[GPU Infrastructure](gpu-infrastructure.md)
+</div>

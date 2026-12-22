@@ -1,10 +1,6 @@
-# Platform vs Point Solution
-
-## Definition
+# Platform vs point solution
 
 The strategic choice between building/buying a **comprehensive platform** (KYC + fraud + compliance) versus **specialized point solutions** (best-in-class for specific function).
-
----
 
 ## Comparison
 
@@ -19,19 +15,13 @@ The strategic choice between building/buying a **comprehensive platform** (KYC +
 
 | Examples | Platform: Sumsub, Persona, Alloy | Point: iProov (liveness), Regula (documents), Socure (identity) |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Fintechs prefer platforms** — simpler, faster, one vendor to manage
     - **Large banks prefer best-of-breed** — want top accuracy per component, accept integration complexity
     - **Orchestration layers** (Alloy, Persona) enable best-of-breed with platform-like simplicity
     - Market trend: platforms are winning for mid-market; specialists persist at enterprise
 
----
-
-## Related Articles
-
-- [Vendor Orchestration](../05-onboarding-workflow/vendor-orchestration.md)
-- [Build vs Buy](build-vs-buy.md)
+<div class="ek-next" markdown>
+[Vendor Orchestration](../05-onboarding-workflow/vendor-orchestration.md)
+[Build vs Buy](build-vs-buy.md)
+</div>

@@ -1,12 +1,8 @@
-# Active Learning
-
-## Definition
+# Active learning
 
 **Active learning** selects the most informative unlabeled examples for human annotation — maximizing model improvement per labeled sample. Critical for eKYC where labeling is expensive (especially liveness and forensics).
 
----
-
-## Query Strategies
+## Query strategies
 
 | Strategy | How It Works | Best For |
 |----------|-------------|----------|
@@ -16,7 +12,7 @@
 | **Diversity sampling** | Select diverse samples covering feature space | Avoiding redundant labels |
 | **Core-set** | Select samples that best represent unlabeled data distribution | Large unlabeled pools |
 
-## Active Learning Loop for eKYC
+## Active learning loop for eKYC
 
 ```mermaid
 graph TD
@@ -29,19 +25,13 @@ graph TD
     F -->|Yes| G[Deploy Model]
 ```
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Active learning reduces labeling cost by **3-10x** — label only what matters most
     - **Uncertainty sampling** is the simplest and often most effective strategy
     - Especially valuable for **liveness** (expert annotation needed) and **forensics** (subtle ground truth)
     - Combine with **self-supervised pre-training** for maximum data efficiency
 
----
-
-## Related Articles
-
-- [Self-Supervised Learning](self-supervised-learning.md)
-- [Liveness Datasets](../02-biometrics-face/liveness-datasets.md)
+<div class="ek-next" markdown>
+[Self-Supervised Learning](self-supervised-learning.md)
+[Liveness Datasets](../02-biometrics-face/liveness-datasets.md)
+</div>

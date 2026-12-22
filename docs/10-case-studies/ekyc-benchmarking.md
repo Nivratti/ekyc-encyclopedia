@@ -1,12 +1,8 @@
-# eKYC Performance Benchmarking
-
-## Overview
+# eKYC performance benchmarking
 
 How to evaluate eKYC vendors and measure system performance — POC design, metrics, and comparison methodology.
 
----
-
-## POC Evaluation Framework
+## POC evaluation framework
 
 | Dimension | Metrics | Weight |
 |-----------|---------|--------|
@@ -18,7 +14,7 @@ How to evaluate eKYC vendors and measure system performance — POC design, metr
 | **Cost** | Per-verification price at volume | 10% |
 | **Support** | SLA, response time, dedicated support | 5% |
 
-## Testing Methodology
+## Testing methodology
 
 | Test | What It Measures |
 |------|-----------------|
@@ -28,19 +24,13 @@ How to evaluate eKYC vendors and measure system performance — POC design, metr
 | **Document diversity** | All expected document types → check coverage |
 | **Load testing** | Peak traffic simulation → measure latency under load |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Always test with your own data** — vendor benchmarks use ideal conditions
     - **Golden set** of known-good/known-bad samples is essential for accuracy measurement
     - **Demographic testing** reveals bias invisible in aggregate metrics
     - Weight accuracy and security highest — cost matters but shouldn't drive the decision
 
----
-
-## Related Articles
-
-- [Biometric Performance Metrics](../02-biometrics-face/biometric-performance-metrics.md)
-- [A/B Testing for eKYC](../05-onboarding-workflow/ab-testing-ekyc.md)
+<div class="ek-next" markdown>
+[Biometric Performance Metrics](../02-biometrics-face/biometric-performance-metrics.md)
+[A/B Testing for eKYC](../05-onboarding-workflow/ab-testing-ekyc.md)
+</div>

@@ -1,12 +1,8 @@
-# Face Alignment & Preprocessing
-
-## Definition
+# Face alignment & preprocessing
 
 **Face alignment** is the process of transforming a detected face into a standardized, normalized representation — correcting for rotation, scale, and position — so that downstream models (recognition, liveness) receive consistent inputs regardless of how the face appeared in the original image.
 
----
-
-## Why Alignment Matters
+## Why alignment matters
 
 ```mermaid
 graph LR
@@ -14,18 +10,16 @@ graph LR
     B --> C["Normalized Face<br/>(upright, centered, 112×112)"]
     C --> D["Recognition / Liveness<br/>(consistent input = better accuracy)"]
 
-    style C fill:#2E7D32,color:#fff
+    style C fill:#10b98126,stroke:#10b981
 ```
 
 **Without alignment:** Recognition accuracy drops 5-15% because the model sees different geometric transformations of the same face.
 
 **With alignment:** The model receives a standardized input every time, maximizing feature extraction quality.
 
----
+## The alignment pipeline
 
-## The Alignment Pipeline
-
-### Step 1: Landmark-Based Affine Transform
+### Step 1: Landmark-based affine transform
 
 Using the 5 facial landmarks from detection:
 
@@ -65,7 +59,7 @@ def align_face(image, landmarks, output_size=112):
     return aligned
 ```
 
-### Step 2: Color Normalization
+### Step 2: Color normalization
 
 | Method | Formula | Used By |
 |--------|---------|---------|
@@ -74,7 +68,7 @@ def align_face(image, landmarks, output_size=112):
 | **ImageNet normalization** | (pixel/255 - mean) / std | ViT-based models |
 | **Per-image standardization** | (pixel - μ) / σ per image | Some liveness models |
 
-### Step 3: Input Sizing
+### Step 3: Input sizing
 
 | Model Type | Typical Input Size |
 |-----------|-------------------|
@@ -83,9 +77,7 @@ def align_face(image, landmarks, output_size=112):
 | **Face liveness (ViT)** | 224 × 224 |
 | **Face quality** | 112 × 112 or 224 × 224 |
 
----
-
-## Face Quality Assessment (Pre-Filter)
+## Face quality assessment (pre-filter)
 
 Before passing to recognition/liveness, assess face quality:
 
@@ -103,22 +95,20 @@ Before passing to recognition/liveness, assess face quality:
 graph TD
     A[Aligned Face] --> B[Quality Checks]
     B --> C{All checks pass?}
-    C -->|Yes| D[✅ Send to recognition + liveness]
-    C -->|No| E[⚠️ Reject with guidance]
+    C -->|Yes| D[Send to recognition + liveness]
+    C -->|No| E[Reject with guidance]
 
     E --> F["Too blurry → 'Hold steady'"]
     E --> G["Too dark → 'Improve lighting'"]
     E --> H["Face turned → 'Look directly at camera'"]
     E --> I["Eyes closed → 'Keep eyes open'"]
 
-    style D fill:#2E7D32,color:#fff
+    style D fill:#10b98126,stroke:#10b981
 ```
 
----
+## Special cases in eKYC
 
-## Special Cases in eKYC
-
-### Document Face Alignment
+### Document face alignment
 
 Faces extracted from ID documents have unique challenges:
 
@@ -129,7 +119,7 @@ Faces extracted from ID documents have unique challenges:
 | **Color distortion** | Faded, yellowed photos | Color correction, histogram equalization |
 | **Partial occlusion** | Hologram/lamination overlap | Multiple capture attempts, angle guidance |
 
-### Cross-Domain Alignment (ID Photo ↔ Selfie)
+### Cross-domain alignment (ID photo ↔ selfie)
 
 The aligned face from an ID document and a selfie will differ in:
 - **Resolution**: ID face ~100px vs selfie ~300px
@@ -139,11 +129,7 @@ The aligned face from an ID document and a selfie will differ in:
 
 Models like **AdaFace** are specifically designed to handle this quality mismatch by adapting feature importance based on image quality.
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Face alignment via **5-point affine transform** is essential — improves recognition accuracy by 5-15%
     - Standard target: **112×112 pixels** for recognition, **224×224** for liveness
     - **Quality assessment** before downstream processing prevents garbage-in-garbage-out
@@ -151,11 +137,9 @@ Models like **AdaFace** are specifically designed to handle this quality mismatc
     - Color normalization must match the model's training preprocessing exactly
     - **AdaFace** handles quality mismatch between ID photos and selfies
 
----
-
-## Related Articles
-
-- **Previous**: [← Face Detection](face-detection.md)
-- **Next**: [Face Quality Assessment →](face-quality-assessment.md)
-- [Face Recognition Architectures](face-recognition-architectures.md)
-- [Cross-Quality Face Matching](cross-quality-face-matching.md)
+<div class="ek-next" markdown>
+[Face Detection](face-detection.md)
+[Face Quality Assessment](face-quality-assessment.md)
+[Face Recognition Architectures](face-recognition-architectures.md)
+[Cross-Quality Face Matching](cross-quality-face-matching.md)
+</div>

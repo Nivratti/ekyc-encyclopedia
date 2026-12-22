@@ -1,12 +1,8 @@
-# Politically Exposed Persons (PEP)
-
-## Definition
+# Politically exposed persons (PEP)
 
 A **PEP (Politically Exposed Person)** is an individual who holds or has held a prominent public function, making them a higher risk for potential involvement in bribery, corruption, or money laundering. Financial institutions must apply **Enhanced Due Diligence (EDD)** when dealing with PEPs.
 
----
-
-## PEP Categories
+## PEP categories
 
 ```mermaid
 graph TD
@@ -22,11 +18,11 @@ graph TD
     E --> G
     F --> G
 
-    style A fill:#4051B5,color:#fff
-    style G fill:#e53935,color:#fff
+    style A fill:#6366f126,stroke:#6366f1
+    style G fill:#f43f5e26,stroke:#f43f5e
 ```
 
-### Who Qualifies as a PEP
+### Who qualifies as a PEP
 
 | Category | Examples |
 |----------|---------|
@@ -40,7 +36,7 @@ graph TD
 | **Senior party officials** | Leaders of major political parties |
 | **International organizations** | UN Secretary-General, World Bank President, EU Commissioners |
 
-### Family Members & Close Associates
+### Family members & close associates
 
 | Relationship | Examples |
 |-------------|---------|
@@ -50,11 +46,9 @@ graph TD
 | **Siblings** | Brothers, sisters (in some jurisdictions) |
 | **Close associate** | Business partners, joint beneficial owners, close personal advisors |
 
----
+## PEP screening in eKYC
 
-## PEP Screening in eKYC
-
-### How It Works
+### How it works
 
 ```mermaid
 graph TD
@@ -78,11 +72,11 @@ graph TD
     K --> M[Source of wealth investigation]
     K --> N[Enhanced ongoing monitoring]
 
-    style K fill:#e53935,color:#fff
-    style I fill:#2E7D32,color:#fff
+    style K fill:#f43f5e26,stroke:#f43f5e
+    style I fill:#10b98126,stroke:#10b981
 ```
 
-### PEP Screening Challenges
+### PEP screening challenges
 
 | Challenge | Details |
 |-----------|---------|
@@ -93,7 +87,7 @@ graph TD
 | **De-PEP timing** | When does someone stop being a PEP? (typically 1-2 years after leaving office) |
 | **False positive rate** | Can be 90%+ — overwhelming review teams |
 
-### PEP Data Providers
+### PEP data providers
 
 | Provider | Coverage | Key Feature |
 |----------|----------|-------------|
@@ -102,11 +96,7 @@ graph TD
 | **ComplyAdvantage** | AI-curated, real-time | Lower false positive rate |
 | **LexisNexis** | Extensive US/EU coverage | Combined identity + screening |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - PEPs are **higher risk** due to potential corruption and bribery — **EDD is always required**
     - PEP status extends to **family members and close associates**
     - **Fuzzy name matching** is essential — transliteration and common names make exact matching insufficient
@@ -114,11 +104,9 @@ graph TD
     - PEP status doesn't mean the person is criminal — it means **higher scrutiny is warranted**
     - **De-PEP**: Generally considered PEP for 1-2 years after leaving office (varies by jurisdiction)
 
----
-
-## Related Articles
-
-- **Previous**: [← FATF](fatf-financial-action-task-force.md)
-- **Next**: [Sanctions Screening →](sanctions-screening.md)
-- [Enhanced Due Diligence (EDD)](edd-enhanced-due-diligence.md)
-- [Adverse Media Screening](adverse-media-screening.md)
+<div class="ek-next" markdown>
+[FATF](fatf-financial-action-task-force.md)
+[Sanctions Screening](sanctions-screening.md)
+[Enhanced Due Diligence (EDD)](edd-enhanced-due-diligence.md)
+[Adverse Media Screening](adverse-media-screening.md)
+</div>

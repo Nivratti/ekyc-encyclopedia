@@ -1,12 +1,8 @@
-# Government Digital Services
-
-## Overview
+# Government digital services
 
 Government-scale digital identity and eKYC — serving entire populations with inclusive, multi-channel, high-assurance verification for public services.
 
----
-
-## Government eKYC Scale
+## Government eKYC scale
 
 | Country | System | Scale |
 |---------|--------|-------|
@@ -16,19 +12,13 @@ Government-scale digital identity and eKYC — serving entire populations with i
 | **UAE** | UAE Pass | 5M+ users |
 | **UK** | GOV.UK Verify → One Login | 60M+ population target |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Government eKYC must be **universal** — serve everyone including elderly, disabled, low-literacy
     - **Multi-channel** (app, web, agent, branch) is mandatory for inclusion
     - **India's Aadhaar** is the world's largest — a reference architecture for population-scale eKYC
     - Government systems become **platform infrastructure** — private sector builds on top
 
----
-
-## Related Articles
-
-- [India Stack](../04-digital-identity/india-stack.md)
-- [Estonia e-Residency](../04-digital-identity/estonia-e-residency.md)
+<div class="ek-next" markdown>
+[India Stack](../04-digital-identity/india-stack.md)
+[Estonia e-Residency](../04-digital-identity/estonia-e-residency.md)
+</div>

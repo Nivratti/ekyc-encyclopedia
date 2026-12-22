@@ -1,12 +1,8 @@
-# Face Recognition Architectures
-
-## Definition
+# Face recognition architectures
 
 This article covers the specific deep learning architectures and loss functions used in modern face recognition systems — the models that generate face embeddings for identity verification.
 
----
-
-## Loss Function Evolution
+## Loss function evolution
 
 ```mermaid
 graph LR
@@ -17,11 +13,11 @@ graph LR
     E --> F["AdaFace<br/>(2022)"]
     E --> G["ElasticFace<br/>(2022)"]
 
-    style E fill:#4051B5,color:#fff
-    style F fill:#2E7D32,color:#fff
+    style E fill:#6366f126,stroke:#6366f1
+    style F fill:#10b98126,stroke:#10b981
 ```
 
-### ArcFace (Additive Angular Margin)
+### ArcFace (additive angular margin)
 
 | Aspect | Details |
 |--------|---------|
@@ -32,7 +28,7 @@ graph LR
 | **Weakness** | Fixed margin — same difficulty for easy and hard samples |
 | **Usage** | Most widely used in production eKYC systems |
 
-### AdaFace (Quality-Adaptive)
+### AdaFace (quality-adaptive)
 
 | Aspect | Details |
 |--------|---------|
@@ -49,11 +45,9 @@ graph LR
 | **Benefit** | More flexible decision boundaries, better generalization |
 | **Training** | Margin drawn from Gaussian or uniform distribution each iteration |
 
----
+## Backbone architectures
 
-## Backbone Architectures
-
-### Standard Server Backbones
+### Standard server backbones
 
 | Backbone | Params | GFLOPs | LFW | AgeDB-30 | CFP-FP | Best For |
 |----------|--------|--------|-----|----------|--------|----------|
@@ -61,7 +55,7 @@ graph LR
 | **IResNet-50** | 44M | 12.3 | 99.80 | 97.95 | 98.62 | Balanced server |
 | **IResNet-34** | 33M | 7.4 | 99.78 | 97.60 | 98.20 | Efficient server |
 
-### Mobile/Edge Backbones
+### Mobile/edge backbones
 
 | Backbone | Params | GFLOPs | LFW | Speed (Mobile) | Best For |
 |----------|--------|--------|-----|----------------|----------|
@@ -71,7 +65,7 @@ graph LR
 | **GhostNet** | 5.2M | 0.15 | 99.45 | 5-10ms | Fastest mobile |
 | **EdgeNeXt-S** | 5.6M | 1.0 | 99.60 | 15-25ms | Modern efficient |
 
-### Vision Transformers
+### Vision transformers
 
 | Backbone | Params | GFLOPs | LFW | Notes |
 |----------|--------|--------|-----|-------|
@@ -79,9 +73,7 @@ graph LR
 | **ViT-Base** | 86M | 17.6 | 99.83 | Matches ResNet-100 |
 | **DeiT-Small** | 22M | 4.6 | 99.78 | Distilled, efficient |
 
----
-
-## Training Pipeline
+## Training pipeline
 
 ```mermaid
 graph TD
@@ -95,10 +87,10 @@ graph TD
     G --> H[SGD / AdamW Optimizer]
     H --> I[Learning Rate Schedule<br/>Cosine annealing / step decay]
 
-    style F fill:#4051B5,color:#fff
+    style F fill:#6366f126,stroke:#6366f1
 ```
 
-### Training Hyperparameters (Typical)
+### Training hyperparameters (typical)
 
 | Parameter | Value |
 |-----------|-------|
@@ -110,11 +102,9 @@ graph TD
 | **Input size** | 112 × 112 |
 | **Augmentation** | Horizontal flip, random erasing |
 
----
-
 ## Benchmarks
 
-### Verification Benchmarks
+### Verification benchmarks
 
 | Benchmark | What It Tests | Top Performance |
 |-----------|--------------|-----------------|
@@ -125,11 +115,7 @@ graph TD
 | **CPLFW** | Cross-pose with LFW pairs | 93.37% |
 | **IJB-C** | Unconstrained verification (NIST) | TAR=97% @ FAR=1e-4 |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **ArcFace** remains the standard — angular margin loss on hypersphere creates discriminative embeddings
     - **AdaFace** is specifically relevant for eKYC — handles quality mismatch between ID photos and selfies
     - **IResNet-100** is the standard server backbone; **MobileFaceNet** for mobile
@@ -137,12 +123,10 @@ graph TD
     - Training requires **large-scale datasets** (5M+ images) with **clean labels**
     - LFW is saturated (99.8%+) — real evaluation requires cross-age, cross-pose, and cross-quality benchmarks
 
----
-
-## Related Articles
-
-- **Previous**: [← Face Recognition Overview](face-recognition-overview.md)
-- **Next**: [Face Matching & Thresholds →](face-matching-thresholds.md)
-- [AdaFace Details](cross-quality-face-matching.md)
-- [On-Device Biometric Processing](on-device-biometric-processing.md)
-- [NIST FRVT](nist-frvt.md)
+<div class="ek-next" markdown>
+[Face Recognition Overview](face-recognition-overview.md)
+[Face Matching & Thresholds](face-matching-thresholds.md)
+[AdaFace Details](cross-quality-face-matching.md)
+[On-Device Biometric Processing](on-device-biometric-processing.md)
+[NIST FRVT](nist-frvt.md)
+</div>

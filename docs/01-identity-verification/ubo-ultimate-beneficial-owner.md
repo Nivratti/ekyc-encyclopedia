@@ -1,12 +1,8 @@
-# Ultimate Beneficial Owner (UBO)
-
-## Definition
+# Ultimate beneficial owner (UBO)
 
 A **UBO (Ultimate Beneficial Owner)** is the natural person who ultimately owns or controls a legal entity, even if ownership is exercised through a chain of other companies, trusts, or nominees. Identifying UBOs is a critical part of **KYB (Know Your Business)** and is required to prevent entities from being used as vehicles for money laundering, tax evasion, and terrorism financing.
 
----
-
-## UBO Thresholds by Jurisdiction
+## UBO thresholds by jurisdiction
 
 | Jurisdiction | Ownership Threshold | Control Threshold |
 |-------------|--------------------|--------------------|
@@ -17,9 +13,7 @@ A **UBO (Ultimate Beneficial Owner)** is the natural person who ultimately owns 
 | **Singapore (ACRA)** | 25%+ shares or voting power | Significant control |
 | **FATF recommendation** | 25% (or lower if risk warrants) | Effective control |
 
----
-
-## UBO Identification Process
+## UBO identification process
 
 ```mermaid
 graph TD
@@ -41,11 +35,11 @@ graph TD
     L --> M[Screen UBOs: sanctions, PEP, adverse media]
     M --> N[Document and store UBO information]
 
-    style A fill:#4051B5,color:#fff
-    style K fill:#F57F17,color:#000
+    style A fill:#6366f126,stroke:#6366f1
+    style K fill:#f59e0b26,stroke:#f59e0b
 ```
 
-### Complex Ownership Example
+### Complex ownership example
 
 ```mermaid
 graph TD
@@ -57,16 +51,14 @@ graph TD
     C -->|Beneficiary| F["Individual Z<br/>UBO: Controls trust = 35%"]
     D -->|Direct| G["Individual X<br/>UBO: 25% direct"]
 
-    style E fill:#e53935,color:#fff
-    style F fill:#e53935,color:#fff
-    style G fill:#e53935,color:#fff
+    style E fill:#f43f5e26,stroke:#f43f5e
+    style F fill:#f43f5e26,stroke:#f43f5e
+    style G fill:#f43f5e26,stroke:#f43f5e
 ```
 
 Three UBOs identified: Individual Y (40% indirect), Individual Z (35% via trust), Individual X (25% direct).
 
----
-
-## UBO Registers
+## UBO registers
 
 | Country | Register | Public Access |
 |---------|----------|---------------|
@@ -75,9 +67,7 @@ Three UBOs identified: Individual Y (40% indirect), Individual Z (35% via trust)
 | **USA** | FinCEN BOI (from 2024) | Law enforcement and FIs |
 | **India** | MCA + RBI significant beneficial owner register | Not public |
 
----
-
-## UBO Challenges
+## UBO challenges
 
 | Challenge | Details |
 |-----------|---------|
@@ -88,11 +78,7 @@ Three UBOs identified: Individual Y (40% indirect), Individual Z (35% via trust)
 | **Verification** | Self-declared UBO data is hard to independently verify |
 | **Ongoing changes** | Ownership changes may not be promptly reported |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - UBO identification is **mandatory** — must trace to the natural person behind every entity
     - **Typical threshold is 25%** ownership or significant control
     - If no UBO can be identified, **senior management is deemed the UBO** as a fallback
@@ -100,11 +86,9 @@ Three UBOs identified: Individual Y (40% indirect), Individual Z (35% via trust)
     - **Complex structures** (trusts, nominees, shell companies) are used to obscure UBOs — regulators are cracking down
     - **Public registers** (UK) and restricted registers (EU, US) are making UBO data more accessible
 
----
-
-## Related Articles
-
-- **Previous**: [← Adverse Media Screening](adverse-media-screening.md)
-- **Next**: [Source of Funds / Wealth →](sof-sow-source-of-funds-wealth.md)
-- [KYB — Know Your Business](kyb-know-your-business.md)
-- [Enhanced Due Diligence (EDD)](edd-enhanced-due-diligence.md)
+<div class="ek-next" markdown>
+[Adverse Media Screening](adverse-media-screening.md)
+[Source of Funds / Wealth](sof-sow-source-of-funds-wealth.md)
+[KYB — Know Your Business](kyb-know-your-business.md)
+[Enhanced Due Diligence (EDD)](edd-enhanced-due-diligence.md)
+</div>

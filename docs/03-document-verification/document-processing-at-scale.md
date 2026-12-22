@@ -1,12 +1,8 @@
-# Document Processing at Scale
-
-## Definition
+# Document processing at scale
 
 Processing millions of document verifications per day requires optimized infrastructure — GPU batching, async pipelines, caching, and load balancing.
 
----
-
-## Architecture for Scale
+## Architecture for scale
 
 ```mermaid
 graph TD
@@ -21,10 +17,10 @@ graph TD
     G --> H[Decision Engine]
     H --> I[Response + Webhook]
 
-    style D fill:#4051B5,color:#fff
+    style D fill:#6366f126,stroke:#6366f1
 ```
 
-## Optimization Techniques
+## Optimization techniques
 
 | Technique | Impact |
 |-----------|--------|
@@ -35,7 +31,7 @@ graph TD
 | **Auto-scaling** | Scale GPU workers based on queue depth |
 | **Regional deployment** | Process close to user for lower latency |
 
-## Performance Targets
+## Performance targets
 
 | Scale | Infrastructure | Processing Time |
 |-------|---------------|----------------|
@@ -44,19 +40,13 @@ graph TD
 | **1M/day** | 20-50 GPU servers, auto-scaling | < 5 seconds |
 | **10M/day** | Distributed GPU cluster | < 5 seconds |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **GPU batching** is the single biggest optimization for document processing throughput
     - **Pipeline parallelism** (concurrent OCR + forensics + classification) reduces end-to-end time
     - **TensorRT / ONNX Runtime** provide 2-4x inference speedup over raw PyTorch
     - Auto-scaling based on queue depth handles traffic spikes (typical in eKYC: morning/evening peaks)
 
----
-
-## Related Articles
-
-- [OCR Pipeline](ocr-pipeline-id-documents.md)
-- [On-Device Biometric Processing](../02-biometrics-face/on-device-biometric-processing.md)
+<div class="ek-next" markdown>
+[OCR Pipeline](ocr-pipeline-id-documents.md)
+[On-Device Biometric Processing](../02-biometrics-face/on-device-biometric-processing.md)
+</div>

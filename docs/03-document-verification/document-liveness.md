@@ -1,12 +1,8 @@
-# Document Liveness
-
-## Definition
+# Document liveness
 
 **Document liveness** detects whether a presented document is a **physical original** or a reproduction — such as a screen display, photocopy, or printed photo of a document. It is the document equivalent of face liveness detection.
 
----
-
-## What Document Liveness Detects
+## What document liveness detects
 
 | Attack | Method | Detection Cue |
 |--------|--------|--------------|
@@ -15,9 +11,7 @@
 | **Printed photo** | High-quality print of document image | Print dot pattern, color gamut shift, paper texture |
 | **Screenshot** | Document image displayed on screen, then screen captured | Screen artifacts, resolution mismatch |
 
----
-
-## Detection Methods
+## Detection methods
 
 | Method | What It Analyzes |
 |--------|-----------------|
@@ -30,20 +24,14 @@
 | **Edge analysis** | Screen bezel or paper edge detection around document |
 | **Deep CNN** | Learned features combining all above cues |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Document liveness prevents **document replay attacks** — showing photos of documents on screens
     - **Moiré pattern detection** is the strongest single cue for screen display detection
     - **Halftone analysis** catches photocopies
     - Deep CNN models combining multiple cues achieve best results
     - Often combined with **document forensics** in a single pipeline
 
----
-
-## Related Articles
-
-- [Document Forensics Overview](document-forensics-overview.md)
-- [Face Liveness Detection Overview](../02-biometrics-face/face-liveness-detection-overview.md)
+<div class="ek-next" markdown>
+[Document Forensics Overview](document-forensics-overview.md)
+[Face Liveness Detection Overview](../02-biometrics-face/face-liveness-detection-overview.md)
+</div>

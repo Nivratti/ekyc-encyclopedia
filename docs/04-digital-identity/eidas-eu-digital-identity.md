@@ -1,10 +1,6 @@
-# eIDAS & EU Digital Identity
-
-## Definition
+# eIDAS & EU digital identity
 
 **eIDAS (Electronic Identification, Authentication and Trust Services)** is the EU regulation establishing a legal framework for electronic identification and trust services. **eIDAS 2.0** (2024) introduces the **EU Digital Identity Wallet (EUDI Wallet)** — the most ambitious digital identity initiative globally.
-
----
 
 ## eIDAS 1.0 (2014) → eIDAS 2.0 (2024)
 
@@ -17,9 +13,7 @@
 | **Selective disclosure** | No | Yes — prove age without revealing DOB |
 | **Cross-border** | Limited interoperability | Full cross-border recognition |
 
----
-
-## EU Digital Identity Wallet (EUDI Wallet)
+## EU Digital Identity Wallet (EUDI wallet)
 
 ```mermaid
 graph TD
@@ -34,10 +28,10 @@ graph TD
     I -->|Presents selectively| K[Bar: Age > 18 only]
     I -->|Presents selectively| L[Employer: Diploma only]
 
-    style I fill:#4051B5,color:#fff
+    style I fill:#6366f126,stroke:#6366f1
 ```
 
-### Key Features
+### Key features
 
 | Feature | Details |
 |---------|---------|
@@ -49,8 +43,6 @@ graph TD
 | **Free for citizens** | Wallet app provided free by member states |
 | **Standards** | Based on W3C Verifiable Credentials, ISO 18013-5 (mDL) |
 
----
-
 ## Impact on eKYC
 
 | Current eKYC in EU | With EUDI Wallet |
@@ -60,21 +52,15 @@ graph TD
 | Store document copies (GDPR headache) | Store verification proof only (no PII) |
 | Different process per country | Standardized across all 27 EU states |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **eIDAS 2.0** mandates EU Digital Identity Wallet for **450M citizens by 2026-2027**
     - Banks, telecom, and large platforms **must accept** the wallet for identity verification
     - **Selective disclosure** (prove age without DOB) is a game-changer for privacy
     - For eKYC: document capture + OCR + face matching **partially replaced** by wallet credential verification
     - eKYC providers must **add wallet credential verification** to their capabilities
 
----
-
-## Related Articles
-
-- [W3C Verifiable Credentials](w3c-verifiable-credentials.md)
-- [Identity Wallets](identity-wallets.md)
-- [How Digital Identity Changes eKYC](digital-identity-impact-ekyc.md)
+<div class="ek-next" markdown>
+[W3C Verifiable Credentials](w3c-verifiable-credentials.md)
+[Identity Wallets](identity-wallets.md)
+[How Digital Identity Changes eKYC](digital-identity-impact-ekyc.md)
+</div>

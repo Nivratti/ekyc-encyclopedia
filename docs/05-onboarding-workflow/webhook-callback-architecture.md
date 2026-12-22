@@ -1,12 +1,8 @@
-# Webhook & Callback Architecture
-
-## Definition
+# Webhook & callback architecture
 
 **Webhooks** notify client systems of verification results asynchronously — eliminating the need for polling and enabling real-time integration with the client's onboarding flow.
 
----
-
-## Webhook Flow
+## Webhook flow
 
 ```mermaid
 sequenceDiagram
@@ -33,18 +29,12 @@ sequenceDiagram
 | **Dead letter queue** | Store failed webhooks for manual retry |
 | **Webhook logs** | Full audit trail of all webhook attempts |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Webhooks enable **real-time** result notification — essential for seamless onboarding UX
     - **Retry with backoff** + **idempotency** + **signature verification** = reliable, secure delivery
     - Always offer **polling as fallback** — webhooks can fail
 
----
-
-## Related Articles
-
-- [API Design for eKYC](api-design-ekyc.md)
-- [eKYC Monitoring & Observability](ekyc-monitoring-observability.md)
+<div class="ek-next" markdown>
+[API Design for eKYC](api-design-ekyc.md)
+[eKYC Monitoring & Observability](ekyc-monitoring-observability.md)
+</div>

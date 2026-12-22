@@ -1,12 +1,8 @@
-# Biometric Template Protection
-
-## Definition
+# Biometric template protection
 
 **Template protection** secures stored biometric data (face embeddings, fingerprint templates) against theft, misuse, and unauthorized reconstruction. If a database of face embeddings is stolen, template protection ensures the biometric data cannot be reverse-engineered to reconstruct faces or used for unauthorized matching.
 
----
-
-## Why Template Protection Matters
+## Why template protection matters
 
 | Threat | Impact Without Protection |
 |--------|--------------------------|
@@ -15,9 +11,7 @@
 | **Reconstruction** | Face images partially reconstructed from embeddings |
 | **Regulatory compliance** | GDPR/DPDP consider biometric templates as sensitive personal data |
 
----
-
-## Protection Approaches
+## Protection approaches
 
 | Approach | How It Works | Tradeoff |
 |----------|-------------|----------|
@@ -27,20 +21,14 @@
 | **Secure enclaves** | Process biometrics in hardware-isolated environment (TEE) | Requires hardware support |
 | **Feature-level encryption** | Encrypt individual embedding dimensions | Moderate overhead |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Biometric templates are irrevocable** — unlike passwords, you can't change your face if data is stolen
     - Template protection is **increasingly required** by privacy regulations (GDPR, BIPA, DPDP)
     - **Cancelable biometrics** are the most practical approach — apply revocable transforms
     - **Homomorphic encryption** enables matching without decryption but is computationally expensive
     - Every eKYC system storing face embeddings should implement some form of template protection
 
----
-
-## Related Articles
-
-- [Face Recognition Overview](face-recognition-overview.md)
-- [Biometric Fairness & Bias](biometric-fairness-bias.md)
+<div class="ek-next" markdown>
+[Face Recognition Overview](face-recognition-overview.md)
+[Biometric Fairness & Bias](biometric-fairness-bias.md)
+</div>

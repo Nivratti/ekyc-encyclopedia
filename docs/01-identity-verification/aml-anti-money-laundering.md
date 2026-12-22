@@ -1,12 +1,8 @@
-# Anti-Money Laundering (AML)
-
-## Definition
+# Anti-money laundering (AML)
 
 **AML (Anti-Money Laundering)** refers to the set of laws, regulations, procedures, and technologies designed to prevent criminals from disguising illegally obtained money as legitimate income. KYC/eKYC is the **first line of defense** in the AML framework.
 
----
-
-## The Three Stages of Money Laundering
+## The three stages of money laundering
 
 ```mermaid
 graph LR
@@ -17,14 +13,12 @@ graph LR
     B --> B1[Wire transfers, shell companies,<br/>trade-based laundering]
     C --> C1[Real estate, luxury goods,<br/>business investment]
 
-    style A fill:#e53935,color:#fff
-    style B fill:#F57F17,color:#000
-    style C fill:#2E7D32,color:#fff
+    style A fill:#f43f5e26,stroke:#f43f5e
+    style B fill:#f59e0b26,stroke:#f59e0b
+    style C fill:#10b98126,stroke:#10b981
 ```
 
----
-
-## AML Framework Components
+## AML framework components
 
 ```mermaid
 graph TD
@@ -37,10 +31,10 @@ graph TD
     AML --> G[Independent Audit<br/>Regular program review]
     AML --> H[MLRO/CCO<br/>Designated compliance officer]
 
-    style AML fill:#4051B5,color:#fff
+    style AML fill:#6366f126,stroke:#6366f1
 ```
 
-### How eKYC Supports AML
+### How eKYC supports AML
 
 | AML Component | eKYC Role |
 |--------------|-----------|
@@ -53,9 +47,7 @@ graph TD
 | **Deduplication** | Face-based 1:N search to prevent multiple accounts |
 | **Record keeping** | Digital audit trail with images, scores, timestamps |
 
----
-
-## Global AML Regulatory Landscape
+## Global AML regulatory landscape
 
 | Jurisdiction | Primary Law | Supervisory Authority | Key Feature |
 |-------------|-----------|---------------------|-------------|
@@ -66,9 +58,7 @@ graph TD
 | **India** | PMLA 2002 | FIU-IND, ED | Aadhaar-enabled verification |
 | **Singapore** | CDSA, TSOFA | MAS | Risk-based, MyInfo integration |
 
----
-
-## AML Penalties (Recent Major Fines)
+## AML penalties (recent major fines)
 
 | Institution | Year | Fine | Violation |
 |------------|------|------|-----------|
@@ -79,11 +69,7 @@ graph TD
 | **Capital One** | 2021 | $390M | Willful BSA violations |
 | **Deutsche Bank** | 2023 | $186M | AML control failures |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - AML is the **overarching framework** — KYC/eKYC is a critical component within it
     - Money laundering happens in **three stages**: placement, layering, integration
     - An AML program includes: KYC, transaction monitoring, sanctions screening, SAR filing, record keeping, training, and audit
@@ -91,12 +77,10 @@ graph TD
     - AML fines run into **billions of dollars** — compliance is not optional
     - The trend is toward **real-time, AI-powered AML** replacing batch processing and manual review
 
----
-
-## Related Articles
-
-- **Previous**: [← Simplified Due Diligence (SDD)](sdd-simplified-due-diligence.md)
-- **Next**: [Combating Financing of Terrorism (CFT) →](cft-combating-financing-of-terrorism.md)
-- [FATF](fatf-financial-action-task-force.md)
-- [Sanctions Screening](sanctions-screening.md)
-- [KYT — Know Your Transaction](kyt-know-your-transaction.md)
+<div class="ek-next" markdown>
+[Simplified Due Diligence (SDD)](sdd-simplified-due-diligence.md)
+[Combating Financing of Terrorism (CFT)](cft-combating-financing-of-terrorism.md)
+[FATF](fatf-financial-action-task-force.md)
+[Sanctions Screening](sanctions-screening.md)
+[KYT — Know Your Transaction](kyt-know-your-transaction.md)
+</div>

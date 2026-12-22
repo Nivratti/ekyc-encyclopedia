@@ -1,12 +1,8 @@
-# eKYC Monitoring & Observability
-
-## Definition
+# eKYC monitoring & observability
 
 Monitoring an eKYC system in production — tracking accuracy, latency, throughput, error rates, and compliance metrics to ensure the system performs reliably at scale.
 
----
-
-## Key Metrics Dashboard
+## Key metrics dashboard
 
 | Category | Metric | Alert Threshold |
 |----------|--------|----------------|
@@ -20,7 +16,7 @@ Monitoring an eKYC system in production — tracking accuracy, latency, throughp
 | **Screening** | Sanctions hit rate, PEP hit rate | Unusual spike |
 | **Infra** | GPU utilization, queue depth, memory | GPU > 90%, queue > 1000 |
 
-## Model Drift Detection
+## Model drift detection
 
 ```mermaid
 graph TD
@@ -32,19 +28,13 @@ graph TD
     F --> G[Retrain or adjust thresholds]
 ```
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Monitor **accuracy metrics** (STP rate, rejection rate) as closely as **infrastructure metrics** (latency, uptime)
     - **Score distribution monitoring** detects model drift before it impacts customers
     - **Compliance dashboards** (screening hit rates, manual review SLAs) are required for audit
     - Set alerts on **leading indicators** — catch problems before they cascade
 
----
-
-## Related Articles
-
-- [Decision Engine Architecture](decision-engine-architecture.md)
-- [eKYC Analytics & Reporting](ekyc-analytics-reporting.md)
+<div class="ek-next" markdown>
+[Decision Engine Architecture](decision-engine-architecture.md)
+[eKYC Analytics & Reporting](ekyc-analytics-reporting.md)
+</div>

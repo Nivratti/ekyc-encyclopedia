@@ -1,12 +1,8 @@
-# eKYC SDK Architecture
-
-## Definition
+# eKYC SDK architecture
 
 An **eKYC SDK** is a software library integrated into a client's mobile or web application that handles document capture, selfie/liveness capture, on-device processing, and server communication — providing the complete verification experience within the client's app.
 
----
-
-## SDK Architecture
+## SDK architecture
 
 ```mermaid
 graph TD
@@ -31,14 +27,12 @@ graph TD
 
     G --> H --> I
 
-    style F fill:#e53935,color:#fff
+    style F fill:#f43f5e26,stroke:#f43f5e
 ```
 
----
+## Key SDK components
 
-## Key SDK Components
-
-### Camera Manager
+### Camera manager
 
 | Feature | Purpose |
 |---------|---------|
@@ -49,7 +43,7 @@ graph TD
 | **Flash control** | Enable flash for low-light document capture |
 | **Orientation lock** | Prevent rotation during capture |
 
-### On-Device ML Models
+### On-device ML models
 
 | Model | Size | Purpose | Latency |
 |-------|------|---------|---------|
@@ -59,7 +53,7 @@ graph TD
 | **Document detector** | 2-5MB | Detect document edges, classify type | 10-20ms |
 | **Barcode/QR reader** | 1-2MB | Read encoded data | 5-10ms |
 
-### Security Layer
+### Security layer
 
 | Check | What It Prevents |
 |-------|-----------------|
@@ -71,9 +65,7 @@ graph TD
 | **Screen recording detection** | Prevent capture of sensitive data |
 | **SSL pinning** | Prevent man-in-the-middle attacks |
 
----
-
-## Platform Considerations
+## Platform considerations
 
 | Aspect | Android | iOS | Web |
 |--------|---------|-----|-----|
@@ -84,9 +76,7 @@ graph TD
 | **Minimum OS** | Android 7+ (API 24) | iOS 13+ | Modern browsers |
 | **Virtual camera risk** | High (v4l2loopback) | Low (restricted by Apple) | Medium (browser extensions) |
 
----
-
-## SDK Delivery Models
+## SDK delivery models
 
 | Model | How It Works | Pros | Cons |
 |-------|-------------|------|------|
@@ -95,11 +85,7 @@ graph TD
 | **React Native / Flutter** | Plugin for cross-platform frameworks | Single codebase | Bridge overhead, camera limitations |
 | **API-only** | No SDK — client builds UI, sends images to API | Full UI control | Client responsible for quality, security |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - SDK architecture combines **camera management, on-device ML, security, and networking**
     - On-device models provide **real-time feedback** — guiding users for best capture quality
     - **Security layer is critical** — root detection, virtual camera detection, app integrity
@@ -107,10 +93,8 @@ graph TD
     - SDK size is typically **15-40MB** including ML models
     - **iOS is more secure** than Android by default (restricted camera access, no virtual cameras)
 
----
-
-## Related Articles
-
-- **Next**: [SDK Integration Patterns →](sdk-integration-patterns.md)
-- [On-Device Biometric Processing](../02-biometrics-face/on-device-biometric-processing.md)
-- [Injection Attacks](../02-biometrics-face/injection-attack.md)
+<div class="ek-next" markdown>
+[SDK Integration Patterns](sdk-integration-patterns.md)
+[On-Device Biometric Processing](../02-biometrics-face/on-device-biometric-processing.md)
+[Injection Attacks](../02-biometrics-face/injection-attack.md)
+</div>

@@ -1,12 +1,8 @@
-# Deepfake Detection
-
-## Definition
+# Deepfake detection
 
 **Deepfake detection** in eKYC identifies AI-generated or AI-manipulated face content — including face swaps, face reenactment, and fully synthetic faces — used to bypass identity verification.
 
----
-
-## Deepfake Types Relevant to eKYC
+## Deepfake types relevant to eKYC
 
 ```mermaid
 graph TD
@@ -19,13 +15,11 @@ graph TD
     C --> C1[First Order Motion, LIA]
     D --> D1[StyleGAN, Stable Diffusion]
 
-    style B fill:#e53935,color:#fff
-    style C fill:#e53935,color:#fff
+    style B fill:#f43f5e26,stroke:#f43f5e
+    style C fill:#f43f5e26,stroke:#f43f5e
 ```
 
----
-
-## Detection Approaches
+## Detection approaches
 
 | Approach | How It Works | Strengths | Weaknesses |
 |----------|-------------|-----------|------------|
@@ -35,9 +29,7 @@ graph TD
 | **Physiological signals** | Detect absence of blood flow (PPG), inconsistent eye reflections | Hard to fake biological signals | Requires good camera quality |
 | **Device integrity** | Verify image came from real camera via hardware attestation | Strongest long-term defense | Requires device-level support |
 
----
-
-## Detection Models
+## Detection models
 
 | Model/Method | Type | Key Feature |
 |-------------|------|-------------|
@@ -48,9 +40,7 @@ graph TD
 | **SBI (Self-Blended Images)** | Self-supervised | Synthesize training data by self-blending — no real deepfakes needed |
 | **CLIP-based** | Foundation model | Use CLIP features for zero-shot deepfake detection |
 
----
-
-## The Arms Race
+## The arms race
 
 | Year | Attack Capability | Defense Capability |
 |------|------------------|-------------------|
@@ -60,11 +50,7 @@ graph TD
 | 2024 | Indistinguishable from real to humans | Device attestation becoming necessary |
 | 2026+ | Full synthetic identities | Cryptographic image provenance |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Deepfakes are the **fastest-growing threat** to eKYC systems
     - **Real-time face swap** (DeepFaceLive + virtual camera) is the most dangerous current attack
     - Detection approaches: artifact analysis, frequency analysis, temporal analysis, physiological signals
@@ -72,11 +58,8 @@ graph TD
     - Long-term solution: **cryptographic image provenance** (C2PA, device attestation)
     - Deepfakes are a bigger threat via **injection** than presentation — device integrity is critical
 
----
-
-## Related Articles
-
-- **Previous**: [← iBeta Certification](ibeta-certification.md)
-- **Next**: [Injection Attacks →](injection-attack.md)
-- [Face Liveness Detection Overview](face-liveness-detection-overview.md)
-- [Injection Attacks](injection-attack.md)
+<div class="ek-next" markdown>
+[iBeta Certification](ibeta-certification.md)
+[Injection Attacks](injection-attack.md)
+[Face Liveness Detection Overview](face-liveness-detection-overview.md)
+</div>

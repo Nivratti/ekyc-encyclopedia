@@ -1,12 +1,8 @@
-# Synthetic Document Detection
-
-## Definition
+# Synthetic document detection
 
 **Synthetic document detection** identifies identity documents that are **entirely AI-generated** — created from scratch using generative AI rather than altered from genuine documents. As AI image generation improves, fully synthetic fake IDs are becoming a growing threat.
 
----
-
-## Generation Methods
+## Generation methods
 
 | Method | Quality | Cost |
 |--------|---------|------|
@@ -15,7 +11,7 @@
 | **Stable Diffusion / DALL-E** | Variable-High | Low — text-to-image prompts |
 | **Specialized forgery tools** | Very High | Medium — purpose-built for document fraud |
 
-## Detection Approaches
+## Detection approaches
 
 | Approach | What It Detects |
 |----------|----------------|
@@ -25,19 +21,13 @@
 | **Physical cue absence** | Real documents have micro-variations from printing — synthetics are too perfect |
 | **Cross-database verification** | Verify document number exists in government database |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **AI-generated fake IDs** are an emerging threat — generation quality is improving rapidly
     - Detection combines **GAN artifact analysis**, **template consistency**, and **database verification**
     - **Database verification** is the strongest defense — a fake document number won't exist in government records
     - This is a **rapidly evolving threat** requiring continuous model updates
 
----
-
-## Related Articles
-
-- [Document Forensics Overview](document-forensics-overview.md)
-- [Deepfake Detection](../02-biometrics-face/deepfake-detection.md)
+<div class="ek-next" markdown>
+[Document Forensics Overview](document-forensics-overview.md)
+[Deepfake Detection](../02-biometrics-face/deepfake-detection.md)
+</div>

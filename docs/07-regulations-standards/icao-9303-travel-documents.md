@@ -1,12 +1,8 @@
-# ICAO 9303 (Travel Documents)
-
-## Definition
+# ICAO 9303 (travel documents)
 
 **ICAO Doc 9303** is the international standard for Machine Readable Travel Documents (MRTDs) — defining passport format, MRZ structure, ePassport chip specifications, and biometric data storage. Published by the International Civil Aviation Organization.
 
----
-
-## What ICAO 9303 Specifies
+## What ICAO 9303 specifies
 
 | Component | Specification |
 |-----------|--------------|
@@ -18,20 +14,14 @@
 | **Fingerprint** | Storage format for optional fingerprint data (DG3) |
 | **PKI** | BAC, PACE, passive/active authentication protocols |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - ICAO 9303 is **the global standard** for passports and travel documents
     - Defines MRZ format, check digits, ePassport chip, and biometric storage
     - Essential for eKYC passport verification — MRZ parsing, NFC chip reading
     - Updated periodically — latest editions cover NFC security enhancements
 
----
-
-## Related Articles
-
-- [MRZ Parsing](../03-document-verification/mrz-parsing.md)
-- [NFC Chip Reading](../03-document-verification/nfc-chip-reading.md)
-- [Face Quality Assessment](../02-biometrics-face/face-quality-assessment.md)
+<div class="ek-next" markdown>
+[MRZ Parsing](../03-document-verification/mrz-parsing.md)
+[NFC Chip Reading](../03-document-verification/nfc-chip-reading.md)
+[Face Quality Assessment](../02-biometrics-face/face-quality-assessment.md)
+</div>

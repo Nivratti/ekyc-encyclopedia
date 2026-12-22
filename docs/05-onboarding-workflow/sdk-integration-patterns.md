@@ -1,12 +1,8 @@
-# SDK Integration Patterns
-
-## Definition
+# SDK integration patterns
 
 How client applications integrate eKYC verification — from native SDK embedding to pure API-based approaches, each with distinct tradeoffs in security, UX, and development effort.
 
----
-
-## Integration Models
+## Integration models
 
 | Pattern | How It Works | Security | UX Quality | Dev Effort |
 |---------|-------------|----------|------------|------------|
@@ -16,9 +12,7 @@ How client applications integrate eKYC verification — from native SDK embeddin
 | **API-only** | Client builds all UI, sends data to API | ⭐⭐ | Variable | ⭐⭐ |
 | **iFrame embed** | Provider's UI embedded in client's web page | ⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐⭐ |
 
----
-
-## Typical Integration Flow
+## Typical integration flow
 
 ```mermaid
 sequenceDiagram
@@ -37,19 +31,13 @@ sequenceDiagram
     API-->>App: Webhook: verification result
 ```
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Native SDK** is recommended for highest security and best UX
     - **URL redirect** is easiest to integrate — no SDK development needed
     - **API-only** gives full control but shifts security responsibility to the client
     - Most enterprise clients use **Native SDK** for mobile apps and **iFrame/redirect** for web
 
----
-
-## Related Articles
-
-- [eKYC SDK Architecture](ekyc-sdk-architecture.md)
-- [API Design for eKYC](api-design-ekyc.md)
+<div class="ek-next" markdown>
+[eKYC SDK Architecture](ekyc-sdk-architecture.md)
+[API Design for eKYC](api-design-ekyc.md)
+</div>

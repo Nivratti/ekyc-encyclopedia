@@ -1,12 +1,8 @@
-# Customer Due Diligence (CDD)
-
-## Definition
+# Customer due diligence (CDD)
 
 **CDD (Customer Due Diligence)** is the core process within KYC where a financial institution verifies customer identity, assesses risk, and understands the purpose and intended nature of the business relationship. CDD is the **standard level** of due diligence — applied to most customers by default.
 
----
-
-## The Three CDD Levels
+## The three CDD levels
 
 ```mermaid
 graph LR
@@ -15,16 +11,14 @@ graph LR
     B -->|Normal| D["Standard CDD<br/>Default level"]
     B -->|High| E["EDD<br/>Enhanced Due Diligence"]
 
-    style C fill:#2E7D32,color:#fff
-    style D fill:#1565C0,color:#fff
-    style E fill:#e53935,color:#fff
+    style C fill:#10b98126,stroke:#10b981
+    style D fill:#6366f126,stroke:#6366f1
+    style E fill:#f43f5e26,stroke:#f43f5e
 ```
 
----
+## Standard CDD — What's required
 
-## Standard CDD — What's Required
-
-### The Five Pillars of CDD
+### The five pillars of CDD
 
 | Pillar | What It Involves | eKYC Implementation |
 |--------|-----------------|-------------------|
@@ -34,7 +28,7 @@ graph LR
 | **4. Risk assessment** | Categorize customer as low/medium/high risk | Risk scoring engine |
 | **5. Ongoing monitoring** | Monitor transactions and update information | KYT + periodic re-KYC |
 
-### CDD Timing
+### CDD timing
 
 | When CDD Must Be Performed | Details |
 |---------------------------|---------|
@@ -44,9 +38,7 @@ graph LR
 | **Occasional transactions** | Above threshold (€15,000 in EU) even without ongoing relationship |
 | **Suspicion of ML/TF** | Regardless of thresholds or exemptions |
 
----
-
-## CDD in Practice — The eKYC Implementation
+## CDD in practice — The eKYC implementation
 
 ```mermaid
 graph TD
@@ -75,12 +67,10 @@ graph TD
     F -->|Medium → Standard| H[Normal monitoring]
     F -->|High → EDD| I[Enhanced investigation]
 
-    style A fill:#4051B5,color:#fff
+    style A fill:#6366f126,stroke:#6366f1
 ```
 
----
-
-## When CDD is Not Required (Exemptions)
+## When CDD is not required (exemptions)
 
 Limited exemptions exist in some jurisdictions:
 
@@ -94,23 +84,17 @@ Limited exemptions exist in some jurisdictions:
 !!! warning "Exemptions Are Limited"
     Even when exemptions apply, CDD must be performed if there is **any suspicion of money laundering or terrorist financing**, regardless of the exemption.
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - CDD is the **default, standard level** of due diligence applied to most customers
     - **Five pillars**: identity verification, beneficial ownership, purpose, risk assessment, ongoing monitoring
     - CDD must be performed **before** establishing a business relationship (with limited exceptions)
     - **Risk assessment** during CDD determines whether SDD or EDD is appropriate
     - eKYC automates most CDD steps — document verification, face matching, database checks, screening
 
----
-
-## Related Articles
-
-- **Previous**: [← KYT — Know Your Transaction](kyt-know-your-transaction.md)
-- **Next**: [Enhanced Due Diligence (EDD) →](edd-enhanced-due-diligence.md)
-- [Simplified Due Diligence (SDD)](sdd-simplified-due-diligence.md)
-- [KYC Deep Dive](kyc-know-your-customer.md)
-- [Risk Scoring Engines](../06-fraud-risk/risk-scoring-engines.md)
+<div class="ek-next" markdown>
+[KYT — Know Your Transaction](kyt-know-your-transaction.md)
+[Enhanced Due Diligence (EDD)](edd-enhanced-due-diligence.md)
+[Simplified Due Diligence (SDD)](sdd-simplified-due-diligence.md)
+[KYC Deep Dive](kyc-know-your-customer.md)
+[Risk Scoring Engines](../06-fraud-risk/risk-scoring-engines.md)
+</div>

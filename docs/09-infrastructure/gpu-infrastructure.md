@@ -1,12 +1,8 @@
-# GPU Infrastructure
-
-## Definition
+# GPU infrastructure
 
 GPU selection, management, and cost optimization for eKYC ML inference workloads.
 
----
-
-## GPU Selection for eKYC
+## GPU selection for eKYC
 
 | GPU | VRAM | eKYC Throughput | Cost/hr (Cloud) | Best For |
 |-----|------|----------------|-----------------|----------|
@@ -16,7 +12,7 @@ GPU selection, management, and cost optimization for eKYC ML inference workloads
 | **A100 (40GB)** | 40GB | 200-400 verifications/min | $3.00-4.00 | High-volume, batch processing |
 | **H100** | 80GB | 400-800 verifications/min | $8.00-12.00 | Maximum throughput |
 
-## Cost Optimization
+## Cost optimization
 
 | Strategy | Savings |
 |----------|---------|
@@ -27,19 +23,13 @@ GPU selection, management, and cost optimization for eKYC ML inference workloads
 | **Dynamic scaling** | Scale to zero during low-traffic hours |
 | **INT8 quantization** | Same GPU handles 2-4x more requests |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **T4/L4** are the sweet spot for most eKYC workloads — best cost/performance ratio
     - **Multi-model serving** (Triton) maximizes GPU utilization — don't dedicate one GPU per model
     - **Spot instances** for batch processing, **reserved** for baseline, **on-demand** for spikes
     - INT8 quantization effectively **doubles GPU capacity** at minimal accuracy cost
 
----
-
-## Related Articles
-
-- [Model Serving Architecture](../08-ai-ml-techniques/model-serving-architecture.md)
-- [Cost Optimization](cost-optimization.md)
+<div class="ek-next" markdown>
+[Model Serving Architecture](../08-ai-ml-techniques/model-serving-architecture.md)
+[Cost Optimization](cost-optimization.md)
+</div>

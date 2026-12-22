@@ -1,12 +1,8 @@
 # MLOps for eKYC
 
-## Definition
-
 **MLOps** applies DevOps practices to machine learning — covering training pipelines, model versioning, experiment tracking, CI/CD for models, and production monitoring specific to eKYC.
 
----
-
-## MLOps Pipeline
+## MLOps pipeline
 
 ```mermaid
 graph LR
@@ -18,7 +14,7 @@ graph LR
     F -->|Drift detected| A
 ```
 
-## Key Tools
+## Key tools
 
 | Category | Tools |
 |----------|-------|
@@ -30,19 +26,13 @@ graph LR
 | **Monitoring** | Evidently AI, WhyLabs, Arize |
 | **Deployment** | Triton, SageMaker Endpoints, Vertex AI |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - MLOps is essential for eKYC — models must be **continuously updated** as attacks evolve
     - **Experiment tracking** (W&B, MLflow) prevents losing track of model versions and results
     - **Shadow deployment** (run new model alongside production without serving) validates before switching
     - **Drift monitoring** triggers retraining before accuracy degrades in production
 
----
-
-## Related Articles
-
-- [Model Drift & Retraining](model-drift-retraining.md)
-- [eKYC Monitoring & Observability](../05-onboarding-workflow/ekyc-monitoring-observability.md)
+<div class="ek-next" markdown>
+[Model Drift & Retraining](model-drift-retraining.md)
+[eKYC Monitoring & Observability](../05-onboarding-workflow/ekyc-monitoring-observability.md)
+</div>

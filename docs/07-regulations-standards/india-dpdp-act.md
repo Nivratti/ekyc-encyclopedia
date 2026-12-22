@@ -1,12 +1,8 @@
 # India DPDP Act
 
-## Definition
-
 The **Digital Personal Data Protection Act 2023 (DPDP Act)** is India's comprehensive data protection law, governing how personal data (including biometric data collected during eKYC) is processed, stored, and protected.
 
----
-
-## Key Provisions for eKYC
+## Key provisions for eKYC
 
 | Provision | Impact on eKYC |
 |-----------|---------------|
@@ -20,7 +16,7 @@ The **Digital Personal Data Protection Act 2023 (DPDP Act)** is India's comprehe
 | **Breach notification** | Notify Data Protection Board and affected individuals of breaches |
 | **Children's data** | Special protections for minors — verifiable parental consent required |
 
-## DPDP vs Aadhaar Act Interplay
+## DPDP vs Aadhaar Act interplay
 
 | Aspect | Aadhaar Act | DPDP Act |
 |--------|-----------|----------|
@@ -28,8 +24,6 @@ The **Digital Personal Data Protection Act 2023 (DPDP Act)** is India's comprehe
 | **Consent** | Purpose-specific consent for Aadhaar | Broad consent framework |
 | **Data sharing** | Only yes/no response (no raw data) | Data minimization principle |
 | **Retention** | Aadhaar logs retained by UIDAI | General retention principles |
-
----
 
 ## Penalties
 
@@ -39,21 +33,15 @@ The **Digital Personal Data Protection Act 2023 (DPDP Act)** is India's comprehe
 | **Failure to notify breach** | Up to ₹200 crore (~$24M) |
 | **Children's data violations** | Up to ₹200 crore (~$24M) |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - DPDP Act applies to **all eKYC processing in India** — biometric collection requires consent
     - **Purpose limitation** means eKYC data can't be repurposed (e.g., for marketing)
     - **Cross-border transfers** are permitted by default (unlike GDPR) except to restricted countries
     - **AML retention (5 years)** continues to apply — DPDP doesn't override RBI/PMLA requirements
     - Penalties up to **₹250 crore** — significant for eKYC providers serving Indian banks
 
----
-
-## Related Articles
-
-- [GDPR & eKYC](gdpr-ekyc.md)
-- [RBI KYC Master Direction](rbi-kyc-master-direction.md)
-- [Biometric Data Protection](biometric-data-protection.md)
+<div class="ek-next" markdown>
+[GDPR & eKYC](gdpr-ekyc.md)
+[RBI KYC Master Direction](rbi-kyc-master-direction.md)
+[Biometric Data Protection](biometric-data-protection.md)
+</div>

@@ -1,12 +1,8 @@
-# India: Aadhaar-Based eKYC at Scale
-
-## Overview
+# India: Aadhaar-based eKYC at scale
 
 India's Aadhaar-based eKYC is the world's largest digital identity verification system — 100M+ monthly verifications across banking, telecom, and government services.
 
----
-
-## Scale Metrics
+## Scale metrics
 
 | Metric | Value |
 |--------|-------|
@@ -17,7 +13,7 @@ India's Aadhaar-based eKYC is the world's largest digital identity verification 
 | **Response time** | < 3 seconds |
 | **Regulated entities using** | All banks, NBFCs, telecom, insurance |
 
-## Lessons Learned
+## Lessons learned
 
 | Lesson | Details |
 |--------|---------|
@@ -26,19 +22,13 @@ India's Aadhaar-based eKYC is the world's largest digital identity verification 
 | **Offline mode** | Aadhaar offline XML enables verification without UIDAI API call |
 | **Fraud evolution** | Biometric cloning attempts → led to liveness addition |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Aadhaar eKYC demonstrates **population-scale** digital verification is achievable
     - **Multiple methods** (OTP, biometric, offline, face) are essential for universal coverage
     - **Privacy safeguards** (Supreme Court limits, data minimization) are critical for public trust
     - The model is being **replicated globally** — India Stack as reference architecture
 
----
-
-## Related Articles
-
-- [India Stack](../04-digital-identity/india-stack.md)
-- [RBI KYC Master Direction](../07-regulations-standards/rbi-kyc-master-direction.md)
+<div class="ek-next" markdown>
+[India Stack](../04-digital-identity/india-stack.md)
+[RBI KYC Master Direction](../07-regulations-standards/rbi-kyc-master-direction.md)
+</div>

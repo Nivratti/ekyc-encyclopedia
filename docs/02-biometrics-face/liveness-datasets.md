@@ -1,12 +1,8 @@
-# Liveness Datasets
-
-## Definition
+# Liveness datasets
 
 This article catalogues the major datasets used for training and evaluating face liveness / presentation attack detection models. Dataset diversity and quality directly determine how well a liveness model generalizes to real-world attacks.
 
----
-
-## Major Datasets
+## Major datasets
 
 | Dataset | Year | Subjects | Videos/Images | Attack Types | Capture Devices | Key Feature |
 |---------|------|----------|--------------|-------------|-----------------|-------------|
@@ -21,13 +17,11 @@ This article catalogues the major datasets used for training and evaluating face
 | **CeFA** | 2020 | 1,607 | 30K videos | Print, replay, 3D mask | Multi-spectral | Cross-ethnicity focus |
 | **CASIA-SURF** | 2019 | 1,000 | 21K videos | Print, cut-out | Multi-modal (RGB, depth, IR) | Multi-modal |
 
----
-
-## Cross-Dataset Evaluation Protocols
+## Cross-dataset evaluation protocols
 
 The standard way to evaluate liveness model generalization:
 
-### Leave-One-Out Protocol
+### Leave-one-out protocol
 
 Train on 3 datasets, test on the 4th (using OULU-NPU [O], CASIA-FASD [C], Idiap Replay [I], MSU-MFSD [M]):
 
@@ -38,7 +32,7 @@ Train on 3 datasets, test on the 4th (using OULU-NPU [O], CASIA-FASD [C], Idiap 
 | **O&C&M → I** | OULU + CASIA + MSU | Idiap | Generalize to different environment |
 | **I&C&M → O** | Idiap + CASIA + MSU | OULU | Generalize to mobile devices |
 
-### Why Cross-Dataset Testing Matters
+### Why cross-dataset testing matters
 
 | Test Type | What It Shows | Typical ACER |
 |-----------|--------------|-------------|
@@ -46,9 +40,7 @@ Train on 3 datasets, test on the 4th (using OULU-NPU [O], CASIA-FASD [C], Idiap 
 | **Cross-dataset** (different dataset) | Real generalization ability | 10-30% |
 | **Real-world** (production attacks) | Actual deployment performance | Unknown (often worse) |
 
----
-
-## Dataset Selection for Training
+## Dataset selection for training
 
 | Goal | Recommended Datasets |
 |------|---------------------|
@@ -59,11 +51,7 @@ Train on 3 datasets, test on the 4th (using OULU-NPU [O], CASIA-FASD [C], Idiap 
 | **Cross-ethnicity** | CeFA (multi-ethnicity) |
 | **Multi-modal** | WMCA or CASIA-SURF (RGB + Depth + NIR) |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **OULU-NPU** is the gold standard benchmark with 4 well-defined protocols
     - **Cross-dataset evaluation** reveals true generalization — intra-dataset results are misleading
     - **CelebA-Spoof** (625K images) is the largest, but OULU-NPU protocols remain most cited
@@ -71,11 +59,9 @@ Train on 3 datasets, test on the 4th (using OULU-NPU [O], CASIA-FASD [C], Idiap 
     - **Dataset diversity** (devices, attack types, ethnicities) is more important than dataset size
     - For production models, train on **as many diverse datasets as possible**
 
----
-
-## Related Articles
-
-- **Previous**: [← Liveness Model Architectures](liveness-model-architectures.md)
-- **Next**: [Domain Generalization for Liveness →](domain-generalization-liveness.md)
-- [Face Liveness Detection Overview](face-liveness-detection-overview.md)
-- [Presentation Attack Types](presentation-attack-types.md)
+<div class="ek-next" markdown>
+[Liveness Model Architectures](liveness-model-architectures.md)
+[Domain Generalization for Liveness](domain-generalization-liveness.md)
+[Face Liveness Detection Overview](face-liveness-detection-overview.md)
+[Presentation Attack Types](presentation-attack-types.md)
+</div>

@@ -1,10 +1,6 @@
-# Voice Biometrics
-
-## Definition
+# Voice biometrics
 
 **Voice biometrics** verifies identity based on unique vocal characteristics — pitch, tone, cadence, and vocal tract shape. In eKYC, voice can serve as an additional biometric factor during Video KYC or as a standalone verification method.
-
----
 
 ## Voice in eKYC
 
@@ -15,7 +11,7 @@
 | **Voice anti-spoofing** | Detect recorded, synthetic, or cloned voice |
 | **Accessibility** | Voice-guided eKYC for visually impaired users |
 
-## Voice Anti-Spoofing (ASVspoof)
+## Voice anti-spoofing (ASVspoof)
 
 | Attack | Method |
 |--------|--------|
@@ -24,19 +20,13 @@
 | **Voice cloning** | Clone voice using AI (ElevenLabs, VALL-E) |
 | **Voice conversion** | Transform attacker's voice to sound like victim |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Voice biometrics adds a **second modality** to face-based eKYC
     - **Voice cloning** (AI-generated voice) is a growing threat — parallels deepfake for face
     - Most practical in **Video KYC** where audio is already captured
     - Key providers: Nuance (Microsoft), ID R&D, Pindrop
 
----
-
-## Related Articles
-
-- [Video KYC](../01-identity-verification/vkyc-video-kyc.md)
-- [Face Liveness Detection Overview](face-liveness-detection-overview.md)
+<div class="ek-next" markdown>
+[Video KYC](../01-identity-verification/vkyc-video-kyc.md)
+[Face Liveness Detection Overview](face-liveness-detection-overview.md)
+</div>

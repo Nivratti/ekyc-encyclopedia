@@ -1,12 +1,8 @@
-# Face Recognition Overview
-
-## Definition
+# Face recognition overview
 
 **Face recognition** in eKYC is the process of generating a mathematical representation (embedding) of a face and comparing it against another face to determine if they belong to the same person. It is used to **match a live selfie against the photo on an identity document**.
 
----
-
-## The Face Recognition Pipeline
+## The face recognition pipeline
 
 ```mermaid
 graph LR
@@ -21,17 +17,15 @@ graph LR
     I --> F
 
     F --> J{Similarity > threshold?}
-    J -->|Yes| K[✅ Same person]
-    J -->|No| L[❌ Different person]
+    J -->|Yes| K[Same person]
+    J -->|No| L[Different person]
 
-    style E fill:#6A1B9A,color:#fff
-    style I fill:#6A1B9A,color:#fff
-    style K fill:#2E7D32,color:#fff
+    style E fill:#0ea5e926,stroke:#0ea5e9
+    style I fill:#0ea5e926,stroke:#0ea5e9
+    style K fill:#10b98126,stroke:#10b981
 ```
 
----
-
-## Face Embeddings
+## Face embeddings
 
 A face embedding is a **dense vector** (typically 512 dimensions) that encodes the identity-relevant features of a face:
 
@@ -44,7 +38,7 @@ A face embedding is a **dense vector** (typically 512 dimensions) that encodes t
 | **Invariant to** | Lighting, expression, minor pose changes (within training distribution) |
 | **Not invariant to** | Extreme pose (profile), heavy occlusion, dramatic age change |
 
-### Cosine Similarity
+### Cosine similarity
 
 The standard metric for comparing embeddings:
 
@@ -58,11 +52,9 @@ $$\text{similarity} = \frac{\mathbf{a} \cdot \mathbf{b}}{|\mathbf{a}| \cdot |\ma
 | < 0.50 | Low confidence — likely different person |
 | < 0.30 | Very low — almost certainly different |
 
----
+## Training face recognition models
 
-## Training Face Recognition Models
-
-### Loss Functions
+### Loss functions
 
 The key innovation in modern face recognition is the **angular margin loss**:
 
@@ -76,7 +68,7 @@ The key innovation in modern face recognition is the **angular margin loss**:
 | **AdaFace** | 2022 | Quality-adaptive margin — handles quality variation |
 | **ElasticFace** | 2022 | Elastic margin for flexible class boundaries |
 
-### ArcFace Loss (Most Widely Used)
+### ArcFace loss (most widely used)
 
 ```
 L = -log(exp(s * cos(θ_yi + m)) / (exp(s * cos(θ_yi + m)) + Σ exp(s * cos(θ_j))))
@@ -87,7 +79,7 @@ L = -log(exp(s * cos(θ_yi + m)) / (exp(s * cos(θ_yi + m)) + Σ exp(s * cos(θ_
 | **s** (scale) | 64 | Controls temperature of softmax |
 | **m** (margin) | 0.5 | Angular margin penalty for same-class features |
 
-### Training Data
+### Training data
 
 | Dataset | Size | Identities | Use |
 |---------|------|-----------|-----|
@@ -97,9 +89,7 @@ L = -log(exp(s * cos(θ_yi + m)) / (exp(s * cos(θ_yi + m)) + Σ exp(s * cos(θ_
 | **VGGFace2** | 3.3M images | 9.1K IDs | Diverse pose/age |
 | **CASIA-WebFace** | 500K images | 10.5K IDs | Smaller, clean |
 
----
-
-## Backbone Architectures
+## Backbone architectures
 
 | Architecture | Params | GFLOPs | LFW Accuracy | Use Case |
 |-------------|--------|--------|-------------|----------|
@@ -110,16 +100,14 @@ L = -log(exp(s * cos(θ_yi + m)) / (exp(s * cos(θ_yi + m)) + Σ exp(s * cos(θ_
 | **ViT-S** | 22M | 4.6 | 99.80% | Emerging — transformer-based |
 | **EdgeNeXt** | 5M | 1.0 | 99.55% | Mobile — efficient |
 
----
-
-## 1:1 Verification vs 1:N Identification
+## 1:1 verification vs 1:N identification
 
 | Mode | eKYC Use | Process | Speed |
 |------|----------|---------|-------|
 | **1:1 Verification** | Match selfie to ID photo | Compare 2 embeddings | < 1ms |
 | **1:N Identification** | Deduplication — find if face exists in database | Compare 1 embedding against N | Depends on N (ANN search) |
 
-### 1:N Search Technologies
+### 1:N search technologies
 
 For large-scale deduplication (millions of faces):
 
@@ -130,9 +118,7 @@ For large-scale deduplication (millions of faces):
 | **Annoy** (Spotify) | Random projection trees | < 50ms |
 | **ScaNN** (Google) | Anisotropic vector quantization | < 10ms |
 
----
-
-## Face Recognition Challenges in eKYC
+## Face recognition challenges in eKYC
 
 | Challenge | Impact | Mitigation |
 |-----------|--------|------------|
@@ -143,11 +129,7 @@ For large-scale deduplication (millions of faces):
 | **Cross-ethnicity** | Performance variation across demographics | Balanced training data, per-demographic thresholds |
 | **Extreme expressions** | Distorts facial geometry | Expression-invariant training |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Face recognition converts faces to **512-d embeddings** and compares via **cosine similarity**
     - **ArcFace** is the most widely used loss function — additive angular margin for discriminability
     - **ResNet-100** is the standard server backbone; **MobileNetV3** for mobile
@@ -156,13 +138,11 @@ For large-scale deduplication (millions of faces):
     - Key challenges: **cross-age, cross-quality, twins, demographic bias**
     - **AdaFace** specifically addresses the quality mismatch between ID photos and selfies
 
----
-
-## Related Articles
-
-- **Previous**: [← Face Quality Assessment](face-quality-assessment.md)
-- **Next**: [Face Recognition Architectures →](face-recognition-architectures.md)
-- [Face Matching & Thresholds](face-matching-thresholds.md)
-- [Cross-Age Face Matching](cross-age-face-matching.md)
-- [Face De-Duplication (1:N)](face-deduplication.md)
-- [Biometric Performance Metrics](biometric-performance-metrics.md)
+<div class="ek-next" markdown>
+[Face Quality Assessment](face-quality-assessment.md)
+[Face Recognition Architectures](face-recognition-architectures.md)
+[Face Matching & Thresholds](face-matching-thresholds.md)
+[Cross-Age Face Matching](cross-age-face-matching.md)
+[Face De-Duplication (1:N)](face-deduplication.md)
+[Biometric Performance Metrics](biometric-performance-metrics.md)
+</div>

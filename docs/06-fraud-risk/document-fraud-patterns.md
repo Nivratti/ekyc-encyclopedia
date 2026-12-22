@@ -1,12 +1,8 @@
-# Document Fraud Patterns
-
-## Definition
+# Document fraud patterns
 
 Common patterns and techniques used to create fraudulent identity documents — from simple photo editing to sophisticated counterfeiting.
 
----
-
-## Fraud Pattern Taxonomy
+## Fraud pattern taxonomy
 
 | Pattern | Method | Sophistication | Detection |
 |---------|--------|---------------|-----------|
@@ -18,7 +14,7 @@ Common patterns and techniques used to create fraudulent identity documents — 
 | **Digitally printed counterfeit** | High-quality print of digitally created document | High | Print artifact analysis, no security features |
 | **Scan + edit + print** | Scan real document, edit digitally, print | Medium | Double compression, print artifacts |
 
-## Most Common Patterns by Region
+## Most common patterns by region
 
 | Region | Most Common Fraud | Typical Document Targeted |
 |--------|------------------|--------------------------|
@@ -28,20 +24,14 @@ Common patterns and techniques used to create fraudulent identity documents — 
 | **UK** | Utility bill fabrication, passport alteration | Utility bills, passport |
 | **SEA** | National ID counterfeit | Various national IDs |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Photo substitution and text editing** are the most common document fraud patterns
     - **Font analysis** catches most text edits — attackers rarely match the original font perfectly
     - **Regional patterns vary** — India sees Aadhaar edits, USA sees DL counterfeits
     - **Multi-signal detection** (forensics + database verification + NFC) catches what single methods miss
 
----
-
-## Related Articles
-
-- [Document Forensics Overview](../03-document-verification/document-forensics-overview.md)
-- [Digital Tampering Detection](../03-document-verification/digital-tampering-detection.md)
-- [Synthetic Document Detection](../03-document-verification/synthetic-document-detection.md)
+<div class="ek-next" markdown>
+[Document Forensics Overview](../03-document-verification/document-forensics-overview.md)
+[Digital Tampering Detection](../03-document-verification/digital-tampering-detection.md)
+[Synthetic Document Detection](../03-document-verification/synthetic-document-detection.md)
+</div>

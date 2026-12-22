@@ -1,10 +1,6 @@
-# EU AI Act & Biometrics
-
-## Definition
+# EU AI Act & biometrics
 
 The **EU AI Act** (2024) is the world's first comprehensive AI regulation. It classifies biometric identification systems as **high-risk**, imposing strict requirements on eKYC AI models.
-
----
 
 ## Classification for eKYC
 
@@ -16,7 +12,7 @@ The **EU AI Act** (2024) is the world's first comprehensive AI regulation. It cl
 | **Face liveness detection** | High-risk (part of biometric system) | Same as above |
 | **Document OCR** | Limited/minimal risk | Transparency obligations only |
 
-## High-Risk Requirements
+## High-risk requirements
 
 | Requirement | What It Means for eKYC |
 |-------------|----------------------|
@@ -30,21 +26,15 @@ The **EU AI Act** (2024) is the world's first comprehensive AI regulation. It cl
 | **Bias testing** | Test for and mitigate demographic performance differentials |
 | **Conformity assessment** | Third-party assessment before market deployment |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - EU AI Act classifies eKYC biometric systems as **high-risk** — significant compliance requirements
     - **Bias testing** and **transparency** are mandatory — must test across demographics and explain decisions
     - **Conformity assessment** required before deployment — third-party validation
     - Takes effect **2025-2027** in phases — eKYC providers must prepare now
     - This will become a **global template** — other jurisdictions likely to follow
 
----
-
-## Related Articles
-
-- [Biometric Fairness & Bias](../02-biometrics-face/biometric-fairness-bias.md)
-- [Algorithmic Accountability](algorithmic-accountability.md)
-- [GDPR & eKYC](gdpr-ekyc.md)
+<div class="ek-next" markdown>
+[Biometric Fairness & Bias](../02-biometrics-face/biometric-fairness-bias.md)
+[Algorithmic Accountability](algorithmic-accountability.md)
+[GDPR & eKYC](gdpr-ekyc.md)
+</div>

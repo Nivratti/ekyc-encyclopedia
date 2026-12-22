@@ -1,12 +1,8 @@
-# Document Forensics Overview
-
-## Definition
+# Document forensics overview
 
 **Document forensics** in eKYC detects whether an identity document has been tampered with, forged, or digitally manipulated. It answers the critical question: "Is this document authentic, or has it been altered?"
 
----
-
-## Types of Document Fraud
+## Types of document fraud
 
 ```mermaid
 graph TD
@@ -23,15 +19,13 @@ graph TD
     C --> C3[Splicing<br/>Combine parts from different documents]
     C --> C4[AI-generated<br/>Fully synthetic fake document]
 
-    style C fill:#e53935,color:#fff
-    style B fill:#F57F17,color:#000
+    style C fill:#f43f5e26,stroke:#f43f5e
+    style B fill:#f59e0b26,stroke:#f59e0b
 ```
 
----
+## Forensic detection methods
 
-## Forensic Detection Methods
-
-### Error Level Analysis (ELA)
+### Error level analysis (ELA)
 
 | Aspect | Details |
 |--------|---------|
@@ -39,7 +33,7 @@ graph TD
 | **Detects** | Photo splicing, text editing, region replacement |
 | **Limitation** | Ineffective on uncompressed images or high-quality re-saves |
 
-### Noise Analysis
+### Noise analysis
 
 | Aspect | Details |
 |--------|---------|
@@ -47,7 +41,7 @@ graph TD
 | **Detects** | Copy-move, splicing from different sources |
 | **Techniques** | Noise level estimation, noise inconsistency maps |
 
-### Copy-Move Detection
+### Copy-move detection
 
 | Aspect | Details |
 |--------|---------|
@@ -55,7 +49,7 @@ graph TD
 | **Techniques** | SIFT/SURF keypoint matching, PatchMatch, deep feature matching |
 | **Detects** | Background cloning to cover original text, replicated security patterns |
 
-### Font Consistency Analysis
+### Font consistency analysis
 
 | Aspect | Details |
 |--------|---------|
@@ -63,7 +57,7 @@ graph TD
 | **Detects** | Text field replacement where attacker uses different font |
 | **Techniques** | Font classification model, character-level feature comparison |
 
-### Deep Learning Forensics
+### Deep learning forensics
 
 | Model | Approach | Detects |
 |-------|----------|---------|
@@ -72,9 +66,7 @@ graph TD
 | **CAT-Net** | Compression Artifact Tracing | JPEG double compression from editing |
 | **Custom CNN** | Binary classifier on document regions | Document-specific tampering |
 
----
-
-## Forensic Pipeline for eKYC
+## Forensic pipeline for eKYC
 
 ```mermaid
 graph TD
@@ -90,17 +82,15 @@ graph TD
 
     D & E & F & G & H & I --> J[Forensic Score Aggregation]
     J --> K{Authenticity Score}
-    K -->|High confidence authentic| L[✅ Pass]
-    K -->|Suspicious| M[⚠️ Manual review]
-    K -->|Clearly tampered| N[❌ Reject]
+    K -->|High confidence authentic| L[Pass]
+    K -->|Suspicious| M[Manual review]
+    K -->|Clearly tampered| N[Reject]
 
-    style L fill:#2E7D32,color:#fff
-    style N fill:#e53935,color:#fff
+    style L fill:#10b98126,stroke:#10b981
+    style N fill:#f43f5e26,stroke:#f43f5e
 ```
 
----
-
-## Accuracy Expectations
+## Accuracy expectations
 
 | Fraud Type | Detection Rate | False Positive Rate |
 |-----------|---------------|-------------------|
@@ -110,11 +100,7 @@ graph TD
 | **High-quality counterfeit** | 40-70% | 5-10% |
 | **AI-generated fake** | 30-60% (evolving) | Variable |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Document forensics uses **multiple complementary methods** — no single technique catches everything
     - **ELA and noise analysis** are effective baselines; **deep learning** adds learned manipulation patterns
     - **Text editing** is the most common digital fraud — font consistency analysis is critical
@@ -122,11 +108,9 @@ graph TD
     - A **multi-signal forensic pipeline** with score aggregation is the production approach
     - This is an **arms race** — attackers improve tools, so forensic models need continuous updates
 
----
-
-## Related Articles
-
-- **Next**: [Digital Tampering Detection →](digital-tampering-detection.md)
-- [Document Liveness](document-liveness.md)
-- [Synthetic Document Detection](synthetic-document-detection.md)
-- [Security Feature Validation](security-feature-validation.md)
+<div class="ek-next" markdown>
+[Digital Tampering Detection](digital-tampering-detection.md)
+[Document Liveness](document-liveness.md)
+[Synthetic Document Detection](synthetic-document-detection.md)
+[Security Feature Validation](security-feature-validation.md)
+</div>

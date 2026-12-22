@@ -1,12 +1,8 @@
-# Cost Optimization
-
-## Definition
+# Cost optimization
 
 Optimizing the cost per eKYC verification — GPU compute, storage, API calls, and operational overhead.
 
----
-
-## Cost Breakdown (Typical)
+## Cost breakdown (typical)
 
 | Component | % of Cost | Optimization |
 |-----------|-----------|-------------|
@@ -16,7 +12,7 @@ Optimizing the cost per eKYC verification — GPU compute, storage, API calls, a
 | **Manual review** | 5-15% | Improve STP rate, AI-assisted review |
 | **Infrastructure** | 5-10% | Reserved instances, auto-scaling |
 
-## Cost per Verification Benchmarks
+## Cost per verification benchmarks
 
 | Scale | Cost/Verification | Notes |
 |-------|------------------|-------|
@@ -25,19 +21,13 @@ Optimizing the cost per eKYC verification — GPU compute, storage, API calls, a
 | **100K/day** | $0.10-0.50 | Good GPU utilization |
 | **1M/day** | $0.05-0.20 | Maximum economies of scale |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **GPU compute** is the largest cost — INT8 quantization + spot instances can reduce by 60-80%
     - **Increasing STP rate** reduces manual review cost — the most expensive per-unit component
     - **Storage lifecycle** (hot → cold → delete) prevents cost from growing linearly with history
     - At scale (1M+/day), cost per verification drops to **$0.05-0.20** — massive economies of scale
 
----
-
-## Related Articles
-
-- [GPU Infrastructure](gpu-infrastructure.md)
-- [Fraud Economics & ROI](../06-fraud-risk/fraud-economics-roi.md)
+<div class="ek-next" markdown>
+[GPU Infrastructure](gpu-infrastructure.md)
+[Fraud Economics & ROI](../06-fraud-risk/fraud-economics-roi.md)
+</div>

@@ -1,12 +1,8 @@
-# 3D Mask Attacks
-
-## Definition
+# 3D mask attacks
 
 **3D mask attacks** use physical three-dimensional replicas of a victim's face to defeat liveness detection. These are the most sophisticated presentation attacks, ranging from cheap paper-craft to expensive custom silicone.
 
----
-
-## Mask Types
+## Mask types
 
 | Type | Material | Cost | Realism | Detection Difficulty |
 |------|----------|------|---------|---------------------|
@@ -16,9 +12,7 @@
 | **Silicone (custom)** | Medical-grade silicone | $300-3,000 | Very High | Very Hard |
 | **Transparent overlay** | Thin silicone over real face | $200-1,000 | High | Very Hard |
 
----
-
-## Detection Approaches
+## Detection approaches
 
 | Method | What It Detects | Hardware Needed |
 |--------|----------------|-----------------|
@@ -29,9 +23,7 @@
 | **Eye movement tracking** | Rigid masks restrict natural eye movement | High-fps camera |
 | **Depth sensing** | Detect mask edges, seams, unnatural depth | Structured light / ToF sensor |
 
----
-
-## Datasets for 3D Mask Research
+## Datasets for 3D mask research
 
 | Dataset | Mask Types | Key Feature |
 |---------|-----------|-------------|
@@ -40,20 +32,14 @@
 | **3DMAD** | Paper-craft 3D masks | Early 3D mask dataset |
 | **SiW-M** | Various mask categories | Part of larger multi-attack dataset |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - 3D masks are **rare but dangerous** — silicone masks can defeat many RGB-only liveness systems
     - **Multi-spectral sensors** (NIR, thermal, depth) significantly improve mask detection
     - **iBeta Level 2** specifically tests against 3D mask attacks
     - **HiFiMask** dataset provides the most realistic mask attack data for research
 
----
-
-## Related Articles
-
-- [Presentation Attack Types](presentation-attack-types.md)
-- [Multi-Spectral Liveness](multi-spectral-liveness.md)
-- [iBeta Certification](ibeta-certification.md)
+<div class="ek-next" markdown>
+[Presentation Attack Types](presentation-attack-types.md)
+[Multi-Spectral Liveness](multi-spectral-liveness.md)
+[iBeta Certification](ibeta-certification.md)
+</div>

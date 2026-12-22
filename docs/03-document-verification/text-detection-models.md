@@ -1,12 +1,8 @@
-# Text Detection Models
-
-## Definition
+# Text detection models
 
 Text detection locates regions of text within a document image, outputting bounding polygons for each text instance. This is Stage 1 of the OCR pipeline.
 
----
-
-## Key Models
+## Key models
 
 | Model | Year | Architecture | Key Innovation | Speed (GPU) |
 |-------|------|-------------|----------------|-------------|
@@ -17,9 +13,7 @@ Text detection locates regions of text within a document image, outputting bound
 | **PSENet** | 2019 | ResNet + FPN | Progressive scale expansion for touching text | 30-50ms |
 | **FAST** | 2021 | Lightweight | Fastest text detector, mobile-friendly | 5-15ms |
 
----
-
-## For ID Documents Specifically
+## For ID documents specifically
 
 | Consideration | Details |
 |--------------|---------|
@@ -29,19 +23,13 @@ Text detection locates regions of text within a document image, outputting bound
 | **MRZ** | Fixed-pitch OCR-B font — specialized detection |
 | **Embedded in graphics** | Text over holograms, patterns, watermarks |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **DBNet** is the current standard — differentiable binarization handles diverse text well
     - **CRAFT** excels at character-level detection (useful for damaged/irregular text)
     - For ID documents, **template-assisted detection** (knowing where text should be) improves accuracy
     - Speed is typically not the bottleneck — recognition (Stage 2) is slower
 
----
-
-## Related Articles
-
-- [OCR Pipeline for ID Documents](ocr-pipeline-id-documents.md)
-- [Text Recognition Models](text-recognition-models.md)
+<div class="ek-next" markdown>
+[OCR Pipeline for ID Documents](ocr-pipeline-id-documents.md)
+[Text Recognition Models](text-recognition-models.md)
+</div>

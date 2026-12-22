@@ -1,12 +1,8 @@
-# Liveness Model Architectures
-
-## Definition
+# Liveness model architectures
 
 This article covers the deep learning architectures specifically designed for face anti-spoofing / liveness detection, including CNN-based, transformer-based, and hybrid approaches with auxiliary supervision.
 
----
-
-## Architecture Categories
+## Architecture categories
 
 ```mermaid
 graph TD
@@ -16,15 +12,13 @@ graph TD
     A --> E[Domain-Generalized<br/>Cross-dataset robust]
     A --> F[Foundation Model<br/>Pre-trained + fine-tuned]
 
-    style E fill:#4051B5,color:#fff
-    style F fill:#6A1B9A,color:#fff
+    style E fill:#6366f126,stroke:#6366f1
+    style F fill:#0ea5e926,stroke:#0ea5e9
 ```
 
----
+## Key architectures
 
-## Key Architectures
-
-### CDCN (Central Difference Convolution Network)
+### CDCN (Central Difference convolution network)
 
 | Aspect | Details |
 |--------|---------|
@@ -34,7 +28,7 @@ graph TD
 | **Why it works** | Real faces have 3D depth structure; spoofs are flat — CDC is sensitive to these subtle gradient differences |
 | **Performance** | Strong cross-dataset results, small model size (~2M params) |
 
-### ViT for Liveness
+### ViT for liveness
 
 | Aspect | Details |
 |--------|---------|
@@ -43,7 +37,7 @@ graph TD
 | **Models** | ViT-Small (22M), ViT-Tiny (5.7M) |
 | **Patch-based** | Each image patch is a token — model learns which patches contain spoof evidence |
 
-### Auxiliary Supervision Tasks
+### Auxiliary supervision tasks
 
 | Auxiliary Task | What the Model Predicts | Why It Helps |
 |---------------|------------------------|-------------|
@@ -65,37 +59,29 @@ graph TD
 
     F & G & H --> I[Total Loss = λ1·L_depth + λ2·L_cls + λ3·L_ref]
 
-    style B fill:#4051B5,color:#fff
+    style B fill:#6366f126,stroke:#6366f1
 ```
 
----
-
-## Model Comparison
+## Model comparison
 
 | Model | Params | OULU-NPU (ACER%) | Cross-Dataset | Mobile-Ready |
 |-------|--------|-------------------|---------------|-------------|
 | **CDCN** | 2M | 1.0% | Good | ✅ |
 | **ResNet-18 + Binary** | 11M | 3-5% | Fair | ✅ |
-| **ViT-Small** | 22M | 1-2% | Good | ⚠️ |
+| **ViT-Small** | 22M | 1-2% | Good | |
 | **SSDG (ResNet-18)** | 11M | 2-4% | Very Good | ✅ |
 | **FLIP-MCL** | Large | 0.5-1% | Excellent | ❌ |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **CDCN** introduced Central Difference Convolution — captures fine gradient patterns missed by regular CNN
     - **Auxiliary supervision** (depth maps, reflection maps) significantly outperforms pure binary classification
     - **ViT** brings global attention to liveness — can attend to context cues across the full image
     - **Multi-task learning** with depth + binary is the most common production approach
     - Model size matters for mobile: **CDCN (2M)** and **ResNet-18 (11M)** are practical; ViT-Base (86M) is not
 
----
-
-## Related Articles
-
-- **Previous**: [← Active vs Passive Liveness](active-vs-passive-liveness.md)
-- **Next**: [Liveness Datasets →](liveness-datasets.md)
-- [Domain Generalization for Liveness](domain-generalization-liveness.md)
-- [Face Anti-Spoofing Feature Extraction](face-anti-spoofing-features.md)
+<div class="ek-next" markdown>
+[Active vs Passive Liveness](active-vs-passive-liveness.md)
+[Liveness Datasets](liveness-datasets.md)
+[Domain Generalization for Liveness](domain-generalization-liveness.md)
+[Face Anti-Spoofing Feature Extraction](face-anti-spoofing-features.md)
+</div>

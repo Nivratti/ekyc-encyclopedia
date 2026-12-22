@@ -1,12 +1,8 @@
-# Partner Ecosystem
-
-## Definition
+# Partner ecosystem
 
 The network of partners that eKYC providers work with — data providers, system integrators, technology partners, and channel partners.
 
----
-
-## Partner Types
+## Partner types
 
 | Partner Type | Examples | Value |
 |-------------|---------|-------|
@@ -17,19 +13,13 @@ The network of partners that eKYC providers work with — data providers, system
 | **Channel partners** | Core banking vendors (Temenos, Finastra) | Pre-integrated into banking platforms |
 | **Industry bodies** | FIDO Alliance, OpenID Foundation, DIF | Standards participation, credibility |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Data partnerships** (sanctions, PEP lists) are critical — no eKYC works without screening data
     - **Core banking integrations** (Temenos, Finastra) provide distribution to banks
     - **System integrators** drive enterprise adoption — they recommend and implement eKYC vendors
     - Building a partner ecosystem is **as important as building the product**
 
----
-
-## Related Articles
-
-- [Competitive Landscape](competitive-landscape.md)
-- [eKYC Vendor Landscape](../00-foundations/ekyc-vendor-landscape.md)
+<div class="ek-next" markdown>
+[Competitive Landscape](competitive-landscape.md)
+[eKYC Vendor Landscape](../00-foundations/ekyc-vendor-landscape.md)
+</div>

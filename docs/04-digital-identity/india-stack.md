@@ -1,12 +1,8 @@
 # India Stack (Aadhaar + UPI + DigiLocker)
 
-## Definition
-
 **India Stack** is the world's largest digital public infrastructure — a set of open APIs built on Aadhaar identity, UPI payments, and DigiLocker document storage that enables digital identity, payments, and document verification at population scale.
 
----
-
-## India Stack Layers
+## India Stack layers
 
 ```mermaid
 graph TD
@@ -16,8 +12,8 @@ graph TD
     A --> E["Layer 4: Consent<br/>Account Aggregator"]
     A --> F["Layer 5: Data<br/>Open Credit Enablement Network"]
 
-    style B fill:#4051B5,color:#fff
-    style C fill:#2E7D32,color:#fff
+    style B fill:#6366f126,stroke:#6366f1
+    style C fill:#10b98126,stroke:#10b981
 ```
 
 ## Aadhaar for eKYC
@@ -31,7 +27,7 @@ graph TD
 | **Speed** | < 5 seconds for OTP-based |
 | **Operator** | UIDAI (Unique Identification Authority of India) |
 
-## eKYC Flow via Aadhaar
+## eKYC flow via Aadhaar
 
 ```mermaid
 sequenceDiagram
@@ -61,30 +57,22 @@ sequenceDiagram
 | **Issuers** | 2,500+ organizations |
 | **Legal validity** | Documents from DigiLocker are legally equivalent to originals (IT Act Section 9) |
 
----
-
-## India Stack's Global Influence
+## India Stack's global influence
 
 Countries studying/replicating the India Stack model:
 - **Philippines** (PhilSys modeled on Aadhaar)
 - **Ethiopia** (Fayda national ID)
 - **Morocco, Sri Lanka, Nigeria** (exploring similar architectures)
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - India Stack is the **world's largest digital identity infrastructure** — 1.4B identities, 100M+ eKYC/month
     - **Aadhaar eKYC** is the cheapest ($0.04-0.25) and fastest (< 5 seconds) verification globally
     - **DigiLocker** provides legally valid digital documents — reducing need for physical document capture
     - The stack is being **replicated globally** as a model for digital public infrastructure
     - For eKYC in India: Aadhaar-based verification is the **dominant method** used by banks and fintechs
 
----
-
-## Related Articles
-
-- [eKYC Global Adoption](../00-foundations/ekyc-global-adoption.md)
-- [Central KYC (cKYC)](../01-identity-verification/ckyc-central-kyc.md)
-- [Singapore Singpass / MyInfo](singapore-singpass-myinfo.md)
+<div class="ek-next" markdown>
+[eKYC Global Adoption](../00-foundations/ekyc-global-adoption.md)
+[Central KYC (cKYC)](../01-identity-verification/ckyc-central-kyc.md)
+[Singapore Singpass / MyInfo](singapore-singpass-myinfo.md)
+</div>

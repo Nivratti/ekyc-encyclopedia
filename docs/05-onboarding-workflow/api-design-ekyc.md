@@ -1,12 +1,8 @@
-# API Design for eKYC
-
-## Definition
+# API design for eKYC
 
 The server-side API that receives verification data, processes it, and returns results. Good API design enables easy integration, handles async processing, and provides clear status management.
 
----
-
-## Core API Endpoints
+## Core API endpoints
 
 | Endpoint | Method | Purpose |
 |----------|--------|---------|
@@ -17,7 +13,7 @@ The server-side API that receives verification data, processes it, and returns r
 | `GET /v1/sessions/{id}` | Read | Get current status and results |
 | `GET /v1/sessions/{id}/report` | Read | Get detailed verification report |
 
-## Session States
+## Session states
 
 ```mermaid
 graph LR
@@ -33,7 +29,7 @@ graph LR
     I --> H
 ```
 
-## Webhook Payload
+## Webhook payload
 
 ```json
 {
@@ -58,20 +54,14 @@ graph LR
 }
 ```
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Session-based** API: create session → upload data → submit → poll/webhook for result
     - **Async processing** is essential — verification takes 2-30 seconds
     - **Webhooks** for real-time notifications; **polling** as fallback
     - **Idempotency** on uploads prevents duplicate processing
     - API versioning (`/v1/`) enables non-breaking evolution
 
----
-
-## Related Articles
-
-- [SDK Integration Patterns](sdk-integration-patterns.md)
-- [Webhook & Callback Architecture](webhook-callback-architecture.md)
+<div class="ek-next" markdown>
+[SDK Integration Patterns](sdk-integration-patterns.md)
+[Webhook & Callback Architecture](webhook-callback-architecture.md)
+</div>

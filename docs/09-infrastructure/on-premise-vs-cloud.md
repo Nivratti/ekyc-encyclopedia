@@ -1,10 +1,6 @@
-# On-Premise vs Cloud Deployment
-
-## Definition
+# On-premise vs cloud deployment
 
 When and why to deploy eKYC on-premise vs cloud — driven by regulation, data sovereignty, security requirements, and cost.
-
----
 
 ## Comparison
 
@@ -18,7 +14,7 @@ When and why to deploy eKYC on-premise vs cloud — driven by regulation, data s
 | **Maintenance** | Cloud provider manages | Your team manages |
 | **Compliance** | SOC2, ISO 27001 (cloud) | Full control for audit |
 
-## When On-Premise Is Required
+## When on-premise is required
 
 | Driver | Example |
 |--------|---------|
@@ -28,19 +24,13 @@ When and why to deploy eKYC on-premise vs cloud — driven by regulation, data s
 | **Data sovereignty** | Country without local cloud region |
 | **Latency** | Edge processing at border control points |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Cloud is default** for most eKYC — faster, cheaper, more scalable
     - **On-premise** when regulation demands it — government, defense, specific banking requirements
     - **Hybrid** is increasingly common — processing on-premise, management/updates from cloud
     - eKYC vendors that offer **both deployment models** have competitive advantage
 
----
-
-## Related Articles
-
-- [Cloud Architecture](cloud-architecture-ekyc.md)
-- [eKYC System Architecture](ekyc-system-architecture.md)
+<div class="ek-next" markdown>
+[Cloud Architecture](cloud-architecture-ekyc.md)
+[eKYC System Architecture](ekyc-system-architecture.md)
+</div>

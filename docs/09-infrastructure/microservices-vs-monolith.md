@@ -1,10 +1,6 @@
-# Microservices vs Monolith for eKYC
-
-## Definition
+# Microservices vs monolith for eKYC
 
 Architectural choice between deploying eKYC as a monolithic application vs decomposed microservices.
-
----
 
 ## Comparison
 
@@ -18,8 +14,6 @@ Architectural choice between deploying eKYC as a monolithic application vs decom
 
 **Recommendation**: Start monolith, decompose as you scale. Extract GPU-heavy services (face, document) first.
 
----
-
-## Related Articles
-
-- [eKYC System Architecture](ekyc-system-architecture.md)
+<div class="ek-next" markdown>
+[eKYC System Architecture](ekyc-system-architecture.md)
+</div>

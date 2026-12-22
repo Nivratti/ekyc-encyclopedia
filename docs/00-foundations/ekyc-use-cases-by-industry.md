@@ -1,12 +1,8 @@
-# eKYC Use Cases by Industry
-
-## Overview
+# eKYC use cases by industry
 
 eKYC is not a one-size-fits-all solution. Different industries have different regulatory requirements, risk profiles, user expectations, and verification needs. This article explores how eKYC is applied across major industries, what specific challenges each faces, and what the typical verification flow looks like.
 
----
-
-## Industry Map
+## Industry map
 
 ```mermaid
 graph TD
@@ -27,18 +23,16 @@ graph TD
     FIN --> FIN4[Wealth Management]
     FIN --> FIN5[Payments / Wallets]
 
-    style eKYC fill:#4051B5,color:#fff
-    style FIN fill:#6A1B9A,color:#fff
+    style eKYC fill:#6366f126,stroke:#6366f1
+    style FIN fill:#0ea5e926,stroke:#0ea5e9
 ```
 
----
+## 1. Banking — Retail & corporate
 
-## 1. Banking — Retail & Corporate
-
-### Why eKYC is Needed
+### Why eKYC is needed
 Banks are the most heavily regulated entities — KYC is a legal mandate in every jurisdiction. Traditional banks are now competing with neobanks on onboarding speed.
 
-### Typical eKYC Flow
+### Typical eKYC flow
 
 ```mermaid
 graph LR
@@ -53,7 +47,7 @@ graph LR
     G -->|High| J[EDD<br/>Senior Approval]
 ```
 
-### Specific Requirements
+### Specific requirements
 
 | Requirement | Details |
 |-------------|---------|
@@ -64,7 +58,7 @@ graph LR
 | **Special needs** | KYB for corporate accounts, UBO identification |
 | **Typical volume** | 10K-1M+ verifications/month (varies by bank size) |
 
-### Key Challenges
+### Key challenges
 - **Legacy system integration** — Banks run on decades-old core banking systems
 - **Multi-product KYC** — Same customer needs different KYC levels for savings vs loans vs investment
 - **Re-KYC at scale** — Millions of existing customers need periodic re-verification
@@ -73,14 +67,12 @@ graph LR
 !!! example "Real-World Example"
     **HDFC Bank (India)** processes over 500,000 eKYC verifications per month using Aadhaar-based authentication. Their digital onboarding reduced account opening time from 3 days to under 10 minutes, with a 90% straight-through processing rate.
 
----
+## 2. Neobanks & digital-only banks
 
-## 2. Neobanks & Digital-Only Banks
-
-### Why eKYC is Critical
+### Why eKYC is critical
 Neobanks have **no physical branches** — eKYC is literally the only way to onboard customers. Speed and conversion rate directly impact growth.
 
-### Typical Flow
+### Typical flow
 
 ```mermaid
 graph LR
@@ -92,7 +84,7 @@ graph LR
     F --> G[Account Active + Card Shipped]
 ```
 
-### Specific Requirements
+### Specific requirements
 
 | Requirement | Details |
 |-------------|---------|
@@ -102,7 +94,7 @@ graph LR
 | **Global coverage** | Multi-country ID support for international expansion |
 | **UX quality** | App Store ratings directly affected by onboarding experience |
 
-### Key Metrics Neobanks Track
+### Key metrics neobanks track
 
 | Metric | Target | Industry Average |
 |--------|--------|-----------------|
@@ -115,14 +107,12 @@ graph LR
 !!! example "Real-World Example"
     **Revolut** onboards users in under 3 minutes using Onfido's AI-powered document + face verification, supporting 30+ document types across 38 countries. Their fast onboarding helped them reach 35+ million customers.
 
----
+## 3. Lending & BNPL (buy now pay later)
 
-## 3. Lending & BNPL (Buy Now Pay Later)
-
-### Why eKYC is Critical
+### Why eKYC is critical
 Speed is everything in lending — especially for micro-loans and BNPL. A customer applying for a loan at the point of sale won't wait 3 days.
 
-### Typical Flow
+### Typical flow
 
 ```mermaid
 graph LR
@@ -135,7 +125,7 @@ graph LR
     F -->|Rejected| H[Rejection with reason]
 ```
 
-### Specific Requirements
+### Specific requirements
 
 | Requirement | Details |
 |-------------|---------|
@@ -145,20 +135,18 @@ graph LR
 | **Repeat KYC** | Simplified re-verification for returning borrowers |
 | **Regulatory** | Fair lending laws, interest rate disclosure, consent |
 
-### BNPL-Specific Challenges
+### BNPL-specific challenges
 - **Point-of-sale KYC** — Must complete in 30-60 seconds while customer is checking out
 - **Risk of stacking** — Same person taking BNPL from multiple providers
 - **Young demographic** — First-time borrowers with thin credit files
 - **Merchant integration** — KYC must be embedded in merchant's checkout flow
 
----
-
 ## 4. Cryptocurrency & Web3
 
-### Why eKYC is Needed
+### Why eKYC is needed
 FATF's Travel Rule and national regulations now require crypto exchanges to perform full KYC. This created a massive new market for eKYC providers.
 
-### Typical Flow
+### Typical flow
 
 ```mermaid
 graph LR
@@ -171,7 +159,7 @@ graph LR
     G --> H[Higher Limits]
 ```
 
-### Specific Requirements
+### Specific requirements
 
 | Requirement | Details |
 |-------------|---------|
@@ -182,7 +170,7 @@ graph LR
 | **Blockchain analytics** | KYT (Know Your Transaction) — monitor on-chain activity |
 | **Volume** | Major exchanges process millions of KYC verifications per month |
 
-### Crypto-Specific Challenges
+### Crypto-specific challenges
 - **Pseudonymity culture** — Users resistant to KYC, may switch to non-KYC platforms
 - **Global user base** — Must support obscure document types from nearly every country
 - **Rapid scaling** — Bull markets cause 10x spikes in sign-up volume
@@ -191,14 +179,12 @@ graph LR
 !!! example "Real-World Example"
     **Binance** uses Sumsub for global KYC, processing verification for 150+ million registered users across 180+ countries. They support 6,000+ document types and aim for < 5 minute verification.
 
----
-
 ## 5. Telecom
 
-### Why eKYC is Needed
+### Why eKYC is needed
 SIM card activation requires identity verification in most countries to prevent anonymous communication used for crime and terrorism.
 
-### Typical Flow
+### Typical flow
 
 ```mermaid
 graph LR
@@ -208,7 +194,7 @@ graph LR
     D --> E[SIM Activated<br/>In minutes]
 ```
 
-### Specific Requirements
+### Specific requirements
 
 | Requirement | Details |
 |-------------|---------|
@@ -221,14 +207,12 @@ graph LR
 !!! example "Real-World Example"
     **Reliance Jio** activated 100 million SIM cards in just 170 days using Aadhaar eKYC — the fastest customer acquisition in telecom history. Each verification cost less than ₹5 (~$0.06).
 
----
-
 ## 6. Insurance
 
-### Why eKYC is Needed
+### Why eKYC is needed
 Insurance requires identity verification for policy issuance, claims processing, and beneficiary verification. Fraud is a major concern.
 
-### Typical Flow (Policy Issuance)
+### Typical flow (policy issuance)
 
 ```mermaid
 graph LR
@@ -239,7 +223,7 @@ graph LR
     E --> F[Policy Issued]
 ```
 
-### Specific Requirements
+### Specific requirements
 
 | Requirement | Details |
 |-------------|---------|
@@ -249,14 +233,12 @@ graph LR
 | **Health data integration** | Life/health insurance may need medical record verification |
 | **Long lifecycle** | Policies last decades — re-KYC needed periodically |
 
----
+## 7. Online gaming & gambling
 
-## 7. Online Gaming & Gambling
-
-### Why eKYC is Needed
+### Why eKYC is needed
 Real-money gaming requires age verification (18+/21+) and identity verification to comply with gambling regulations and prevent money laundering.
 
-### Typical Flow
+### Typical flow
 
 ```mermaid
 graph LR
@@ -267,7 +249,7 @@ graph LR
     E --> F[Account Active]
 ```
 
-### Specific Requirements
+### Specific requirements
 
 | Requirement | Details |
 |-------------|---------|
@@ -281,14 +263,12 @@ graph LR
 !!! example "Real-World Example"
     **Dream11** (India's largest fantasy sports platform) verifies 100+ million users using PAN-based eKYC. Full verification is required before users can withdraw winnings.
 
----
+## 8. Gig economy & marketplaces
 
-## 8. Gig Economy & Marketplaces
-
-### Why eKYC is Needed
+### Why eKYC is needed
 Platforms must verify drivers, delivery partners, hosts, and sellers to ensure safety and trust.
 
-### Typical Flow (Driver Onboarding)
+### Typical flow (driver onboarding)
 
 ```mermaid
 graph LR
@@ -300,7 +280,7 @@ graph LR
     F --> G[Driver Approved]
 ```
 
-### Specific Requirements
+### Specific requirements
 
 | Requirement | Details |
 |-------------|---------|
@@ -310,14 +290,12 @@ graph LR
 | **Multi-country** | Different document types per country |
 | **Trust & safety** | User safety depends on driver/partner verification quality |
 
----
+## 9. Government services
 
-## 9. Government Services
-
-### Why eKYC is Needed
+### Why eKYC is needed
 Government services are increasingly moving online — welfare distribution, tax filing, permit applications, and voting all require identity verification.
 
-### Use Cases
+### Use cases
 
 | Service | eKYC Application |
 |---------|-----------------|
@@ -331,14 +309,12 @@ Government services are increasingly moving online — welfare distribution, tax
 !!! example "Real-World Example"
     **India's Direct Benefit Transfer (DBT)** uses Aadhaar eKYC to verify 300+ million beneficiaries, transferring over $350 billion in subsidies directly to verified bank accounts — eliminating massive middleman corruption.
 
----
+## 10. Healthcare & telemedicine
 
-## 10. Healthcare & Telemedicine
-
-### Why eKYC is Needed
+### Why eKYC is needed
 Patient identity verification prevents medical identity theft, ensures correct treatment, and complies with healthcare privacy regulations (HIPAA, etc.).
 
-### Use Cases
+### Use cases
 
 | Use Case | eKYC Application |
 |----------|-----------------|
@@ -348,9 +324,7 @@ Patient identity verification prevents medical identity theft, ensures correct t
 | **Clinical trials** | Verify participant identity and eligibility |
 | **Health records** | Authenticate access to electronic health records |
 
----
-
-## Cross-Industry Comparison
+## Cross-industry comparison
 
 | Industry | Speed Need | Volume | Fraud Risk | Regulatory Complexity | Primary eKYC Type |
 |----------|-----------|--------|-----------|---------------------|-------------------|
@@ -365,11 +339,7 @@ Patient identity verification prevents medical identity theft, ensures correct t
 | **Government** | Low-Medium | Very High | Medium | High | Aadhaar/National ID |
 | **Healthcare** | Medium | Medium | Low-Medium | High (privacy) | Database + Photo Match |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Banking** is the largest eKYC market by revenue, driven by strict regulatory mandates
     - **Neobanks** push the boundaries on speed and UX — < 2 minute onboarding is the benchmark
     - **Crypto** created a massive new market with unique challenges (global coverage, tiered KYC, pseudonymity culture)
@@ -378,13 +348,11 @@ Patient identity verification prevents medical identity theft, ensures correct t
     - **Gig economy** requires multi-document verification with ongoing re-verification
     - Each industry has **different priorities** — understanding these is key for solution design and consulting
 
----
-
-## Related Articles
-
-- **Previous**: [← Market Landscape](ekyc-market-landscape.md)
-- **Next**: [Global Adoption →](ekyc-global-adoption.md)
-- [eKYC End-to-End Flow](ekyc-end-to-end-flow.md)
-- [eKYC Vendor Landscape](ekyc-vendor-landscape.md)
-- [Case Study: India Banking eKYC](../10-case-studies/india-aadhaar-ekyc-scale.md)
-- [Case Study: Crypto Exchange KYC](../10-case-studies/crypto-exchange-kyc.md)
+<div class="ek-next" markdown>
+[Market Landscape](ekyc-market-landscape.md)
+[Global Adoption](ekyc-global-adoption.md)
+[eKYC End-to-End Flow](ekyc-end-to-end-flow.md)
+[eKYC Vendor Landscape](ekyc-vendor-landscape.md)
+[Case Study: India Banking eKYC](../10-case-studies/india-aadhaar-ekyc-scale.md)
+[Case Study: Crypto Exchange KYC](../10-case-studies/crypto-exchange-kyc.md)
+</div>

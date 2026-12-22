@@ -1,14 +1,10 @@
-# Face Liveness Detection Overview
-
-## Definition
+# Face liveness detection overview
 
 **Face liveness detection** (also called **Presentation Attack Detection** or **PAD**) determines whether the face presented to the camera is a real, live human being — as opposed to a spoofed representation such as a printed photo, a screen replay, a 3D mask, or a deepfake.
 
 It is arguably the **most critical AI component** in eKYC. If liveness fails, an attacker with a stolen ID can use the victim's photo to pass face matching — making the entire verification meaningless.
 
----
-
-## Why Liveness is Critical
+## Why liveness is critical
 
 ```mermaid
 graph TD
@@ -16,18 +12,16 @@ graph TD
     B --> C{Liveness Check?}
     C -->|No liveness| D[Attacker holds up photo of victim]
     D --> E[Face matches ID photo ✅]
-    E --> F[❌ Account opened fraudulently]
+    E --> F[Account opened fraudulently]
 
     C -->|With liveness| G[Attacker's spoof detected]
-    G --> H[✅ Attack blocked]
+    G --> H[Attack blocked]
 
-    style F fill:#e53935,color:#fff
-    style H fill:#2E7D32,color:#fff
+    style F fill:#f43f5e26,stroke:#f43f5e
+    style H fill:#10b98126,stroke:#10b981
 ```
 
----
-
-## Liveness vs Face Recognition
+## Liveness vs face recognition
 
 | Aspect | Face Recognition | Face Liveness |
 |--------|-----------------|---------------|
@@ -37,9 +31,7 @@ graph TD
 | **Threat model** | Wrong person | Right person's photo/video/mask/deepfake |
 | **Complementary** | Useless without liveness | Useless without recognition |
 
----
-
-## Attack Taxonomy
+## Attack taxonomy
 
 ```mermaid
 graph TD
@@ -63,15 +55,13 @@ graph TD
     C --> C4[Real-time deepfake - face swap]
     C --> C5[App hooking - Frida, Xposed]
 
-    style B fill:#F57F17,color:#000
-    style C fill:#e53935,color:#fff
+    style B fill:#f59e0b26,stroke:#f59e0b
+    style C fill:#f43f5e26,stroke:#f43f5e
 ```
 
----
+## Detection approaches
 
-## Detection Approaches
-
-### Passive Liveness
+### Passive liveness
 
 Analyzes a **single image or short video** without requiring the user to perform any action:
 
@@ -84,7 +74,7 @@ Analyzes a **single image or short video** without requiring the user to perform
 | **Reflection** | Specular reflections differ between skin and paper/screen | Reflection pattern analysis |
 | **Edge artifacts** | Boundaries between face and spoof medium | Edge gradient analysis |
 
-### Active Liveness
+### Active liveness
 
 Requires the user to perform **specific actions** (challenges):
 
@@ -108,11 +98,9 @@ Requires the user to perform **specific actions** (challenges):
 | **Failure rate** | Lower | Higher (users confused by challenges) |
 | **Industry trend** | Growing preference | Declining (UX concerns) |
 
----
+## Model architecture overview
 
-## Model Architecture Overview
-
-### Typical Pipeline
+### Typical pipeline
 
 ```mermaid
 graph TD
@@ -127,10 +115,10 @@ graph TD
     B -.->|Options| I[ViT-Small/Base]
     B -.->|Options| J[CDCN]
 
-    style E fill:#2E7D32,color:#fff
+    style E fill:#10b98126,stroke:#10b981
 ```
 
-### Key Architectures
+### Key architectures
 
 | Architecture | Type | Key Feature | Params |
 |-------------|------|-------------|--------|
@@ -140,7 +128,7 @@ graph TD
 | **ViT-Small** | Transformer | Self-attention captures global patterns | 22M |
 | **FLIP-MCL** | Hybrid | Foundation model with multimodal contrastive learning | — |
 
-### Auxiliary Supervision
+### Auxiliary supervision
 
 Instead of just binary classification, modern models add auxiliary tasks during training:
 
@@ -151,21 +139,19 @@ Instead of just binary classification, modern models add auxiliary tasks during 
 | **Binary mask** | Predict which pixels are real face vs spoof medium | Fine-grained spatial understanding |
 | **Domain label** | Predict which dataset the sample came from | Encourages domain-invariant features |
 
----
-
-## The Generalization Problem
+## The generalization problem
 
 The biggest challenge in face liveness: **models trained on known attacks fail on unseen attacks**.
 
 ```mermaid
 graph LR
-    A["Trained on:<br/>OULU-NPU<br/>(Nokia phones, 2 printers)"] -->|Test on| B["OULU-NPU Test<br/>ACER: 1-3%<br/>✅ Great"]
-    A -->|Test on| C["CASIA-FASD<br/>ACER: 15-25%<br/>❌ Poor"]
-    A -->|Test on| D["Real-world attacks<br/>ACER: ???<br/>❌ Unknown"]
+    A["Trained on:<br/>OULU-NPU<br/>(Nokia phones, 2 printers)"] -->|Test on| B["OULU-NPU Test<br/>ACER: 1-3%<br/>Great"]
+    A -->|Test on| C["CASIA-FASD<br/>ACER: 15-25%<br/>Poor"]
+    A -->|Test on| D["Real-world attacks<br/>ACER: ???<br/>Unknown"]
 
-    style B fill:#2E7D32,color:#fff
-    style C fill:#e53935,color:#fff
-    style D fill:#e53935,color:#fff
+    style B fill:#10b98126,stroke:#10b981
+    style C fill:#f43f5e26,stroke:#f43f5e
+    style D fill:#f43f5e26,stroke:#f43f5e
 ```
 
 **Why this happens:**
@@ -187,9 +173,7 @@ graph LR
 
 See: [Domain Generalization for Liveness](domain-generalization-liveness.md)
 
----
-
-## Liveness in the eKYC Pipeline
+## Liveness in the eKYC pipeline
 
 ```mermaid
 graph TD
@@ -204,11 +188,11 @@ graph TD
 
     F -->|Borderline| I[Escalate to V-KYC or retry]
 
-    style G fill:#2E7D32,color:#fff
-    style H fill:#e53935,color:#fff
+    style G fill:#10b98126,stroke:#10b981
+    style H fill:#f43f5e26,stroke:#f43f5e
 ```
 
-### Threshold Setting
+### Threshold setting
 
 | Threshold Strategy | FAR | FRR | Use Case |
 |-------------------|-----|-----|----------|
@@ -217,11 +201,7 @@ graph TD
 | **High threshold (0.7)** | Lower (fewer spoofs pass) | Higher (more real users rejected) | High-security |
 | **Very high (0.9)** | Very low | Very high | Critical systems (border control) |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Face liveness is the **most critical AI component** in eKYC — without it, face matching is meaningless
     - Attacks range from **simple prints to sophisticated real-time deepfakes**
     - **Passive liveness** (single image) is trending over active (challenge-response) for better UX
@@ -230,14 +210,12 @@ graph TD
     - **Threshold tuning** balances security (low FAR) against usability (low FRR)
     - The field is rapidly evolving — new attacks and defenses emerge continuously
 
----
-
-## Related Articles
-
-- **Next**: [Presentation Attack Types →](presentation-attack-types.md)
-- [Active vs Passive Liveness](active-vs-passive-liveness.md)
-- [Liveness Model Architectures](liveness-model-architectures.md)
-- [Domain Generalization for Liveness](domain-generalization-liveness.md)
-- [Deepfake Detection](deepfake-detection.md)
-- [Injection Attacks](injection-attack.md)
-- [iBeta Certification](ibeta-certification.md)
+<div class="ek-next" markdown>
+[Presentation Attack Types](presentation-attack-types.md)
+[Active vs Passive Liveness](active-vs-passive-liveness.md)
+[Liveness Model Architectures](liveness-model-architectures.md)
+[Domain Generalization for Liveness](domain-generalization-liveness.md)
+[Deepfake Detection](deepfake-detection.md)
+[Injection Attacks](injection-attack.md)
+[iBeta Certification](ibeta-certification.md)
+</div>

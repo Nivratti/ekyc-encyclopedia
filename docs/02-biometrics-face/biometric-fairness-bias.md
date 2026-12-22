@@ -1,14 +1,10 @@
-# Biometric Fairness & Bias
-
-## Definition
+# Biometric fairness & bias
 
 **Biometric fairness** refers to the equitable performance of biometric systems across different demographic groups. Bias occurs when a system performs significantly better or worse for certain populations based on age, gender, ethnicity, or skin tone.
 
----
+## Documented bias in face systems
 
-## Documented Bias in Face Systems
-
-### NIST FATE Findings
+### NIST FATE findings
 
 | Demographic Factor | Finding |
 |-------------------|---------|
@@ -17,7 +13,7 @@
 | **Age** | Higher error rates for elderly (65+) and very young (< 18) |
 | **Country of birth** | Performance varies significantly by nationality/ethnicity |
 
-### Root Causes
+### Root causes
 
 | Cause | Details |
 |-------|---------|
@@ -27,9 +23,7 @@
 | **Architecture bias** | Features that work well for majority group may not generalize |
 | **Evaluation bias** | Benchmarks not representative of diverse populations |
 
----
-
-## Fairness Metrics
+## Fairness metrics
 
 | Metric | What It Measures |
 |--------|-----------------|
@@ -39,9 +33,7 @@
 | **Demographic parity** | Equal positive prediction rates across groups |
 | **Gini coefficient** | Overall inequality of error distribution across groups |
 
----
-
-## Mitigation Strategies
+## Mitigation strategies
 
 | Strategy | Approach |
 |----------|----------|
@@ -52,11 +44,7 @@
 | **Regular bias audits** | Periodic evaluation against diverse test sets |
 | **Diverse evaluation sets** | Test on demographically balanced datasets (BFW, RFW) |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Biometric bias is **real, documented, and measurable** — NIST FATE provides evidence
     - Root causes: **training data imbalance**, lighting bias, evaluation gaps
     - **Per-group threshold tuning** is the most practical immediate mitigation
@@ -64,10 +52,8 @@
     - Regulators (EU AI Act) are beginning to **mandate fairness testing** for biometric systems
     - For eKYC: bias means some demographics are **systematically more likely to be rejected** — a fairness and business problem
 
----
-
-## Related Articles
-
-- [NIST FRVT](nist-frvt.md)
-- [Biometric Performance Metrics](biometric-performance-metrics.md)
-- [Face Recognition Architectures](face-recognition-architectures.md)
+<div class="ek-next" markdown>
+[NIST FRVT](nist-frvt.md)
+[Biometric Performance Metrics](biometric-performance-metrics.md)
+[Face Recognition Architectures](face-recognition-architectures.md)
+</div>

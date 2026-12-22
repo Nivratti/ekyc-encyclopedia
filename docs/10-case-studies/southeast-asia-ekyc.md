@@ -1,12 +1,8 @@
-# Southeast Asia: Emerging Markets eKYC
-
-## Overview
+# Southeast Asia: Emerging markets eKYC
 
 SE Asia's diverse eKYC landscape — rapid digital adoption, mobile-first populations, varied regulatory maturity, and financial inclusion as a driver.
 
----
-
-## Regional Overview
+## Regional overview
 
 | Country | Key ID | eKYC Maturity | Notable |
 |---------|--------|--------------|---------|
@@ -17,19 +13,13 @@ SE Asia's diverse eKYC landscape — rapid digital adoption, mobile-first popula
 | **Vietnam** | CCCD (chip-based) | Emerging | New chip-based national ID |
 | **Malaysia** | MyKad | Moderate | Chip-based smart ID card |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Mobile-first** populations — mobile eKYC adoption is natural
     - **Singapore** is the regional leader — Singpass/MyInfo is the gold standard
     - **Financial inclusion** drives eKYC adoption — serving unbanked populations
     - **National digital ID programs** (PhilSys, Vietnam CCCD) are modernizing the landscape
 
----
-
-## Related Articles
-
-- [Singapore Singpass/MyInfo](../04-digital-identity/singapore-singpass-myinfo.md)
-- [eKYC Global Adoption](../00-foundations/ekyc-global-adoption.md)
+<div class="ek-next" markdown>
+[Singapore Singpass/MyInfo](../04-digital-identity/singapore-singpass-myinfo.md)
+[eKYC Global Adoption](../00-foundations/ekyc-global-adoption.md)
+</div>

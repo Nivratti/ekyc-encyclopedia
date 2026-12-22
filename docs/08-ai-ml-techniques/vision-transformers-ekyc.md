@@ -1,12 +1,8 @@
-# Vision Transformers for eKYC
-
-## Definition
+# Vision transformers for eKYC
 
 **Vision Transformers (ViTs)** apply the transformer architecture (self-attention) to image processing — capturing global context that CNNs struggle with, at the cost of higher compute requirements.
 
----
-
-## Key ViT Models for eKYC
+## Key ViT models for eKYC
 
 | Model | Params | Key Feature | eKYC Application |
 |-------|--------|-------------|-----------------|
@@ -27,21 +23,15 @@
 | **Liveness** | CDCN captures fine texture | ViT captures global layout cues |
 | **Document understanding** | Limited layout understanding | Excellent (LayoutLMv3 is transformer) |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - ViTs capture **global context** — valuable for liveness (full-image analysis) and documents (layout understanding)
     - **LayoutLMv3** (transformer) dominates document understanding
     - For face recognition, ViTs **match but don't significantly beat** CNNs — CNNs remain preferred for speed
     - **DINOv2** provides excellent general features for any eKYC task via self-supervised pre-training
     - **Hybrid** (CNN early layers + transformer later layers) may be optimal
 
----
-
-## Related Articles
-
-- [CNNs for eKYC](cnns-ekyc.md)
-- [Foundation Models for eKYC](foundation-models-ekyc.md)
-- [Liveness Model Architectures](../02-biometrics-face/liveness-model-architectures.md)
+<div class="ek-next" markdown>
+[CNNs for eKYC](cnns-ekyc.md)
+[Foundation Models for eKYC](foundation-models-ekyc.md)
+[Liveness Model Architectures](../02-biometrics-face/liveness-model-architectures.md)
+</div>

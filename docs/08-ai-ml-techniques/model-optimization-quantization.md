@@ -1,12 +1,8 @@
-# Model Optimization & Quantization
-
-## Definition
+# Model optimization & quantization
 
 Techniques to make ML models faster and smaller for production deployment — quantization, pruning, graph optimization, and hardware-specific compilation.
 
----
-
-## Optimization Techniques
+## Optimization techniques
 
 | Technique | Speedup | Size Reduction | Accuracy Impact |
 |-----------|---------|----------------|----------------|
@@ -18,7 +14,7 @@ Techniques to make ML models faster and smaller for production deployment — qu
 | **Operator fusion** | 1.2-1.5x | — | None |
 | **Dynamic batching** | Throughput 2-8x | — | None |
 
-## Quantization Types
+## Quantization types
 
 | Type | Precision | When to Use |
 |------|-----------|------------|
@@ -38,20 +34,14 @@ Techniques to make ML models faster and smaller for production deployment — qu
 | **TFLite** | Mobile | Android/iOS deployment |
 | **NCNN** | Mobile | Fastest mobile inference |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **INT8 quantization** is the single most impactful optimization: 2-4x faster, < 1% accuracy loss
     - **TensorRT** for NVIDIA GPUs, **ONNX Runtime** for cross-platform, **CoreML/TFLite** for mobile
     - Combine techniques: quantization + operator fusion + batching = 5-10x total speedup
     - Always validate accuracy after optimization — quantization can amplify edge-case errors
 
----
-
-## Related Articles
-
-- [Knowledge Distillation](knowledge-distillation.md)
-- [Edge AI Deployment](edge-ai-deployment.md)
-- [Model Serving Architecture](model-serving-architecture.md)
+<div class="ek-next" markdown>
+[Knowledge Distillation](knowledge-distillation.md)
+[Edge AI Deployment](edge-ai-deployment.md)
+[Model Serving Architecture](model-serving-architecture.md)
+</div>

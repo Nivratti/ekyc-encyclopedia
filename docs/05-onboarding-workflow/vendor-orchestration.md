@@ -1,12 +1,8 @@
-# Vendor Orchestration
-
-## Definition
+# Vendor orchestration
 
 **Vendor orchestration** routes verification requests across multiple eKYC vendors based on rules — optimizing for cost, accuracy, speed, and reliability through multi-vendor strategies.
 
----
-
-## Orchestration Patterns
+## Orchestration patterns
 
 ```mermaid
 graph TD
@@ -23,7 +19,7 @@ graph TD
     C & D & E --> G[Normalized Result]
 ```
 
-## Routing Strategies
+## Routing strategies
 
 | Strategy | How It Works | Benefit |
 |----------|-------------|---------|
@@ -34,19 +30,13 @@ graph TD
 | **A/B testing** | Split traffic to compare vendor performance | Data-driven vendor selection |
 | **Waterfall** | Try vendors in sequence until one passes | Maximize approval rate |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Orchestration avoids **vendor lock-in** and provides **redundancy**
     - **Best-of-breed** routing (e.g., Vendor A for docs + Vendor B for liveness) maximizes quality
     - **Cost optimization** can reduce per-verification cost by 20-40%
     - Orchestration platforms: **Alloy, Persona, Sardine, Unit21**
 
----
-
-## Related Articles
-
-- [eKYC Vendor Landscape](../00-foundations/ekyc-vendor-landscape.md)
-- [Decision Engine Architecture](decision-engine-architecture.md)
+<div class="ek-next" markdown>
+[eKYC Vendor Landscape](../00-foundations/ekyc-vendor-landscape.md)
+[Decision Engine Architecture](decision-engine-architecture.md)
+</div>

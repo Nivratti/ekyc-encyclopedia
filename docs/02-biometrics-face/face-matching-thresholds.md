@@ -1,12 +1,8 @@
-# Face Matching & Thresholds
-
-## Definition
+# Face matching & thresholds
 
 Face matching compares two face embeddings to determine if they belong to the same person. The **threshold** — the similarity score above which a match is accepted — is the single most important tunable parameter in face verification, directly controlling the tradeoff between **security (FAR)** and **usability (FRR)**.
 
----
-
-## Cosine Similarity Scoring
+## Cosine similarity scoring
 
 Given embeddings **a** (selfie) and **b** (ID photo), both 512-dimensional:
 
@@ -22,9 +18,7 @@ similarity = (a · b) / (|a| × |b|)
 | **0.30 - 0.50** | Low — likely different person | Reject |
 | **0.00 - 0.30** | Very low — different person | Reject |
 
----
-
-## The FAR/FRR Tradeoff
+## The FAR/FRR tradeoff
 
 ```mermaid
 graph LR
@@ -34,13 +28,13 @@ graph LR
     D["Higher Threshold<br/>More strict"] --> E["↓ FAR<br/>Fewer impostors pass"]
     D --> F["↑ FRR<br/>More genuine users rejected"]
 
-    style B fill:#e53935,color:#fff
-    style C fill:#2E7D32,color:#fff
-    style E fill:#2E7D32,color:#fff
-    style F fill:#e53935,color:#fff
+    style B fill:#f43f5e26,stroke:#f43f5e
+    style C fill:#10b98126,stroke:#10b981
+    style E fill:#10b98126,stroke:#10b981
+    style F fill:#f43f5e26,stroke:#f43f5e
 ```
 
-### Operating Points
+### Operating points
 
 | Use Case | Target FAR | Typical Threshold | FRR Impact |
 |----------|-----------|-------------------|------------|
@@ -49,7 +43,7 @@ graph LR
 | **High-security** | FAR ≤ 0.01% | 0.70-0.75 | FRR ~8-15% |
 | **Border control** | FAR ≤ 0.001% | 0.80+ | FRR ~15-25% |
 
-### Equal Error Rate (EER)
+### Equal error rate (EER)
 
 The point where FAR = FRR. Lower EER = better model:
 
@@ -59,40 +53,32 @@ The point where FAR = FRR. Lower EER = better model:
 | AdaFace-R100 | ~0.1% | ~1.2% |
 | MobileFaceNet | ~0.3% | ~3.0% |
 
----
-
-## 1:1 Verification vs 1:N Identification
+## 1:1 verification vs 1:N identification
 
 | Mode | Use in eKYC | Process | Threshold Consideration |
 |------|-------------|---------|----------------------|
 | **1:1 Verification** | "Is this selfie the same person as ID?" | Compare 2 embeddings | Single threshold, tuned for FAR/FRR |
 | **1:N Identification** | "Does this face exist in our database?" (deduplication) | Search against N faces | Lower threshold to catch more duplicates, accept higher false positive rate |
 
----
+## Threshold tuning in practice
 
-## Threshold Tuning in Practice
-
-### Step 1: Collect Evaluation Data
+### Step 1: Collect evaluation data
 
 - **Genuine pairs**: Same person, different images (selfie + ID)
 - **Impostor pairs**: Different persons
 - Minimum: 1,000 genuine + 10,000 impostor pairs
 
-### Step 2: Plot DET/ROC Curve
+### Step 2: Plot DET/ROC curve
 
 - Plot FAR vs FRR at every threshold
 - Choose operating point based on business requirements
 
-### Step 3: Per-Demographic Validation
+### Step 3: Per-demographic validation
 
 - Test threshold across age groups, genders, ethnicities
 - Adjust if significant disparities exist (fairness requirement)
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - The **threshold** is the most important parameter — controls security vs usability tradeoff
     - **Standard eKYC** typically operates at FAR ≤ 0.1% with threshold 0.60-0.65
     - **EER** is the key model quality metric — lower is better
@@ -100,11 +86,9 @@ The point where FAR = FRR. Lower EER = better model:
     - 1:1 verification (selfie vs ID) is the primary use; 1:N (deduplication) uses different thresholds
     - Threshold must be tuned on **representative data from your actual user population**
 
----
-
-## Related Articles
-
-- **Previous**: [← Face Recognition Architectures](face-recognition-architectures.md)
-- **Next**: [Cross-Age Face Matching →](cross-age-face-matching.md)
-- [Biometric Performance Metrics](biometric-performance-metrics.md)
-- [Biometric Fairness & Bias](biometric-fairness-bias.md)
+<div class="ek-next" markdown>
+[Face Recognition Architectures](face-recognition-architectures.md)
+[Cross-Age Face Matching](cross-age-face-matching.md)
+[Biometric Performance Metrics](biometric-performance-metrics.md)
+[Biometric Fairness & Bias](biometric-fairness-bias.md)
+</div>

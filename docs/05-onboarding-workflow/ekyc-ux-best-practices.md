@@ -1,12 +1,8 @@
-# eKYC UX Best Practices
-
-## Definition
+# eKYC UX best practices
 
 UX in eKYC directly impacts **conversion rates** — the percentage of users who start verification and successfully complete it. Poor UX causes drop-offs; great UX maximizes first-attempt success.
 
----
-
-## The eKYC UX Funnel
+## The eKYC UX funnel
 
 ```mermaid
 graph TD
@@ -16,17 +12,15 @@ graph TD
     D --> E["Processing<br/>78-85%"]
     E --> F["Approved<br/>70-80% of starters"]
 
-    style A fill:#4051B5,color:#fff
-    style F fill:#2E7D32,color:#fff
+    style A fill:#6366f126,stroke:#6366f1
+    style F fill:#10b98126,stroke:#10b981
 ```
 
 **Each step loses 5-15% of users.** UX optimization at each step compounds.
 
----
+## Best practices by step
 
-## Best Practices by Step
-
-### Document Capture
+### Document capture
 
 | Practice | Impact |
 |----------|--------|
@@ -36,7 +30,7 @@ graph TD
 | **Edge detection overlay** | Guides document positioning |
 | **Torch/flash option** for low light | Prevents dark captures |
 
-### Selfie Capture
+### Selfie capture
 
 | Practice | Impact |
 |----------|--------|
@@ -56,21 +50,15 @@ graph TD
 | **No required app permissions beyond camera** | Reduces permission anxiety |
 | **Works in portrait mode only** | Simpler orientation handling |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Auto-capture + real-time guidance** are the two highest-impact UX features
     - **Passive liveness** dramatically reduces drop-off vs active (blink/turn)
     - Target: **< 60 seconds** end-to-end, **> 80% completion rate**
     - Specific error messages ("Face too dark") outperform generic ones ("Please try again")
     - Every 1% improvement in completion rate = significant business value at scale
 
----
-
-## Related Articles
-
-- [Conversion Optimization](conversion-optimization.md)
-- [Accessibility in eKYC](accessibility-ekyc.md)
-- [eKYC SDK Architecture](ekyc-sdk-architecture.md)
+<div class="ek-next" markdown>
+[Conversion Optimization](conversion-optimization.md)
+[Accessibility in eKYC](accessibility-ekyc.md)
+[eKYC SDK Architecture](ekyc-sdk-architecture.md)
+</div>

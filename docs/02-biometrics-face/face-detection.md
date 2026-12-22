@@ -1,12 +1,8 @@
-# Face Detection
-
-## Definition
+# Face detection
 
 **Face detection** is the task of locating and extracting human faces from an image or video frame. In eKYC, it is the **first step** in both the face recognition and liveness detection pipelines — everything downstream depends on accurate, fast face detection.
 
----
-
-## What Face Detection Outputs
+## What face detection outputs
 
 ```mermaid
 graph LR
@@ -16,7 +12,7 @@ graph LR
     B --> E[Facial Landmarks<br/>5 or 68+ points]
     B --> F[Face Count]
 
-    style B fill:#4051B5,color:#fff
+    style B fill:#6366f126,stroke:#6366f1
 ```
 
 | Output | Details | Use in eKYC |
@@ -27,11 +23,9 @@ graph LR
 | **Landmarks (68/106-point)** | Detailed facial structure | Quality assessment, 3D pose estimation |
 | **Face count** | Number of faces detected | Ensure exactly 1 face for selfie, detect face on document |
 
----
+## Modern face detection architectures
 
-## Modern Face Detection Architectures
-
-### SCRFD (Sample and Computation Redistribution for Face Detection)
+### SCRFD (sample and computation redistribution for face detection)
 
 | Aspect | Details |
 |--------|---------|
@@ -84,34 +78,32 @@ graph LR
 | **MTCNN** | ~91% | 15ms | 100-300ms | 5-point | Legacy systems |
 | **YOLO-Face** | ~92% | 3ms | 20-50ms | 5-point | General purpose |
 
----
+## Face detection in the eKYC pipeline
 
-## Face Detection in the eKYC Pipeline
-
-### Selfie Face Detection
+### Selfie face detection
 
 ```mermaid
 graph TD
     A[Selfie Image] --> B[Face Detection]
     B --> C{How many faces?}
-    C -->|0 faces| D[❌ Reject: No face detected]
-    C -->|1 face| E[✅ Continue pipeline]
-    C -->|2+ faces| F[❌ Reject: Multiple faces]
+    C -->|0 faces| D[Reject: No face detected]
+    C -->|1 face| E[Continue pipeline]
+    C -->|2+ faces| F[Reject: Multiple faces]
 
     E --> G{Face size check}
-    G -->|Too small < 80px| H[❌ Reject: Face too far]
-    G -->|Too large > 90% frame| I[❌ Reject: Face too close]
-    G -->|Appropriate size| J[✅ Proceed to alignment]
+    G -->|Too small < 80px| H[Reject: Face too far]
+    G -->|Too large > 90% frame| I[Reject: Face too close]
+    G -->|Appropriate size| J[Proceed to alignment]
 
     J --> K{Landmark quality}
-    K -->|All 5 landmarks detected| L[✅ Face alignment]
-    K -->|Landmarks missing/poor| M[⚠️ Quality warning]
+    K -->|All 5 landmarks detected| L[Face alignment]
+    K -->|Landmarks missing/poor| M[Quality warning]
 
-    style E fill:#2E7D32,color:#fff
-    style D fill:#e53935,color:#fff
+    style E fill:#10b98126,stroke:#10b981
+    style D fill:#f43f5e26,stroke:#f43f5e
 ```
 
-### Document Face Detection
+### Document face detection
 
 | Challenge | Details | Solution |
 |-----------|---------|----------|
@@ -121,11 +113,9 @@ graph TD
 | **Old/damaged photo** | Faded, scratched, low contrast | Image enhancement before detection |
 | **Multiple faces** | Group photo on some documents | Select face matching the document's face region |
 
----
+## Implementation details
 
-## Implementation Details
-
-### Preprocessing for Detection
+### Preprocessing for detection
 
 | Step | Purpose | Implementation |
 |------|---------|---------------|
@@ -133,7 +123,7 @@ graph TD
 | **Color normalization** | Handle different lighting | Convert to RGB, normalize to [0,1] or [-1,1] |
 | **Padding** | Handle non-square images | Pad to square with border value |
 
-### Post-Processing
+### Post-processing
 
 | Step | Purpose | Details |
 |------|---------|---------|
@@ -142,7 +132,7 @@ graph TD
 | **Size filtering** | Remove too-small/too-large detections | Min face size 20-80px |
 | **Landmark validation** | Ensure landmarks are within bounding box | Sanity check on keypoint positions |
 
-### Common Integration (Python)
+### Common integration (Python)
 
 ```python
 # Using InsightFace's SCRFD
@@ -160,11 +150,9 @@ for face in faces:
     embedding = face.embedding  # 512-d vector (if recognition model loaded)
 ```
 
----
-
 ## Benchmarks
 
-### WIDER Face Dataset
+### WIDER face dataset
 
 The standard benchmark for face detection in the wild:
 
@@ -174,11 +162,7 @@ The standard benchmark for face detection in the wild:
 | **Medium** | Medium faces, some occlusion | SCRFD-10G (92.16%), RetinaFace-R50 (94.0%) |
 | **Hard** | Tiny faces, heavy occlusion, extreme pose | SCRFD-34G (78.68%), TinaFace (92.4%) |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Face detection is the **critical first step** — all downstream processing depends on it
     - **SCRFD** offers the best accuracy-speed tradeoff for eKYC (2ms server, 10-30ms mobile)
     - **RetinaFace** provides highest accuracy when speed is less critical
@@ -187,11 +171,9 @@ The standard benchmark for face detection in the wild:
     - **5-point landmarks** (eyes, nose, mouth corners) are essential for face alignment
     - Post-processing (NMS, confidence filtering, size filtering) is critical for clean results
 
----
-
-## Related Articles
-
-- **Next**: [Face Alignment & Preprocessing →](face-alignment-preprocessing.md)
-- [Face Recognition Overview](face-recognition-overview.md)
-- [Face Liveness Detection Overview](face-liveness-detection-overview.md)
-- [On-Device Biometric Processing](on-device-biometric-processing.md)
+<div class="ek-next" markdown>
+[Face Alignment & Preprocessing](face-alignment-preprocessing.md)
+[Face Recognition Overview](face-recognition-overview.md)
+[Face Liveness Detection Overview](face-liveness-detection-overview.md)
+[On-Device Biometric Processing](on-device-biometric-processing.md)
+</div>

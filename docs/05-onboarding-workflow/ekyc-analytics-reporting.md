@@ -1,12 +1,8 @@
-# eKYC Analytics & Reporting
-
-## Definition
+# eKYC analytics & reporting
 
 Analytics and reporting provide business intelligence on eKYC operations — verification volumes, approval rates, fraud detection, compliance metrics, and operational efficiency.
 
----
-
-## Key Reports
+## Key reports
 
 | Report | Audience | Frequency | Key Metrics |
 |--------|---------|-----------|-------------|
@@ -17,7 +13,7 @@ Analytics and reporting provide business intelligence on eKYC operations — ver
 | **Quality report** | ML team | Weekly | Model accuracy, drift, per-demographic performance |
 | **Regulatory report** | Regulators | Quarterly/annual | Full audit trail, compliance statistics |
 
-## Compliance Reporting Requirements
+## Compliance reporting requirements
 
 | Jurisdiction | Required Reports |
 |-------------|-----------------|
@@ -25,19 +21,13 @@ Analytics and reporting provide business intelligence on eKYC operations — ver
 | **EU (AMLD)** | SAR filings, screening statistics, risk assessment summaries |
 | **USA (BSA)** | CTRs, SARs, CIP compliance, BSA examination data |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Real-time operations dashboard** is essential for managing eKYC at scale
     - **Compliance reporting** is non-negotiable — regulators audit these numbers
     - **Fraud analytics** help detect new attack patterns before they scale
     - **Per-demographic analysis** is increasingly required for fairness monitoring
 
----
-
-## Related Articles
-
-- [eKYC Monitoring & Observability](ekyc-monitoring-observability.md)
-- [Decision Engine Architecture](decision-engine-architecture.md)
+<div class="ek-next" markdown>
+[eKYC Monitoring & Observability](ekyc-monitoring-observability.md)
+[Decision Engine Architecture](decision-engine-architecture.md)
+</div>

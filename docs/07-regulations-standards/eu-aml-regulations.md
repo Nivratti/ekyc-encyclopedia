@@ -1,10 +1,6 @@
-# EU AML Regulations (AMLD/AMLR)
-
-## Definition
+# EU AML regulations (AMLD/AMLR)
 
 The EU's AML framework has evolved through successive Anti-Money Laundering Directives (AMLD) and now the **AML Regulation (AMLR 2024)** — directly applicable across all member states.
-
----
 
 ## Evolution
 
@@ -17,7 +13,7 @@ The EU's AML framework has evolved through successive Anti-Money Laundering Dire
 | **AMLR** | 2024 | Single rulebook — directly applicable regulation (not directive) |
 | **AMLA** | 2024 | New EU-level AML Authority (Frankfurt) |
 
-## AMLR 2024 Key Changes
+## AMLR 2024 key changes
 
 | Change | Impact on eKYC |
 |--------|---------------|
@@ -29,20 +25,14 @@ The EU's AML framework has evolved through successive Anti-Money Laundering Dire
 | **Enhanced CDD** | Standardized EDD triggers across EU |
 | **Third-country policy** | Unified high-risk third country list |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - EU AML is shifting from **directives** (national implementation) to **regulation** (directly applicable)
     - **AMLA** creates EU-level supervision for the first time — Frankfurt-based authority
     - **AMLR 2024** standardizes KYC requirements across all 27 member states
     - **Crypto fully included** — CASPs face same KYC obligations as traditional finance
     - eKYC providers serving EU can now build **one compliance framework** instead of 27
 
----
-
-## Related Articles
-
-- [FATF Mutual Evaluations](fatf-mutual-evaluations.md)
-- [USA BSA/CIP/CDD Rule](usa-bsa-cip-cdd.md)
+<div class="ek-next" markdown>
+[FATF Mutual Evaluations](fatf-mutual-evaluations.md)
+[USA BSA/CIP/CDD Rule](usa-bsa-cip-cdd.md)
+</div>

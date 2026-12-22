@@ -1,12 +1,8 @@
-# Data Pipeline Architecture
-
-## Definition
+# Data pipeline architecture
 
 How eKYC data flows from capture to storage to analysis — ingestion, processing, enrichment, storage, and eventual deletion per retention policies.
 
----
-
-## Pipeline Flow
+## Pipeline flow
 
 ```mermaid
 graph LR
@@ -18,7 +14,7 @@ graph LR
     E --> G[Retention Manager<br/>Auto-delete after 5 years]
 ```
 
-## Storage Tiers
+## Storage tiers
 
 | Tier | Data | Storage | Retention |
 |------|------|---------|-----------|
@@ -26,18 +22,12 @@ graph LR
 | **Warm** | Completed verifications | Standard S3, PostgreSQL | 1-5 years |
 | **Cold** | Archived compliance records | Glacier/Archive | 5+ years |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Data pipeline must handle **encryption end-to-end** — images are biometric PII
     - **Tiered storage** optimizes cost — hot (active) → warm (compliance) → cold (archive)
     - **Retention automation** is required — GDPR/DPDP mandate deletion when purpose fulfilled
 
----
-
-## Related Articles
-
-- [Image & Video Storage](image-video-storage.md)
-- [Data Encryption Strategy](data-encryption-strategy.md)
+<div class="ek-next" markdown>
+[Image & Video Storage](image-video-storage.md)
+[Data Encryption Strategy](data-encryption-strategy.md)
+</div>

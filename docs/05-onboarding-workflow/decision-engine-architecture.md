@@ -1,12 +1,8 @@
-# Decision Engine Architecture
-
-## Definition
+# Decision engine architecture
 
 The **decision engine** aggregates signals from all verification components — face liveness, face match, document authenticity, screening results — and produces a final decision: auto-approve, manual review, or auto-reject.
 
----
-
-## Decision Architecture
+## Decision architecture
 
 ```mermaid
 graph TD
@@ -23,17 +19,17 @@ graph TD
     B --> C[Risk Scoring Model]
     C --> D{Decision Rules}
 
-    D -->|Score > 85 AND no screening hits| E["✅ Auto-Approve<br/>70-85% of cases"]
-    D -->|Score 50-85 OR low-confidence signal| F["⚠️ Manual Review<br/>8-15% of cases"]
-    D -->|Score < 50 OR screening hit| G["❌ Auto-Reject<br/>3-8% of cases"]
-    D -->|Sanctions match| H["🚨 Compliance Escalation<br/><0.1%"]
+    D -->|Score > 85 AND no screening hits| E["Auto-Approve<br/>70-85% of cases"]
+    D -->|Score 50-85 OR low-confidence signal| F["Manual Review<br/>8-15% of cases"]
+    D -->|Score < 50 OR screening hit| G["Auto-Reject<br/>3-8% of cases"]
+    D -->|Sanctions match| H["Compliance Escalation<br/><0.1%"]
 
-    style E fill:#2E7D32,color:#fff
-    style G fill:#e53935,color:#fff
-    style H fill:#6A1B9A,color:#fff
+    style E fill:#10b98126,stroke:#10b981
+    style G fill:#f43f5e26,stroke:#f43f5e
+    style H fill:#0ea5e926,stroke:#0ea5e9
 ```
 
-## Weighted Risk Score
+## Weighted risk score
 
 | Signal | Weight | Score Range |
 |--------|--------|-------------|
@@ -45,7 +41,7 @@ graph TD
 | Database verification | 10% | 0-100 |
 | Screening (sanctions/PEP) | 10% | Binary (pass/fail override) |
 
-## Rules Engine
+## Rules engine
 
 | Rule Type | Example |
 |-----------|---------|
@@ -55,20 +51,14 @@ graph TD
 | **Business rules** | High-value account → always manual review regardless of score |
 | **Country rules** | FATF grey list country → require EDD |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Decision engine combines **weighted signals** from all verification components
     - **Hard rules** (sanctions) override all scores — compliance is non-negotiable
     - Target: **70-85% auto-approve** rate for efficient operations
     - Rules should be **configurable** per client — different risk appetites
     - Decision audit trail is **legally required** — every decision must be explainable
 
----
-
-## Related Articles
-
-- [Manual Review Workflow](manual-review-workflow.md)
-- [Risk Scoring Engines](../06-fraud-risk/risk-scoring-engines.md)
+<div class="ek-next" markdown>
+[Manual Review Workflow](manual-review-workflow.md)
+[Risk Scoring Engines](../06-fraud-risk/risk-scoring-engines.md)
+</div>

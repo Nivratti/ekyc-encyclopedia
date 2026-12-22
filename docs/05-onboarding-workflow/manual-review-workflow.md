@@ -1,12 +1,8 @@
-# Manual Review Workflow
-
-## Definition
+# Manual review workflow
 
 When the decision engine routes a verification to **manual review**, a human agent examines the case and makes a final approve/reject decision. Efficient manual review is critical for operations at scale.
 
----
-
-## Review Queue Architecture
+## Review queue architecture
 
 ```mermaid
 graph TD
@@ -23,12 +19,12 @@ graph TD
     G --> K[Check screening results]
 
     H & I & J & K --> L{Agent Decision}
-    L -->|Approve| M[✅ Approved + reason]
-    L -->|Reject| N[❌ Rejected + reason]
+    L -->|Approve| M[Approved + reason]
+    L -->|Reject| N[Rejected + reason]
     L -->|Escalate| O[Senior reviewer]
 ```
 
-## Agent Interface Requirements
+## Agent interface requirements
 
 | Component | What It Shows |
 |-----------|-------------|
@@ -40,7 +36,7 @@ graph TD
 | **Decision buttons** | Approve / Reject / Escalate with mandatory reason selection |
 | **Timer** | SLA countdown for the case |
 
-## SLA Targets
+## SLA targets
 
 | Priority | Target Resolution | Case Type |
 |----------|------------------|-----------|
@@ -49,7 +45,7 @@ graph TD
 | **P3 - Normal** | < 4 hours | Standard review cases |
 | **P4 - Low** | < 24 hours | Bulk re-review, quality audit |
 
-## Agent Productivity
+## Agent productivity
 
 | Metric | Target |
 |--------|--------|
@@ -57,20 +53,14 @@ graph TD
 | **Accuracy** | > 98% agreement with quality audit |
 | **SLA compliance** | > 95% within SLA |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Manual review handles **8-15%** of verifications — must be efficient and scalable
     - **AI-assisted review** (pre-highlighted issues, scores) dramatically improves agent speed
     - **SLA management** with priority queuing prevents backlogs
     - **Audit trail** for every manual decision is required for compliance
     - At scale (1M+ verifications/month), this means **100K-150K manual reviews** — operational challenge
 
----
-
-## Related Articles
-
-- [Decision Engine Architecture](decision-engine-architecture.md)
-- [eKYC Monitoring & Observability](ekyc-monitoring-observability.md)
+<div class="ek-next" markdown>
+[Decision Engine Architecture](decision-engine-architecture.md)
+[eKYC Monitoring & Observability](ekyc-monitoring-observability.md)
+</div>

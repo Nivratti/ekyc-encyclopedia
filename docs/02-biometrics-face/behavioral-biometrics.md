@@ -1,12 +1,8 @@
-# Behavioral Biometrics
-
-## Definition
+# Behavioral biometrics
 
 **Behavioral biometrics** identifies individuals based on patterns in their behavior — how they type, swipe, hold their phone, and interact with devices. Unlike physiological biometrics (face, fingerprint), behavioral biometrics provides **continuous, passive authentication** without requiring explicit user action.
 
----
-
-## Behavioral Signals
+## Behavioral signals
 
 | Signal | What's Analyzed | eKYC Application |
 |--------|----------------|-----------------|
@@ -16,8 +12,6 @@
 | **Mouse dynamics** | Movement speed, click patterns, trajectory | Web-based verification |
 | **Navigation patterns** | How user moves through app screens | Fraud detection during onboarding |
 
----
-
 ## Role in eKYC
 
 Behavioral biometrics complements face verification as an **additional signal**:
@@ -26,19 +20,13 @@ Behavioral biometrics complements face verification as an **additional signal**:
 - Post-onboarding: continuous authentication without explicit re-verification
 - Risk scoring: behavioral anomalies trigger step-up verification
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Behavioral biometrics provides **passive, continuous** identity assurance
     - Complements face biometrics — adds a layer that deepfakes and injection attacks cannot easily replicate
     - Most useful for **ongoing authentication** rather than initial onboarding
     - Key providers: BioCatch, BehavioSec (LexisNexis), Callsign
 
----
-
-## Related Articles
-
-- [Face Liveness Detection Overview](face-liveness-detection-overview.md)
-- [On-Device Biometric Processing](on-device-biometric-processing.md)
+<div class="ek-next" markdown>
+[Face Liveness Detection Overview](face-liveness-detection-overview.md)
+[On-Device Biometric Processing](on-device-biometric-processing.md)
+</div>

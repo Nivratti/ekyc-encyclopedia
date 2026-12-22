@@ -1,12 +1,8 @@
-# Retry & Fallback Strategies
-
-## Definition
+# Retry & fallback strategies
 
 How to handle failures gracefully in eKYC — from individual step retries to complete fallback paths — minimizing user drop-off while maintaining security.
 
----
-
-## Retry Strategy per Step
+## Retry strategy per step
 
 | Step | Max Retries | Guidance on Retry | Fallback |
 |------|------------|-------------------|----------|
@@ -18,7 +14,7 @@ How to handle failures gracefully in eKYC — from individual step retries to co
 | **Database timeout** | 3 auto-retries | Invisible to user | Queue for async retry |
 | **Complete failure** | — | — | V-KYC or branch visit |
 
-## Fallback Chain
+## Fallback chain
 
 ```mermaid
 graph TD
@@ -27,19 +23,13 @@ graph TD
     C -->|Not available| D[Branch Visit<br/>In-person verification]
 ```
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Specific guidance on retry** ("Move into better light") dramatically improves retry success
     - **Fallback chain** ensures every user has a path to completion
     - **V-KYC is the universal fallback** when automated eKYC can't resolve
     - Invisible retries (database timeouts) should be handled automatically
 
----
-
-## Related Articles
-
-- [eKYC UX Best Practices](ekyc-ux-best-practices.md)
-- [Video KYC](../01-identity-verification/vkyc-video-kyc.md)
+<div class="ek-next" markdown>
+[eKYC UX Best Practices](ekyc-ux-best-practices.md)
+[Video KYC](../01-identity-verification/vkyc-video-kyc.md)
+</div>

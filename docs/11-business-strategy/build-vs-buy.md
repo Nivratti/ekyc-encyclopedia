@@ -1,12 +1,8 @@
-# Build vs Buy eKYC
-
-## Definition
+# Build vs buy eKYC
 
 The strategic decision of whether to build eKYC capabilities in-house or purchase from a vendor — weighing cost, time-to-market, accuracy, control, and ongoing maintenance.
 
----
-
-## Decision Framework
+## Decision framework
 
 | Factor | Build In-House | Buy from Vendor |
 |--------|---------------|----------------|
@@ -19,7 +15,7 @@ The strategic decision of whether to build eKYC capabilities in-house or purchas
 | **Regulatory updates** | Your responsibility | Vendor handles |
 | **Differentiation** | Potential competitive moat | Same as competitors using same vendor |
 
-## When to Build
+## When to build
 
 | Signal | Why Build |
 |--------|----------|
@@ -29,7 +25,7 @@ The strategic decision of whether to build eKYC capabilities in-house or purchas
 | **Data sovereignty** | Must not share data with third parties |
 | **Deep ML team** available | Can achieve and maintain high accuracy |
 
-## When to Buy
+## When to buy
 
 | Signal | Why Buy |
 |--------|---------|
@@ -39,19 +35,13 @@ The strategic decision of whether to build eKYC capabilities in-house or purchas
 | **Limited ML expertise** | Can't match vendor accuracy |
 | **Multi-country** from day one | Need 100+ countries immediately |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Most companies should buy** — eKYC is a means to an end, not the core product
     - **Build only if** eKYC is your core product OR you have massive scale + deep ML team
     - **Hybrid approach**: buy vendor SDK for document + liveness, build custom decision engine + orchestration
     - Total cost of ownership (build) is often **3-5x higher** than expected due to ongoing maintenance
 
----
-
-## Related Articles
-
-- [Competitive Landscape](competitive-landscape.md)
-- [Vendor Orchestration](../05-onboarding-workflow/vendor-orchestration.md)
+<div class="ek-next" markdown>
+[Competitive Landscape](competitive-landscape.md)
+[Vendor Orchestration](../05-onboarding-workflow/vendor-orchestration.md)
+</div>

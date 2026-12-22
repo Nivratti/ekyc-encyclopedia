@@ -1,34 +1,28 @@
-# eKYC Future Trends
-
-## Overview
+# eKYC future trends
 
 The eKYC landscape is evolving rapidly — driven by advances in AI, changing regulations, new identity paradigms, and emerging attack vectors. This article explores the key trends that will shape eKYC over the next 3-10 years.
 
----
-
-## Trend Map
+## Trend map
 
 ```mermaid
 graph TD
-    A[Future of eKYC] --> B[🪪 Decentralized Identity]
-    A --> C[🤖 AI/ML Advances]
-    A --> D[📱 On-Device Processing]
-    A --> E[🔗 Reusable KYC]
-    A --> F[🛡️ Anti-Deepfake Arms Race]
-    A --> G[🌍 Regulatory Convergence]
-    A --> H[🧬 Multi-Modal Biometrics]
-    A --> I[♿ Inclusive Design]
+    A[Future of eKYC] --> B[Decentralized Identity]
+    A --> C[AI/ML Advances]
+    A --> D[On-Device Processing]
+    A --> E[Reusable KYC]
+    A --> F[Anti-Deepfake Arms Race]
+    A --> G[Regulatory Convergence]
+    A --> H[Multi-Modal Biometrics]
+    A --> I[Inclusive Design]
 
-    style A fill:#4051B5,color:#fff
-    style B fill:#6A1B9A,color:#fff
-    style F fill:#e53935,color:#fff
+    style A fill:#6366f126,stroke:#6366f1
+    style B fill:#0ea5e926,stroke:#0ea5e9
+    style F fill:#f43f5e26,stroke:#f43f5e
 ```
 
----
+## 1. Decentralized identity & digital wallets
 
-## 1. Decentralized Identity & Digital Wallets
-
-### The Paradigm Shift
+### The paradigm shift
 
 The most transformative trend in eKYC: moving from **"verify every time"** to **"verify once, carry proof everywhere."**
 
@@ -48,7 +42,7 @@ graph LR
         A2 -->|Present credential| E2[Insurance]
     end
 
-    style A2 fill:#2E7D32,color:#fff
+    style A2 fill:#10b98126,stroke:#10b981
 ```
 
 ### EU Digital Identity Wallet (EUDI)
@@ -64,7 +58,7 @@ The EU's eIDAS 2.0 regulation mandates that all member states offer digital iden
 | **Cross-border** | Works across all EU member states by default |
 | **Impact on eKYC** | Dramatically reduces need for document capture + selfie verification |
 
-### W3C Verifiable Credentials
+### W3C verifiable credentials
 
 The technical standard powering decentralized identity:
 
@@ -74,10 +68,10 @@ graph LR
     H -->|Presents credential<br/>cryptographic proof| V[Verifier<br/>Bank/Fintech]
     V -->|Verifies signature<br/>checks revocation| R[Trust Registry<br/>Did the issuer really issue this?]
 
-    style H fill:#2E7D32,color:#fff
+    style H fill:#10b98126,stroke:#10b981
 ```
 
-### Impact on eKYC Industry
+### Impact on eKYC industry
 
 | Current eKYC Revenue Source | Impact |
 |---------------------------|--------|
@@ -91,11 +85,9 @@ graph LR
 !!! warning "Opportunity and Threat"
     Decentralized identity will **reduce the volume** of traditional eKYC verifications but **create new opportunities** in credential issuance, wallet infrastructure, trust frameworks, and hybrid verification (traditional eKYC for first-time issuance + credential-based for subsequent uses).
 
----
+## 2. AI/ML advances
 
-## 2. AI/ML Advances
-
-### Foundation Models for Identity
+### Foundation models for identity
 
 Large vision-language models (VLMs) are beginning to transform document understanding:
 
@@ -106,7 +98,7 @@ Large vision-language models (VLMs) are beginning to transform document understa
 | **New document = new training** | **New document = prompt the model** |
 | **Language-specific models** | **Multilingual by default** |
 
-### Self-Supervised Learning for Liveness
+### Self-supervised learning for liveness
 
 Reducing dependence on labeled data:
 
@@ -115,12 +107,12 @@ graph LR
     A[Millions of unlabeled<br/>face images] -->|Self-supervised<br/>pretraining| B[Strong face<br/>representations]
     B -->|Fine-tune with<br/>small labeled set| C[Liveness detector<br/>that generalizes well]
 
-    style C fill:#2E7D32,color:#fff
+    style C fill:#10b98126,stroke:#10b981
 ```
 
 Benefits: better generalization to unseen attacks, lower data labeling costs, more robust cross-domain performance.
 
-### Generative AI for Data Augmentation
+### Generative AI for data augmentation
 
 Using diffusion models and GANs to generate synthetic training data:
 
@@ -131,7 +123,7 @@ Using diffusion models and GANs to generate synthetic training data:
 | **Demographic augmentation** | Generate underrepresented demographics for fairer models |
 | **Attack simulation** | Generate novel attack types before they appear in the wild |
 
-### Explainable AI (XAI) for Compliance
+### Explainable AI (XAI) for compliance
 
 Regulators increasingly demanding explanations for AI decisions:
 
@@ -140,11 +132,9 @@ Regulators increasingly demanding explanations for AI decisions:
 - **Grad-CAM, SHAP, LIME** being integrated into eKYC pipelines for decision explanation
 - Shift from "black box" to "glass box" AI
 
----
+## 3. On-device / edge processing
 
-## 3. On-Device / Edge Processing
-
-### The Shift to Phone-Side AI
+### The shift to phone-side AI
 
 ```mermaid
 graph LR
@@ -160,7 +150,7 @@ graph LR
         C2 --> D2[Server validates/scores]
     end
 
-    style B2 fill:#2E7D32,color:#fff
+    style B2 fill:#10b98126,stroke:#10b981
 ```
 
 | Advantage | Details |
@@ -171,7 +161,7 @@ graph LR
 | **Cost** | Reduces server GPU costs |
 | **Bandwidth** | Only metadata sent, not full images |
 
-### Enabling Technologies
+### Enabling technologies
 
 | Technology | Role |
 |-----------|------|
@@ -182,7 +172,7 @@ graph LR
 | **Neural Processing Units (NPUs)** | Dedicated AI chips in modern phones (Snapdragon, Apple Neural Engine, Google Tensor) |
 | **WebAssembly (WASM)** | Run ML models in-browser without native app |
 
-### Hybrid Architecture (Most Likely Future)
+### Hybrid architecture (most likely future)
 
 ```mermaid
 graph TD
@@ -205,15 +195,13 @@ graph TD
 
     F1 & F2 & F3 & F4 & F5 --> G[Final Decision]
 
-    style B fill:#2E7D32,color:#fff
-    style F fill:#4051B5,color:#fff
+    style B fill:#10b98126,stroke:#10b981
+    style F fill:#6366f126,stroke:#6366f1
 ```
 
----
+## 4. Reusable KYC / portable identity
 
-## 4. Reusable KYC / Portable Identity
-
-### The Vision: Verify Once, Use Everywhere
+### The vision: Verify once, use everywhere
 
 | Current | Future |
 |---------|--------|
@@ -222,7 +210,7 @@ graph TD
 | Each provider stores copies of documents | Verified credential stored in user's wallet |
 | Re-KYC requires full re-verification | Credential refresh is lightweight |
 
-### Implementation Models
+### Implementation models
 
 | Model | How It Works | Example |
 |-------|-------------|---------|
@@ -231,11 +219,9 @@ graph TD
 | **Decentralized** | User holds credentials in wallet, presents to anyone | EU Digital Identity Wallet |
 | **Utility model** | Shared KYC utility run by industry consortium | Singapore's MyInfo, Nordic KYC Utility |
 
----
+## 5. The anti-deepfake arms race
 
-## 5. The Anti-Deepfake Arms Race
-
-### Attack Evolution Timeline
+### Attack evolution timeline
 
 ```mermaid
 graph LR
@@ -244,10 +230,10 @@ graph LR
     C --> D["2024<br/>Undetectable to humans"]
     D --> E["2026+<br/>Full synthetic persons<br/>with complete histories"]
 
-    style E fill:#e53935,color:#fff
+    style E fill:#f43f5e26,stroke:#f43f5e
 ```
 
-### Defense Evolution
+### Defense evolution
 
 | Generation | Defense Approach | Limitation |
 |-----------|-----------------|------------|
@@ -257,7 +243,7 @@ graph LR
 | **Gen 4** (2024-2026) | Hardware attestation + challenge-response + behavioral analysis | Emerging, not yet widely deployed |
 | **Gen 5** (2026+) | Cryptographic proof of capture (device-signed images) | Requires hardware ecosystem support |
 
-### Cryptographic Image Provenance
+### Cryptographic image provenance
 
 The most promising long-term defense: **proving that an image was actually captured by a real camera, not generated by software.**
 
@@ -268,11 +254,9 @@ The most promising long-term defense: **proving that an image was actually captu
 | **Android/iOS secure camera APIs** | OS-level attestation that image came from physical camera |
 | **Secure Enclave signing** | Hardware-protected key signs each frame at capture |
 
----
+## 6. Regulatory convergence
 
-## 6. Regulatory Convergence
-
-### Key Regulatory Developments
+### Key regulatory developments
 
 | Development | Timeline | Impact |
 |-------------|----------|--------|
@@ -283,15 +267,13 @@ The most promising long-term defense: **proving that an image was actually captu
 | **US state privacy laws** | Ongoing | Growing patchwork of state-level biometric privacy laws (BIPA model) |
 | **FATF updated guidance** | Ongoing | Digital identity accepted for CDD, pushing for eKYC adoption globally |
 
-### Trend: From Prohibition to Enablement
+### Trend: From prohibition to enablement
 
 Early regulations were cautious about eKYC (requiring in-person verification). The trend is clear: regulators are now actively **enabling and encouraging** digital identity verification.
 
----
+## 7. Multi-modal biometrics
 
-## 7. Multi-Modal Biometrics
-
-### Beyond Face Alone
+### Beyond face alone
 
 ```mermaid
 graph TD
@@ -311,8 +293,8 @@ graph TD
 
     H --> I[Higher accuracy<br/>+ harder to spoof]
 
-    style H fill:#4051B5,color:#fff
-    style I fill:#2E7D32,color:#fff
+    style H fill:#6366f126,stroke:#6366f1
+    style I fill:#10b98126,stroke:#10b981
 ```
 
 | Modality | Advantage | Challenge |
@@ -322,7 +304,7 @@ graph TD
 | **Face + Fingerprint** | Phone's fingerprint sensor adds second factor | Not available on all devices |
 | **Face + Iris** | Very high accuracy combined | Iris capture quality varies by phone camera |
 
-### Continuous Authentication
+### Continuous authentication
 
 Moving from one-time verification to ongoing identity assurance:
 
@@ -334,11 +316,9 @@ Moving from one-time verification to ongoing identity assurance:
 | **High-risk action** | OTP or re-authentication | Step-up biometric verification |
 | **Periodic** | Annual re-KYC | Continuous, invisible re-verification |
 
----
+## 8. Inclusive & accessible eKYC
 
-## 8. Inclusive & Accessible eKYC
-
-### Designing for Everyone
+### Designing for everyone
 
 | Innovation | Who It Helps | Status |
 |-----------|-------------|--------|
@@ -349,11 +329,9 @@ Moving from one-time verification to ongoing identity assurance:
 | **Alternative biometrics** | People with facial differences | Research stage |
 | **Multi-language support** | Non-English speakers | Improving (100+ languages in OCR) |
 
----
+## 9. Embedded & invisible eKYC
 
-## 9. Embedded & Invisible eKYC
-
-### eKYC Disappearing Into the Background
+### eKYC disappearing into the background
 
 The trend is toward eKYC becoming so seamless that users barely notice it:
 
@@ -364,9 +342,7 @@ The trend is toward eKYC becoming so seamless that users barely notice it:
 | Manual retry on failure | AI-guided auto-recovery, instant feedback |
 | Separate KYC app or flow | Embedded in every product flow (banking, shopping, signing) |
 
----
-
-## Timeline Prediction
+## Timeline prediction
 
 ```mermaid
 gantt
@@ -395,9 +371,7 @@ gantt
     Continuous authentication          :2026, 2030
 ```
 
----
-
-## What This Means for eKYC Practitioners
+## What this means for eKYC practitioners
 
 | If You Are... | Focus On... |
 |---------------|-------------|
@@ -407,11 +381,7 @@ gantt
 | **Researching** | Domain generalization, synthetic data generation, XAI |
 | **Leading product** | Reusable KYC strategy, inclusive design, embedding into product flows |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Decentralized identity** (EU Digital Identity Wallet, Verifiable Credentials) will fundamentally reshape eKYC — from "verify every time" to "verify once, carry proof"
     - **On-device AI** is the future — faster, more private, works offline
     - **The deepfake arms race** will define the next decade of eKYC security — cryptographic image provenance may be the ultimate solution
@@ -420,15 +390,13 @@ gantt
     - **Multi-modal biometrics** and **continuous authentication** will replace single-point verification
     - The **winners** will be those who prepare for credential-based identity while continuing to innovate on AI-based verification
 
----
-
-## Related Articles
-
-- **Previous**: [← Challenges & Limitations](ekyc-challenges-and-limitations.md)
-- **Next**: [Vendor Landscape →](ekyc-vendor-landscape.md)
-- [Decentralized Identity (DID)](../04-digital-identity/decentralized-identifiers.md)
-- [Verifiable Credentials](../04-digital-identity/w3c-verifiable-credentials.md)
-- [Digital Identity Wallet](../04-digital-identity/identity-wallets.md)
-- [Deepfake Detection](../02-biometrics-face/deepfake-detection.md)
-- [Edge AI / On-Device Inference](../08-ai-ml-techniques/edge-ai-deployment.md)
-- [Domain Generalization](../08-ai-ml-techniques/domain-generalization.md)
+<div class="ek-next" markdown>
+[Challenges & Limitations](ekyc-challenges-and-limitations.md)
+[Vendor Landscape](ekyc-vendor-landscape.md)
+[Decentralized Identity (DID)](../04-digital-identity/decentralized-identifiers.md)
+[Verifiable Credentials](../04-digital-identity/w3c-verifiable-credentials.md)
+[Digital Identity Wallet](../04-digital-identity/identity-wallets.md)
+[Deepfake Detection](../02-biometrics-face/deepfake-detection.md)
+[Edge AI / On-Device Inference](../08-ai-ml-techniques/edge-ai-deployment.md)
+[Domain Generalization](../08-ai-ml-techniques/domain-generalization.md)
+</div>

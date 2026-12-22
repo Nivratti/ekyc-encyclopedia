@@ -1,13 +1,9 @@
-# Source of Funds / Source of Wealth (SOF/SOW)
-
-## Definition
+# Source of funds / source of wealth (SOF/SOW)
 
 **Source of Funds (SOF)** and **Source of Wealth (SOW)** are two related but distinct concepts in KYC/AML compliance that help financial institutions understand where a customer's money comes from.
 
 - **SOF**: Where the money for a specific transaction or account originates
 - **SOW**: How the customer accumulated their total wealth over their lifetime
-
----
 
 ## SOF vs SOW
 
@@ -19,11 +15,9 @@
 | **Evidence** | Bank statement, salary slip, sale deed | Career history, business profits, inheritance |
 | **Example** | "This ₹10L deposit came from property sale" | "I built wealth through 20 years in IT industry + property investments" |
 
----
+## SOF/SOW verification
 
-## SOF/SOW Verification
-
-### Common Sources of Funds
+### Common sources of funds
 
 | Source | Acceptable Evidence |
 |--------|-------------------|
@@ -36,7 +30,7 @@
 | **Loan proceeds** | Loan agreement, disbursement records |
 | **Government benefits** | Benefit award letters, payment records |
 
-### SOW Investigation (for EDD)
+### SOW investigation (for EDD)
 
 ```mermaid
 graph TD
@@ -57,13 +51,11 @@ graph TD
     H -->|Yes| I[SOW verified]
     H -->|No| J[Further investigation needed]
 
-    style G fill:#4051B5,color:#fff
-    style J fill:#e53935,color:#fff
+    style G fill:#6366f126,stroke:#6366f1
+    style J fill:#f43f5e26,stroke:#f43f5e
 ```
 
----
-
-## When SOF/SOW is Required
+## When SOF/SOW is required
 
 | Scenario | SOF Required | SOW Required |
 |----------|-------------|-------------|
@@ -75,9 +67,7 @@ graph TD
 | **Cash-intensive business** | Yes (detailed) | Yes |
 | **Complex structures** | Yes (detailed) | Yes |
 
----
-
-## Red Flags
+## Red flags
 
 | Red Flag | Concern |
 |----------|---------|
@@ -89,23 +79,17 @@ graph TD
 | **SOW doesn't match lifestyle** | Declared wealth doesn't match observed spending patterns |
 | **Sudden wealth** | Cannot explain rapid wealth accumulation |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **SOF** (where THIS money came from) is required for all CDD; **SOW** (lifetime wealth) is required for EDD
     - Both must be **documented with evidence** — self-declaration alone is insufficient for high-risk
     - **Red flags** include inability to explain funds, inconsistency with profile, and third-party funding
     - SOF/SOW verification is one of the **most labor-intensive** parts of EDD — hard to automate
     - Getting SOF/SOW right is critical — it's one of the most common AML compliance failures
 
----
-
-## Related Articles
-
-- **Previous**: [← Ultimate Beneficial Owner (UBO)](ubo-ultimate-beneficial-owner.md)
-- **Back to section**: [Identity Verification & Compliance](index.md)
-- [Enhanced Due Diligence (EDD)](edd-enhanced-due-diligence.md)
-- [Customer Due Diligence (CDD)](cdd-customer-due-diligence.md)
-- [Anti-Money Laundering (AML)](aml-anti-money-laundering.md)
+<div class="ek-next" markdown>
+[Ultimate Beneficial Owner (UBO)](ubo-ultimate-beneficial-owner.md)
+[Identity Verification & Compliance](index.md)
+[Enhanced Due Diligence (EDD)](edd-enhanced-due-diligence.md)
+[Customer Due Diligence (CDD)](cdd-customer-due-diligence.md)
+[Anti-Money Laundering (AML)](aml-anti-money-laundering.md)
+</div>

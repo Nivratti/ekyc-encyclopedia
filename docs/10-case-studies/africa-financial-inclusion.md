@@ -1,10 +1,6 @@
-# Africa: Financial Inclusion eKYC
-
-## Overview
+# Africa: Financial inclusion eKYC
 
 eKYC for financial inclusion in Africa — addressing low connectivity, feature phones, limited ID documents, and agent-assisted models.
-
----
 
 ## Challenges
 
@@ -16,7 +12,7 @@ eKYC for financial inclusion in Africa — addressing low connectivity, feature 
 | **Connectivity** | 3G/4G coverage limited outside cities |
 | **Document diversity** | Many national IDs lack standardization |
 
-## Approaches That Work
+## Approaches that work
 
 | Approach | Example |
 |----------|---------|
@@ -26,19 +22,13 @@ eKYC for financial inclusion in Africa — addressing low connectivity, feature 
 | **Tiered KYC** | Lower requirements for basic accounts, full KYC for higher tiers |
 | **National ID digitization** | Nigeria NIN, Kenya Huduma — building foundational identity |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Africa's eKYC must work with **low connectivity, feature phones, and limited ID documents**
     - **Agent-assisted** and **USSD-based** models extend reach beyond smartphone users
     - **Mobile money** (M-Pesa model) has proven tiered KYC works for financial inclusion
     - **National digital ID programs** (Nigeria NIN, Ethiopia Fayda) are building the foundation
 
----
-
-## Related Articles
-
-- [Accessibility in eKYC](../05-onboarding-workflow/accessibility-ekyc.md)
-- [Multi-Channel Onboarding](../05-onboarding-workflow/multi-channel-onboarding.md)
+<div class="ek-next" markdown>
+[Accessibility in eKYC](../05-onboarding-workflow/accessibility-ekyc.md)
+[Multi-Channel Onboarding](../05-onboarding-workflow/multi-channel-onboarding.md)
+</div>

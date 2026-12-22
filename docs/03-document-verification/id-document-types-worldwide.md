@@ -1,12 +1,8 @@
-# ID Document Types Worldwide
-
-## Definition
+# ID document types worldwide
 
 An overview of the identity documents used globally for eKYC — passports, national IDs, driving licenses, and residence permits — covering formats, security features, and regional variations.
 
----
-
-## Document Categories
+## Document categories
 
 | Category | Examples | Key Features |
 |----------|---------|-------------|
@@ -16,9 +12,7 @@ An overview of the identity documents used globally for eKYC — passports, nati
 | **Residence Permit** | EU residence card, green card | Proof of right to reside |
 | **Voter ID** | India EPIC, various | Common in developing countries |
 
----
-
-## Regional Highlights
+## Regional highlights
 
 | Region | Primary ID Document | Key Characteristic |
 |--------|-------------------|-------------------|
@@ -29,9 +23,7 @@ An overview of the identity documents used globally for eKYC — passports, nati
 | **UAE** | Emirates ID | Smart card with biometric chip |
 | **Africa** | National ID / voter ID | Rapidly digitalizing (Nigeria NIN, Kenya Huduma) |
 
----
-
-## Standard Document Sizes
+## Standard document sizes
 
 | Format | Dimensions | Used For |
 |--------|-----------|----------|
@@ -40,21 +32,15 @@ An overview of the identity documents used globally for eKYC — passports, nati
 | **ID-3** | 125 × 88 mm | Passports (data page) |
 | **Custom** | Varies | Aadhaar letter (A4), some voter IDs |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **6,000+ document types** globally with hundreds of format changes annually
     - **Passports** are most standardized (ICAO 9303); **driving licenses** are most variable
     - **USA has no national ID** — making document verification harder (50+ DL formats)
     - **India's Aadhaar** is the world's largest biometric ID (1.4B), with QR code for offline verification
     - eKYC providers must continuously update their document databases
 
----
-
-## Related Articles
-
-- [Document Classification](document-classification.md)
-- [MRZ Parsing](mrz-parsing.md)
-- [NFC Chip Reading](nfc-chip-reading.md)
+<div class="ek-next" markdown>
+[Document Classification](document-classification.md)
+[MRZ Parsing](mrz-parsing.md)
+[NFC Chip Reading](nfc-chip-reading.md)
+</div>

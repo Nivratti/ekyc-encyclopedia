@@ -1,12 +1,8 @@
-# Regional KYC Regulations
-
-## Definition
+# Regional KYC regulations
 
 Key KYC regulatory frameworks beyond the major jurisdictions (EU, USA, India) — covering Singapore, UAE, UK, Hong Kong, and other significant markets.
 
----
-
-## Regulatory Landscape
+## Regulatory landscape
 
 | Jurisdiction | Regulator | Key Framework | eKYC Stance |
 |-------------|-----------|--------------|-------------|
@@ -18,20 +14,14 @@ Key KYC regulatory frameworks beyond the major jurisdictions (EU, USA, India) �
 | **Japan** | FSA/JFSA | Act on Prevention of Transfer of Criminal Proceeds | Allows eKYC since 2018 amendment |
 | **Saudi Arabia** | SAMA | AML/CFT regulations | Digital ID integration (Absher) |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Singapore, UAE, UK** are the most progressive for eKYC — clear regulatory frameworks
     - **Japan** explicitly amended law to allow eKYC in 2018 — prescriptive but clear
     - Each jurisdiction has **different accepted methods** — providers must adapt per market
     - **MAS (Singapore)** and **CBUAE (UAE)** are emerging as innovation-friendly regulators
 
----
-
-## Related Articles
-
-- [RBI KYC Master Direction](rbi-kyc-master-direction.md)
-- [EU AML Regulations](eu-aml-regulations.md)
-- [USA BSA/CIP/CDD Rule](usa-bsa-cip-cdd.md)
+<div class="ek-next" markdown>
+[RBI KYC Master Direction](rbi-kyc-master-direction.md)
+[EU AML Regulations](eu-aml-regulations.md)
+[USA BSA/CIP/CDD Rule](usa-bsa-cip-cdd.md)
+</div>

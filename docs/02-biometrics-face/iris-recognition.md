@@ -1,10 +1,6 @@
-# Iris Recognition
-
-## Definition
+# Iris recognition
 
 **Iris recognition** identifies individuals based on the unique patterns in the colored ring around the pupil. It offers extremely high accuracy (FAR < 1 in 1.2 million) and is used in Aadhaar and border control systems.
-
----
 
 ## Iris in eKYC
 
@@ -21,19 +17,13 @@
 | Non-contact | User must be very close and still |
 | Stable over lifetime | Glasses and contact lenses can interfere |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Iris offers the **highest biometric accuracy** but requires specialized hardware
     - Primarily used in **Aadhaar** (as fingerprint alternative) and **border control**
     - Not practical for mainstream eKYC via phone — **face has won** as the primary modality
     - Mobile iris capture is improving but still niche
 
----
-
-## Related Articles
-
-- [Fingerprint in eKYC](fingerprint-ekyc.md)
-- [Face Recognition Overview](face-recognition-overview.md)
+<div class="ek-next" markdown>
+[Fingerprint in eKYC](fingerprint-ekyc.md)
+[Face Recognition Overview](face-recognition-overview.md)
+</div>

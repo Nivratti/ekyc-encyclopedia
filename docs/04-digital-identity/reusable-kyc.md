@@ -1,10 +1,6 @@
-# Reusable KYC / Portable Identity
-
-## Definition
+# Reusable KYC / portable identity
 
 **Reusable KYC** enables a customer to complete identity verification once at a trusted provider and then reuse that verified identity at other institutions — eliminating repeated document capture, selfie verification, and database checks.
-
----
 
 ## Models
 
@@ -16,7 +12,7 @@ graph TD
     A --> E[Utility Model<br/>Nordic KYC Utility]
     A --> F[Government API<br/>Singapore MyInfo]
 
-    style D fill:#2E7D32,color:#fff
+    style D fill:#10b98126,stroke:#10b981
 ```
 
 | Model | How It Works | Example |
@@ -26,8 +22,6 @@ graph TD
 | **Decentralized** | User holds verifiable credentials in wallet, presents to anyone | EUDI Wallet, Hyperledger Aries |
 | **Utility** | Consortium of banks shares KYC data | Nordic KYC Utility |
 | **Government API** | Government provides verified data on demand | Singapore MyInfo |
-
----
 
 ## Benefits
 
@@ -48,21 +42,15 @@ graph TD
 | **Privacy** | Centralized models create privacy risks |
 | **Adoption** | Requires critical mass of issuers and verifiers |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Reusable KYC is the **end goal** of digital identity for eKYC — verify once, prove everywhere
     - **Multiple models exist**: centralized (India cKYC), federated (UK), decentralized (EU), government API (Singapore)
     - **EUDI Wallet** (decentralized) is the most ambitious — user-controlled, cross-border, selective disclosure
     - **Liability and data freshness** are the biggest unresolved challenges
     - For eKYC providers: the shift from document processing to **credential issuance and verification**
 
----
-
-## Related Articles
-
-- [Digital Identity Overview](digital-identity-overview.md)
-- [Central KYC (cKYC)](../01-identity-verification/ckyc-central-kyc.md)
-- [W3C Verifiable Credentials](w3c-verifiable-credentials.md)
+<div class="ek-next" markdown>
+[Digital Identity Overview](digital-identity-overview.md)
+[Central KYC (cKYC)](../01-identity-verification/ckyc-central-kyc.md)
+[W3C Verifiable Credentials](w3c-verifiable-credentials.md)
+</div>

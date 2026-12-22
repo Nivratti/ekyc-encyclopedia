@@ -1,12 +1,8 @@
-# KYB — Know Your Business
-
-## Definition
+# KYB — Know your business
 
 **KYB (Know Your Business)** is the process of verifying the identity and legitimacy of a business entity before establishing a financial relationship. While KYC focuses on individuals, KYB addresses the more complex task of verifying companies, their ownership structures, directors, and beneficial owners.
 
----
-
-## Why KYB is More Complex Than KYC
+## Why KYB is more complex than KYC
 
 ```mermaid
 graph TD
@@ -19,13 +15,11 @@ graph TD
     C --> H[Understand business activity]
     C --> I[Assess source of funds]
 
-    style A fill:#2E7D32,color:#fff
-    style C fill:#e53935,color:#fff
+    style A fill:#10b98126,stroke:#10b981
+    style C fill:#f43f5e26,stroke:#f43f5e
 ```
 
----
-
-## KYB Verification Process
+## KYB verification process
 
 ```mermaid
 graph TD
@@ -52,10 +46,10 @@ graph TD
     E1 & E2 & E3 --> F[Risk Assessment]
     F --> G{Decision}
 
-    style A fill:#4051B5,color:#fff
+    style A fill:#6366f126,stroke:#6366f1
 ```
 
-### Documents Required
+### Documents required
 
 | Document | Purpose |
 |----------|---------|
@@ -69,9 +63,7 @@ graph TD
 | **GST/VAT certificate** | Tax registration proof |
 | **Directors' KYC** | Individual identity verification for each director |
 
----
-
-## Complex Ownership Structures
+## Complex ownership structures
 
 The main challenge of KYB — tracing who really owns and controls the entity:
 
@@ -84,20 +76,18 @@ graph TD
     B --> E[Shareholder: Company C - 80%]
     B --> F[Shareholder: Individual Y - 20%]
 
-    E --> G["UBO: Individual Z - 80% of C<br/>= 80% × 60% = 48% of Target<br/>✅ UBO (> 25%)"]
+    E --> G["UBO: Individual Z - 80% of C<br/>= 80% × 60% = 48% of Target<br/>UBO (> 25%)"]
 
-    C --> H["UBO: Individual X - 25%<br/>✅ UBO (= 25%)"]
+    C --> H["UBO: Individual X - 25%<br/>UBO (= 25%)"]
 
     D --> I[Trustee: Individual W]
-    I --> J["Controlling Person<br/>⚠️ May be UBO depending on trust terms"]
+    I --> J["Controlling Person<br/>May be UBO depending on trust terms"]
 
-    style G fill:#e53935,color:#fff
-    style H fill:#e53935,color:#fff
+    style G fill:#f43f5e26,stroke:#f43f5e
+    style H fill:#f43f5e26,stroke:#f43f5e
 ```
 
----
-
-## KYB by Jurisdiction
+## KYB by jurisdiction
 
 | Jurisdiction | UBO Threshold | Key Registry | Special Requirements |
 |-------------|--------------|-------------|---------------------|
@@ -107,23 +97,17 @@ graph TD
 | **UK** | 25% + significant control | Companies House PSC Register | Public PSC register |
 | **Singapore** | 25% or significant interest | ACRA | Registrable Controllers register |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - KYB is **significantly more complex** than individual KYC — entities, ownership chains, multiple individuals
     - **UBO identification** (tracing to 25%+ natural person owners) is the hardest and most important part
     - **Individual KYC must be performed** on all directors, UBOs, and authorized signatories
     - **Complex structures** (holding companies, trusts, nominees) are used to obscure ownership — KYB must penetrate these
     - **Corporate Transparency Act** (US) and **public UBO registers** (EU) are making ownership data more accessible
 
----
-
-## Related Articles
-
-- **Previous**: [← Re-KYC](re-kyc-periodic-reverification.md)
-- **Next**: [KYT — Know Your Transaction →](kyt-know-your-transaction.md)
-- [Ultimate Beneficial Owner (UBO)](ubo-ultimate-beneficial-owner.md)
-- [Customer Due Diligence (CDD)](cdd-customer-due-diligence.md)
-- [Enhanced Due Diligence (EDD)](edd-enhanced-due-diligence.md)
+<div class="ek-next" markdown>
+[Re-KYC](re-kyc-periodic-reverification.md)
+[KYT — Know Your Transaction](kyt-know-your-transaction.md)
+[Ultimate Beneficial Owner (UBO)](ubo-ultimate-beneficial-owner.md)
+[Customer Due Diligence (CDD)](cdd-customer-due-diligence.md)
+[Enhanced Due Diligence (EDD)](edd-enhanced-due-diligence.md)
+</div>

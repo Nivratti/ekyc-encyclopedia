@@ -1,40 +1,34 @@
-# eKYC End-to-End Flow
-
-## Overview
+# eKYC end-to-end flow
 
 This article walks through the **complete technical flow** of an eKYC verification — from the moment a user opens the app to the final decision. Every step, every AI model, every API call, and every decision point is mapped out in detail.
 
----
-
-## The High-Level Flow
+## The high-level flow
 
 ```mermaid
 graph TD
-    A["1️⃣ User Initiates KYC"] --> B["2️⃣ Device & Environment Check"]
-    B --> C["3️⃣ Document Capture"]
-    C --> D["4️⃣ Document Processing"]
-    D --> E["5️⃣ Selfie Capture"]
-    E --> F["6️⃣ Face Processing"]
-    F --> G["7️⃣ Data Verification"]
-    G --> H["8️⃣ Risk Scoring"]
-    H --> I["9️⃣ Decision & Routing"]
-    I --> J["🔟 Post-Decision"]
+    A["1⃣ User Initiates KYC"] --> B["2⃣ Device & Environment Check"]
+    B --> C["3⃣ Document Capture"]
+    C --> D["4⃣ Document Processing"]
+    D --> E["5⃣ Selfie Capture"]
+    E --> F["6⃣ Face Processing"]
+    F --> G["7⃣ Data Verification"]
+    G --> H["8⃣ Risk Scoring"]
+    H --> I["9⃣ Decision & Routing"]
+    I --> J["Post-Decision"]
 
-    style A fill:#4051B5,color:#fff
-    style D fill:#6A1B9A,color:#fff
-    style F fill:#6A1B9A,color:#fff
-    style H fill:#F57F17,color:#000
-    style I fill:#2E7D32,color:#fff
+    style A fill:#6366f126,stroke:#6366f1
+    style D fill:#0ea5e926,stroke:#0ea5e9
+    style F fill:#0ea5e926,stroke:#0ea5e9
+    style H fill:#f59e0b26,stroke:#f59e0b
+    style I fill:#10b98126,stroke:#10b981
 ```
 
----
+## Step 1: User initiates KYC
 
-## Step 1: User Initiates KYC
-
-### What Happens
+### What happens
 The user clicks "Verify Identity" or "Complete KYC" in the client's app or website.
 
-### Technical Flow
+### Technical flow
 
 ```mermaid
 sequenceDiagram
@@ -51,7 +45,7 @@ sequenceDiagram
     U->>App: Grants camera permission
 ```
 
-### What's Configured
+### What's configured
 The backend returns a **session configuration** specifying:
 
 | Parameter | Example | Purpose |
@@ -64,14 +58,12 @@ The backend returns a **session configuration** specifying:
 | `max_retries` | `3` | How many attempts the user gets |
 | `session_ttl` | `1800` (seconds) | Session timeout |
 
----
+## Step 2: Device & environment check
 
-## Step 2: Device & Environment Check
-
-### What Happens
+### What happens
 Before any capture begins, the SDK performs security and environment checks.
 
-### Checks Performed
+### Checks performed
 
 ```mermaid
 graph TD
@@ -97,8 +89,8 @@ graph TD
     E --> E3[App hooking/tampering detection]
     E --> E4[Debug mode detection]
 
-    style A fill:#4051B5,color:#fff
-    style E fill:#e53935,color:#fff
+    style A fill:#6366f126,stroke:#6366f1
+    style E fill:#f43f5e26,stroke:#f43f5e
 ```
 
 !!! warning "Why This Step Matters"
@@ -112,14 +104,12 @@ graph TD
 | **App tampering** | Modified APK/IPA, Frida hooks | Bypassed security checks |
 | **Screen recording** | Active screen capture | Privacy violation, replay attacks |
 
----
+## Step 3: Document capture
 
-## Step 3: Document Capture
-
-### What Happens
+### What happens
 The user is guided to capture a photo of their identity document using the phone's camera.
 
-### User Experience Flow
+### User experience flow
 
 ```mermaid
 graph TD
@@ -138,7 +128,7 @@ graph TD
     G -->|Blur detected| I[Show guidance: Hold steady]
     G -->|Glare detected| J[Show guidance: Reduce glare]
     G -->|Too dark| K[Show guidance: Improve lighting]
-    G -->|Quality OK| L[✅ Auto-capture image]
+    G -->|Quality OK| L[Auto-capture image]
 
     I --> C
     J --> C
@@ -149,10 +139,10 @@ graph TD
     M -->|No| O[Proceed to processing]
     N --> O
 
-    style L fill:#2E7D32,color:#fff
+    style L fill:#10b98126,stroke:#10b981
 ```
 
-### Technical Details — Image Quality Assessment
+### Technical details — Image quality assessment
 
 The SDK performs real-time quality assessment before capturing:
 
@@ -167,7 +157,7 @@ The SDK performs real-time quality assessment before capturing:
 | **Occlusion** | Expected region coverage | > 95% of document visible |
 | **Distance** | Document size relative to frame | 50-90% of frame width |
 
-### What's Captured
+### What's captured
 
 | Data | Format | Typical Size |
 |------|--------|-------------|
@@ -191,14 +181,12 @@ The SDK performs real-time quality assessment before capturing:
 }
 ```
 
----
+## Step 4: Document processing
 
-## Step 4: Document Processing
-
-### What Happens
+### What happens
 The captured document image goes through multiple AI/ML pipelines simultaneously.
 
-### Processing Pipeline
+### Processing pipeline
 
 ```mermaid
 graph TD
@@ -210,11 +198,11 @@ graph TD
 
     B1 & B2 & B3 & B4 --> C[Parallel Processing Pipelines]
 
-    C --> D["📋 Document Classification<br/>(What type of ID is this?)"]
-    C --> E["🔤 OCR & Data Extraction<br/>(Extract text fields)"]
-    C --> F["🔍 Document Forensics<br/>(Is it authentic?)"]
-    C --> G["📱 Document Liveness<br/>(Real card or screen/print?)"]
-    C --> H["🔒 Security Features<br/>(Holograms, MRZ, barcode)"]
+    C --> D["Document Classification<br/>(What type of ID is this?)"]
+    C --> E["OCR & Data Extraction<br/>(Extract text fields)"]
+    C --> F["Document Forensics<br/>(Is it authentic?)"]
+    C --> G["Document Liveness<br/>(Real card or screen/print?)"]
+    C --> H["Security Features<br/>(Holograms, MRZ, barcode)"]
 
     D --> I[Document Type + Country]
     E --> J[Extracted Fields]
@@ -224,11 +212,11 @@ graph TD
 
     I & J & K & L & M --> N[Document Result Bundle]
 
-    style A fill:#4051B5,color:#fff
-    style N fill:#2E7D32,color:#fff
+    style A fill:#6366f126,stroke:#6366f1
+    style N fill:#10b98126,stroke:#10b981
 ```
 
-### Pipeline 1: Document Classification
+### Pipeline 1: Document classification
 
 **Purpose**: Identify what type of document was captured and from which country.
 
@@ -251,7 +239,7 @@ graph TD
 }
 ```
 
-### Pipeline 2: OCR & Data Extraction
+### Pipeline 2: OCR & data extraction
 
 **Purpose**: Extract all text fields from the document into structured data.
 
@@ -263,7 +251,7 @@ graph LR
     D --> E[Field Mapping<br/>Template-based]
     E --> F[Structured Output]
 
-    style F fill:#2E7D32,color:#fff
+    style F fill:#10b98126,stroke:#10b981
 ```
 
 | Field | Example (Indian DL) | Extraction Method |
@@ -299,7 +287,7 @@ Decoded to:
 }
 ```
 
-### Pipeline 3: Document Forensics
+### Pipeline 3: Document forensics
 
 **Purpose**: Detect if the document has been tampered with or is fraudulent.
 
@@ -312,7 +300,7 @@ Decoded to:
 | **Compression artifacts** | JPEG double-compression indicating editing | DCT coefficient analysis |
 | **Metadata analysis** | EXIF data inconsistencies | Software fingerprinting |
 
-### Pipeline 4: Document Liveness
+### Pipeline 4: Document liveness
 
 **Purpose**: Determine if the captured image is of a real, physical document — not a screen display, photocopy, or printed reproduction.
 
@@ -323,7 +311,7 @@ Decoded to:
 | **Printed photo** | Printer dot patterns, color banding, paper edge |
 | **Digital file** | Missing 3D features, perfect uniformity, no shadows |
 
-### Pipeline 5: Security Features
+### Pipeline 5: Security features
 
 | Feature | Document Types | Detection Method |
 |---------|---------------|-----------------|
@@ -333,14 +321,12 @@ Decoded to:
 | **Hologram** | Most modern IDs | Light reflection analysis (limited without hardware) |
 | **Microprint** | High-security documents | High-resolution analysis |
 
----
+## Step 5: Selfie capture
 
-## Step 5: Selfie Capture
-
-### What Happens
+### What happens
 The user is guided to take a selfie using the front-facing camera.
 
-### User Experience
+### User experience
 
 ```mermaid
 graph TD
@@ -363,23 +349,23 @@ graph TD
     I & J & K --> B
 
     L --> M{Liveness type?}
-    M -->|Passive| N[✅ Single frame captured]
+    M -->|Passive| N[Single frame captured]
     M -->|Active| O[Perform challenges]
 
     O --> O1[Turn head left]
     O1 --> O2[Turn head right]
     O2 --> O3[Blink]
     O3 --> O4[Smile]
-    O4 --> P[✅ Video/frames captured]
+    O4 --> P[Video/frames captured]
 
     N --> Q[Proceed to face processing]
     P --> Q
 
-    style N fill:#2E7D32,color:#fff
-    style P fill:#2E7D32,color:#fff
+    style N fill:#10b98126,stroke:#10b981
+    style P fill:#10b98126,stroke:#10b981
 ```
 
-### Active vs Passive Liveness Capture
+### Active vs passive liveness capture
 
 | Aspect | Passive Liveness | Active Liveness |
 |--------|-----------------|-----------------|
@@ -390,29 +376,27 @@ graph TD
 | **Deepfake resistance** | Moderate | Higher (dynamic expressions harder to fake) |
 | **Accessibility** | Better (works for people with mobility limitations) | Challenging for some disabilities |
 
----
+## Step 6: Face processing
 
-## Step 6: Face Processing
-
-### What Happens
+### What happens
 The selfie goes through face detection, liveness verification, and face matching against the ID photo.
 
-### Processing Pipeline
+### Processing pipeline
 
 ```mermaid
 graph TD
     A[Selfie Image/Video] --> B[Face Detection<br/>SCRFD / RetinaFace]
     B --> C{Face found?}
-    C -->|No| D[❌ Reject: No face detected]
-    C -->|Multiple| E[❌ Reject: Multiple faces]
+    C -->|No| D[Reject: No face detected]
+    C -->|Multiple| E[Reject: Multiple faces]
     C -->|Yes, single face| F[Face Quality Assessment]
 
     F --> G{Quality OK?}
-    G -->|No| H[❌ Reject: Poor quality]
+    G -->|No| H[Reject: Poor quality]
     G -->|Yes| I[Face Liveness / PAD]
 
     I --> J{Live face?}
-    J -->|No - Spoof detected| K[❌ Reject: Presentation attack]
+    J -->|No - Spoof detected| K[Reject: Presentation attack]
     J -->|Yes - Live| L[Generate Face Embedding]
 
     L --> M[Compare with ID Photo]
@@ -427,16 +411,16 @@ graph TD
     Q --> R
 
     R --> S{Similarity > threshold?}
-    S -->|Yes: > 0.65| T[✅ Face Match Confirmed]
-    S -->|No: < 0.65| U[❌ Face Match Failed]
+    S -->|Yes: > 0.65| T[Face Match Confirmed]
+    S -->|No: < 0.65| U[Face Match Failed]
 
-    style T fill:#2E7D32,color:#fff
-    style K fill:#e53935,color:#fff
-    style U fill:#e53935,color:#fff
-    style D fill:#e53935,color:#fff
+    style T fill:#10b98126,stroke:#10b981
+    style K fill:#f43f5e26,stroke:#f43f5e
+    style U fill:#f43f5e26,stroke:#f43f5e
+    style D fill:#f43f5e26,stroke:#f43f5e
 ```
 
-### Face Detection Details
+### Face detection details
 
 | Component | Details |
 |-----------|---------|
@@ -445,7 +429,7 @@ graph TD
 | **Face alignment** | Affine transform using landmarks to normalize face to 112x112 |
 | **Inference time** | 5-15ms on GPU, 30-80ms on mobile |
 
-### Face Liveness (PAD) Details
+### Face liveness (PAD) details
 
 | Attack Vector | Detection Method | Model Type |
 |--------------|------------------|------------|
@@ -465,7 +449,7 @@ Input (face image 224x224)
     → Threshold: spoof if real_probability < 0.5
 ```
 
-### Face Matching Details
+### Face matching details
 
 | Component | Details |
 |-----------|---------|
@@ -485,27 +469,25 @@ Input (face image 224x224)
 | 0.50 - 0.65 | Moderate confidence — possible match | Manual review |
 | < 0.50 | Low confidence — likely different person | Reject or manual review |
 
----
+## Step 7: Data verification
 
-## Step 7: Data Verification
-
-### What Happens
+### What happens
 Extracted document data is verified against authoritative government and third-party databases.
 
-### Verification Flow
+### Verification flow
 
 ```mermaid
 graph TD
     A[Extracted Document Data] --> B[Data Normalization]
     B --> C[Parallel API Calls]
 
-    C --> D["🏛️ Government Database<br/>Aadhaar/PAN/DL verification"]
-    C --> E["🔍 Sanctions Screening<br/>OFAC, UN, EU lists"]
-    C --> F["👔 PEP Screening<br/>Politically Exposed Persons"]
-    C --> G["📰 Adverse Media<br/>Negative news check"]
-    C --> H["💳 Credit Bureau<br/>Identity cross-reference"]
-    C --> I["📞 Phone Verification<br/>OTP or database check"]
-    C --> J["🏦 Bank Account<br/>Penny drop verification"]
+    C --> D["Government Database<br/>Aadhaar/PAN/DL verification"]
+    C --> E["Sanctions Screening<br/>OFAC, UN, EU lists"]
+    C --> F["PEP Screening<br/>Politically Exposed Persons"]
+    C --> G["Adverse Media<br/>Negative news check"]
+    C --> H["Credit Bureau<br/>Identity cross-reference"]
+    C --> I["Phone Verification<br/>OTP or database check"]
+    C --> J["Bank Account<br/>Penny drop verification"]
 
     D --> K[Verification Results Bundle]
     E --> K
@@ -515,13 +497,13 @@ graph TD
     I --> K
     J --> K
 
-    style A fill:#4051B5,color:#fff
-    style K fill:#2E7D32,color:#fff
+    style A fill:#6366f126,stroke:#6366f1
+    style K fill:#10b98126,stroke:#10b981
 ```
 
-### API Checks in Detail
+### API checks in detail
 
-#### Government Database Verification (India Example)
+#### Government database verification (India example)
 
 | Database | API Provider | What's Verified | Response Time |
 |----------|-------------|-----------------|---------------|
@@ -531,7 +513,7 @@ graph TD
 | **Voter ID** | NVSP | Name, DOB, constituency | 2-5 sec |
 | **Passport** | MEA (limited) | Passport validity | 3-10 sec |
 
-#### Sanctions & PEP Screening
+#### Sanctions & PEP screening
 
 ```mermaid
 graph LR
@@ -546,33 +528,31 @@ graph LR
     C --> I[Adverse Media]
 
     D & E & F & G & H & I --> J{Any Hits?}
-    J -->|No hits| K[✅ Clear]
-    J -->|Potential match| L[🔍 Fuzzy match review]
-    J -->|Exact match| M[🚨 Alert - escalate immediately]
+    J -->|No hits| K[Clear]
+    J -->|Potential match| L[Fuzzy match review]
+    J -->|Exact match| M[Alert - escalate immediately]
 
-    style K fill:#2E7D32,color:#fff
-    style M fill:#e53935,color:#fff
-    style L fill:#F57F17,color:#000
+    style K fill:#10b98126,stroke:#10b981
+    style M fill:#f43f5e26,stroke:#f43f5e
+    style L fill:#f59e0b26,stroke:#f59e0b
 ```
 
 !!! note "Fuzzy Matching is Critical"
     Sanctions screening uses **fuzzy name matching** (Jaro-Winkler, Soundex, Levenshtein) because:
-    
+
     - Names are transliterated differently from non-Latin scripts ("Muhammad" = "Mohammed" = "محمد")
     - Typos in databases and documents
     - Name ordering varies by culture (family name first vs last)
     - Aliases and name changes
-    
+
     A good screening system balances **recall** (catching all true matches) against **precision** (minimizing false alerts that burden manual review).
 
----
+## Step 8: Risk scoring
 
-## Step 8: Risk Scoring
-
-### What Happens
+### What happens
 All signals from every previous step are aggregated into a single risk score.
 
-### Risk Scoring Model
+### Risk scoring model
 
 ```mermaid
 graph TD
@@ -604,11 +584,11 @@ graph TD
     S1 & S2 & S3 & S4 & S5 & S6 & S7 & S8 & S9 & S10 & S11 & S12 --> RE
     RE --> O1 & O2 & O3
 
-    style RE fill:#4051B5,color:#fff
-    style O3 fill:#2E7D32,color:#fff
+    style RE fill:#6366f126,stroke:#6366f1
+    style O3 fill:#10b98126,stroke:#10b981
 ```
 
-### Typical Scoring Weights
+### Typical scoring weights
 
 | Signal | Weight | Rationale |
 |--------|--------|-----------|
@@ -622,26 +602,24 @@ graph TD
 
 !!! info "Rules vs ML"
     **Rules-based** scoring: Weighted sum with configurable thresholds. Transparent, easy to audit, but rigid.
-    
+
     **ML-based** scoring: Gradient boosting (XGBoost) or neural network trained on historical approve/reject decisions. More accurate, adapts to patterns, but harder to explain.
-    
+
     Most production systems use a **hybrid**: ML scoring + business rules overlay.
 
----
+## Step 9: Decision & routing
 
-## Step 9: Decision & Routing
-
-### Decision Matrix
+### Decision matrix
 
 ```mermaid
 graph TD
     A[Risk Score Calculated] --> B{Score Range}
 
-    B -->|85-100: LOW RISK| C[✅ Auto-Approve]
-    B -->|50-84: MEDIUM RISK| D[🔍 Manual Review Queue]
-    B -->|0-49: HIGH RISK| E[❌ Auto-Reject]
+    B -->|85-100: LOW RISK| C[Auto-Approve]
+    B -->|50-84: MEDIUM RISK| D[Manual Review Queue]
+    B -->|0-49: HIGH RISK| E[Auto-Reject]
 
-    B -->|Sanctions/PEP Hit| F[🚨 Compliance Escalation]
+    B -->|Sanctions/PEP Hit| F[Compliance Escalation]
 
     C --> G[Account Opened<br/>Webhook notification sent]
     D --> H[Ops Agent Reviews<br/>Additional checks if needed]
@@ -652,13 +630,13 @@ graph TD
     H -->|Rejected| I
     H -->|Needs more info| K[Request re-submission]
 
-    style C fill:#2E7D32,color:#fff
-    style E fill:#e53935,color:#fff
-    style D fill:#F57F17,color:#000
-    style F fill:#e53935,color:#fff
+    style C fill:#10b98126,stroke:#10b981
+    style E fill:#f43f5e26,stroke:#f43f5e
+    style D fill:#f59e0b26,stroke:#f59e0b
+    style F fill:#f43f5e26,stroke:#f43f5e
 ```
 
-### Typical Outcome Distribution
+### Typical outcome distribution
 
 | Outcome | Percentage | Handling |
 |---------|-----------|----------|
@@ -668,11 +646,9 @@ graph TD
 | **Auto-rejected** | 3-8% | Instant with clear reason |
 | **Sanctions/PEP escalation** | < 0.1% | Compliance team review |
 
----
+## Step 10: Post-decision
 
-## Step 10: Post-Decision
-
-### On Approval
+### On approval
 
 ```mermaid
 sequenceDiagram
@@ -687,11 +663,11 @@ sequenceDiagram
     Client->>User: Push notification: "KYC verified!"
     Client->>Client: Activate account / enable features
     Client->>Reg: Report to cKYC registry (India) / compliance log
-    
+
     Note over Store: Data retained per regulation<br/>(typically 5-10 years after<br/>relationship ends)
 ```
 
-### On Rejection
+### On rejection
 
 | Rejection Reason | User Message | Next Steps |
 |-----------------|--------------|------------|
@@ -705,9 +681,7 @@ sequenceDiagram
 !!! warning "Never Reveal Fraud Details"
     When rejecting for fraud, **never** tell the user exactly what triggered the rejection. Messages like "deepfake detected" or "your document appears tampered" teach attackers what to fix. Use generic messages.
 
----
-
-## Complete Timing Breakdown
+## Complete timing breakdown
 
 | Step | Typical Duration | Where It Runs |
 |------|-----------------|---------------|
@@ -724,11 +698,9 @@ sequenceDiagram
 | **Total (happy path)** | **30-60 seconds** | — |
 | **Total (with retries)** | **1-5 minutes** | — |
 
----
+## Error handling & edge cases
 
-## Error Handling & Edge Cases
-
-### Retry Logic
+### Retry logic
 
 ```mermaid
 graph TD
@@ -746,12 +718,12 @@ graph TD
 
     F --> I
 
-    style D fill:#F57F17,color:#000
-    style I fill:#1565C0,color:#fff
-    style J fill:#e53935,color:#fff
+    style D fill:#f59e0b26,stroke:#f59e0b
+    style I fill:#6366f126,stroke:#6366f1
+    style J fill:#f43f5e26,stroke:#f43f5e
 ```
 
-### Common Edge Cases
+### Common edge cases
 
 | Edge Case | Frequency | Handling |
 |-----------|-----------|---------|
@@ -763,11 +735,7 @@ graph TD
 | Twins | Rare | Face match passes — liveness + document data must also match |
 | Cosmetic changes (surgery, aging) | 1-3% | Lower threshold + manual review path |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - eKYC is a **10-step pipeline**: initiation → device check → document capture → document processing → selfie → face processing → data verification → risk scoring → decision → post-decision
     - **Parallel processing** is key — document pipelines (OCR, forensics, liveness) run simultaneously for speed
     - The **risk engine** aggregates 12+ signals into a single score with auto-approve/review/reject routing
@@ -776,13 +744,11 @@ graph TD
     - **Never reveal fraud details** to users — generic rejection messages protect the system
     - A well-optimized pipeline completes in **30-60 seconds** end-to-end
 
----
-
-## Related Articles
-
-- **Previous**: [← eKYC Ecosystem Overview](ekyc-ecosystem-overview.md)
-- **Next**: [Market Landscape →](ekyc-market-landscape.md)
-- [Face Liveness Detection](../02-biometrics-face/face-liveness-detection-overview.md)
-- [Document Forensics](../03-document-verification/document-forensics-overview.md)
-- [Risk Scoring Engines](../06-fraud-risk/risk-scoring-engines.md)
-- [eKYC System Architecture](../09-infrastructure/ekyc-system-architecture.md)
+<div class="ek-next" markdown>
+[eKYC Ecosystem Overview](ekyc-ecosystem-overview.md)
+[Market Landscape](ekyc-market-landscape.md)
+[Face Liveness Detection](../02-biometrics-face/face-liveness-detection-overview.md)
+[Document Forensics](../03-document-verification/document-forensics-overview.md)
+[Risk Scoring Engines](../06-fraud-risk/risk-scoring-engines.md)
+[eKYC System Architecture](../09-infrastructure/ekyc-system-architecture.md)
+</div>

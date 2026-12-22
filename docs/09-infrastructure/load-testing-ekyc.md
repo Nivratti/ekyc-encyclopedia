@@ -1,12 +1,8 @@
-# Load Testing eKYC
-
-## Definition
+# Load testing eKYC
 
 Simulating production-level traffic to validate eKYC system capacity, identify bottlenecks, and ensure reliability under peak load.
 
----
-
-## Load Test Scenarios
+## Load test scenarios
 
 | Scenario | Traffic Pattern | Purpose |
 |----------|----------------|---------|
@@ -25,18 +21,12 @@ Simulating production-level traffic to validate eKYC system capacity, identify b
 | **JMeter** | Traditional, comprehensive |
 | **Gatling** | Scala-based, good reporting |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **GPU saturation** is the most likely bottleneck — test GPU scaling specifically
     - **Auto-scaling lag** (2-5 min for new GPU instances) means you need headroom
     - Test with **realistic payloads** — actual document/selfie images, not synthetic
 
----
-
-## Related Articles
-
-- [Performance Optimization](performance-optimization.md)
-- [GPU Infrastructure](gpu-infrastructure.md)
+<div class="ek-next" markdown>
+[Performance Optimization](performance-optimization.md)
+[GPU Infrastructure](gpu-infrastructure.md)
+</div>

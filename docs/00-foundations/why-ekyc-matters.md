@@ -1,23 +1,19 @@
-# Why eKYC Matters
-
-## Overview
+# Why eKYC matters
 
 eKYC isn't just a technology upgrade — it's a fundamental shift that impacts **business economics, customer experience, regulatory compliance, financial inclusion, and national development**. This article explores why eKYC has become one of the most critical infrastructure components of the modern digital economy.
 
----
+## The business case for eKYC
 
-## The Business Case for eKYC
-
-### 1. Dramatic Cost Reduction
+### 1. Dramatic cost reduction
 
 ```mermaid
 graph LR
     A["Traditional KYC<br/>$15-$25 per verification"] -->|"eKYC Transformation"| B["eKYC<br/>$0.50-$5 per verification"]
     B -->|"At Scale"| C["Optimized eKYC<br/>$0.30-$0.50 per verification"]
 
-    style A fill:#e53935,color:#fff
-    style B fill:#F57F17,color:#000
-    style C fill:#2E7D32,color:#fff
+    style A fill:#f43f5e26,stroke:#f43f5e
+    style B fill:#f59e0b26,stroke:#f59e0b
+    style C fill:#10b98126,stroke:#10b981
 ```
 
 **For a bank processing 1 million new customers per year:**
@@ -35,7 +31,7 @@ graph LR
     - **Standard Chartered**: Estimated $150 million annual savings from KYC digitization across Asia
     - **DBS Bank (Singapore)**: Reduced account opening cost from $30 to under $3 with MyInfo-based eKYC
 
-### 2. Revenue Acceleration Through Speed
+### 2. Revenue acceleration through speed
 
 Time is money — literally. Every day a customer waits for KYC approval is a day they're not generating revenue for the business.
 
@@ -48,7 +44,7 @@ Time is money — literally. Every day a customer waits for KYC approval is a da
 | **Telecom** | SIM activation in minutes — Jio's 100M users in 170 days |
 | **Gaming** | Real-money gaming starts immediately — higher user activation |
 
-### 3. Conversion Rate Improvement
+### 3. Conversion rate improvement
 
 Every friction point in the onboarding process causes drop-offs. Traditional KYC has massive friction:
 
@@ -68,8 +64,8 @@ graph TD
         B3 --> B4["850 pass verification (3% drop-off)"]
     end
 
-    style A6 fill:#e53935,color:#fff
-    style B4 fill:#2E7D32,color:#fff
+    style A6 fill:#f43f5e26,stroke:#f43f5e
+    style B4 fill:#10b98126,stroke:#10b981
 ```
 
 | Metric | Traditional KYC | eKYC |
@@ -79,7 +75,7 @@ graph TD
 | **Abandonment rate** | 30-60% | 5-20% |
 | **Customers lost to competitors** | High (they go to whoever is faster) | Low |
 
-### 4. Scalability Without Linear Cost Growth
+### 4. Scalability without linear cost growth
 
 ```mermaid
 graph LR
@@ -95,19 +91,17 @@ graph LR
         E3["1M customers → 20 staff + cloud"]
     end
 
-    style T3 fill:#e53935,color:#fff
-    style E3 fill:#2E7D32,color:#fff
+    style T3 fill:#f43f5e26,stroke:#f43f5e
+    style E3 fill:#10b98126,stroke:#10b981
 ```
 
 eKYC scales **horizontally** — adding cloud capacity is orders of magnitude cheaper than hiring and training staff.
 
----
-
-## Financial Inclusion Impact
+## Financial inclusion impact
 
 eKYC is arguably the most powerful financial inclusion tool ever created.
 
-### The Problem: The Unbanked
+### The problem: The unbanked
 
 According to the World Bank, approximately **1.4 billion adults** worldwide remain unbanked. The primary barriers are:
 
@@ -116,7 +110,7 @@ According to the World Bank, approximately **1.4 billion adults** worldwide rema
 3. **Cost** — Banks can't profitably serve low-value accounts with expensive KYC
 4. **Literacy** — Complex paper forms are inaccessible
 
-### How eKYC Solves This
+### How eKYC solves this
 
 | Barrier | eKYC Solution |
 |---------|---------------|
@@ -125,7 +119,7 @@ According to the World Bank, approximately **1.4 billion adults** worldwide rema
 | **Cost** | $0.50 eKYC makes low-value accounts viable |
 | **Literacy** | Visual/guided UI with camera-based capture |
 
-### India's Transformation — A Case Study
+### India's transformation — A case study
 
 India's Aadhaar + eKYC combination created the largest financial inclusion story in history:
 
@@ -152,11 +146,9 @@ timeline
     - **Jan Dhan Yojana**: 520+ million bank accounts opened, most using eKYC
     - **Cost of Aadhaar eKYC**: ₹3-5 per verification (~$0.04-$0.06) — making even zero-balance accounts economically viable
 
----
+## Regulatory compliance benefits
 
-## Regulatory Compliance Benefits
-
-### Consistent, Auditable Compliance
+### Consistent, auditable compliance
 
 | Compliance Need | Traditional KYC | eKYC |
 |----------------|----------------|------|
@@ -167,7 +159,7 @@ timeline
 | **SAR filing** | Manual identification of suspicious patterns | AI-powered anomaly detection |
 | **Re-KYC compliance** | Difficult to track and enforce | Automated reminders and re-verification |
 
-### Reduced Regulatory Risk
+### Reduced regulatory risk
 
 Financial institutions face enormous fines for KYC/AML failures:
 
@@ -181,30 +173,26 @@ Financial institutions face enormous fines for KYC/AML failures:
 
 eKYC reduces this risk by ensuring **every** verification follows the same rigorous process, **every** decision is documented, and **every** risk signal is captured.
 
----
-
-## National Security & Anti-Crime Impact
+## National security & anti-crime impact
 
 eKYC strengthens the entire financial system's defense against crime:
 
-### Money Laundering Prevention
+### Money laundering prevention
 - Real-time sanctions screening catches hits that manual processes might miss
 - AI-powered transaction monitoring detects sophisticated laundering patterns
 - Digital identity linkage prevents the same person from opening multiple anonymous accounts
 
-### Terrorism Financing
+### Terrorism financing
 - Instant PEP/sanctions screening against updated global databases
 - Cross-referencing across financial institutions (where permitted)
 - Pattern detection across multiple accounts and transactions
 
-### Identity Fraud Prevention
+### Identity fraud prevention
 - Multi-layered biometric verification is far harder to defeat than convincing a bank teller
 - Document forensics catches sophisticated forgeries invisible to the human eye
 - Deduplication prevents one person from creating multiple fake identities
 
----
-
-## Pandemic Resilience
+## Pandemic resilience
 
 COVID-19 proved that eKYC is not just convenient — it's **essential**:
 
@@ -222,12 +210,12 @@ graph TD
     D --> I[Lost customers to digital competitors]
     D --> J[Revenue decline]
 
-    style E fill:#2E7D32,color:#fff
-    style F fill:#2E7D32,color:#fff
-    style G fill:#2E7D32,color:#fff
-    style H fill:#e53935,color:#fff
-    style I fill:#e53935,color:#fff
-    style J fill:#e53935,color:#fff
+    style E fill:#10b98126,stroke:#10b981
+    style F fill:#10b98126,stroke:#10b981
+    style G fill:#10b98126,stroke:#10b981
+    style H fill:#f43f5e26,stroke:#f43f5e
+    style I fill:#f43f5e26,stroke:#f43f5e
+    style J fill:#f43f5e26,stroke:#f43f5e
 ```
 
 !!! example "COVID Impact"
@@ -236,24 +224,20 @@ graph TD
     - **Singapore's MAS** expanded acceptance of electronic verification
     - Banks with eKYC capabilities saw **2-3x customer acquisition** during lockdowns compared to peers
 
----
-
-## Competitive Advantage
+## Competitive advantage
 
 In a world where customers expect instant digital experiences:
 
-### The Speed Advantage
+### The speed advantage
 A study by Signicat found that **68% of banking customers** who abandoned an application did so because the process was too long or complex. The fastest onboarding wins.
 
-### The Experience Advantage
+### The experience advantage
 Modern customers compare their banking experience to Uber, Amazon, and Netflix — not to other banks. eKYC delivers that level of digital-native experience.
 
-### The Global Advantage
+### The global advantage
 eKYC enables a single platform to verify identities from 190+ countries, supporting global expansion without building physical infrastructure in each market.
 
----
-
-## The Macro-Economic Impact
+## The macro-economic impact
 
 eKYC contributes to broader economic development:
 
@@ -266,11 +250,7 @@ eKYC contributes to broader economic development:
 | **Foreign investment** | Strong KYC infrastructure attracts international business |
 | **Innovation** | eKYC enables new business models (neobanks, embedded finance) |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Cost**: 5-50x cheaper than traditional KYC, with massive savings at scale
     - **Revenue**: Faster onboarding = faster revenue generation + higher conversion rates
     - **Inclusion**: eKYC has brought hundreds of millions of unbanked people into the formal financial system
@@ -279,14 +259,12 @@ eKYC contributes to broader economic development:
     - **Resilience**: Essential for business continuity during disruptions (pandemic, natural disasters)
     - **Competitive edge**: In a digital-first world, eKYC capability is a fundamental competitive requirement
 
----
-
-## Related Articles
-
-- **Previous**: [← KYC vs eKYC](kyc-vs-ekyc.md)
-- **Next**: [eKYC Ecosystem Overview →](ekyc-ecosystem-overview.md)
-- [What is KYC](what-is-kyc.md)
-- [What is eKYC](what-is-ekyc.md)
-- [eKYC Use Cases by Industry](ekyc-use-cases-by-industry.md)
-- [eKYC ROI Calculation](../11-business-strategy/roi-ekyc-implementation.md)
-- [Case Study: India Banking eKYC](../10-case-studies/india-aadhaar-ekyc-scale.md)
+<div class="ek-next" markdown>
+[KYC vs eKYC](kyc-vs-ekyc.md)
+[eKYC Ecosystem Overview](ekyc-ecosystem-overview.md)
+[What is KYC](what-is-kyc.md)
+[What is eKYC](what-is-ekyc.md)
+[eKYC Use Cases by Industry](ekyc-use-cases-by-industry.md)
+[eKYC ROI Calculation](../11-business-strategy/roi-ekyc-implementation.md)
+[Case Study: India Banking eKYC](../10-case-studies/india-aadhaar-ekyc-scale.md)
+</div>

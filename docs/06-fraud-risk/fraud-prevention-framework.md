@@ -1,12 +1,8 @@
-# Fraud Prevention Framework
-
-## Definition
+# Fraud prevention framework
 
 A **layered defense framework** that combines multiple fraud prevention signals at different stages — pre-verification, during verification, and post-verification — for comprehensive protection.
 
----
-
-## The Three-Layer Defense
+## The three-layer defense
 
 ```mermaid
 graph TD
@@ -40,12 +36,12 @@ graph TD
     E --> C1 & C2 & C3 & C4 & C5
     C1 & C2 & C3 & C4 & C5 --> F[Ongoing risk score]
 
-    style D fill:#F57F17,color:#000
-    style E fill:#4051B5,color:#fff
-    style F fill:#2E7D32,color:#fff
+    style D fill:#f59e0b26,stroke:#f59e0b
+    style E fill:#6366f126,stroke:#6366f1
+    style F fill:#10b98126,stroke:#10b981
 ```
 
-## Defense by Attack Type
+## Defense by attack type
 
 | Attack | Layer 1 | Layer 2 | Layer 3 |
 |--------|---------|---------|---------|
@@ -56,21 +52,15 @@ graph TD
 | **Money mule** | — | Normal eKYC passes | Transaction monitoring |
 | **Account takeover** | — | — | Behavioral change detection |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **No single layer catches all fraud** — layered defense is essential
     - **Pre-verification** (device, IP) is the cheapest gate — reject obvious fraud before expensive processing
     - **During verification** (liveness, forensics, screening) is the core eKYC defense
     - **Post-verification** (monitoring, behavioral) catches fraud that passes initial checks
     - Each fraud type requires **different layers** — synthetic identity needs post-verification network analysis
 
----
-
-## Related Articles
-
-- [Identity Fraud Overview](identity-fraud-overview.md)
-- [Risk Scoring Engines](risk-scoring-engines.md)
-- [Decision Engine Architecture](../05-onboarding-workflow/decision-engine-architecture.md)
+<div class="ek-next" markdown>
+[Identity Fraud Overview](identity-fraud-overview.md)
+[Risk Scoring Engines](risk-scoring-engines.md)
+[Decision Engine Architecture](../05-onboarding-workflow/decision-engine-architecture.md)
+</div>

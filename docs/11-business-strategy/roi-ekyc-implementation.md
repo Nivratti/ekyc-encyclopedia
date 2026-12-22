@@ -1,12 +1,8 @@
-# ROI of eKYC Implementation
-
-## Definition
+# ROI of eKYC implementation
 
 The business case for implementing eKYC — quantifying costs saved, revenue gained, and risk reduced compared to manual/branch-based KYC.
 
----
-
-## ROI Components
+## ROI components
 
 | Benefit | Quantification |
 |---------|---------------|
@@ -17,7 +13,7 @@ The business case for implementing eKYC — quantifying costs saved, revenue gai
 | **Compliance automation** | 70-90% reduction in manual screening effort |
 | **Scale without headcount** | Handle 10x volume without proportional staff increase |
 
-## Example ROI Calculation
+## Example ROI calculation
 
 | Metric | Manual KYC | eKYC | Savings |
 |--------|-----------|------|---------|
@@ -28,19 +24,13 @@ The business case for implementing eKYC — quantifying costs saved, revenue gai
 | **Implementation cost** | — | $500K | — |
 | **Payback period** | — | — | **< 1 month** |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - eKYC ROI is typically **10-50x** — one of the clearest ROI investments in financial services
     - **Onboarding cost reduction** (80-90%) is the largest component
     - **Payback period** is typically **< 3 months** at any reasonable volume
     - Indirect benefits (faster time-to-revenue, better CX, reduced fraud) add significantly
 
----
-
-## Related Articles
-
-- [Unit Economics](unit-economics.md)
-- [Fraud Economics](../06-fraud-risk/fraud-economics-roi.md)
+<div class="ek-next" markdown>
+[Unit Economics](unit-economics.md)
+[Fraud Economics](../06-fraud-risk/fraud-economics-roi.md)
+</div>

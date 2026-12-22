@@ -1,6 +1,4 @@
-# What is KYC (Know Your Customer)?
-
-## Definition
+# What is KYC (know your customer)?
 
 **KYC (Know Your Customer)** is the mandatory process by which financial institutions and other regulated entities verify the identity of their customers before or during the time they start doing business with them. It is a critical component of anti-money laundering (AML) compliance and is required by law in virtually every country in the world.
 
@@ -10,11 +8,9 @@ At its core, KYC answers three fundamental questions:
 2. **Are you who you claim to be?** — Authentication
 3. **Are you a risk?** — Risk assessment and ongoing monitoring
 
----
+## Why KYC exists
 
-## Why KYC Exists
-
-### The Problem It Solves
+### The problem it solves
 
 Without KYC, the financial system becomes a playground for criminals. Here's what happens in a world without identity verification:
 
@@ -26,19 +22,19 @@ graph TD
     B --> E[Tax Evasion]
     B --> F[Fraud & Scams]
     B --> G[Sanctions Evasion]
-    C --> H[💀 Destabilized Economy]
+    C --> H[Destabilized Economy]
     D --> H
     E --> H
     F --> H
     G --> H
 
-    style A fill:#e53935,color:#fff
-    style H fill:#e53935,color:#fff
+    style A fill:#f43f5e26,stroke:#f43f5e
+    style H fill:#f43f5e26,stroke:#f43f5e
 ```
 
 The United Nations Office on Drugs and Crime estimates that **2–5% of global GDP** (approximately $800 billion to $2 trillion) is laundered annually. KYC is the first line of defense against this.
 
-### The Regulatory Push
+### The regulatory push
 
 KYC didn't emerge voluntarily — it was mandated through decades of legislation following major financial crimes and terrorist attacks:
 
@@ -57,9 +53,7 @@ KYC didn't emerge voluntarily — it was mandated through decades of legislation
 | **2020** | EU 6th AML Directive (6AMLD) | Criminal liability for legal entities, harmonized predicate offences |
 | **2024** | EU AML Regulation (AMLR) | Single EU-wide AML rulebook, new EU AML Authority (AMLA) |
 
----
-
-## The Three Pillars of KYC
+## The three pillars of KYC
 
 KYC is not a single action — it's a multi-layered process built on three pillars:
 
@@ -81,13 +75,13 @@ graph LR
     OM --> H[Periodic Re-KYC]
     OM --> I[Suspicious Activity Reports]
 
-    style KYC fill:#4051B5,color:#fff
-    style CIP fill:#7B1FA2,color:#fff
-    style CDD fill:#7B1FA2,color:#fff
-    style OM fill:#7B1FA2,color:#fff
+    style KYC fill:#6366f126,stroke:#6366f1
+    style CIP fill:#0ea5e926,stroke:#0ea5e9
+    style CDD fill:#0ea5e926,stroke:#0ea5e9
+    style OM fill:#0ea5e926,stroke:#0ea5e9
 ```
 
-### Pillar 1: Customer Identification Program (CIP)
+### Pillar 1: Customer identification program (CIP)
 
 The CIP is the initial gate — collecting and verifying basic identity information.
 
@@ -110,7 +104,7 @@ The CIP is the initial gate — collecting and verifying basic identity informat
 !!! note "The Pain of Traditional CIP"
     In India before eKYC, opening a bank account required visiting a branch with original documents, filling a multi-page paper form, waiting 3-7 days for verification, and sometimes making multiple visits. For rural populations, the nearest branch could be 50+ km away.
 
-### Pillar 2: Customer Due Diligence (CDD)
+### Pillar 2: Customer due diligence (CDD)
 
 Once identity is established, CDD assesses the **risk** the customer poses:
 
@@ -128,7 +122,7 @@ Once identity is established, CDD assesses the **risk** the customer poses:
 - Assessing risk level (low / medium / high)
 - Screening against PEP lists, sanctions lists, and adverse media
 
-### Pillar 3: Ongoing Monitoring
+### Pillar 3: Ongoing monitoring
 
 KYC doesn't end at onboarding — it's a continuous process:
 
@@ -137,9 +131,7 @@ KYC doesn't end at onboarding — it's a continuous process:
 - **Trigger events** — Re-verification when risk indicators change (address change, ownership change, adverse media hit)
 - **Suspicious Activity Reports (SARs)** — Filing reports to financial intelligence units when suspicious activity is detected
 
----
-
-## How Traditional (Paper-Based) KYC Works
+## How traditional (paper-based) KYC works
 
 Here's the step-by-step process of traditional KYC:
 
@@ -168,7 +160,7 @@ sequenceDiagram
     BO->>R: Report to regulator (if required)
 ```
 
-### Problems with Traditional KYC
+### Problems with traditional KYC
 
 | Problem | Impact |
 |---------|--------|
@@ -185,15 +177,13 @@ sequenceDiagram
 
 !!! warning "The Cost of KYC Failure"
     Global financial institutions have paid over **$36 billion in AML/KYC fines** between 2008 and 2023. The top penalties include:
-    
+
     - **BNP Paribas**: $8.9 billion (2014) — sanctions violations
     - **HSBC**: $1.9 billion (2012) — Mexican drug cartel laundering
     - **Danske Bank**: $2 billion (2022) — €200 billion suspicious transactions through Estonian branch
     - **Westpac**: $1.3 billion (2020) — 23 million breaches of AML/CTF Act
 
----
-
-## KYC Around the World
+## KYC around the world
 
 Different countries have implemented KYC requirements in different ways:
 
@@ -204,7 +194,7 @@ Different countries have implemented KYC requirements in different ways:
 - **cKYC**: Central KYC Registry (CERSAI) — verify once, use across institutions
 - **Video KYC**: Allowed since January 2020 for remote onboarding
 
-### United States
+### United states
 - **Governed by**: Bank Secrecy Act (1970), USA PATRIOT Act (2001), FinCEN CDD Rule (2016)
 - **Key identifiers**: SSN, Driver's License, Passport
 - **Unique feature**: Customer Identification Program (CIP) mandatory for all financial institutions
@@ -216,7 +206,7 @@ Different countries have implemented KYC requirements in different ways:
 - **Unique feature**: Risk-based approach, beneficial ownership registers
 - **AMLA**: New EU-wide AML Authority (headquartered in Frankfurt, operational from 2025)
 
-### United Kingdom
+### United kingdom
 - **Governed by**: Money Laundering Regulations 2017 (amended 2022)
 - **Key identifiers**: Passport, Driving License, BRP
 - **Unique feature**: FCA supervision, digital identity trust framework
@@ -231,9 +221,7 @@ Different countries have implemented KYC requirements in different ways:
 - **Key identifiers**: Emirates ID (mandatory biometric card)
 - **Unique feature**: Emirates ID serves as universal KYC document
 
----
-
-## Who Needs to Do KYC?
+## Who needs to do KYC?
 
 KYC is not limited to banks. The following entities are typically required to perform KYC:
 
@@ -256,22 +244,20 @@ graph TD
     DNFBPs --> Casinos[Casinos & Gaming]
     DNFBPs --> Telecom[Telecom Operators]
 
-    style KYC fill:#4051B5,color:#fff
-    style FI fill:#7B1FA2,color:#fff
-    style DNFBPs fill:#7B1FA2,color:#fff
+    style KYC fill:#6366f126,stroke:#6366f1
+    style FI fill:#0ea5e926,stroke:#0ea5e9
+    style DNFBPs fill:#0ea5e926,stroke:#0ea5e9
 ```
 
 !!! info "Expanding Scope"
     The scope of KYC is continuously expanding. Recent additions include:
-    
+
     - **Crypto/Virtual Asset Service Providers (VASPs)** — brought under KYC/AML since 5AMLD (EU) and FATF Travel Rule
     - **NFT platforms** — increasingly subject to KYC requirements
     - **Gig economy platforms** — KYC for seller/provider verification
     - **Online gaming** — age verification + identity checks for real-money gaming
 
----
-
-## The KYC Process Flow (Summary)
+## The KYC process flow (summary)
 
 ```mermaid
 graph TD
@@ -304,17 +290,13 @@ graph TD
     Q --> S[Periodic Re-KYC]
     Q --> T[Suspicious Activity Reporting]
 
-    style A fill:#4051B5,color:#fff
-    style P fill:#2E7D32,color:#fff
-    style H fill:#F57F17,color:#000
-    style L fill:#F57F17,color:#000
+    style A fill:#6366f126,stroke:#6366f1
+    style P fill:#10b98126,stroke:#10b981
+    style H fill:#f59e0b26,stroke:#f59e0b
+    style L fill:#f59e0b26,stroke:#f59e0b
 ```
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **KYC is mandatory** — regulated by law in virtually every country
     - **Three pillars**: Customer Identification (CIP), Customer Due Diligence (CDD), and Ongoing Monitoring
     - **Risk-based approach** — the depth of KYC scales with the customer's risk level
@@ -323,13 +305,11 @@ graph TD
     - **Failure is expensive** — billions in fines for non-compliance
     - **Evolving continuously** — new regulations keep expanding the scope and depth of KYC requirements
 
----
-
-## Related Articles
-
-- **Next**: [What is eKYC →](what-is-ekyc.md) — How KYC went digital
-- [KYC vs eKYC](kyc-vs-ekyc.md) — Detailed comparison
-- [Customer Due Diligence (CDD)](../01-identity-verification/cdd-customer-due-diligence.md)
-- [Enhanced Due Diligence (EDD)](../01-identity-verification/edd-enhanced-due-diligence.md)
-- [Anti-Money Laundering (AML)](../01-identity-verification/aml-anti-money-laundering.md)
-- [FATF](../01-identity-verification/fatf-financial-action-task-force.md)
+<div class="ek-next" markdown>
+[What is eKYC](what-is-ekyc.md)
+[KYC vs eKYC](kyc-vs-ekyc.md)
+[Customer Due Diligence (CDD)](../01-identity-verification/cdd-customer-due-diligence.md)
+[Enhanced Due Diligence (EDD)](../01-identity-verification/edd-enhanced-due-diligence.md)
+[Anti-Money Laundering (AML)](../01-identity-verification/aml-anti-money-laundering.md)
+[FATF](../01-identity-verification/fatf-financial-action-task-force.md)
+</div>

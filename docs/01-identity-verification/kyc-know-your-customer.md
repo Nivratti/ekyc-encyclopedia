@@ -1,12 +1,8 @@
-# KYC — Know Your Customer (Deep Dive)
-
-## Definition
+# KYC — Know your customer (deep dive)
 
 **KYC (Know Your Customer)** is the comprehensive process of identifying, verifying, and understanding customers to assess and manage the risk they pose to a financial institution. While the [Foundations article](../00-foundations/what-is-kyc.md) covered the basics, this deep dive explores the operational, regulatory, and technical details that compliance teams and eKYC builders need to master.
 
----
-
-## The KYC Lifecycle
+## The KYC lifecycle
 
 ```mermaid
 graph TD
@@ -20,15 +16,13 @@ graph TD
     G -->|No| E
     E --> H[SAR Filing<br/>if suspicious]
 
-    style A fill:#4051B5,color:#fff
-    style E fill:#6A1B9A,color:#fff
+    style A fill:#6366f126,stroke:#6366f1
+    style E fill:#0ea5e926,stroke:#0ea5e9
 ```
 
----
+## KYC data requirements
 
-## KYC Data Requirements
-
-### Individual Customers
+### Individual customers
 
 | Data Category | Required Fields | Verification Method |
 |--------------|----------------|-------------------|
@@ -40,7 +34,7 @@ graph TD
 | **Financial** | Expected account usage, source of funds | Declaration + docs for high-risk |
 | **Biometric** | Photograph, fingerprint (where applicable) | Selfie match, biometric capture |
 
-### Corporate Customers
+### Corporate customers
 
 | Data Category | Required Fields |
 |--------------|----------------|
@@ -52,13 +46,11 @@ graph TD
 | **Financial** | Nature of business, turnover, source of funds |
 | **Tax** | GSTIN (India), VAT (EU), EIN (US) |
 
----
-
-## Risk-Based Approach (RBA)
+## Risk-based approach (RBA)
 
 Modern KYC applies proportionate measures based on assessed risk:
 
-### Risk Scoring Matrix
+### Risk scoring matrix
 
 | Risk Factor | Low (1) | Medium (2) | High (3) |
 |-------------|---------|------------|----------|
@@ -78,9 +70,7 @@ Modern KYC applies proportionate measures based on assessed risk:
 | **High** | Enhanced (EDD) | Senior management / MLRO | Every 2 years |
 | **Very High** | EDD + enhanced monitoring | Compliance committee | Annual |
 
----
-
-## KYC Process by Country
+## KYC process by country
 
 ### India — RBI KYC Master Direction
 
@@ -118,7 +108,7 @@ graph LR
 | **Section 314(a)** | FinCEN can request info on specific individuals |
 | **Section 314(b)** | Voluntary inter-institution information sharing |
 
-### EU — AML Directives
+### EU — AML directives
 
 | Directive | Key Requirement |
 |-----------|----------------|
@@ -127,16 +117,14 @@ graph LR
 | **6AMLD (2020)** | Criminal liability for legal entities, harmonized predicate offences |
 | **AMLR (2024)** | Single EU rulebook, €10K cash payment cap, AMLA authority |
 
-### UK — Money Laundering Regulations
+### UK — Money laundering regulations
 
 - FCA-supervised, risk-based approach
 - Electronic verification widely accepted
 - Open Banking data can supplement KYC checks
 - Joint Money Laundering Steering Group (JMLSG) provides industry guidance
 
----
-
-## KYC Record-Keeping Requirements
+## KYC record-keeping requirements
 
 | Jurisdiction | Retention Period | What Must Be Stored |
 |-------------|-----------------|-------------------|
@@ -146,11 +134,9 @@ graph LR
 | **UK** | 5 years after relationship ends | Identity documents, risk assessments |
 | **Singapore (MAS)** | 5 years | CDD records, transaction data |
 
----
+## KYC failures — What goes wrong
 
-## KYC Failures — What Goes Wrong
-
-### Common Failure Modes
+### Common failure modes
 
 | Failure | Example | Consequence |
 |---------|---------|-------------|
@@ -161,7 +147,7 @@ graph LR
 | **Poor record-keeping** | Can't produce KYC records during audit | Fine + remediation order |
 | **Training gaps** | Staff don't recognize red flags | Missed suspicious activity |
 
-### Cost of KYC Failure
+### Cost of KYC failure
 
 | Institution | Year | Fine | Failure |
 |------------|------|------|---------|
@@ -172,9 +158,7 @@ graph LR
 | **Deutsche Bank** | 2023 | $186M | AML control failures |
 | **Capital One** | 2021 | $390M | Willful BSA/AML violations |
 
----
-
-## KYC Technology Evolution
+## KYC technology evolution
 
 ```mermaid
 graph LR
@@ -183,7 +167,7 @@ graph LR
     C --> D["2015-2020<br/>AI-powered eKYC"]
     D --> E["2020+<br/>Intelligent, continuous KYC"]
 
-    style E fill:#2E7D32,color:#fff
+    style E fill:#10b98126,stroke:#10b981
 ```
 
 | Era | KYC Method | Speed | Cost |
@@ -193,11 +177,7 @@ graph LR
 | **eKYC** | AI document + biometric verification | Minutes | $1-5 |
 | **Intelligent KYC** | Continuous, risk-adaptive, credential-based | Seconds | $0.10-2 |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - KYC is a **lifecycle**, not a one-time event — identification, verification, risk assessment, ongoing monitoring, and re-KYC
     - The **Risk-Based Approach** is the foundation — apply proportionate measures based on customer risk
     - **Every country implements KYC differently** — India (Aadhaar-centric), US (CIP/CDD Rule), EU (AML Directives), each with unique requirements
@@ -205,13 +185,11 @@ graph LR
     - **KYC failures cost billions** — both in fines and reputational damage
     - The technology is evolving toward **continuous, intelligent, credential-based** verification
 
----
-
-## Related Articles
-
-- **Next**: [eKYC Deep Dive →](ekyc-electronic-kyc-deep-dive.md)
-- [What is KYC (Foundations)](../00-foundations/what-is-kyc.md)
-- [Customer Due Diligence (CDD)](cdd-customer-due-diligence.md)
-- [Enhanced Due Diligence (EDD)](edd-enhanced-due-diligence.md)
-- [Anti-Money Laundering (AML)](aml-anti-money-laundering.md)
-- [FATF](fatf-financial-action-task-force.md)
+<div class="ek-next" markdown>
+[eKYC Deep Dive](ekyc-electronic-kyc-deep-dive.md)
+[What is KYC (Foundations)](../00-foundations/what-is-kyc.md)
+[Customer Due Diligence (CDD)](cdd-customer-due-diligence.md)
+[Enhanced Due Diligence (EDD)](edd-enhanced-due-diligence.md)
+[Anti-Money Laundering (AML)](aml-anti-money-laundering.md)
+[FATF](fatf-financial-action-task-force.md)
+</div>

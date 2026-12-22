@@ -1,12 +1,8 @@
-# Security Feature Validation
-
-## Definition
+# Security feature validation
 
 Modern identity documents contain multiple **physical and digital security features** — holograms, UV patterns, microprint, watermarks, and NFC chips. Validating these features confirms the document is a genuine government-issued original.
 
----
-
-## Security Feature Types
+## Security feature types
 
 | Feature | What It Is | Verifiable via Camera? |
 |---------|-----------|----------------------|
@@ -20,31 +16,25 @@ Modern identity documents contain multiple **physical and digital security featu
 | **Color-shifting ink** | Ink that changes color with viewing angle | Yes — multi-frame capture |
 | **NFC chip** | Cryptographically signed digital data | Yes — NFC-enabled phone |
 
-## Hologram Detection via Camera
+## Hologram detection via camera
 
 ```mermaid
 graph TD
     A[Multi-Frame Video Capture] --> B[User tilts document]
     B --> C[Detect color/brightness changes<br/>in expected hologram region]
     C --> D{Expected hologram response?}
-    D -->|Yes - optical change detected| E[✅ Hologram present]
-    D -->|No change - likely flat reproduction| F[❌ Hologram absent]
+    D -->|Yes - optical change detected| E[Hologram present]
+    D -->|No change - likely flat reproduction| F[Hologram absent]
 ```
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Most security features **cannot be fully verified** through a phone camera alone
     - **Holograms** can be partially verified by detecting optical variability in multi-frame video
     - **NFC chips** provide the strongest remote verification — cryptographically signed data
     - Phone-based eKYC relies primarily on **document forensics + document liveness** rather than physical security features
     - **V-KYC agents** can instruct users to tilt documents for hologram verification
 
----
-
-## Related Articles
-
-- [NFC Chip Reading](nfc-chip-reading.md)
-- [Document Forensics Overview](document-forensics-overview.md)
+<div class="ek-next" markdown>
+[NFC Chip Reading](nfc-chip-reading.md)
+[Document Forensics Overview](document-forensics-overview.md)
+</div>

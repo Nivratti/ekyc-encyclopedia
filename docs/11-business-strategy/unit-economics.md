@@ -1,12 +1,8 @@
-# Unit Economics of eKYC
-
-## Definition
+# Unit economics of eKYC
 
 The cost structure and economics of running an eKYC platform — from the vendor/provider perspective.
 
----
-
-## Cost Structure per Verification
+## Cost structure per verification
 
 | Cost Component | Typical Range | % of Total |
 |---------------|-------------|-----------|
@@ -18,7 +14,7 @@ The cost structure and economics of running an eKYC platform — from the vendor
 | **Support & operations** | $0.02-$0.10 | 5-10% |
 | **Total COGS** | **$0.30-$2.00** | |
 
-## Margin Structure
+## Margin structure
 
 | Volume Tier | Revenue/Verification | COGS | Gross Margin |
 |-------------|---------------------|------|-------------|
@@ -26,19 +22,13 @@ The cost structure and economics of running an eKYC platform — from the vendor
 | **Medium volume** | $1.00-$2.00 | $0.50-$1.00 | 50-60% |
 | **High volume** | $0.30-$0.80 | $0.20-$0.40 | 40-55% |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Manual review** and **third-party data** are the two largest cost components
     - Reducing manual review rate (higher STP) is the most impactful cost optimization
     - Gross margins are **40-60%** — typical for B2B SaaS
     - At scale, **GPU compute** becomes a small fraction — data and manual review dominate
 
----
-
-## Related Articles
-
-- [eKYC Pricing Models](ekyc-pricing-models.md)
-- [Fraud Economics & ROI](../06-fraud-risk/fraud-economics-roi.md)
+<div class="ek-next" markdown>
+[eKYC Pricing Models](ekyc-pricing-models.md)
+[Fraud Economics & ROI](../06-fraud-risk/fraud-economics-roi.md)
+</div>

@@ -1,12 +1,8 @@
-# Geographic Expansion Strategy
-
-## Definition
+# Geographic expansion strategy
 
 Expanding eKYC operations into new geographic markets — document coverage, regulatory compliance, and localization challenges.
 
----
-
-## Expansion Checklist
+## Expansion checklist
 
 | Step | Details |
 |------|---------|
@@ -18,7 +14,7 @@ Expanding eKYC operations into new geographic markets — document coverage, reg
 | **6. Testing** | Accuracy validation on local documents and demographics |
 | **7. Compliance certification** | Meet local certification requirements |
 
-## Market Attractiveness
+## Market attractiveness
 
 | Market | Opportunity | Regulatory Maturity | Infrastructure |
 |--------|------------|-------------------|---------------|
@@ -29,19 +25,13 @@ Expanding eKYC operations into new geographic markets — document coverage, reg
 | **Middle East** | High value (wealthy markets) | Medium-High | Good |
 | **EU** | Mature, regulated | Very High (GDPR, AMLD, eIDAS) | Excellent |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Geographic expansion requires **document coverage + regulatory compliance + data residency** per market
     - **India** and **SEA** offer the best growth-to-difficulty ratio currently
     - **Africa** has the highest long-term potential but requires investment in infrastructure and document support
     - **EU** is high-value but high-compliance — GDPR, AMLD, AI Act add cost
 
----
-
-## Related Articles
-
-- [eKYC Global Adoption](../00-foundations/ekyc-global-adoption.md)
-- [Regional KYC Regulations](../07-regulations-standards/regional-kyc-regulations.md)
+<div class="ek-next" markdown>
+[eKYC Global Adoption](../00-foundations/ekyc-global-adoption.md)
+[Regional KYC Regulations](../07-regulations-standards/regional-kyc-regulations.md)
+</div>

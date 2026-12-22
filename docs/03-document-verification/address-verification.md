@@ -1,12 +1,8 @@
-# Address Verification
-
-## Definition
+# Address verification
 
 **Address verification** confirms a customer's residential address using supporting documents — utility bills, bank statements, or government correspondence. It is a required component of CDD in most jurisdictions.
 
----
-
-## Accepted Address Proof Documents
+## Accepted address proof documents
 
 | Document | Recency Requirement | Common Jurisdictions |
 |----------|-------------------|---------------------|
@@ -17,7 +13,7 @@
 | **Rental agreement** | Current, registered | India |
 | **Aadhaar** (with address) | Current | India |
 
-## Verification Approaches
+## Verification approaches
 
 | Approach | Method |
 |----------|--------|
@@ -26,19 +22,13 @@
 | **Geo-verification** | GPS location during eKYC compared with declared address |
 | **Digital document pull** | DigiLocker, Open Banking — pull address proof digitally |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Address verification is required for **CDD compliance** in most jurisdictions
     - **OCR on utility bills** is the most common approach — extract and match address
     - **Digital verification** (DigiLocker, Open Banking) is replacing paper documents
     - **Recency matters** — documents must be within 2-3 months
 
----
-
-## Related Articles
-
-- [Customer Due Diligence (CDD)](../01-identity-verification/cdd-customer-due-diligence.md)
-- [OCR Pipeline](ocr-pipeline-id-documents.md)
+<div class="ek-next" markdown>
+[Customer Due Diligence (CDD)](../01-identity-verification/cdd-customer-due-diligence.md)
+[OCR Pipeline](ocr-pipeline-id-documents.md)
+</div>

@@ -1,12 +1,8 @@
 # Accessibility in eKYC
 
-## Definition
-
 Making eKYC usable for **all people** — including those with visual, motor, cognitive, or hearing impairments, elderly users, and low-literacy populations.
 
----
-
-## Accessibility Challenges
+## Accessibility challenges
 
 | Group | Challenge | Solutions |
 |-------|-----------|----------|
@@ -17,7 +13,7 @@ Making eKYC usable for **all people** — including those with visual, motor, co
 | **Low literacy** | Can't read instructions | Icon-based UI, video instructions, voice guidance |
 | **No smartphone** | Can't use mobile eKYC | Agent-assisted, branch-based, USSD-based |
 
-## WCAG Compliance
+## WCAG compliance
 
 | Level | Requirement | eKYC Application |
 |-------|------------|-------------------|
@@ -25,19 +21,13 @@ Making eKYC usable for **all people** — including those with visual, motor, co
 | **AA** (standard) | Color contrast, resize text, clear errors | High contrast UI, scalable text |
 | **AAA** (enhanced) | Sign language, simple language | Available in premium implementations |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **3B+ people** lack smartphones, 2.6B lack internet — eKYC must offer alternatives
     - **Voice guidance** and **auto-capture** are the highest-impact accessibility features
     - **V-KYC (Video KYC)** serves as the universal fallback for users who can't complete automated eKYC
     - Accessibility is both a **regulatory requirement** (EU AI Act) and a **business opportunity** (reach more users)
 
----
-
-## Related Articles
-
-- [eKYC UX Best Practices](ekyc-ux-best-practices.md)
-- [Video KYC](../01-identity-verification/vkyc-video-kyc.md)
+<div class="ek-next" markdown>
+[eKYC UX Best Practices](ekyc-ux-best-practices.md)
+[Video KYC](../01-identity-verification/vkyc-video-kyc.md)
+</div>

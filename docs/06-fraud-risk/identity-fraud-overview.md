@@ -1,12 +1,8 @@
-# Identity Fraud Overview
-
-## Definition
+# Identity fraud overview
 
 **Identity fraud** occurs when someone uses another person's identity information — or a fabricated identity — to gain unauthorized access to financial services, benefits, or other resources. eKYC systems are the primary defense against identity fraud at the point of account opening.
 
----
-
-## Fraud Types
+## Fraud types
 
 ```mermaid
 graph TD
@@ -26,12 +22,10 @@ graph TD
     D --> D2[Entirely fabricated person]
     D --> D3[AI-generated documents + face]
 
-    style D fill:#e53935,color:#fff
+    style D fill:#f43f5e26,stroke:#f43f5e
 ```
 
----
-
-## Scale of Identity Fraud
+## Scale of identity fraud
 
 | Metric | Value | Source |
 |--------|-------|-------|
@@ -42,9 +36,7 @@ graph TD
 | **Fraud attempt rate at onboarding** | 3-8% of all verifications | Industry average |
 | **Synthetic identity fraud** | Fastest-growing type, $6B+ US losses | Federal Reserve |
 
----
-
-## How Fraud Happens at eKYC
+## How fraud happens at eKYC
 
 | Attack Vector | Method | eKYC Defense |
 |--------------|--------|-------------|
@@ -55,9 +47,7 @@ graph TD
 | **Account takeover** | Compromise existing verified account | Re-authentication, behavioral monitoring |
 | **Fraud ring** | Multiple fake accounts from same group | Network analysis, device fingerprinting |
 
----
-
-## Fraud Trends
+## Fraud trends
 
 | Trend | Direction | Impact on eKYC |
 |-------|-----------|---------------|
@@ -68,22 +58,16 @@ graph TD
 | **Real-time fraud** | ↑ Growing | Attacks during live verification sessions |
 | **Biometric spoofing sophistication** | ↑ Advancing | Better masks, better deepfakes |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Identity fraud costs **$50B+ globally** — eKYC is the primary defense at account opening
     - **3-8% of verification attempts** are fraudulent — every eKYC system faces active attack
     - **Synthetic identity fraud** is the fastest growing and hardest to detect type
     - **AI is accelerating both attack and defense** — deepfakes vs deepfake detection
     - Effective defense requires **layered approach**: liveness + forensics + screening + device intelligence + network analysis
 
----
-
-## Related Articles
-
-- **Next**: [Synthetic Identity Fraud →](synthetic-identity-fraud.md)
-- [Face Liveness Detection Overview](../02-biometrics-face/face-liveness-detection-overview.md)
-- [Document Forensics Overview](../03-document-verification/document-forensics-overview.md)
-- [Fraud Prevention Framework](fraud-prevention-framework.md)
+<div class="ek-next" markdown>
+[Synthetic Identity Fraud](synthetic-identity-fraud.md)
+[Face Liveness Detection Overview](../02-biometrics-face/face-liveness-detection-overview.md)
+[Document Forensics Overview](../03-document-verification/document-forensics-overview.md)
+[Fraud Prevention Framework](fraud-prevention-framework.md)
+</div>

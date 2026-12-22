@@ -1,12 +1,8 @@
-# Injection Attacks
-
-## Definition
+# Injection attacks
 
 An **injection attack** bypasses the camera entirely by feeding fake images, video, or data directly into the verification pipeline. Unlike presentation attacks (holding a photo to the camera), injection attacks insert pre-recorded, synthetic, or deepfake content at a digital level — making them **invisible to camera-based liveness detection**.
 
----
-
-## Injection Attack Vectors
+## Injection attack vectors
 
 ```mermaid
 graph TD
@@ -22,13 +18,11 @@ graph TD
     E --> J[Hook camera capture function, replace frames]
     F --> K[Root device, replace camera driver output]
 
-    style D fill:#e53935,color:#fff
-    style E fill:#e53935,color:#fff
+    style D fill:#f43f5e26,stroke:#f43f5e
+    style E fill:#f43f5e26,stroke:#f43f5e
 ```
 
----
-
-## Why Injection Attacks Are Dangerous
+## Why injection attacks are dangerous
 
 | Reason | Details |
 |--------|---------|
@@ -38,9 +32,7 @@ graph TD
 | **Growing tools** | Virtual cameras, Frida, Android emulators are freely available |
 | **SDK bypass** | API injection skips all client-side security checks |
 
----
-
-## Defense Layers
+## Defense layers
 
 ```mermaid
 graph TD
@@ -66,10 +58,10 @@ graph TD
     E --> E2[Consistency validation]
     E --> E3[Behavioral analysis]
 
-    style A fill:#4051B5,color:#fff
+    style A fill:#6366f126,stroke:#6366f1
 ```
 
-### Platform-Specific Defenses
+### Platform-specific defenses
 
 | Platform | Available Defenses |
 |----------|-------------------|
@@ -77,11 +69,7 @@ graph TD
 | **iOS** | App Attest, DeviceCheck, jailbreak detection (limited by Apple restrictions) |
 | **Web** | Limited — WebRTC constraints, but fundamentally less secure than native |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Injection attacks are the **industry's biggest current security gap** — most eKYC providers underprotect against them
     - Virtual camera + deepfake is the **most dangerous combination** — bypasses both PAD and face matching
     - Defense requires **multiple layers**: device integrity → SDK protection → frame integrity → server validation
@@ -89,11 +77,9 @@ graph TD
     - **Platform attestation** (Play Integrity, App Attest) is becoming essential
     - This is an **active arms race** — defenses must continuously evolve
 
----
-
-## Related Articles
-
-- **Previous**: [← Deepfake Detection](deepfake-detection.md)
-- **Next**: [3D Mask Attacks →](3d-mask-attacks.md)
-- [Face Liveness Detection Overview](face-liveness-detection-overview.md)
-- [eKYC Challenges & Limitations](../00-foundations/ekyc-challenges-and-limitations.md)
+<div class="ek-next" markdown>
+[Deepfake Detection](deepfake-detection.md)
+[3D Mask Attacks](3d-mask-attacks.md)
+[Face Liveness Detection Overview](face-liveness-detection-overview.md)
+[eKYC Challenges & Limitations](../00-foundations/ekyc-challenges-and-limitations.md)
+</div>

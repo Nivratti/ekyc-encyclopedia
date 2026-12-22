@@ -1,12 +1,8 @@
-# Security Architecture
-
-## Definition
+# Security architecture
 
 Security architecture for eKYC systems — protecting biometric data, preventing unauthorized access, and meeting compliance requirements.
 
----
-
-## Security Layers
+## Security layers
 
 | Layer | Controls |
 |-------|---------|
@@ -18,7 +14,7 @@ Security architecture for eKYC systems — protecting biometric data, preventing
 | **Monitoring** | SIEM, intrusion detection, anomaly alerting |
 | **Client** | SDK integrity, certificate pinning, anti-tampering |
 
-## Threat Model for eKYC
+## Threat model for eKYC
 
 | Threat | Target | Mitigation |
 |--------|--------|-----------|
@@ -28,19 +24,13 @@ Security architecture for eKYC systems — protecting biometric data, preventing
 | **Insider threat** | Admin access | RBAC, audit logging, MFA |
 | **Injection attack** | Camera/SDK bypass | SDK integrity checks, server-side validation |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - eKYC processes the **most sensitive personal data** (biometrics) — security is paramount
     - **Defense in depth** — every layer has independent security controls
     - **Encryption everywhere** — at rest (AES-256), in transit (TLS 1.3), in processing (secure enclaves optional)
     - **Audit logging** of all access to biometric data is both a security and compliance requirement
 
----
-
-## Related Articles
-
-- [Data Encryption Strategy](data-encryption-strategy.md)
-- [Audit Logging & Compliance](audit-logging-compliance.md)
+<div class="ek-next" markdown>
+[Data Encryption Strategy](data-encryption-strategy.md)
+[Audit Logging & Compliance](audit-logging-compliance.md)
+</div>

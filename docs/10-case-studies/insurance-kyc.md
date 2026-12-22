@@ -1,12 +1,8 @@
 # Insurance KYC
 
-## Overview
-
 Insurance KYC is document-heavy — policy applications, beneficiary verification, claims processing — with increasing regulatory pressure for digital verification.
 
----
-
-## Insurance eKYC Use Cases
+## Insurance eKYC use cases
 
 | Use Case | Verification Needed |
 |----------|-------------------|
@@ -15,17 +11,11 @@ Insurance KYC is document-heavy — policy applications, beneficiary verificatio
 | **Agent onboarding** | Verify insurance agent credentials |
 | **Beneficiary payout** | Verify beneficiary before large payouts |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Insurance eKYC is **less mature** than banking — many insurers still use manual processes
     - **Claims fraud** drives eKYC adoption — verify claimant identity digitally
     - **India's IRDAI** increasingly mandates digital KYC for insurance
 
----
-
-## Related Articles
-
-- [eKYC Use Cases](../00-foundations/ekyc-use-cases-by-industry.md)
+<div class="ek-next" markdown>
+[eKYC Use Cases](../00-foundations/ekyc-use-cases-by-industry.md)
+</div>

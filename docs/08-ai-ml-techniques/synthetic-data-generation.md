@@ -1,12 +1,8 @@
-# Synthetic Data Generation
-
-## Definition
+# Synthetic data generation
 
 **Synthetic data generation** creates artificial training data using generative models or rendering engines — enabling training on scenarios that are rare, expensive, or impossible to collect in the real world.
 
----
-
-## Generation Methods
+## Generation methods
 
 | Method | How It Works | Quality | eKYC Use |
 |--------|-------------|---------|----------|
@@ -26,20 +22,14 @@
 | **Document OCR** | Synthetic text on document backgrounds |
 | **Bias mitigation** | Generate underrepresented demographic groups |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Synthetic data solves **data scarcity** (rare attacks), **privacy** (no real PII), and **bias** (balanced demographics)
     - **Diffusion models** produce the highest-quality synthetic images currently
     - **Known ground truth** is the biggest advantage — every pixel of synthetic data has a label
     - Risk: **domain gap** between synthetic and real data can limit model performance
     - Best practice: **mix synthetic + real data** rather than training on synthetic alone
 
----
-
-## Related Articles
-
-- [Data Augmentation](data-augmentation-ekyc.md)
-- [Liveness Datasets](../02-biometrics-face/liveness-datasets.md)
+<div class="ek-next" markdown>
+[Data Augmentation](data-augmentation-ekyc.md)
+[Liveness Datasets](../02-biometrics-face/liveness-datasets.md)
+</div>

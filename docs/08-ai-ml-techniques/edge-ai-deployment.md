@@ -1,12 +1,8 @@
-# Edge AI Deployment
-
-## Definition
+# Edge AI deployment
 
 Deploying ML models on user devices (phones, tablets, IoT) for real-time, privacy-preserving, offline-capable eKYC processing.
 
----
-
-## Deployment Targets
+## Deployment targets
 
 | Platform | Runtime | Model Format | GPU Access |
 |----------|---------|-------------|-----------|
@@ -16,7 +12,7 @@ Deploying ML models on user devices (phones, tablets, IoT) for real-time, privac
 | **Cross-platform** | ONNX Runtime Mobile | .onnx | Platform-specific |
 | **Web** | ONNX Runtime Web | .onnx | WebGL, WASM |
 
-## Conversion Pipeline
+## Conversion pipeline
 
 ```mermaid
 graph LR
@@ -28,20 +24,14 @@ graph LR
     C -->|Web| G[ONNX Web → WASM]
 ```
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **ONNX** is the most portable format — convert once, deploy everywhere
     - **CoreML** provides best iOS performance via Neural Engine
     - **Quantize to INT8** before mobile deployment — 2-4x faster, 4x smaller
     - Always benchmark on **actual target devices** — simulator performance differs from real hardware
 
----
-
-## Related Articles
-
-- [On-Device Biometric Processing](../02-biometrics-face/on-device-biometric-processing.md)
-- [Model Optimization & Quantization](model-optimization-quantization.md)
-- [Knowledge Distillation](knowledge-distillation.md)
+<div class="ek-next" markdown>
+[On-Device Biometric Processing](../02-biometrics-face/on-device-biometric-processing.md)
+[Model Optimization & Quantization](model-optimization-quantization.md)
+[Knowledge Distillation](knowledge-distillation.md)
+</div>

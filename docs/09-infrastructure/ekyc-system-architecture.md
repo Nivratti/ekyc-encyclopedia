@@ -1,12 +1,8 @@
-# eKYC System Architecture
-
-## Definition
+# eKYC system architecture
 
 The end-to-end system architecture for a production eKYC platform — from client SDK through API gateway, processing pipeline, decision engine, and storage.
 
----
-
-## Reference Architecture
+## Reference architecture
 
 ```mermaid
 graph TD
@@ -47,11 +43,11 @@ graph TD
     J --> K & L & N
     F --> M
 
-    style E fill:#4051B5,color:#fff
-    style J fill:#2E7D32,color:#fff
+    style E fill:#6366f126,stroke:#6366f1
+    style J fill:#10b98126,stroke:#10b981
 ```
 
-## Service Responsibilities
+## Service responsibilities
 
 | Service | Technology | Scaling |
 |---------|-----------|---------|
@@ -65,21 +61,15 @@ graph TD
 | **Vector DB** | Milvus / FAISS | Sharded by volume |
 | **Data Store** | S3 (images) + PostgreSQL (metadata) | Standard cloud scaling |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Microservices architecture** with message queue enables independent scaling of GPU-heavy services
     - **Orchestrator** manages the verification workflow — parallel execution of face + document + screening
     - **Face and Document services** are GPU-bound — scale independently based on queue depth
     - **Decision Engine** aggregates all signals — configurable rules per client
     - All data **encrypted at rest and in transit** — compliance requirement
 
----
-
-## Related Articles
-
-- [Cloud Architecture for eKYC](cloud-architecture-ekyc.md)
-- [GPU Infrastructure](gpu-infrastructure.md)
-- [Microservices vs Monolith](microservices-vs-monolith.md)
+<div class="ek-next" markdown>
+[Cloud Architecture for eKYC](cloud-architecture-ekyc.md)
+[GPU Infrastructure](gpu-infrastructure.md)
+[Microservices vs Monolith](microservices-vs-monolith.md)
+</div>

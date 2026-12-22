@@ -1,12 +1,8 @@
-# Domain Generalization for Liveness
-
-## Definition
+# Domain generalization for liveness
 
 **Domain Generalization (DG)** for face liveness aims to train models that perform well on **unseen domains** — new devices, new attack types, new environments, and new demographics — without requiring data from those domains during training. This is the **holy grail** of face anti-spoofing research.
 
----
-
-## Why Domain Generalization Matters
+## Why domain generalization matters
 
 ```mermaid
 graph LR
@@ -16,16 +12,14 @@ graph LR
     B --> E["Different lighting<br/>Indoor/outdoor/night"]
     B --> F["Different demographics<br/>New populations"]
 
-    C & D & E & F --> G["❌ Performance drops<br/>10-30% ACER increase"]
+    C & D & E & F --> G["Performance drops<br/>10-30% ACER increase"]
 
-    style G fill:#e53935,color:#fff
+    style G fill:#f43f5e26,stroke:#f43f5e
 ```
 
----
+## Key approaches
 
-## Key Approaches
-
-### 1. SSDG (Single-Side Domain Generalization)
+### 1. SSDG (single-side domain generalization)
 
 | Aspect | Details |
 |--------|---------|
@@ -34,7 +28,7 @@ graph LR
 | **Key idea** | Align feature distributions from different source domains |
 | **Performance** | Significant improvement over baselines on cross-dataset protocols |
 
-### 2. MADDG (Multi-Adversarial Domain Generalization)
+### 2. MADDG (multi-adversarial domain generalization)
 
 | Aspect | Details |
 |--------|---------|
@@ -42,7 +36,7 @@ graph LR
 | **Approach** | Multiple domain discriminators at different feature levels |
 | **Key idea** | Feature alignment at multiple scales |
 
-### 3. Meta-Learning Approaches
+### 3. Meta-learning approaches
 
 | Aspect | Details |
 |--------|---------|
@@ -50,7 +44,7 @@ graph LR
 | **Key idea** | Split source domains into meta-train and meta-test, optimize for fast adaptation |
 | **Benefit** | Model learns to generalize, not just memorize |
 
-### 4. Self-Supervised / Foundation Model Approaches
+### 4. Self-supervised / foundation model approaches
 
 | Approach | How It Works |
 |----------|-------------|
@@ -65,13 +59,11 @@ graph TD
     C --> D[Fine-tune with Small Labeled Liveness Data]
     D --> E[Domain-Generalized Liveness Model]
 
-    style C fill:#4051B5,color:#fff
-    style E fill:#2E7D32,color:#fff
+    style C fill:#6366f126,stroke:#6366f1
+    style E fill:#10b98126,stroke:#10b981
 ```
 
----
-
-## Cross-Dataset Benchmark Results (HTER %)
+## Cross-dataset benchmark results (HTER %)
 
 | Method | O&C&I→M | O&M&I→C | O&C&M→I | I&C&M→O | Average |
 |--------|---------|---------|---------|---------|---------|
@@ -82,9 +74,7 @@ graph TD
 | **FLIP-MCL (2023)** | 5.8 | 7.5 | 8.6 | 10.2 | 8.0 |
 | **Recent SOTA** | ~3-5 | ~5-8 | ~5-8 | ~8-12 | ~5-8 |
 
----
-
-## Practical Strategies for Domain Generalization
+## Practical strategies for domain generalization
 
 | Strategy | Complexity | Effectiveness |
 |----------|-----------|---------------|
@@ -95,11 +85,7 @@ graph TD
 | **Synthetic attack generation** | Medium | High — covers attacks not in training data |
 | **Test-time adaptation** | High | Medium — adapts at inference but adds latency |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Domain generalization is the **#1 research challenge** in face liveness detection
     - Models trained on lab data **degrade 10-30%** when deployed to real-world conditions
     - **Self-supervised pretraining** + fine-tuning is the current best approach
@@ -107,12 +93,10 @@ graph TD
     - Practically, **diverse training data** remains the most impactful single improvement
     - Cross-dataset protocols (O&C&I→M) are the standard evaluation method
 
----
-
-## Related Articles
-
-- **Previous**: [← Liveness Datasets](liveness-datasets.md)
-- **Next**: [iBeta Certification →](ibeta-certification.md)
-- [Face Liveness Detection Overview](face-liveness-detection-overview.md)
-- [Liveness Model Architectures](liveness-model-architectures.md)
-- [Domain Generalization (AI/ML Techniques)](../08-ai-ml-techniques/domain-generalization.md)
+<div class="ek-next" markdown>
+[Liveness Datasets](liveness-datasets.md)
+[iBeta Certification](ibeta-certification.md)
+[Face Liveness Detection Overview](face-liveness-detection-overview.md)
+[Liveness Model Architectures](liveness-model-architectures.md)
+[Domain Generalization (AI/ML Techniques)](../08-ai-ml-techniques/domain-generalization.md)
+</div>

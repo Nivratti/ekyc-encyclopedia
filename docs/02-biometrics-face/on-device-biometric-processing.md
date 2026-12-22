@@ -1,12 +1,8 @@
-# On-Device Biometric Processing
-
-## Definition
+# On-device biometric processing
 
 **On-device biometric processing** runs face detection, liveness detection, and/or recognition models directly on the user's phone, rather than sending images to a remote server. This provides faster feedback, better privacy, offline capability, and lower infrastructure costs.
 
----
-
-## On-Device ML Frameworks
+## On-device ML frameworks
 
 | Framework | Platform | Key Feature |
 |-----------|----------|-------------|
@@ -18,9 +14,7 @@
 | **NCNN** | Android | Tencent's efficient mobile inference |
 | **PyTorch Mobile** | Android/iOS | PyTorch's mobile deployment |
 
----
-
-## Model Optimization for Mobile
+## Model optimization for mobile
 
 | Technique | What It Does | Typical Speedup |
 |-----------|-------------|----------------|
@@ -30,9 +24,7 @@
 | **Architecture search** | Design mobile-specific architectures | MobileFaceNet, GhostNet |
 | **Operator fusion** | Combine multiple operations into one | 1.2-1.5x faster |
 
----
-
-## Typical On-Device Performance
+## Typical on-device performance
 
 | Task | Model | Size | Latency (Mobile) |
 |------|-------|------|------------------|
@@ -42,9 +34,7 @@
 | **Face liveness** | MobileNetV3-Small | 6MB | 10-25ms |
 | **Full pipeline** | Detection + Liveness + Recognition | ~15MB | 30-80ms |
 
----
-
-## Hybrid Architecture (Recommended)
+## Hybrid architecture (recommended)
 
 ```mermaid
 graph TD
@@ -66,15 +56,11 @@ graph TD
 
     F1 & F2 & F3 & F4 --> G[Final Decision]
 
-    style B fill:#2E7D32,color:#fff
-    style F fill:#4051B5,color:#fff
+    style B fill:#10b98126,stroke:#10b981
+    style F fill:#6366f126,stroke:#6366f1
 ```
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - On-device processing provides **instant feedback**, better privacy, and offline capability
     - **ONNX Runtime** and **TFLite** are the most versatile cross-platform options
     - **INT8 quantization** gives 2-4x speedup with minimal accuracy loss
@@ -82,10 +68,8 @@ graph TD
     - **Hybrid architecture** is the practical approach — on-device for speed + server for depth
     - Full on-device pipeline runs in **30-80ms** on modern phones
 
----
-
-## Related Articles
-
-- [Face Detection](face-detection.md)
-- [Face Recognition Architectures](face-recognition-architectures.md)
-- [Face Liveness Detection Overview](face-liveness-detection-overview.md)
+<div class="ek-next" markdown>
+[Face Detection](face-detection.md)
+[Face Recognition Architectures](face-recognition-architectures.md)
+[Face Liveness Detection Overview](face-liveness-detection-overview.md)
+</div>

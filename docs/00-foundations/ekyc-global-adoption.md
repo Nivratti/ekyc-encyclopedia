@@ -1,16 +1,12 @@
-# eKYC Global Adoption
-
-## Overview
+# eKYC global adoption
 
 eKYC adoption varies dramatically across the world — from India's near-universal Aadhaar-based system processing billions of verifications annually, to regions in Africa where digital identity infrastructure is still being built. This article maps the global landscape of eKYC adoption, maturity levels, and the unique approaches taken by different countries and regions.
 
----
-
-## Global Maturity Map
+## Global maturity map
 
 ```mermaid
 graph TD
-    subgraph "🟢 Advanced (Mature eKYC ecosystems)"
+    subgraph "Advanced (Mature eKYC ecosystems)"
         A1[India]
         A2[Singapore]
         A3[Estonia]
@@ -19,7 +15,7 @@ graph TD
         A6[Sweden]
     end
 
-    subgraph "🔵 Established (Active eKYC, growing adoption)"
+    subgraph "Established (Active eKYC, growing adoption)"
         B1[USA]
         B2[UK]
         B3[Germany]
@@ -29,7 +25,7 @@ graph TD
         B7[Brazil]
     end
 
-    subgraph "🟡 Emerging (Infrastructure building)"
+    subgraph "Emerging (Infrastructure building)"
         C1[Indonesia]
         C2[Philippines]
         C3[Mexico]
@@ -38,7 +34,7 @@ graph TD
         C6[Vietnam]
     end
 
-    subgraph "🟠 Early Stage (Nascent digital identity)"
+    subgraph "Early Stage (Nascent digital identity)"
         D1[Nigeria]
         D2[Kenya]
         D3[Bangladesh]
@@ -46,22 +42,20 @@ graph TD
         D5[Egypt]
     end
 
-    style A1 fill:#2E7D32,color:#fff
-    style A2 fill:#2E7D32,color:#fff
-    style A3 fill:#2E7D32,color:#fff
-    style B1 fill:#1565C0,color:#fff
-    style B2 fill:#1565C0,color:#fff
-    style C1 fill:#F57F17,color:#000
-    style D1 fill:#E65100,color:#fff
+    style A1 fill:#10b98126,stroke:#10b981
+    style A2 fill:#10b98126,stroke:#10b981
+    style A3 fill:#10b98126,stroke:#10b981
+    style B1 fill:#6366f126,stroke:#6366f1
+    style B2 fill:#6366f126,stroke:#6366f1
+    style C1 fill:#f59e0b26,stroke:#f59e0b
+    style D1 fill:#f59e0b26,stroke:#f59e0b
 ```
 
----
-
-## Tier 1: Advanced — Mature eKYC Ecosystems
+## Tier 1: Advanced — Mature eKYC ecosystems
 
 These countries have robust digital identity infrastructure, high smartphone penetration, and regulatory frameworks that actively support eKYC.
 
-### 🇮🇳 India — The Global Leader
+### India — The global leader
 
 India operates the world's most advanced and largest eKYC ecosystem, powered by the Aadhaar system.
 
@@ -91,8 +85,8 @@ graph TD
 
     F --> K[500M+ bank accounts opened via eKYC]
 
-    style A fill:#FF6F00,color:#fff
-    style K fill:#2E7D32,color:#fff
+    style A fill:#f59e0b26,stroke:#f59e0b
+    style K fill:#10b98126,stroke:#10b981
 ```
 
 **Key milestones:**
@@ -112,7 +106,7 @@ graph TD
 !!! info "India's Unique Contribution"
     India's "India Stack" — the combination of Aadhaar (identity), UPI (payments), DigiLocker (documents), and Account Aggregator (data) — is being studied and replicated by multiple countries including Philippines, Ethiopia, and Morocco.
 
-### 🇸🇬 Singapore — The Gold Standard for Seamless eKYC
+### Singapore — The gold standard for seamless eKYC
 
 | Metric | Value |
 |--------|-------|
@@ -144,7 +138,7 @@ sequenceDiagram
 
 Singapore's approach is remarkable — **no document photography, no selfie, no liveness check** is needed because the data comes directly from the government with cryptographic proof of authenticity.
 
-### 🇪🇪 Estonia — Digital Society Pioneer
+### Estonia — Digital society pioneer
 
 | Metric | Value |
 |--------|-------|
@@ -156,7 +150,7 @@ Singapore's approach is remarkable — **no document photography, no selfie, no 
 
 Estonia's model demonstrates that a small country can build world-leading digital identity infrastructure through political will and smart architecture.
 
-### 🇰🇷 South Korea
+### South korea
 
 | Metric | Value |
 |--------|-------|
@@ -165,7 +159,7 @@ Estonia's model demonstrates that a small country can build world-leading digita
 | **Unique feature** | One of the first countries to accept video-based KYC |
 | **Mobile identity** | PASS app — 37 million users (72% of population) |
 
-### 🇦🇪 UAE
+### UAE
 
 | Metric | Value |
 |--------|-------|
@@ -175,7 +169,7 @@ Estonia's model demonstrates that a small country can build world-leading digita
 | **Unique feature** | UAE Pass — unified digital identity for government + private sector |
 | **Regulatory push** | CBUAE actively promoting digital onboarding |
 
-### 🇸🇪 Sweden
+### Sweden
 
 | Metric | Value |
 |--------|-------|
@@ -185,11 +179,9 @@ Estonia's model demonstrates that a small country can build world-leading digita
 | **Unique feature** | Bank-issued digital identity trusted by government and private sector |
 | **Usage** | Tax filing, banking, healthcare, e-commerce — all via BankID |
 
----
+## Tier 2: Established — Active eKYC with growing adoption
 
-## Tier 2: Established — Active eKYC with Growing Adoption
-
-### 🇺🇸 United States
+### United states
 
 | Metric | Value |
 |--------|-------|
@@ -210,7 +202,7 @@ The US is paradoxically the **largest eKYC market** but lacks a unified digital 
 | Passport | ~160 million | Limited verification API |
 | Mobile Driver's License (mDL) | Emerging (15+ states) | ISO 18013-5 standard, growing |
 
-### 🇬🇧 United Kingdom
+### United kingdom
 
 | Metric | Value |
 |--------|-------|
@@ -220,7 +212,7 @@ The US is paradoxically the **largest eKYC market** but lacks a unified digital 
 | **Key players** | Onfido (UK-based), Yoti, GBG |
 | **Open Banking** | Account verification via Open Banking APIs |
 
-### 🇩🇪 Germany
+### Germany
 
 | Metric | Value |
 |--------|-------|
@@ -233,7 +225,7 @@ The US is paradoxically the **largest eKYC market** but lacks a unified digital 
 !!! note "Germany's Video-First Approach"
     Germany was one of the first countries to formally accept video-based identification (VideoIdent) as equivalent to in-person verification. BaFin's 2014 circular established clear rules for video identification that influenced other European regulators.
 
-### 🇦🇺 Australia
+### Australia
 
 | Metric | Value |
 |--------|-------|
@@ -242,7 +234,7 @@ The US is paradoxically the **largest eKYC market** but lacks a unified digital 
 | **Regulatory** | AML/CTF Act, AUSTRAC supervision |
 | **Unique feature** | DVS provides a centralized document verification API |
 
-### 🇧🇷 Brazil
+### Brazil
 
 | Metric | Value |
 |--------|-------|
@@ -251,7 +243,7 @@ The US is paradoxically the **largest eKYC market** but lacks a unified digital 
 | **Key event** | 150+ million Pix users — required eKYC for activation |
 | **Regulatory** | Central Bank of Brazil (BCB), LGPD (data protection) |
 
-### 🇯🇵 Japan
+### Japan
 
 | Metric | Value |
 |--------|-------|
@@ -260,11 +252,9 @@ The US is paradoxically the **largest eKYC market** but lacks a unified digital 
 | **eKYC method** | Document + selfie, My Number Card NFC read |
 | **Regulatory push** | Government incentivizing My Number Card adoption |
 
----
+## Tier 3: Emerging — Building infrastructure
 
-## Tier 3: Emerging — Building Infrastructure
-
-### 🇮🇩 Indonesia
+### Indonesia
 
 | Metric | Value |
 |--------|-------|
@@ -274,7 +264,7 @@ The US is paradoxically the **largest eKYC market** but lacks a unified digital 
 | **Fintech boom** | 300+ fintech companies driving eKYC demand |
 | **Key development** | OJK (Financial Services Authority) allowing digital onboarding |
 
-### 🇵🇭 Philippines
+### Philippines
 
 | Metric | Value |
 |--------|-------|
@@ -284,7 +274,7 @@ The US is paradoxically the **largest eKYC market** but lacks a unified digital 
 | **eKYC impact** | Banks beginning to accept PhilSys for digital onboarding |
 | **Inspiration** | Modeled partly on India's Aadhaar |
 
-### 🇸🇦 Saudi Arabia
+### Saudi arabia
 
 | Metric | Value |
 |--------|-------|
@@ -293,7 +283,7 @@ The US is paradoxically the **largest eKYC market** but lacks a unified digital 
 | **Fintech growth** | 200+ fintech licenses issued |
 | **Regulatory** | SAMA (Saudi Central Bank) enabling digital onboarding |
 
-### 🇲🇽 Mexico
+### Mexico
 
 | Metric | Value |
 |--------|-------|
@@ -302,11 +292,9 @@ The US is paradoxically the **largest eKYC market** but lacks a unified digital 
 | **Fintech** | Mexico Fintech Law (2018) — requires eKYC for licensed fintechs |
 | **Key players** | Nubank Mexico, Mercado Pago driving adoption |
 
----
+## Tier 4: Early stage — Nascent digital identity
 
-## Tier 4: Early Stage — Nascent Digital Identity
-
-### 🇳🇬 Nigeria
+### Nigeria
 
 | Metric | Value |
 |--------|-------|
@@ -316,7 +304,7 @@ The US is paradoxically the **largest eKYC market** but lacks a unified digital 
 | **Key driver** | SIM registration mandate — linking NIN to phone numbers |
 | **Fintech** | Opay, Kuda, Moniepoint driving digital financial inclusion |
 
-### 🇰🇪 Kenya
+### Kenya
 
 | Metric | Value |
 |--------|-------|
@@ -325,7 +313,7 @@ The US is paradoxically the **largest eKYC market** but lacks a unified digital 
 | **Unique model** | Agent-assisted KYC at M-Pesa kiosks |
 | **Challenge** | Transitioning from agent-based to fully digital KYC |
 
-### 🇧🇩 Bangladesh
+### Bangladesh
 
 | Metric | Value |
 |--------|-------|
@@ -334,9 +322,7 @@ The US is paradoxically the **largest eKYC market** but lacks a unified digital 
 | **Mobile money** | bKash, Nagad — 70+ million users |
 | **Challenge** | Internet penetration and smartphone access in rural areas |
 
----
-
-## Cross-Country Comparison
+## Cross-country comparison
 
 | Country | Digital ID System | eKYC Maturity | Primary Method | Cost/Verification | Unique Strength |
 |---------|------------------|---------------|----------------|-------------------|-----------------|
@@ -351,11 +337,9 @@ The US is paradoxically the **largest eKYC market** but lacks a unified digital 
 | 🇳🇬 Nigeria | NIN | ⭐⭐ | Agent-assisted + document | $1-5 | Mobile money driving adoption |
 | 🇰🇪 Kenya | Huduma Namba | ⭐ | Agent-based | $0.50-2 | M-Pesa agent network |
 
----
+## Global trends in adoption
 
-## Global Trends in Adoption
-
-### 1. Government-Led vs Market-Led
+### 1. Government-led vs market-led
 
 ```mermaid
 graph LR
@@ -373,15 +357,15 @@ graph LR
         M4[Brazil - Fintech-driven]
     end
 
-    style G1 fill:#2E7D32,color:#fff
-    style M1 fill:#1565C0,color:#fff
+    style G1 fill:#10b98126,stroke:#10b981
+    style M1 fill:#6366f126,stroke:#6366f1
 ```
 
 **Government-led** (India, Singapore, Estonia): Government builds the identity infrastructure and provides APIs. Result: low cost, high coverage, standardized. Risk: privacy concerns, surveillance.
 
 **Market-led** (USA, UK): Private sector builds eKYC solutions using available documents and databases. Result: innovation, competition. Challenge: fragmentation, higher cost.
 
-### 2. The EU Digital Identity Wallet (EUDI) — Game Changer
+### 2. The EU Digital Identity Wallet (EUDI) — Game changer
 
 The EU is mandating that all member states offer digital identity wallets by 2026:
 
@@ -391,7 +375,7 @@ The EU is mandating that all member states offer digital identity wallets by 202
 - Cross-border verification by default
 - Estimated impact: 450 million potential users
 
-### 3. India Stack Going Global
+### 3. India Stack going global
 
 Multiple countries are studying India's approach:
 
@@ -403,9 +387,7 @@ Multiple countries are studying India's approach:
 | **Sri Lanka** | Digital identity framework inspired by Aadhaar |
 | **World Bank** | Promoting India Stack components for developing nations through ID4D initiative |
 
----
-
-## Adoption Barriers by Region
+## Adoption barriers by region
 
 | Barrier | Africa | South Asia | Latin America | Southeast Asia |
 |---------|--------|-----------|--------------|----------------|
@@ -416,11 +398,7 @@ Multiple countries are studying India's approach:
 | **Digital literacy** | Low | Medium | Medium | Medium |
 | **Cost sensitivity** | Very High | High | Medium | High |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **India leads globally** with Aadhaar eKYC processing 100M+ transactions monthly at $0.04-0.25 per verification
     - **Singapore** demonstrates the gold standard for seamless eKYC — zero document capture, government API auto-fill
     - **The US** is the largest market by revenue but lacks a unified digital identity system
@@ -429,15 +407,13 @@ Multiple countries are studying India's approach:
     - **Emerging markets** (Indonesia, Philippines, Nigeria) represent massive growth opportunities as digital ID infrastructure matures
     - The **India Stack model** is being replicated globally, validating India's approach to digital identity infrastructure
 
----
-
-## Related Articles
-
-- **Previous**: [← Use Cases by Industry](ekyc-use-cases-by-industry.md)
-- **Next**: [Challenges & Limitations →](ekyc-challenges-and-limitations.md)
-- [eKYC Ecosystem Overview](ekyc-ecosystem-overview.md)
-- [Aadhaar System](../04-digital-identity/india-stack.md)
-- [eIDAS Regulation](../04-digital-identity/eidas-eu-digital-identity.md)
-- [Digital Identity Wallet](../04-digital-identity/identity-wallets.md)
-- [Case Study: India Banking eKYC](../10-case-studies/india-aadhaar-ekyc-scale.md)
-- [Case Study: Singapore Singpass](../04-digital-identity/singapore-singpass-myinfo.md)
+<div class="ek-next" markdown>
+[Use Cases by Industry](ekyc-use-cases-by-industry.md)
+[Challenges & Limitations](ekyc-challenges-and-limitations.md)
+[eKYC Ecosystem Overview](ekyc-ecosystem-overview.md)
+[Aadhaar System](../04-digital-identity/india-stack.md)
+[eIDAS Regulation](../04-digital-identity/eidas-eu-digital-identity.md)
+[Digital Identity Wallet](../04-digital-identity/identity-wallets.md)
+[Case Study: India Banking eKYC](../10-case-studies/india-aadhaar-ekyc-scale.md)
+[Case Study: Singapore Singpass](../04-digital-identity/singapore-singpass-myinfo.md)
+</div>

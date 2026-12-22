@@ -1,12 +1,8 @@
 # GDPR & eKYC
 
-## Definition
-
 The **General Data Protection Regulation (GDPR)** is the EU's comprehensive data protection law that significantly impacts eKYC operations — particularly the processing of **biometric data**, which GDPR classifies as a special category requiring enhanced protections.
 
----
-
-## Key GDPR Provisions for eKYC
+## Key GDPR provisions for eKYC
 
 | Provision | Impact on eKYC |
 |-----------|---------------|
@@ -19,9 +15,7 @@ The **General Data Protection Regulation (GDPR)** is the EU's comprehensive data
 | **Article 25** — Privacy by design | eKYC systems must implement data minimization and protection by design |
 | **Article 35** — DPIA | Data Protection Impact Assessment required for biometric processing |
 
----
-
-## Biometric Data Under GDPR
+## Biometric data under GDPR
 
 | Aspect | GDPR Requirement |
 |--------|-----------------|
@@ -32,9 +26,7 @@ The **General Data Protection Regulation (GDPR)** is the EU's comprehensive data
 | **Storage limitation** | Delete biometric data when no longer needed (but AML: retain 5 years) |
 | **Security** | Encryption at rest and in transit, access controls, pseudonymization |
 
----
-
-## GDPR vs AML Record-Keeping Tension
+## GDPR vs AML record-keeping tension
 
 ```mermaid
 graph TD
@@ -46,12 +38,10 @@ graph TD
 
     E --> F["Resolution: AML legal obligation<br/>overrides erasure right during<br/>retention period (GDPR Art. 17(3)(b))"]
 
-    style F fill:#2E7D32,color:#fff
+    style F fill:#10b98126,stroke:#10b981
 ```
 
----
-
-## Practical Compliance Steps
+## Practical compliance steps
 
 | Step | Implementation |
 |------|---------------|
@@ -64,8 +54,6 @@ graph TD
 | **7. Sub-processor agreements** | DPA with eKYC vendor (processor) covering Article 28 requirements |
 | **8. Cross-border transfers** | SCCs or adequacy decision for data transfers outside EU |
 
----
-
 ## Penalties
 
 | Violation Level | Maximum Fine | Example Violation |
@@ -75,11 +63,7 @@ graph TD
 
 **Notable case**: Meta — €1.2B fine (2023) for inadequate data transfer safeguards.
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - GDPR classifies biometrics as **special category data** — highest protection level
     - eKYC typically relies on **AML legal obligation** as lawful basis, but some member states require explicit consent for biometrics
     - **DPIA is mandatory** before deploying biometric eKYC in the EU
@@ -87,10 +71,8 @@ graph TD
     - **Data minimization** is key — don't store more than needed (prefer embeddings over raw images)
     - Fines up to **€20M or 4% global turnover** for non-compliance
 
----
-
-## Related Articles
-
-- [India DPDP Act](india-dpdp-act.md)
-- [Biometric Data Protection](biometric-data-protection.md)
-- [Global Privacy Laws for eKYC](global-privacy-laws-ekyc.md)
+<div class="ek-next" markdown>
+[India DPDP Act](india-dpdp-act.md)
+[Biometric Data Protection](biometric-data-protection.md)
+[Global Privacy Laws for eKYC](global-privacy-laws-ekyc.md)
+</div>

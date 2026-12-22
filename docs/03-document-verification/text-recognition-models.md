@@ -1,12 +1,8 @@
-# Text Recognition Models
-
-## Definition
+# Text recognition models
 
 Text recognition (Stage 2 of OCR) reads the text content from detected regions, converting image patches containing text into character strings.
 
----
-
-## Key Models
+## Key models
 
 | Model | Architecture | Key Feature | Accuracy (IC13) |
 |-------|-------------|-------------|-----------------|
@@ -17,9 +13,7 @@ Text recognition (Stage 2 of OCR) reads the text content from detected regions, 
 | **ABINet** | Autonomous + Bidirectional + Iterative | Built-in language model correction | 97-98% |
 | **PARSeq** | Permutation-aware transformer | Handles any reading order | 97-99% |
 
----
-
-## CTC vs Attention Decoding
+## CTC vs attention decoding
 
 | Approach | How It Works | Pros | Cons |
 |----------|-------------|------|------|
@@ -27,9 +21,7 @@ Text recognition (Stage 2 of OCR) reads the text content from detected regions, 
 | **Attention** | Attend to relevant input parts | Models dependencies, higher accuracy | Slower, attention drift on long text |
 | **Hybrid** | CTC loss + attention decoder | Best of both | More complex training |
 
----
-
-## ID Document-Specific Considerations
+## ID document-specific considerations
 
 | Content | Best Approach | Notes |
 |---------|-------------|-------|
@@ -40,20 +32,14 @@ Text recognition (Stage 2 of OCR) reads the text content from detected regions, 
 | **Chinese** | Large character set models | 95-98% (3000+ characters) |
 | **Handwritten** | HTR-specific models (TrOCR fine-tuned) | 70-90% depending on quality |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **TrOCR** provides highest accuracy; **PaddleOCR** is the best practical system (fast, multilingual)
     - **CRNN + CTC** remains a solid baseline for production systems
     - Recognition accuracy: printed (98%+), MRZ (99.5%+), handwritten (70-90%)
     - For ID documents, **constrained vocabulary** (known field types) allows post-processing correction
 
----
-
-## Related Articles
-
-- [OCR Pipeline for ID Documents](ocr-pipeline-id-documents.md)
-- [Text Detection Models](text-detection-models.md)
-- [Multi-Language OCR](multi-language-ocr.md)
+<div class="ek-next" markdown>
+[OCR Pipeline for ID Documents](ocr-pipeline-id-documents.md)
+[Text Detection Models](text-detection-models.md)
+[Multi-Language OCR](multi-language-ocr.md)
+</div>

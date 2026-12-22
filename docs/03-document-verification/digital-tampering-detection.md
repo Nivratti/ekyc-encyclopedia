@@ -1,12 +1,8 @@
-# Digital Tampering Detection
-
-## Definition
+# Digital tampering detection
 
 Specific techniques for detecting digital manipulation of identity document images — photo editing, text replacement, splicing, and AI-generated alterations.
 
----
-
-## Detection Techniques
+## Detection techniques
 
 | Technique | What It Detects | How It Works |
 |-----------|----------------|-------------|
@@ -18,9 +14,7 @@ Specific techniques for detecting digital manipulation of identity document imag
 | **Edge inconsistency** | Splicing boundaries | Analyze edge sharpness and artifacts at region boundaries |
 | **Metadata analysis** | Editing software traces | EXIF data reveals if edited with Photoshop, GIMP, etc. |
 
----
-
-## Deep Learning Approaches
+## Deep learning approaches
 
 | Model | Approach |
 |-------|----------|
@@ -29,19 +23,13 @@ Specific techniques for detecting digital manipulation of identity document imag
 | **CAT-Net** | Compression artifact tracing — traces JPEG compression history |
 | **ObjectFormer** | Transformer for object-level forgery detection |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Multiple complementary techniques needed — no single method catches all tampering
     - **ELA + noise analysis** are fast baselines; **deep learning** adds learned pattern detection
     - **Font analysis** is critical for ID documents — most fraud involves text editing
     - **Cross-validation** between OCR text, MRZ, and barcode data catches many edits
 
----
-
-## Related Articles
-
-- [Document Forensics Overview](document-forensics-overview.md)
-- [Synthetic Document Detection](synthetic-document-detection.md)
+<div class="ek-next" markdown>
+[Document Forensics Overview](document-forensics-overview.md)
+[Synthetic Document Detection](synthetic-document-detection.md)
+</div>

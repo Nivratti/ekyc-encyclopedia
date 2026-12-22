@@ -1,10 +1,6 @@
-# KYT — Know Your Transaction
-
-## Definition
+# KYT — Know your transaction
 
 **KYT (Know Your Transaction)** is the process of monitoring and analyzing customer transactions to detect suspicious patterns that may indicate money laundering, terrorist financing, fraud, or other financial crimes. While KYC verifies **who** the customer is, KYT monitors **what** they're doing with their account.
-
----
 
 ## KYC vs KYT
 
@@ -24,14 +20,12 @@ graph LR
 
     A & B & C -->|Onboarding complete| D & E & F
 
-    style D fill:#4051B5,color:#fff
+    style D fill:#6366f126,stroke:#6366f1
 ```
 
----
+## What KYT monitors
 
-## What KYT Monitors
-
-### Transaction Red Flags
+### Transaction red flags
 
 | Red Flag Category | Examples |
 |-------------------|---------|
@@ -45,7 +39,7 @@ graph LR
 | **Shell company patterns** | High throughput, no employees, minimal business activity |
 | **Layering** | Complex series of transactions designed to obscure origin |
 
-### Transaction Monitoring Rules
+### Transaction monitoring rules
 
 ```mermaid
 graph TD
@@ -66,12 +60,10 @@ graph TD
     L -->|Yes| M[File SAR/STR]
     L -->|No| N[Close Alert]
 
-    style M fill:#e53935,color:#fff
+    style M fill:#f43f5e26,stroke:#f43f5e
 ```
 
----
-
-## KYT in Crypto (Blockchain Analytics)
+## KYT in crypto (blockchain analytics)
 
 KYT has special importance in cryptocurrency:
 
@@ -101,9 +93,7 @@ The **Travel Rule** requires VASPs (Virtual Asset Service Providers) to share or
 | **Beneficiary** | Name, account number |
 | **Transaction** | Amount, date, virtual asset type |
 
----
-
-## KYT Technology Stack
+## KYT technology stack
 
 | Component | Technology | Purpose |
 |-----------|-----------|---------|
@@ -113,11 +103,7 @@ The **Travel Rule** requires VASPs (Virtual Asset Service Providers) to share or
 | **Real-time streaming** | Kafka, Flink | Process transactions as they happen |
 | **Case management** | NICE Actimize, Featurespace, custom | Manage investigation workflow |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - KYT is the **ongoing monitoring** complement to KYC's onboarding verification
     - Monitors transactions for **suspicious patterns**: structuring, unusual volume, geographic risk
     - **Suspicious Activity Reports (SARs)** must be filed when suspicious activity is confirmed
@@ -125,12 +111,10 @@ The **Travel Rule** requires VASPs (Virtual Asset Service Providers) to share or
     - The **FATF Travel Rule** mandates information sharing for crypto transfers
     - Modern KYT uses a **combination of rules and ML** for detection
 
----
-
-## Related Articles
-
-- **Previous**: [← KYB — Know Your Business](kyb-know-your-business.md)
-- **Next**: [Customer Due Diligence (CDD) →](cdd-customer-due-diligence.md)
-- [Anti-Money Laundering (AML)](aml-anti-money-laundering.md)
-- [FATF](fatf-financial-action-task-force.md)
-- [Fraud Detection ML Models](../06-fraud-risk/risk-scoring-engines.md)
+<div class="ek-next" markdown>
+[KYB — Know Your Business](kyb-know-your-business.md)
+[Customer Due Diligence (CDD)](cdd-customer-due-diligence.md)
+[Anti-Money Laundering (AML)](aml-anti-money-laundering.md)
+[FATF](fatf-financial-action-task-force.md)
+[Fraud Detection ML Models](../06-fraud-risk/risk-scoring-engines.md)
+</div>

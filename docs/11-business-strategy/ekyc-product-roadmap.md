@@ -1,12 +1,8 @@
-# eKYC Product Roadmap
-
-## Definition
+# eKYC product roadmap
 
 How eKYC platforms evolve over time — from MVP to enterprise-grade, and from single-function to comprehensive compliance platform.
 
----
-
-## Typical Product Evolution
+## Typical product evolution
 
 | Stage | Capabilities | Timeline |
 |-------|-------------|----------|
@@ -16,7 +12,7 @@ How eKYC platforms evolve over time — from MVP to enterprise-grade, and from s
 | **V3** | + orchestration, analytics, risk scoring | Year 2-3 |
 | **Platform** | + credential verification, continuous monitoring, fraud graph | Year 3+ |
 
-## Current Priority Features (2025-2026)
+## Current priority features (2025-2026)
 
 | Feature | Priority | Driver |
 |---------|----------|--------|
@@ -26,19 +22,13 @@ How eKYC platforms evolve over time — from MVP to enterprise-grade, and from s
 | **Fairness/bias testing** | High | EU AI Act requirement |
 | **Orchestration** | Medium | Multi-vendor market trend |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - eKYC products evolve from **point solution** (document + face) to **platform** (full compliance)
     - **Deepfake/injection defense** is the most urgent current feature priority
     - **EUDI Wallet** acceptance is a must-have by 2026-2027 for EU-serving providers
     - Platform play (KYC + fraud + compliance) is the strategic direction for market leaders
 
----
-
-## Related Articles
-
-- [Platform vs Point Solution](platform-vs-point-solution.md)
-- [Digital Identity Impact on eKYC](digital-identity-business-impact.md)
+<div class="ek-next" markdown>
+[Platform vs Point Solution](platform-vs-point-solution.md)
+[Digital Identity Impact on eKYC](digital-identity-business-impact.md)
+</div>

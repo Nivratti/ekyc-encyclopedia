@@ -1,12 +1,8 @@
-# Cross-Age Face Matching
-
-## Definition
+# Cross-age face matching
 
 **Cross-age face matching** addresses the challenge of matching a live selfie against an ID photo that may be **5-15 years old**. Facial appearance changes significantly over time due to aging, weight changes, and lifestyle — making this one of the hardest practical problems in eKYC face recognition.
 
----
-
-## Impact on Match Scores
+## Impact on match scores
 
 | Age Gap | Typical Score Drop | Match Rate Impact |
 |---------|-------------------|-------------------|
@@ -16,9 +12,7 @@
 | 10-15 years | 15-30% | Major — high false rejection risk |
 | 15+ years | 30%+ | Often fails standard thresholds |
 
----
-
-## Facial Changes with Age
+## Facial changes with age
 
 | Change | Impact on Recognition |
 |--------|---------------------|
@@ -30,9 +24,7 @@
 | **Glasses** | Partially occlude eye region (critical for recognition) |
 | **Surgical changes** | Cosmetic surgery can dramatically alter features |
 
----
-
-## Cross-Age Datasets
+## Cross-age datasets
 
 | Dataset | Pairs | Age Range | Key Feature |
 |---------|-------|-----------|-------------|
@@ -42,9 +34,7 @@
 | **AgeDB-30** | 16K images, 568 subjects | 30-year gaps | Standard benchmark |
 | **CALFW** | 12K pairs | Cross-age LFW | Cross-age evaluation protocol |
 
----
-
-## Strategies for Cross-Age Robustness
+## Strategies for cross-age robustness
 
 | Strategy | How It Works |
 |----------|-------------|
@@ -55,20 +45,14 @@
 | **Document renewal encouragement** | Prompt users to use most recent ID |
 | **Manual review fallback** | Route low-confidence cross-age matches to human review |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Cross-age matching is a **major practical challenge** — ID photos can be 5-15+ years old
     - Match scores drop **5-30%** over a decade, often causing false rejections
     - **AdaFace** and **AgeDB-30** training help, but no model fully solves this
     - Practical mitigations: adaptive thresholds, compensating liveness weight, manual review path
 
----
-
-## Related Articles
-
-- **Previous**: [← Face Matching & Thresholds](face-matching-thresholds.md)
-- **Next**: [Cross-Quality Face Matching →](cross-quality-face-matching.md)
-- [Face Recognition Architectures](face-recognition-architectures.md)
+<div class="ek-next" markdown>
+[Face Matching & Thresholds](face-matching-thresholds.md)
+[Cross-Quality Face Matching](cross-quality-face-matching.md)
+[Face Recognition Architectures](face-recognition-architectures.md)
+</div>

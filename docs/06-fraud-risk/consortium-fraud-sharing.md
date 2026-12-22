@@ -1,12 +1,8 @@
-# Consortium Data & Fraud Sharing
-
-## Definition
+# Consortium data & fraud sharing
 
 **Consortium data sharing** enables multiple financial institutions to share fraud signals and verified identity data — dramatically improving detection by revealing patterns invisible to any single institution.
 
----
-
-## What's Shared
+## What's shared
 
 | Data Type | Purpose | Privacy Approach |
 |-----------|---------|-----------------|
@@ -16,7 +12,7 @@
 | **Velocity data** | Detect rapid multi-institution applications | Aggregated counts |
 | **Confirmed mule accounts** | Block known mule accounts | Account hashes |
 
-## Consortium Models
+## Consortium models
 
 | Model | Example | How It Works |
 |-------|---------|-------------|
@@ -25,19 +21,13 @@
 | **Bilateral** | Bank-to-bank agreements | Direct data sharing between specific institutions |
 | **Blockchain-based** | Emerging approaches | Decentralized sharing with privacy-preserving computation |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Cross-institutional data sharing **multiplies fraud detection power** — catches fraud rings, mules, velocity attacks
     - **Privacy-preserving techniques** (hashing, differential privacy) enable sharing without exposing raw PII
     - **CIFAS (UK)** and **Early Warning Services (US)** are the largest operational consortiums
     - Platform-mediated sharing (via eKYC vendors like Alloy, Socure) is growing fastest
 
----
-
-## Related Articles
-
-- [Network Analysis for Fraud](network-analysis-fraud.md)
-- [Fraud Rings](fraud-rings-organized.md)
+<div class="ek-next" markdown>
+[Network Analysis for Fraud](network-analysis-fraud.md)
+[Fraud Rings](fraud-rings-organized.md)
+</div>

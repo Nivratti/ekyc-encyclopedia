@@ -1,12 +1,8 @@
-# Document Data Verification
-
-## Definition
+# Document data verification
 
 After extracting data from a document via OCR, the next step is **verifying that data** against authoritative databases — confirming that the document number, name, DOB, and other details are genuine and match official records.
 
----
-
-## Verification Sources
+## Verification sources
 
 | Source | What's Verified | Countries |
 |--------|----------------|-----------|
@@ -20,9 +16,7 @@ After extracting data from a document via OCR, the next step is **verifying that
 | **Passport chip (NFC)** | Cryptographically signed data | Global (ePassports) |
 | **Electoral roll** | Voter ID verification | India, various |
 
----
-
-## Verification Types
+## Verification types
 
 | Type | What It Does | Confidence |
 |------|-------------|-----------|
@@ -32,20 +26,14 @@ After extracting data from a document via OCR, the next step is **verifying that
 | **Pattern validation** | Document number matches expected format for that country/type | Medium |
 | **Expiry check** | Document not expired | Binary |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Government database verification** provides the highest confidence — India (Aadhaar/PAN APIs) leads globally
     - **Cross-validation** between OCR, MRZ, barcode, and NFC catches tampering and OCR errors
     - **Checksum/pattern validation** provides quick local verification without API calls
     - Not all countries offer government verification APIs — coverage varies significantly
 
----
-
-## Related Articles
-
-- [OCR Pipeline](ocr-pipeline-id-documents.md)
-- [NFC Chip Reading](nfc-chip-reading.md)
-- [MRZ Parsing](mrz-parsing.md)
+<div class="ek-next" markdown>
+[OCR Pipeline](ocr-pipeline-id-documents.md)
+[NFC Chip Reading](nfc-chip-reading.md)
+[MRZ Parsing](mrz-parsing.md)
+</div>

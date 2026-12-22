@@ -1,12 +1,8 @@
-# USA: No National ID Challenge
-
-## Overview
+# USA: No national ID challenge
 
 The USA's lack of a national ID creates unique eKYC challenges — 50+ state driving license formats, no central identity database, and reliance on database verification.
 
----
-
-## The US Identity Landscape
+## The US identity landscape
 
 | Challenge | Impact |
 |-----------|--------|
@@ -16,7 +12,7 @@ The USA's lack of a national ID creates unique eKYC challenges — 50+ state dri
 | **No biometric database** | No Aadhaar-equivalent for population-level verification |
 | **REAL ID** | Standardizing DL requirements but not a digital ID |
 
-## US eKYC Approaches
+## US eKYC approaches
 
 | Approach | How It Works |
 |----------|-------------|
@@ -25,19 +21,13 @@ The USA's lack of a national ID creates unique eKYC challenges — 50+ state dri
 | **Knowledge-based verification** | Ask personal questions from credit bureau data (declining) |
 | **Non-documentary** | Credit bureau, public records, phone/email intelligence |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **No national ID** means US eKYC relies heavily on **database verification** (credit bureaus, DMV records)
     - **50+ DL formats** makes document verification technically harder than single-format countries
     - **CIP rule** is method-agnostic — allows documentary OR non-documentary verification
     - US would benefit enormously from digital identity infrastructure like India Stack or EUDI Wallet
 
----
-
-## Related Articles
-
-- [USA BSA/CIP/CDD Rule](../07-regulations-standards/usa-bsa-cip-cdd.md)
-- [Document Classification](../03-document-verification/document-classification.md)
+<div class="ek-next" markdown>
+[USA BSA/CIP/CDD Rule](../07-regulations-standards/usa-bsa-cip-cdd.md)
+[Document Classification](../03-document-verification/document-classification.md)
+</div>

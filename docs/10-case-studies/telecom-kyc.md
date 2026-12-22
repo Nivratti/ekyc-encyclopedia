@@ -1,12 +1,8 @@
 # Telecom KYC
 
-## Overview
-
 Telecom KYC for SIM registration — high-volume, low-cost, often mandated by government regulation to combat terrorism and fraud.
 
----
-
-## Telecom KYC Characteristics
+## Telecom KYC characteristics
 
 | Aspect | Details |
 |--------|---------|
@@ -16,19 +12,13 @@ Telecom KYC for SIM registration — high-volume, low-cost, often mandated by go
 | **Assurance level** | Lower than banking — basic identity verification |
 | **Method** | Aadhaar OTP (India), document + selfie, agent-assisted |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Telecom is the **highest-volume** eKYC use case — millions per month per operator
     - **Cost** is the primary driver — must be significantly cheaper than banking eKYC
     - **Government mandates** (SIM registration laws) drive adoption
     - India's telecom eKYC (Aadhaar OTP) is the largest implementation globally
 
----
-
-## Related Articles
-
-- [India Stack](../04-digital-identity/india-stack.md)
-- [Cost Optimization](../09-infrastructure/cost-optimization.md)
+<div class="ek-next" markdown>
+[India Stack](../04-digital-identity/india-stack.md)
+[Cost Optimization](../09-infrastructure/cost-optimization.md)
+</div>

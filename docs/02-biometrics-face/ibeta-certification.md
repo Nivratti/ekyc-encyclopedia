@@ -1,19 +1,15 @@
-# iBeta Certification (ISO 30107-3)
-
-## Definition
+# iBeta certification (ISO 30107-3)
 
 **iBeta** is an independent biometric testing laboratory that certifies Presentation Attack Detection (PAD) systems against the **ISO/IEC 30107-3** standard. iBeta certification has become a de facto industry requirement for eKYC providers selling to banks and enterprise clients.
 
----
-
-## Certification Levels
+## Certification levels
 
 | Level | What's Tested | Pass Criteria | Attacks Used |
 |-------|-------------|---------------|-------------|
 | **Level 1** | PAI species (attack types): print attacks, screen replay | APCER ≤ 0% for each PAI species tested, BPCER ≤ per plan | High-quality printed photos, smartphone/tablet replay |
 | **Level 2** | Level 1 + advanced: 3D masks, silicone, more sophisticated PAIs | Same criteria, more PAI species | 3D masks (resin, silicone), latex overlays, high-quality print |
 
-### Key Terms
+### Key terms
 
 | Term | Meaning |
 |------|---------|
@@ -22,9 +18,7 @@
 | **PAI** | Presentation Attack Instrument — the physical spoof artifact |
 | **PAI Species** | Category of attack (e.g., "printed photo on A4 paper") |
 
----
-
-## Testing Process
+## Testing process
 
 ```mermaid
 graph TD
@@ -34,13 +28,13 @@ graph TD
     D --> E[Calculate APCER per PAI species]
     E --> F[Calculate BPCER]
     F --> G{All PAI species pass?}
-    G -->|Yes| H[✅ Certification Issued]
-    G -->|No| I[❌ Fail — vendor can resubmit]
+    G -->|Yes| H[Certification Issued]
+    G -->|No| I[Fail — vendor can resubmit]
 
-    style H fill:#2E7D32,color:#fff
+    style H fill:#10b98126,stroke:#10b981
 ```
 
-### Testing Parameters
+### Testing parameters
 
 | Parameter | Typical |
 |-----------|---------|
@@ -52,9 +46,7 @@ graph TD
 | **Cost** | $20,000-$50,000+ per test |
 | **Report** | Detailed report with APCER/BPCER per PAI species |
 
----
-
-## Who Has iBeta Certification
+## Who has iBeta certification
 
 Most major eKYC/liveness providers claim iBeta certification:
 
@@ -67,9 +59,7 @@ Most major eKYC/liveness providers claim iBeta certification:
 | **FacePhi** | ✅ | — |
 | **Veriff** | ✅ | ✅ |
 
----
-
-## Why iBeta Certification Matters
+## Why iBeta certification matters
 
 | Reason | Details |
 |--------|---------|
@@ -77,8 +67,6 @@ Most major eKYC/liveness providers claim iBeta certification:
 | **Regulatory alignment** | Demonstrates compliance with ISO 30107 testing methodology |
 | **Competitive advantage** | Differentiator in vendor evaluation |
 | **Independent validation** | Third-party proof that PAD actually works |
-
----
 
 ## Limitations
 
@@ -88,22 +76,16 @@ Most major eKYC/liveness providers claim iBeta certification:
     - **Adversarial attacks** — Sophisticated, targeted attacks are not in scope
     - **Continuous updates** — Certification is a snapshot — attacks evolve
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - iBeta certification against **ISO 30107-3** is the industry standard for PAD validation
     - **Level 1** tests prints and screens; **Level 2** adds 3D masks and advanced attacks
     - Certification costs **$20K-$50K+** and takes 2-6 weeks
     - **Increasingly required** for enterprise eKYC sales, especially to banks
     - **Does not cover deepfakes or injection attacks** — separate testing needed for these
 
----
-
-## Related Articles
-
-- **Previous**: [← Domain Generalization for Liveness](domain-generalization-liveness.md)
-- **Next**: [Deepfake Detection →](deepfake-detection.md)
-- [ISO 30107 — PAD Testing](iso-30107-pad-testing.md)
-- [Biometric Performance Metrics](biometric-performance-metrics.md)
+<div class="ek-next" markdown>
+[Domain Generalization for Liveness](domain-generalization-liveness.md)
+[Deepfake Detection](deepfake-detection.md)
+[ISO 30107 — PAD Testing](iso-30107-pad-testing.md)
+[Biometric Performance Metrics](biometric-performance-metrics.md)
+</div>

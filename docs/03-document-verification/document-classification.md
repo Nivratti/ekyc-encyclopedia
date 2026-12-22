@@ -1,12 +1,8 @@
-# Document Classification
-
-## Definition
+# Document classification
 
 **Document classification** automatically identifies the type and country of an identity document from a captured image. With **6,000+ document types globally** (and hundreds of format variants), classification must determine: What country? What document type? What version/generation?
 
----
-
-## Classification Hierarchy
+## Classification hierarchy
 
 ```mermaid
 graph TD
@@ -35,12 +31,10 @@ graph TD
     E --> E2[Aadhaar PVC card]
     E --> E3[mAadhaar digital]
 
-    style B fill:#4051B5,color:#fff
+    style B fill:#6366f126,stroke:#6366f1
 ```
 
----
-
-## Model Architectures
+## Model architectures
 
 | Approach | Architecture | Accuracy | Speed | Notes |
 |----------|-------------|----------|-------|-------|
@@ -48,8 +42,6 @@ graph TD
 | **ViT classifier** | ViT-Small/Base | 99%+ | 20-50ms | Better on diverse layouts |
 | **Hierarchical** | Level1 CNN → Level2 CNN | 99%+ | 20-60ms | Separate models per level |
 | **Multi-task** | Shared backbone + multiple heads | 98%+ | 15-30ms | Country + type + version jointly |
-
----
 
 ## Challenges
 
@@ -62,9 +54,7 @@ graph TD
 | **Double-sided** | Front and back look very different | Separate front/back classifiers |
 | **Rare documents** | Long-tail distribution — some types seen rarely | Data augmentation, few-shot approaches |
 
----
-
-## Document Coverage by Vendor
+## Document coverage by vendor
 
 | Vendor | Document Types | Countries |
 |--------|---------------|-----------|
@@ -76,21 +66,15 @@ graph TD
 | **HyperVerge** | 1,000+ | 150 |
 | **Microblink** | 2,500+ | 140 |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Classification must handle **6,000+ document types** across 200+ countries
     - **Hierarchical classification** (category → country → type → version) is the standard approach
     - **EfficientNet/ViT** classifiers achieve 99%+ accuracy on known types
     - **New document versions** require continuous model updates — this is ongoing maintenance
     - Document coverage (number of supported types) is a **key vendor differentiator**
 
----
-
-## Related Articles
-
-- **Previous**: [← Document Capture & Quality](document-capture-quality.md)
-- **Next**: [ID Document Types Worldwide →](id-document-types-worldwide.md)
-- [OCR Pipeline](ocr-pipeline-id-documents.md)
+<div class="ek-next" markdown>
+[Document Capture & Quality](document-capture-quality.md)
+[ID Document Types Worldwide](id-document-types-worldwide.md)
+[OCR Pipeline](ocr-pipeline-id-documents.md)
+</div>

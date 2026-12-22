@@ -1,12 +1,8 @@
 # Estonia e-Residency
 
-## Definition
-
 **Estonia e-Residency** is the world's first government-issued digital identity for non-residents, enabling anyone globally to establish an EU-based business and access Estonian digital services using a secure digital ID.
 
----
-
-## Key Features
+## Key features
 
 | Feature | Details |
 |---------|---------|
@@ -17,7 +13,7 @@
 | **99% digital** | Nearly all government services available online |
 | **Digital signatures** | Legally binding, EU-recognized under eIDAS |
 
-## Estonia's Digital Infrastructure
+## Estonia's digital infrastructure
 
 | Component | What It Does |
 |-----------|-------------|
@@ -27,20 +23,14 @@
 | **e-Business Register** | Company registration in 15 minutes online |
 | **e-Tax** | Tax filing in 3 minutes |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Estonia is the **world's most advanced digital government** — 99% of services online
     - **No central database** — X-Road connects distributed databases with end-to-end encryption
     - **e-Residency** proves digital identity can transcend physical borders
     - The model demonstrates what **fully digital eKYC** looks like in a mature ecosystem
     - Estonia's approach influenced **eIDAS 2.0** and EUDI Wallet design
 
----
-
-## Related Articles
-
-- [Singapore Singpass / MyInfo](singapore-singpass-myinfo.md)
-- [eIDAS & EU Digital Identity](eidas-eu-digital-identity.md)
+<div class="ek-next" markdown>
+[Singapore Singpass / MyInfo](singapore-singpass-myinfo.md)
+[eIDAS & EU Digital Identity](eidas-eu-digital-identity.md)
+</div>

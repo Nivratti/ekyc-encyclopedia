@@ -1,12 +1,8 @@
-# Multi-Spectral Liveness
-
-## Definition
+# Multi-spectral liveness
 
 **Multi-spectral liveness** uses sensors beyond standard RGB cameras — including Near-Infrared (NIR), depth (ToF/structured light), and thermal — to detect presentation attacks based on physical properties invisible to RGB cameras.
 
----
-
-## Sensor Types
+## Sensor types
 
 | Sensor | What It Captures | Spoof Detection Advantage |
 |--------|-----------------|--------------------------|
@@ -16,9 +12,7 @@
 | **Thermal** | Heat emission (8-14μm) | Real faces emit heat; masks/prints don't |
 | **SWIR** | Short-wave infrared (1-2.5μm) | Deep material classification |
 
----
-
-## Device Availability
+## Device availability
 
 | Sensor | Consumer Phones | Dedicated Hardware |
 |--------|----------------|-------------------|
@@ -27,21 +21,15 @@
 | **ToF** | Samsung, some flagships | Yes |
 | **Thermal** | FLIR add-ons only | Specialized devices |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Multi-spectral approaches are **significantly more robust** than RGB-only, especially against 3D masks
     - **NIR** is the most practical additional sensor — detects material differences RGB cannot
     - **iPhone FaceID** (structured light + NIR) is the gold standard for consumer multi-spectral liveness
     - **Most eKYC operates RGB-only** because users have diverse phone models — multi-spectral is for premium/dedicated devices
     - For RGB-only systems, **strong AI models must compensate** for the lack of additional sensor data
 
----
-
-## Related Articles
-
-- [3D Mask Attacks](3d-mask-attacks.md)
-- [Face Anti-Spoofing Feature Extraction](face-anti-spoofing-features.md)
-- [Liveness Datasets](liveness-datasets.md)
+<div class="ek-next" markdown>
+[3D Mask Attacks](3d-mask-attacks.md)
+[Face Anti-Spoofing Feature Extraction](face-anti-spoofing-features.md)
+[Liveness Datasets](liveness-datasets.md)
+</div>

@@ -1,12 +1,8 @@
-# Selling to Banks & Enterprises
-
-## Definition
+# Selling to banks & enterprises
 
 Enterprise sales for eKYC — long sales cycles, procurement requirements, compliance certifications, and what matters to bank buyers.
 
----
-
-## Enterprise Requirements
+## Enterprise requirements
 
 | Requirement | What They Need |
 |-------------|---------------|
@@ -20,7 +16,7 @@ Enterprise sales for eKYC — long sales cycles, procurement requirements, compl
 | **Document coverage** | Support for all document types in their operating countries |
 | **Regulatory support** | Help with compliance documentation and audit responses |
 
-## Sales Cycle
+## Sales cycle
 
 | Phase | Duration | Activities |
 |-------|----------|-----------|
@@ -31,19 +27,13 @@ Enterprise sales for eKYC — long sales cycles, procurement requirements, compl
 | **Implementation** | 4-12 weeks | Integration, testing, go-live |
 | **Total** | **4-12 months** | |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Enterprise sales cycles are **4-12 months** — patience and process required
     - **Certifications** (iBeta, SOC 2, ISO 27001) are table stakes — no shortcuts
     - **Security review** is often the longest phase — prepare documentation upfront
     - **POC with real data** is the most effective sales tool — let accuracy speak
 
----
-
-## Related Articles
-
-- [Competitive Landscape](competitive-landscape.md)
-- [iBeta Certification](../02-biometrics-face/ibeta-certification.md)
+<div class="ek-next" markdown>
+[Competitive Landscape](competitive-landscape.md)
+[iBeta Certification](../02-biometrics-face/ibeta-certification.md)
+</div>

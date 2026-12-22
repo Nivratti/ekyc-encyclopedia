@@ -1,12 +1,8 @@
 # Singapore Singpass / MyInfo
 
-## Definition
-
 **Singpass** is Singapore's national digital identity, and **MyInfo** is the government API that pre-fills verified personal data — enabling **zero-document eKYC** where the customer simply authorizes data sharing.
 
----
-
-## How MyInfo Works for eKYC
+## How MyInfo works for eKYC
 
 ```mermaid
 sequenceDiagram
@@ -27,7 +23,7 @@ sequenceDiagram
     Bank->>C: Account opened — zero document capture!
 ```
 
-## Key Stats
+## Key stats
 
 | Metric | Value |
 |--------|-------|
@@ -37,9 +33,7 @@ sequenceDiagram
 | **Adoption** | 700+ government + private sector services |
 | **eKYC time** | < 1 minute (no document capture) |
 
----
-
-## Why Singapore's Model is Remarkable
+## Why Singapore's model is remarkable
 
 | Feature | Impact |
 |---------|--------|
@@ -49,21 +43,15 @@ sequenceDiagram
 | **Income/employment** | Bank gets IRAS-verified income — no payslip needed |
 | **Consent-based** | Customer explicitly authorizes each data share |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Singapore's Singpass/MyInfo achieves the **ideal eKYC**: zero documents, government-verified, 1 minute
     - **97% population coverage** makes it universal
     - **MyInfo provides 300+ data fields** — far beyond basic identity (income, employment, property)
     - This model is the **benchmark** for what digital identity-enabled eKYC can achieve
     - **Limitation**: requires comprehensive government digital infrastructure — not easily replicable everywhere
 
----
-
-## Related Articles
-
-- [India Stack](india-stack.md)
-- [Estonia e-Residency](estonia-e-residency.md)
-- [eKYC Global Adoption](../00-foundations/ekyc-global-adoption.md)
+<div class="ek-next" markdown>
+[India Stack](india-stack.md)
+[Estonia e-Residency](estonia-e-residency.md)
+[eKYC Global Adoption](../00-foundations/ekyc-global-adoption.md)
+</div>

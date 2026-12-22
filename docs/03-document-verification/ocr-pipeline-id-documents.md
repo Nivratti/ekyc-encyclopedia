@@ -1,12 +1,8 @@
-# OCR Pipeline for ID Documents
-
-## Definition
+# OCR pipeline for ID documents
 
 The **OCR (Optical Character Recognition) pipeline** for identity documents transforms a captured document image into structured data — extracting fields like name, date of birth, document number, address, and expiry date with high accuracy.
 
----
-
-## The Three-Stage Pipeline
+## The three-stage pipeline
 
 ```mermaid
 graph LR
@@ -15,14 +11,12 @@ graph LR
     C --> D["Stage 3: Field Mapping<br/>Which field is which?"]
     D --> E[Structured Output<br/>JSON with fields]
 
-    style B fill:#1565C0,color:#fff
-    style C fill:#6A1B9A,color:#fff
-    style D fill:#2E7D32,color:#fff
+    style B fill:#6366f126,stroke:#6366f1
+    style C fill:#0ea5e926,stroke:#0ea5e9
+    style D fill:#10b98126,stroke:#10b981
 ```
 
----
-
-## Stage 1: Text Detection
+## Stage 1: Text detection
 
 Locating text regions in the document image:
 
@@ -34,13 +28,11 @@ Locating text regions in the document image:
 | **DBNet++** | DBNet + adaptive scale fusion | Improved multi-scale detection | 25-45ms |
 | **PSENet** | Progressive scale expansion | Handles closely spaced text well | 30-50ms |
 
-### Detection Output
+### Detection output
 
 For each text region: polygon coordinates (4+ points) enclosing the text.
 
----
-
-## Stage 2: Text Recognition
+## Stage 2: Text recognition
 
 Reading the detected text regions:
 
@@ -52,7 +44,7 @@ Reading the detected text regions:
 | **SVTR** | Scene text ViT | Single visual model, no RNN | 97-99% |
 | **ABINet** | Autonomous, Bidirectional, Iterative | Language model correction built-in | 98-99% |
 
-### Recognition Accuracy by Content Type
+### Recognition accuracy by content type
 
 | Content Type | Typical Accuracy | Challenge |
 |-------------|-----------------|-----------|
@@ -63,13 +55,11 @@ Reading the detected text regions:
 | **MRZ (OCR-B font)** | 99.5%+ | Fixed font designed for OCR |
 | **Damaged/faded text** | 60-85% | Enhancement helps but limits exist |
 
----
-
-## Stage 3: Field Mapping
+## Stage 3: Field mapping
 
 Assigning recognized text to semantic fields:
 
-### Approach 1: Template-Based
+### Approach 1: Template-based
 
 ```mermaid
 graph TD
@@ -81,7 +71,7 @@ graph TD
 - **Pros**: Fast, reliable for known templates
 - **Cons**: Breaks if document layout varies, requires template per document variant
 
-### Approach 2: Document Understanding Models
+### Approach 2: Document understanding models
 
 | Model | Architecture | Key Innovation |
 |-------|-------------|----------------|
@@ -103,9 +93,7 @@ Input: Document image + OCR text + bounding box positions
 
 Template-based for known high-volume documents (Aadhaar, passport) + ML model for long-tail/unknown documents.
 
----
-
-## Post-Processing & Validation
+## Post-processing & validation
 
 | Step | What It Does | Example |
 |------|-------------|---------|
@@ -116,9 +104,7 @@ Template-based for known high-volume documents (Aadhaar, passport) + ML model fo
 | **MRZ validation** | Check digits in MRZ (ICAO 9303) | Mathematically verify MRZ integrity |
 | **Confidence scoring** | Per-field confidence based on recognition score | Flag low-confidence fields for review |
 
----
-
-## End-to-End Performance
+## End-to-end performance
 
 | Metric | Target | Typical Achievement |
 |--------|--------|-------------------|
@@ -127,22 +113,16 @@ Template-based for known high-volume documents (Aadhaar, passport) + ML model fo
 | **Processing time** | < 3 seconds | 1-3 sec (GPU server) |
 | **First-attempt success** | > 85% | 80-90% |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - OCR pipeline has **3 stages**: text detection (CRAFT/DBNet) → recognition (CRNN/TrOCR) → field mapping (LayoutLMv3/template)
     - **LayoutLMv3** is the state-of-the-art for field extraction — combines text, layout, and image understanding
     - **Printed text**: 98-99% accuracy; **handwritten**: 70-90%; **damaged**: 60-85%
     - **Post-processing validation** (checksums, cross-field checks) catches remaining OCR errors
     - **Hybrid approach** works best: templates for known documents + ML for unknown/edge cases
 
----
-
-## Related Articles
-
-- **Previous**: [← ID Document Types Worldwide](id-document-types-worldwide.md)
-- **Next**: [Text Detection Models →](text-detection-models.md)
-- [Document Understanding Models](document-understanding-models.md)
-- [MRZ Parsing](mrz-parsing.md)
+<div class="ek-next" markdown>
+[ID Document Types Worldwide](id-document-types-worldwide.md)
+[Text Detection Models](text-detection-models.md)
+[Document Understanding Models](document-understanding-models.md)
+[MRZ Parsing](mrz-parsing.md)
+</div>

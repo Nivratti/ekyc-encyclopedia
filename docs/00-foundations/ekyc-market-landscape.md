@@ -1,14 +1,10 @@
-# eKYC Market Landscape
-
-## Overview
+# eKYC market landscape
 
 The global eKYC and digital identity verification market is one of the fastest-growing segments in fintech infrastructure. Driven by regulatory pressure, digital transformation, and the explosion of online financial services, the market is experiencing rapid growth with significant investment activity.
 
----
+## Market size & growth
 
-## Market Size & Growth
-
-### Global Identity Verification Market
+### Global identity verification market
 
 ```mermaid
 graph LR
@@ -19,9 +15,9 @@ graph LR
     E --> F["2028<br/>$26.8B"]
     F --> G["2030<br/>$33.7B"]
 
-    style A fill:#90CAF9,color:#000
-    style D fill:#42A5F5,color:#fff
-    style G fill:#1565C0,color:#fff
+    style A fill:#0ea5e926,stroke:#0ea5e9
+    style D fill:#0ea5e926,stroke:#0ea5e9
+    style G fill:#6366f126,stroke:#6366f1
 ```
 
 | Metric | Value |
@@ -32,7 +28,7 @@ graph LR
 | **Largest region** | North America (~35% share) |
 | **Fastest growing region** | Asia-Pacific (~22% CAGR) |
 
-### Market Segments
+### Market segments
 
 | Segment | 2023 Share | Growth Driver |
 |---------|-----------|---------------|
@@ -42,11 +38,9 @@ graph LR
 | **AML/Compliance screening** | ~12% | Expanding AML regulations globally |
 | **Orchestration platforms** | ~8% | Best-of-breed integration trend |
 
----
+## Growth drivers
 
-## Growth Drivers
-
-### 1. Regulatory Expansion
+### 1. Regulatory expansion
 
 ```mermaid
 graph TD
@@ -62,7 +56,7 @@ graph TD
     G --> H[Crypto, gaming, gig economy]
     H --> D
 
-    style D fill:#2E7D32,color:#fff
+    style D fill:#10b98126,stroke:#10b981
 ```
 
 Key regulatory drivers:
@@ -76,7 +70,7 @@ Key regulatory drivers:
 | **EU eIDAS 2.0** | Digital identity wallets — new infrastructure needed |
 | **RBI V-KYC guidelines** | Video KYC as accepted method — created new sub-market |
 
-### 2. Digital Banking Explosion
+### 2. Digital banking explosion
 
 | Metric | Impact |
 |--------|--------|
@@ -96,7 +90,7 @@ The crypto industry became one of the largest buyers of eKYC solutions:
 | **New market created** | ~$1.5 billion in crypto-specific KYC spend |
 | **Key requirement** | Speed — users want to start trading immediately |
 
-### 4. Post-COVID Digital Acceleration
+### 4. Post-COVID digital acceleration
 
 COVID-19 accelerated digital onboarding adoption by an estimated **3-5 years**:
 
@@ -104,11 +98,9 @@ COVID-19 accelerated digital onboarding adoption by an estimated **3-5 years**:
 - Regulators fast-tracked digital KYC acceptance
 - Consumer expectation of digital-first became permanent
 
----
+## Regional market analysis
 
-## Regional Market Analysis
-
-### Asia-Pacific — Fastest Growing
+### Asia-pacific — Fastest growing
 
 | Country | Market Driver | Key Differentiator |
 |---------|-------------|-------------------|
@@ -118,7 +110,7 @@ COVID-19 accelerated digital onboarding adoption by an estimated **3-5 years**:
 | **Indonesia** | 270M population, fintech boom | Rapid mobile-first adoption |
 | **Philippines** | PhilSys national ID rollout | Emerging digital identity infrastructure |
 
-### North America — Largest Market
+### North America — Largest market
 
 | Driver | Details |
 |--------|---------|
@@ -127,7 +119,7 @@ COVID-19 accelerated digital onboarding adoption by an estimated **3-5 years**:
 | **Crypto** | US is largest crypto market — drives KYC demand |
 | **Fraud** | Highest identity fraud rates drive demand for better verification |
 
-### Europe — Most Regulated
+### Europe — Most regulated
 
 | Driver | Details |
 |--------|---------|
@@ -145,11 +137,9 @@ COVID-19 accelerated digital onboarding adoption by an estimated **3-5 years**:
 | **Nigeria** | NIN (National Identification Number) rollout |
 | **Kenya** | M-Pesa mobile money driving financial inclusion KYC |
 
----
+## Competitive landscape
 
-## Competitive Landscape
-
-### Market Share (Estimated, 2024)
+### Market share (estimated, 2024)
 
 ```mermaid
 pie title "Global eKYC Market Share (Estimated)"
@@ -165,7 +155,7 @@ pie title "Global eKYC Market Share (Estimated)"
     "Others" : 36
 ```
 
-### Vendor Tiers
+### Vendor tiers
 
 | Tier | Companies | Annual Revenue | Key Characteristics |
 |------|-----------|---------------|---------------------|
@@ -174,7 +164,7 @@ pie title "Global eKYC Market Share (Estimated)"
 | **Tier 3: Specialists** | iProov, Regula, Microblink, ComplyAdvantage | $10-50M | Best-in-class in specific capability (biometrics, documents, AML) |
 | **Tier 4: Emerging** | IDenfy, Shufti Pro, Persona, Alloy | $5-30M | Innovative approaches, targeting underserved segments |
 
-### Recent M&A Activity
+### Recent M&A activity
 
 | Year | Acquirer | Target | Deal Value | Strategic Rationale |
 |------|----------|--------|-----------|-------------------|
@@ -188,11 +178,9 @@ pie title "Global eKYC Market Share (Estimated)"
 !!! info "Consolidation Trend"
     The eKYC market is consolidating rapidly. Expect more Tier 1 players to acquire Tier 3 specialists to build full-stack platforms. This creates opportunity for independent consultants and niche solution providers who can offer specialized capabilities that large platforms lack.
 
----
+## Funding & investment activity
 
-## Funding & Investment Activity
-
-### Total VC Funding in Identity Verification (2019-2024)
+### Total VC funding in identity verification (2019-2024)
 
 | Year | Total Funding | Notable Rounds |
 |------|--------------|----------------|
@@ -203,40 +191,36 @@ pie title "Global eKYC Market Share (Estimated)"
 | 2023 | ~$1.2B | Market correction, but continued strong investment |
 | 2024 | ~$1.5B | Recovery, focus on AI-native solutions |
 
----
+## Technology trends shaping the market
 
-## Technology Trends Shaping the Market
-
-### 1. AI/ML Getting More Sophisticated
+### 1. AI/ML getting more sophisticated
 - **Domain generalization** for liveness models that work across unseen attacks
 - **Self-supervised learning** reducing labeling costs
 - **Multimodal models** combining document + face + behavioral signals
 
-### 2. Edge/On-Device Processing
+### 2. Edge/on-device processing
 - More processing moving to the phone (reduce latency, improve privacy)
 - ONNX Runtime Mobile, CoreML, TensorFlow Lite enabling on-device inference
 - Hybrid approach: quick on-device check + server-side confirmation
 
-### 3. Reusable/Portable Identity
+### 3. Reusable/portable identity
 - Verify once, carry credentials in a digital wallet
 - EU Digital Identity Wallet (EUDI) expected from 2026
 - Reduces repeated KYC — threat and opportunity for providers
 
-### 4. Anti-Deepfake Arms Race
+### 4. Anti-deepfake arms race
 - Deepfakes becoming commodity (apps like FaceSwap, DeepFaceLab)
 - Injection attacks growing rapidly
 - Driving demand for more sophisticated PAD and device integrity solutions
 
-### 5. Orchestration Over Monolith
+### 5. Orchestration over monolith
 - Trend toward best-of-breed via orchestration platforms
 - Companies want to mix vendors: Jumio for docs + iProov for liveness + ComplyAdvantage for AML
 - Platforms like Alloy, Persona, Sardine enabling this
 
----
+## Market opportunities
 
-## Market Opportunities
-
-### Underserved Segments
+### Underserved segments
 
 | Segment | Why Underserved | Opportunity |
 |---------|----------------|-------------|
@@ -246,7 +230,7 @@ pie title "Global eKYC Market Share (Estimated)"
 | **Real estate** | Complex multi-party verification | Property-specific KYB + identity verification |
 | **Aging population** | Accessibility challenges with biometrics | Inclusive eKYC solutions |
 
-### Emerging Use Cases
+### Emerging use cases
 
 | Use Case | Market Size Potential | Status |
 |----------|---------------------|--------|
@@ -256,11 +240,7 @@ pie title "Global eKYC Market Share (Estimated)"
 | **Education verification** | $500M-1B | Online exam proctoring + credential verification |
 | **Government services** | $3-5B | Digital government transformation |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - The global eKYC market is **$10.9B (2023)** growing to **$33.7B by 2030** at ~17.5% CAGR
     - **Asia-Pacific** is the fastest-growing region, driven by India's Aadhaar and Southeast Asian fintech booms
     - **Crypto KYC** created an entirely new ~$1.5B sub-market
@@ -269,13 +249,11 @@ pie title "Global eKYC Market Share (Estimated)"
     - The **deepfake arms race** is driving continuous investment in PAD technology
     - Significant **underserved opportunities** remain in SME banking, emerging markets, and new verticals
 
----
-
-## Related Articles
-
-- **Previous**: [← eKYC End-to-End Flow](ekyc-end-to-end-flow.md)
-- **Next**: [Use Cases by Industry →](ekyc-use-cases-by-industry.md)
-- [eKYC Vendor Landscape](ekyc-vendor-landscape.md)
-- [eKYC Ecosystem Overview](ekyc-ecosystem-overview.md)
-- [Build vs Buy](../11-business-strategy/build-vs-buy.md)
-- [eKYC Competitive Analysis](../11-business-strategy/competitive-landscape.md)
+<div class="ek-next" markdown>
+[eKYC End-to-End Flow](ekyc-end-to-end-flow.md)
+[Use Cases by Industry](ekyc-use-cases-by-industry.md)
+[eKYC Vendor Landscape](ekyc-vendor-landscape.md)
+[eKYC Ecosystem Overview](ekyc-ecosystem-overview.md)
+[Build vs Buy](../11-business-strategy/build-vs-buy.md)
+[eKYC Competitive Analysis](../11-business-strategy/competitive-landscape.md)
+</div>

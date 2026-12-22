@@ -1,12 +1,8 @@
-# Error Analysis for eKYC
-
-## Definition
+# Error analysis for eKYC
 
 Systematic analysis of where and why eKYC models fail — categorizing errors, identifying patterns, and prioritizing improvements.
 
----
-
-## Error Categories
+## Error categories
 
 | Category | Example | Investigation |
 |----------|---------|--------------|
@@ -16,7 +12,7 @@ Systematic analysis of where and why eKYC models fail — categorizing errors, i
 | **Classification error** | Wrong document type | Why? Similar-looking documents? |
 | **Liveness false positive** | Real user flagged as spoof | Why? Unusual lighting? Glasses? |
 
-## Error Analysis Process
+## Error analysis process
 
 ```mermaid
 graph TD
@@ -27,19 +23,13 @@ graph TD
     E --> F[Validate<br/>Test fix doesn't introduce new errors]
 ```
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Systematic error analysis** drives targeted model improvement — more effective than blind retraining
     - Categorize errors by **type and root cause** — not all false rejections have the same fix
     - **Prioritize by impact × frequency** — fix the errors that affect the most users
     - **Per-demographic error analysis** reveals bias that aggregate metrics hide
 
----
-
-## Related Articles
-
-- [Evaluation Methodology](evaluation-methodology.md)
-- [Model Drift & Retraining](model-drift-retraining.md)
+<div class="ek-next" markdown>
+[Evaluation Methodology](evaluation-methodology.md)
+[Model Drift & Retraining](model-drift-retraining.md)
+</div>

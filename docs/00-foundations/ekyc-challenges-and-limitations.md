@@ -1,21 +1,17 @@
-# eKYC Challenges & Limitations
-
-## Overview
+# eKYC challenges & limitations
 
 Despite its transformative impact, eKYC is far from perfect. From sophisticated spoofing attacks to demographic bias in AI models, from regulatory fragmentation to digital exclusion — the challenges are real, significant, and often underestimated. Understanding these limitations is critical for building robust systems, setting realistic expectations, and identifying areas for innovation.
 
----
-
-## Challenge Categories
+## Challenge categories
 
 ```mermaid
 graph TD
-    A[eKYC Challenges] --> B[🤖 Technical]
-    A --> C[🔒 Security & Fraud]
-    A --> D[📜 Regulatory]
-    A --> E[👥 Inclusivity & Bias]
-    A --> F[⚡ Operational]
-    A --> G[🌍 Global Scalability]
+    A[eKYC Challenges] --> B[Technical]
+    A --> C[Security & Fraud]
+    A --> D[Regulatory]
+    A --> E[Inclusivity & Bias]
+    A --> F[Operational]
+    A --> G[Global Scalability]
 
     B --> B1[AI accuracy limitations]
     B --> B2[Edge cases in capture]
@@ -33,16 +29,14 @@ graph TD
     E --> E2[Digital divide]
     E --> E3[Accessibility]
 
-    style A fill:#4051B5,color:#fff
-    style C fill:#e53935,color:#fff
-    style E fill:#F57F17,color:#000
+    style A fill:#6366f126,stroke:#6366f1
+    style C fill:#f43f5e26,stroke:#f43f5e
+    style E fill:#f59e0b26,stroke:#f59e0b
 ```
 
----
+## 1. Technical challenges
 
-## 1. Technical Challenges
-
-### Cross-Age Face Matching
+### Cross-age face matching
 
 One of the most persistent challenges: the photo on an ID document can be **5-15 years old**, making face matching difficult.
 
@@ -70,7 +64,7 @@ One of the most persistent challenges: the photo on an ID document can be **5-15
 - Allow manual review path for edge cases
 - Encourage periodic document renewal
 
-### Poor Capture Conditions
+### Poor capture conditions
 
 Real-world conditions are nothing like lab conditions:
 
@@ -84,7 +78,7 @@ Real-world conditions are nothing like lab conditions:
 | **Low-quality camera** | Insufficient resolution | 5-15% (budget phones) |
 | **Shaky hands** | Blur, multiple captures needed | 10-20% (elderly users) |
 
-### Document Diversity
+### Document diversity
 
 | Challenge | Scale |
 |-----------|-------|
@@ -96,7 +90,7 @@ Real-world conditions are nothing like lab conditions:
 
 Every new document format requires training data, template creation, and testing. Supporting "global coverage" is an ongoing, never-ending effort.
 
-### OCR Accuracy Limitations
+### OCR accuracy limitations
 
 | Scenario | Typical OCR Accuracy | Challenge |
 |----------|---------------------|-----------|
@@ -107,11 +101,9 @@ Every new document format requires training data, template creation, and testing
 | Embossed text (older cards) | 75-90% | 3D texture confuses OCR |
 | Multiple languages on one document | 85-95% | Script switching |
 
----
+## 2. Security & fraud challenges
 
-## 2. Security & Fraud Challenges
-
-### The Attack Taxonomy
+### The attack taxonomy
 
 ```mermaid
 graph TD
@@ -140,11 +132,11 @@ graph TD
     E --> E3[Man-in-the-middle]
     E --> E4[Model extraction]
 
-    style C fill:#e53935,color:#fff
-    style C4 fill:#e53935,color:#fff
+    style C fill:#f43f5e26,stroke:#f43f5e
+    style C4 fill:#f43f5e26,stroke:#f43f5e
 ```
 
-### Deepfakes — The Escalating Threat
+### Deepfakes — The escalating threat
 
 Deepfake technology is advancing faster than detection:
 
@@ -163,7 +155,7 @@ Deepfake technology is advancing faster than detection:
 - **Commodity tools**: Free/cheap tools (DeepFaceLab, FaceSwap, Roop) make attacks accessible
 - **Scale**: Once a deepfake pipeline is built, it can be used thousands of times
 
-### Synthetic Identity Fraud
+### Synthetic identity fraud
 
 A growing threat where attackers combine **real and fake data** to create entirely new identities:
 
@@ -176,15 +168,15 @@ graph LR
     D --> E[Apply for credit card]
     E --> F[Build credit history<br/>over 1-2 years]
     F --> G[Max out credit<br/>then disappear]
-    G --> H[💰 Fraud loss]
+    G --> H[Fraud loss]
 
-    style D fill:#e53935,color:#fff
-    style H fill:#e53935,color:#fff
+    style D fill:#f43f5e26,stroke:#f43f5e
+    style H fill:#f43f5e26,stroke:#f43f5e
 ```
 
 Synthetic identities are extremely difficult to detect because the individual components may each appear legitimate — only the combination is fraudulent.
 
-### Injection Attacks — The New Frontier
+### Injection attacks — The new frontier
 
 | Attack Method | How It Works | Detection Difficulty |
 |--------------|-------------|---------------------|
@@ -197,11 +189,9 @@ Synthetic identities are extremely difficult to detect because the individual co
 !!! warning "The Industry's Biggest Gap"
     Most eKYC providers have invested heavily in **presentation attack detection** (detecting photos/screens held in front of camera) but are still catching up on **injection attack detection** (fake data inserted directly into the pipeline). This is currently the most exploited vulnerability in the eKYC ecosystem.
 
----
+## 3. Regulatory challenges
 
-## 3. Regulatory Challenges
-
-### Fragmentation Across Jurisdictions
+### Fragmentation across jurisdictions
 
 | Regulatory Aspect | Example of Fragmentation |
 |-------------------|-------------------------|
@@ -212,7 +202,7 @@ Synthetic identities are extremely difficult to detect because the individual co
 | **eKYC legal equivalence** | Some countries fully accept eKYC. Others require in-person for certain products |
 | **AI regulation** | EU AI Act: Biometrics classified as high-risk. Others: No specific AI rules yet |
 
-### Data Privacy vs AML Tension
+### Data privacy vs AML tension
 
 A fundamental conflict exists between two regulatory goals:
 
@@ -220,8 +210,8 @@ A fundamental conflict exists between two regulatory goals:
 graph LR
     A["AML/KYC Rules<br/>Collect & retain more data<br/>Monitor everything<br/>Share with authorities"] <-->|"TENSION"| B["Data Protection Rules<br/>Collect minimum data<br/>Delete when not needed<br/>Protect from sharing"]
 
-    style A fill:#e53935,color:#fff
-    style B fill:#1565C0,color:#fff
+    style A fill:#f43f5e26,stroke:#f43f5e
+    style B fill:#6366f126,stroke:#6366f1
 ```
 
 | AML/KYC Says | Data Protection Says |
@@ -232,15 +222,13 @@ graph LR
 | Monitor all transactions | Don't conduct mass surveillance |
 | Use biometrics for authentication | Biometrics require explicit consent + DPIA |
 
-### Cross-Border KYC Complexity
+### Cross-border KYC complexity
 
 Verifying an Indian passport holder opening an account in Singapore, funded from a UAE bank, with a UK address — every step involves different regulations, different document formats, and different verification APIs.
 
----
+## 4. Inclusivity & bias challenges
 
-## 4. Inclusivity & Bias Challenges
-
-### Demographic Bias in Face Recognition
+### Demographic bias in face recognition
 
 Multiple studies have documented that face recognition systems perform unequally across demographics:
 
@@ -262,7 +250,7 @@ Multiple studies have documented that face recognition systems perform unequally
 - Diverse test datasets representing target user population
 - Fallback paths (manual review, video KYC) for rejected users
 
-### The Digital Divide
+### The digital divide
 
 | Barrier | Affected Population | Scale |
 |---------|-------------------|-------|
@@ -273,7 +261,7 @@ Multiple studies have documented that face recognition systems perform unequally
 | **No ID document** | Stateless, refugees, undocumented | ~1 billion people globally |
 | **Language barriers** | Non-English speakers with English-only apps | Billions |
 
-### Accessibility Challenges
+### Accessibility challenges
 
 | Disability | eKYC Challenge |
 |-----------|----------------|
@@ -283,11 +271,9 @@ Multiple studies have documented that face recognition systems perform unequally
 | **Hearing impairment** | Audio guidance not accessible (though eKYC is primarily visual) |
 | **Facial differences** | Face matching may fail for people with facial burns, prosthetics, or conditions affecting facial structure |
 
----
+## 5. Operational challenges
 
-## 5. Operational Challenges
-
-### False Rejection Rate Problem
+### False rejection rate problem
 
 Even a 5% false rejection rate has massive impact at scale:
 
@@ -299,7 +285,7 @@ Even a 5% false rejection rate has massive impact at scale:
 
 The tension: **lowering thresholds reduces false rejections but increases fraud risk. Raising thresholds reduces fraud but rejects more legitimate users.**
 
-### Manual Review Bottleneck
+### Manual review bottleneck
 
 | Challenge | Impact |
 |-----------|--------|
@@ -309,7 +295,7 @@ The tension: **lowering thresholds reduces false rejections but increases fraud 
 | **24/7 coverage** | Global platforms need round-the-clock review teams |
 | **Reviewer fatigue** | Quality drops after hours of repetitive review |
 
-### Model Maintenance
+### Model maintenance
 
 AI models degrade over time as attacks evolve and populations change:
 
@@ -321,11 +307,9 @@ AI models degrade over time as attacks evolve and populations change:
 | **Regulatory changes** | As needed | Update workflows, data handling, consent flows |
 | **Model retraining** | Quarterly | Full retraining cycle with fresh data |
 
----
+## 6. Global scalability challenges
 
-## 6. Global Scalability Challenges
-
-### Document Coverage Gap
+### Document coverage gap
 
 No single eKYC provider supports every document from every country:
 
@@ -335,7 +319,7 @@ No single eKYC provider supports every document from every country:
 | Actual high-accuracy support | ~30-50 countries | Where they have deep training data |
 | Frequent failures | Rare document types, older formats | Requires manual review fallback |
 
-### Infrastructure Variations
+### Infrastructure variations
 
 | Region | Connectivity | Typical Latency | Impact on eKYC |
 |--------|-------------|-----------------|----------------|
@@ -344,9 +328,7 @@ No single eKYC provider supports every document from every country:
 | Rural India / SEA | Variable | 200-2000ms | Requires optimization |
 | Sub-Saharan Africa | Poor in many areas | 500-5000ms | Needs offline capability |
 
----
-
-## The Improvement Roadmap
+## The improvement roadmap
 
 Despite these challenges, the industry is rapidly innovating:
 
@@ -360,11 +342,7 @@ Despite these challenges, the industry is rapidly innovating:
 | Document coverage | 30-50 countries well-covered | Generalized document AI, fewer template dependencies |
 | Cost | $0.50-$5 per check | On-device processing, open-source models |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Deepfakes and injection attacks** are the most serious and rapidly growing threats to eKYC
     - **Demographic bias** in face recognition is real and documented — requires active mitigation
     - **Regulatory fragmentation** makes global eKYC extremely complex
@@ -374,14 +352,12 @@ Despite these challenges, the industry is rapidly innovating:
     - Despite challenges, the industry is innovating rapidly — every problem is also an opportunity
     - Understanding these limitations is essential for **building robust systems** and **setting realistic expectations** with clients
 
----
-
-## Related Articles
-
-- **Previous**: [← Global Adoption](ekyc-global-adoption.md)
-- **Next**: [Future Trends →](ekyc-future-trends.md)
-- [Deepfake Detection](../02-biometrics-face/deepfake-detection.md)
-- [Injection Attack](../02-biometrics-face/injection-attack.md)
-- [Model Fairness & Bias](../02-biometrics-face/biometric-fairness-bias.md)
-- [Face Liveness Detection](../02-biometrics-face/face-liveness-detection-overview.md)
-- [GDPR and eKYC](../07-regulations-standards/gdpr-ekyc.md)
+<div class="ek-next" markdown>
+[Global Adoption](ekyc-global-adoption.md)
+[Future Trends](ekyc-future-trends.md)
+[Deepfake Detection](../02-biometrics-face/deepfake-detection.md)
+[Injection Attack](../02-biometrics-face/injection-attack.md)
+[Model Fairness & Bias](../02-biometrics-face/biometric-fairness-bias.md)
+[Face Liveness Detection](../02-biometrics-face/face-liveness-detection-overview.md)
+[GDPR and eKYC](../07-regulations-standards/gdpr-ekyc.md)
+</div>

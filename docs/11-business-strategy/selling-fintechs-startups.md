@@ -1,12 +1,8 @@
-# Selling to Fintechs & Startups
-
-## Definition
+# Selling to fintechs & startups
 
 Selling eKYC to fintechs and startups — developer-first, self-serve, quick integration, and API-driven go-to-market.
 
----
-
-## What Fintechs Want
+## What fintechs want
 
 | Priority | Details |
 |----------|---------|
@@ -17,7 +13,7 @@ Selling eKYC to fintechs and startups — developer-first, self-serve, quick int
 | **Pay-as-you-go** | No upfront commitment, scale with usage |
 | **Modern stack** | REST APIs, webhooks, React/Flutter SDKs |
 
-## Go-to-Market
+## Go-to-market
 
 | Channel | Approach |
 |---------|----------|
@@ -27,19 +23,13 @@ Selling eKYC to fintechs and startups — developer-first, self-serve, quick int
 | **Integration marketplaces** | Listed in Stripe, Plaid, fintech ecosystem directories |
 | **Content marketing** | eKYC guides, compliance explainers, technical blog |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Fintechs buy **bottom-up** — developers evaluate, then bring to decision-makers
     - **Self-serve with transparent pricing** is essential — "contact sales" loses fintech buyers
     - **Free tier/sandbox** drives adoption — convert to paid at scale
     - **Integration speed** is the #1 differentiator — fintechs won't wait months
 
----
-
-## Related Articles
-
-- [Selling to Banks & Enterprises](selling-banks-enterprises.md)
-- [SDK Integration Patterns](../05-onboarding-workflow/sdk-integration-patterns.md)
+<div class="ek-next" markdown>
+[Selling to Banks & Enterprises](selling-banks-enterprises.md)
+[SDK Integration Patterns](../05-onboarding-workflow/sdk-integration-patterns.md)
+</div>

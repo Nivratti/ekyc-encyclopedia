@@ -1,12 +1,8 @@
-# Evaluation Methodology
-
-## Definition
+# Evaluation methodology
 
 How to properly evaluate eKYC ML models — test set design, cross-validation, statistical significance, and avoiding common pitfalls that lead to overestimated performance.
 
----
-
-## Evaluation Principles
+## Evaluation principles
 
 | Principle | Why It Matters |
 |-----------|---------------|
@@ -16,7 +12,7 @@ How to properly evaluate eKYC ML models — test set design, cross-validation, s
 | **Statistical significance** | Ensure differences between models are real (not random) |
 | **Production-representative** | Test data should match production conditions |
 
-## Liveness Evaluation Protocols
+## Liveness evaluation protocols
 
 | Protocol | Method |
 |----------|--------|
@@ -25,7 +21,7 @@ How to properly evaluate eKYC ML models — test set design, cross-validation, s
 | **Cross-attack** | Train on known attacks, test on unseen attack types |
 | **Cross-device** | Train on some devices, test on new devices |
 
-## Common Pitfalls
+## Common pitfalls
 
 | Pitfall | Consequence |
 |---------|------------|
@@ -35,20 +31,14 @@ How to properly evaluate eKYC ML models — test set design, cross-validation, s
 | **Cherry-picking metrics** | Reporting best metric while hiding poor ones |
 | **Small test set** | Results not statistically significant |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Cross-dataset evaluation** is the only reliable measure of eKYC model quality
     - **Per-demographic reporting** is essential for fairness — and increasingly required by regulation
     - **Data leakage** (same person in train/test) is the most common evaluation mistake
     - Report **confidence intervals** — point estimates without uncertainty are misleading
 
----
-
-## Related Articles
-
-- [Biometric Performance Metrics](../02-biometrics-face/biometric-performance-metrics.md)
-- [Error Analysis](error-analysis-ekyc.md)
-- [Biometric Fairness & Bias](../02-biometrics-face/biometric-fairness-bias.md)
+<div class="ek-next" markdown>
+[Biometric Performance Metrics](../02-biometrics-face/biometric-performance-metrics.md)
+[Error Analysis](error-analysis-ekyc.md)
+[Biometric Fairness & Bias](../02-biometrics-face/biometric-fairness-bias.md)
+</div>

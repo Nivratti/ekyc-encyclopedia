@@ -1,12 +1,8 @@
-# Transfer Learning for eKYC
-
-## Definition
+# Transfer learning for eKYC
 
 **Transfer learning** uses models pre-trained on large datasets as starting points for eKYC-specific tasks — dramatically reducing the data and compute needed to achieve high accuracy.
 
----
-
-## Transfer Learning Strategies
+## Transfer learning strategies
 
 ```mermaid
 graph TD
@@ -20,7 +16,7 @@ graph TD
     E --> H["Balanced approach<br/>Preserves pre-trained features while adapting"]
 ```
 
-## Common Pre-Training Sources for eKYC
+## Common pre-training sources for eKYC
 
 | Task | Pre-trained On | Transfer To |
 |------|---------------|-------------|
@@ -30,7 +26,7 @@ graph TD
 | **Document forensics** | ImageNet → manipulation detection | Document-specific tampering |
 | **Document classification** | ImageNet → document datasets | ID document classification |
 
-## Fine-Tuning Best Practices
+## Fine-tuning best practices
 
 | Practice | Details |
 |----------|---------|
@@ -40,21 +36,15 @@ graph TD
 | **Data augmentation** | Critical when target dataset is small |
 | **Early stopping** | Monitor validation loss to prevent overfitting |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Transfer learning is **essential** for eKYC — reduces data requirements 10-100x
     - **ImageNet pre-training** is the starting point for most vision tasks
     - **Face-specific pre-training** (MS1MV2) is critical for recognition and liveness
     - **Progressive unfreezing** balances accuracy with preventing catastrophic forgetting
     - Without transfer learning, most eKYC tasks would need prohibitively large labeled datasets
 
----
-
-## Related Articles
-
-- [Self-Supervised Learning](self-supervised-learning.md)
-- [Foundation Models for eKYC](foundation-models-ekyc.md)
-- [Domain Generalization](domain-generalization.md)
+<div class="ek-next" markdown>
+[Self-Supervised Learning](self-supervised-learning.md)
+[Foundation Models for eKYC](foundation-models-ekyc.md)
+[Domain Generalization](domain-generalization.md)
+</div>

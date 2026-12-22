@@ -1,12 +1,8 @@
-# Domain Generalization
-
-## Definition
+# Domain generalization
 
 **Domain Generalization (DG)** trains models to perform well on **unseen target domains** without requiring any data from those domains during training. In eKYC, this means models that work on new phones, new attack types, new lighting conditions, and new demographics they've never seen.
 
----
-
-## DG Approaches
+## DG approaches
 
 | Approach | How It Works | Key Methods |
 |----------|-------------|-------------|
@@ -17,7 +13,7 @@
 | **Self-supervised pre-training** | Learn domain-agnostic representations without labels | MAE, contrastive + fine-tune |
 | **Ensemble** | Multiple models trained on different domains | Majority voting, model averaging |
 
-## Why DG Matters for eKYC
+## Why DG matters for eKYC
 
 | Component | Domain Shift Problem |
 |-----------|---------------------|
@@ -26,20 +22,14 @@
 | **Document OCR** | New document designs, new fonts, damaged documents |
 | **Document forensics** | New editing tools, new manipulation techniques |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - DG is the **central research challenge** for production eKYC — lab performance ≠ field performance
     - **Self-supervised pre-training + fine-tuning** is currently the best approach
     - **Diverse training data** remains the most impactful practical strategy
     - DG must be evaluated with **cross-dataset protocols** — intra-dataset results are misleading
 
----
-
-## Related Articles
-
-- [Domain Generalization for Liveness](../02-biometrics-face/domain-generalization-liveness.md)
-- [Self-Supervised Learning](self-supervised-learning.md)
-- [Data Augmentation](data-augmentation-ekyc.md)
+<div class="ek-next" markdown>
+[Domain Generalization for Liveness](../02-biometrics-face/domain-generalization-liveness.md)
+[Self-Supervised Learning](self-supervised-learning.md)
+[Data Augmentation](data-augmentation-ekyc.md)
+</div>

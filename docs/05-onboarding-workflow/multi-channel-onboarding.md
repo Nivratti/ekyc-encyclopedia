@@ -1,12 +1,8 @@
-# Multi-Channel Onboarding
-
-## Definition
+# Multi-channel onboarding
 
 Enabling eKYC verification across multiple channels — mobile app, web browser, branch with tablet, agent-assisted remote, and hybrid flows where a user starts on one channel and completes on another.
 
----
-
-## Channel Comparison
+## Channel comparison
 
 | Channel | UX | Security | Reach | Cost |
 |---------|-----|----------|-------|------|
@@ -17,19 +13,13 @@ Enabling eKYC verification across multiple channels — mobile app, web browser,
 | **Agent-assisted** | ⭐⭐⭐ | ⭐⭐⭐ | Phone-based assistance | High |
 | **Video KYC** | ⭐⭐⭐ | ⭐⭐⭐⭐ | Anyone with video capability | High |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Mobile app** is optimal but not universal — web and agent channels extend reach
     - **Hybrid flows** (start web → complete mobile) increase flexibility
     - **Agent-assisted** eKYC bridges the gap for users who struggle with technology
     - Each channel needs appropriate **security measures** — web is inherently less secure than native
 
----
-
-## Related Articles
-
-- [eKYC SDK Architecture](ekyc-sdk-architecture.md)
-- [Accessibility in eKYC](accessibility-ekyc.md)
+<div class="ek-next" markdown>
+[eKYC SDK Architecture](ekyc-sdk-architecture.md)
+[Accessibility in eKYC](accessibility-ekyc.md)
+</div>

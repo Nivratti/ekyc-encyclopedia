@@ -1,14 +1,10 @@
-# eKYC — Electronic KYC (Regulatory Deep Dive)
-
-## Definition
+# eKYC — Electronic KYC (regulatory deep dive)
 
 This article focuses on the **regulatory and compliance aspects** of eKYC — how different jurisdictions legally define it, what's permissible, what's restricted, and the specific compliance obligations that come with performing identity verification digitally. For the technical overview, see [What is eKYC (Foundations)](../00-foundations/what-is-ekyc.md).
 
----
+## Legal status of eKYC by jurisdiction
 
-## Legal Status of eKYC by Jurisdiction
-
-### Where eKYC is Legally Equivalent to In-Person KYC
+### Where eKYC is legally equivalent to in-person KYC
 
 | Jurisdiction | Legal Basis | Conditions |
 |-------------|------------|------------|
@@ -21,7 +17,7 @@ This article focuses on the **regulatory and compliance aspects** of eKYC — ho
 | **USA** | BSA/CIP (no explicit eKYC framework) | "Reasonable belief" of identity — method not prescribed |
 | **EU (broad)** | 5AMLD/6AMLD + member state law | Remote identification accepted under conditions |
 
-### Where eKYC is Restricted or Conditional
+### Where eKYC is restricted or conditional
 
 | Jurisdiction | Restriction |
 |-------------|-------------|
@@ -30,9 +26,7 @@ This article focuses on the **regulatory and compliance aspects** of eKYC — ho
 | **Brazil** | BCB allows digital, but specific biometric requirements being developed |
 | **Some African countries** | No formal eKYC framework yet — in-person remains default |
 
----
-
-## eKYC Regulatory Models
+## eKYC regulatory models
 
 ```mermaid
 graph TD
@@ -50,18 +44,16 @@ graph TD
     D --> D1["EU: Risk-based approach<br/>+ qualified trust services"]
     D --> D2["Singapore: Principles +<br/>MyInfo approved method"]
 
-    style B fill:#e53935,color:#fff
-    style C fill:#2E7D32,color:#fff
-    style D fill:#F57F17,color:#000
+    style B fill:#f43f5e26,stroke:#f43f5e
+    style C fill:#10b98126,stroke:#10b981
+    style D fill:#f59e0b26,stroke:#f59e0b
 ```
 
----
-
-## India's eKYC Regulatory Framework (Detailed)
+## India's eKYC regulatory framework (detailed)
 
 India has the most detailed eKYC regulatory framework globally:
 
-### Accepted eKYC Methods Under RBI
+### Accepted eKYC methods under RBI
 
 | Method | Legal Basis | Requirements | Assurance Level |
 |--------|-----------|--------------|-----------------|
@@ -73,7 +65,7 @@ India has the most detailed eKYC regulatory framework globally:
 | **cKYC download** | RBI Master Direction | Download verified KYC from central registry | High |
 | **OVD-based digital** | RBI Master Direction 2023 | Photo of OVD + live selfie + verification | Medium |
 
-### V-KYC Specific Requirements (RBI)
+### V-KYC specific requirements (RBI)
 
 | Requirement | Details |
 |-------------|---------|
@@ -88,7 +80,7 @@ India has the most detailed eKYC regulatory framework globally:
 | **Bandwidth** | Minimum video quality must be maintained |
 | **Audit trail** | Complete log with timestamps |
 
-### Post-Supreme Court Aadhaar Ruling (2018)
+### Post-Supreme Court Aadhaar ruling (2018)
 
 The landmark Puttaswamy judgment impacted eKYC:
 
@@ -99,11 +91,9 @@ The landmark Puttaswamy judgment impacted eKYC:
 | Biometric sharing with banks | Only yes/no response shared (not raw biometrics) |
 | Banks stored Aadhaar data | Restrictions on Aadhaar data storage |
 
----
+## Compliance obligations for eKYC providers
 
-## Compliance Obligations for eKYC Providers
-
-### Data Protection
+### Data protection
 
 | Obligation | GDPR (EU) | DPDP Act (India) | CCPA (US) |
 |-----------|-----------|-------------------|-----------|
@@ -115,20 +105,20 @@ The landmark Puttaswamy judgment impacted eKYC:
 | **Breach notification** | 72 hours to DPA | Notify DPB without delay | "Expedient" notification |
 | **Cross-border transfer** | Adequacy decision or SCCs | Restrictions being finalized | — |
 
-### Biometric Data — Special Considerations
+### Biometric data — Special considerations
 
 !!! warning "Biometrics = High Sensitivity"
     Under GDPR, biometric data is a **"special category"** requiring:
-    
+
     - **Explicit consent** (not just legitimate interest)
     - **Data Protection Impact Assessment (DPIA)** before processing
     - **Purpose limitation** — cannot reuse for other purposes
     - **Enhanced security** — encryption, access controls, pseudonymization
     - **No mandatory processing** — user must have alternative options
-    
+
     In the US, **BIPA (Illinois Biometric Information Privacy Act)** requires informed consent and has generated billions in class-action settlements (Meta: $1.4B, Google, TikTok).
 
-### Audit & Record Requirements
+### Audit & record requirements
 
 | Jurisdiction | What Must Be Stored | Retention | Accessibility |
 |-------------|-------------------|-----------|---------------|
@@ -136,9 +126,7 @@ The landmark Puttaswamy judgment impacted eKYC:
 | **EU (AMLD)** | CDD documentation, copies/references of ID, transaction records | 5 years (extendable to 10) | Available for FIU/supervisory requests |
 | **USA (BSA)** | CIP records, SARs, CTRs | 5 years | Available for FinCEN/examiner review |
 
----
-
-## eKYC Acceptance Levels
+## eKYC acceptance levels
 
 Different activities may require different eKYC assurance levels:
 
@@ -152,16 +140,12 @@ graph TD
     C --> C1["Methods: Document + selfie + liveness<br/>Use: Bank accounts, lending, insurance"]
     D --> D1["Methods: V-KYC, NFC, or in-person<br/>Use: Private banking, large loans, PEPs"]
 
-    style B fill:#2E7D32,color:#fff
-    style C fill:#1565C0,color:#fff
-    style D fill:#6A1B9A,color:#fff
+    style B fill:#10b98126,stroke:#10b981
+    style C fill:#6366f126,stroke:#6366f1
+    style D fill:#0ea5e926,stroke:#0ea5e9
 ```
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **eKYC's legal status varies significantly** — from fully equivalent (India, Singapore, UK) to conditionally accepted (Japan, Brazil)
     - **India has the most detailed eKYC regulations** — 7+ accepted methods, specific V-KYC requirements, cKYC mandate
     - **Biometric data triggers special compliance obligations** — GDPR special category, BIPA consent, DPIA requirements
@@ -169,13 +153,11 @@ graph TD
     - **The trend is toward acceptance** — regulators globally are moving from restricting eKYC to actively enabling it
     - **Data protection and AML are often in tension** — eKYC providers must navigate both simultaneously
 
----
-
-## Related Articles
-
-- **Previous**: [← KYC Deep Dive](kyc-know-your-customer.md)
-- **Next**: [Video KYC (V-KYC) →](vkyc-video-kyc.md)
-- [What is eKYC (Foundations)](../00-foundations/what-is-ekyc.md)
-- [GDPR and eKYC](../07-regulations-standards/gdpr-ekyc.md)
-- [DPDP Act India](../07-regulations-standards/india-dpdp-act.md)
-- [RBI KYC Master Direction](../07-regulations-standards/rbi-kyc-master-direction.md)
+<div class="ek-next" markdown>
+[KYC Deep Dive](kyc-know-your-customer.md)
+[Video KYC (V-KYC)](vkyc-video-kyc.md)
+[What is eKYC (Foundations)](../00-foundations/what-is-ekyc.md)
+[GDPR and eKYC](../07-regulations-standards/gdpr-ekyc.md)
+[DPDP Act India](../07-regulations-standards/india-dpdp-act.md)
+[RBI KYC Master Direction](../07-regulations-standards/rbi-kyc-master-direction.md)
+</div>

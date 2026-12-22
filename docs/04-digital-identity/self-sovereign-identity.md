@@ -1,12 +1,8 @@
-# Self-Sovereign Identity (SSI)
-
-## Definition
+# Self-sovereign identity (SSI)
 
 **Self-Sovereign Identity (SSI)** is an identity model where individuals fully own and control their digital identity — deciding what information to share, with whom, and for how long — without depending on any central authority.
 
----
-
-## SSI Principles (Christopher Allen, 2016)
+## SSI principles (Christopher Allen, 2016)
 
 | Principle | Meaning |
 |-----------|---------|
@@ -21,9 +17,7 @@
 | **Minimization** | Only minimum necessary data is disclosed |
 | **Protection** | User rights must be protected |
 
----
-
-## SSI Architecture
+## SSI architecture
 
 ```mermaid
 graph TD
@@ -33,10 +27,10 @@ graph TD
     A --> E[Layer 4: Protocols<br/>DIDComm, OpenID4VC]
     A --> F[Layer 5: Applications<br/>eKYC, login, age verification]
 
-    style D fill:#4051B5,color:#fff
+    style D fill:#6366f126,stroke:#6366f1
 ```
 
-## SSI vs Current Identity Models
+## SSI vs current identity models
 
 | Aspect | Centralized (Aadhaar) | Federated (Google Login) | SSI |
 |--------|----------------------|------------------------|-----|
@@ -46,21 +40,15 @@ graph TD
 | **Single point of failure** | Yes (central DB) | Yes (IdP outage) | No |
 | **Revocation** | By authority | By provider | By user |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - SSI puts **individuals in control** of their identity — a fundamental shift from centralized models
     - Built on **DIDs + VCs + Wallets** as the technical stack
     - EUDI Wallet is the **largest SSI-adjacent implementation** coming to production
     - **Challenges**: recovery (lose phone = lose identity?), adoption, user experience
     - For eKYC: SSI means **the user presents credentials** rather than the institution verifying documents
 
----
-
-## Related Articles
-
-- [W3C Verifiable Credentials](w3c-verifiable-credentials.md)
-- [Identity Wallets](identity-wallets.md)
-- [Decentralized Identifiers](decentralized-identifiers.md)
+<div class="ek-next" markdown>
+[W3C Verifiable Credentials](w3c-verifiable-credentials.md)
+[Identity Wallets](identity-wallets.md)
+[Decentralized Identifiers](decentralized-identifiers.md)
+</div>

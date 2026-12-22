@@ -1,12 +1,8 @@
-# Document Capture & Quality
-
-## Definition
+# Document capture & quality
 
 **Document capture** is the process of acquiring a high-quality image of an identity document through a phone camera or scanner. Quality at capture directly determines the accuracy of all downstream processing — OCR, forensics, and face extraction.
 
----
-
-## Auto-Capture System
+## Auto-capture system
 
 ```mermaid
 graph TD
@@ -23,12 +19,10 @@ graph TD
     D --> A
     G --> A
 
-    style H fill:#2E7D32,color:#fff
+    style H fill:#10b98126,stroke:#10b981
 ```
 
----
-
-## Quality Checks
+## Quality checks
 
 | Check | Metric | Threshold | Detection Method |
 |-------|--------|-----------|-----------------|
@@ -43,9 +37,7 @@ graph TD
 | **Lighting** | Mean brightness | 80-220 | Histogram analysis |
 | **Occlusion** | Finger/thumb overlap | < 3% overlap | Hand detection model |
 
----
-
-## Perspective Correction
+## Perspective correction
 
 After capture, apply perspective transform to get a flat, rectangular document image:
 
@@ -67,30 +59,22 @@ def perspective_correct(image, corners):
     return corrected
 ```
 
----
-
-## Front vs Back Capture
+## Front vs back capture
 
 | Side | What's Extracted | Special Challenges |
 |------|-----------------|-------------------|
 | **Front** | Photo, name, DOB, document number, expiry | Hologram glare over photo area |
 | **Back** | MRZ, barcode, additional data, signature | Low contrast text, barcode readability |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Quality at capture determines everything** — poor capture = poor OCR + poor forensics
     - **Auto-capture with real-time guidance** dramatically improves first-attempt success rate
     - Critical checks: blur, glare, all corners visible, resolution > 300 DPI
     - **Perspective correction** after capture normalizes the document for downstream processing
     - Both **front and back** capture are typically needed for full data extraction
 
----
-
-## Related Articles
-
-- **Next**: [Document Classification →](document-classification.md)
-- [OCR Pipeline for ID Documents](ocr-pipeline-id-documents.md)
-- [Face Quality Assessment](../02-biometrics-face/face-quality-assessment.md)
+<div class="ek-next" markdown>
+[Document Classification](document-classification.md)
+[OCR Pipeline for ID Documents](ocr-pipeline-id-documents.md)
+[Face Quality Assessment](../02-biometrics-face/face-quality-assessment.md)
+</div>

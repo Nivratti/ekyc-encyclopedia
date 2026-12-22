@@ -1,12 +1,8 @@
-# Re-KYC — Periodic Re-Verification
-
-## Definition
+# Re-KYC — Periodic re-verification
 
 **Re-KYC** is the mandatory process of periodically updating and re-verifying a customer's KYC information to ensure it remains current, accurate, and aligned with the customer's risk profile. It is a critical component of the ongoing monitoring pillar of KYC compliance.
 
----
-
-## Why Re-KYC is Necessary
+## Why re-KYC is necessary
 
 Customer circumstances change over time:
 
@@ -21,9 +17,7 @@ Customer circumstances change over time:
 | **Adverse media** | Negative news about customer | Risk reassessment needed |
 | **Document expiry** | Passport, DL expires | Document on file no longer valid |
 
----
-
-## Re-KYC Frequency by Jurisdiction
+## Re-KYC frequency by jurisdiction
 
 | Jurisdiction | High Risk | Medium Risk | Low Risk |
 |-------------|-----------|------------|----------|
@@ -33,9 +27,7 @@ Customer circumstances change over time:
 | **Singapore (MAS)** | Annual | Every 3 years | Event-triggered |
 | **UAE** | Every 2 years | Every 3 years | Every 5 years |
 
----
-
-## Re-KYC Process
+## Re-KYC process
 
 ```mermaid
 graph TD
@@ -58,11 +50,11 @@ graph TD
     I -->|After grace period| N[Account Restrictions]
     N --> O[Partial freeze → Full freeze]
 
-    style A fill:#4051B5,color:#fff
-    style N fill:#e53935,color:#fff
+    style A fill:#6366f126,stroke:#6366f1
+    style N fill:#f43f5e26,stroke:#f43f5e
 ```
 
-### Account Restriction on Re-KYC Failure
+### Account restriction on re-KYC failure
 
 In India, RBI mandates progressive account restrictions if re-KYC is not completed:
 
@@ -74,9 +66,7 @@ In India, RBI mandates progressive account restrictions if re-KYC is not complet
 | **Full freeze** | Grace period expired | All transactions blocked |
 | **Account closure** | Extended non-compliance | Dormant → eventual closure |
 
----
-
-## Digital Re-KYC Methods
+## Digital re-KYC methods
 
 | Method | Process | Speed |
 |--------|---------|-------|
@@ -87,9 +77,7 @@ In India, RBI mandates progressive account restrictions if re-KYC is not complet
 | **Video Re-KYC** | Abbreviated V-KYC call for significant changes | 3-5 minutes |
 | **Aadhaar re-authentication** | Re-verify via Aadhaar OTP/biometric | 30 seconds |
 
----
-
-## The Re-KYC Challenge at Scale
+## The re-KYC challenge at scale
 
 | Bank Size | Customers | Re-KYC per Year | Challenge |
 |-----------|-----------|-----------------|-----------|
@@ -100,22 +88,16 @@ In India, RBI mandates progressive account restrictions if re-KYC is not complet
 !!! info "The Opportunity"
     Re-KYC at scale is a massive pain point for banks — and a massive opportunity for eKYC technology providers. Banks need solutions that can process millions of re-KYC requests with minimal manual intervention.
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Re-KYC is **mandatory** — failure to re-verify leads to account restrictions and regulatory penalties
     - **Frequency depends on risk level** — high-risk every 2 years, low-risk every 10 years (India)
     - **Digital re-KYC** is essential for scale — app-based self-update, OTP verification, DigiLocker refresh
     - **Account restrictions** are progressively applied if re-KYC isn't completed
     - Re-KYC at scale (millions/year) is a **major operational challenge** and technology opportunity
 
----
-
-## Related Articles
-
-- **Previous**: [← Central KYC (cKYC)](ckyc-central-kyc.md)
-- **Next**: [KYB — Know Your Business →](kyb-know-your-business.md)
-- [KYC Deep Dive](kyc-know-your-customer.md)
-- [Customer Due Diligence (CDD)](cdd-customer-due-diligence.md)
+<div class="ek-next" markdown>
+[Central KYC (cKYC)](ckyc-central-kyc.md)
+[KYB — Know Your Business](kyb-know-your-business.md)
+[KYC Deep Dive](kyc-know-your-customer.md)
+[Customer Due Diligence (CDD)](cdd-customer-due-diligence.md)
+</div>

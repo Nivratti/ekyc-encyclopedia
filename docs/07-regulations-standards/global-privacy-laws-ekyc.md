@@ -1,12 +1,8 @@
-# Global Privacy Laws for eKYC
-
-## Definition
+# Global privacy laws for eKYC
 
 A comparative overview of data protection laws worldwide that impact eKYC operations — focusing on biometric data handling, consent requirements, and cross-border data transfers.
 
----
-
-## Major Privacy Laws
+## Major privacy laws
 
 | Law | Region | Biometric Rules | Consent | Cross-Border Transfer |
 |-----|--------|----------------|---------|----------------------|
@@ -20,9 +16,7 @@ A comparative overview of data protection laws worldwide that impact eKYC operat
 | **POPIA** | South Africa | Special personal information | Consent or legal obligation | Adequate protection required |
 | **PIPL** | China | Sensitive data — separate consent + impact assessment | Separate consent | Security assessment for cross-border |
 
----
-
-## BIPA (Illinois) — Special Significance
+## BIPA (Illinois) — Special significance
 
 | Aspect | Details |
 |--------|---------|
@@ -32,21 +26,15 @@ A comparative overview of data protection laws worldwide that impact eKYC operat
 | **Notable cases** | Meta/Facebook $1.4B settlement (2022), Google $100M settlement |
 | **Impact on eKYC** | Any eKYC provider processing Illinois residents' biometrics must comply |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Every major jurisdiction** now has privacy laws affecting eKYC biometric processing
     - **GDPR** (EU) and **BIPA** (Illinois) are the most restrictive for biometrics
     - **Consent models vary**: explicit (GDPR), written (BIPA), opt-out (CCPA), informed (DPDP)
     - **Cross-border transfers** are restricted differently — GDPR strictest, DPDP most permissive
     - eKYC providers operating globally must implement **jurisdiction-aware** data handling
 
----
-
-## Related Articles
-
-- [GDPR & eKYC](gdpr-ekyc.md)
-- [India DPDP Act](india-dpdp-act.md)
-- [Biometric Data Protection](biometric-data-protection.md)
+<div class="ek-next" markdown>
+[GDPR & eKYC](gdpr-ekyc.md)
+[India DPDP Act](india-dpdp-act.md)
+[Biometric Data Protection](biometric-data-protection.md)
+</div>

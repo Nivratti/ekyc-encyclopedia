@@ -1,12 +1,8 @@
 # Video KYC (V-KYC)
 
-## Definition
-
 **Video KYC (V-KYC)** is a method of customer identity verification conducted through a live, real-time video call between the customer and a trained verification agent. It combines the assurance of in-person verification with the convenience of remote onboarding, enhanced by AI-assisted checks for face matching, liveness, and document reading.
 
----
-
-## How Video KYC Works
+## How video KYC works
 
 ```mermaid
 sequenceDiagram
@@ -49,11 +45,9 @@ sequenceDiagram
     Note over App,BE: Entire session recorded with<br/>timestamp, geo-location, and audit trail
 ```
 
----
+## V-KYC regulatory framework
 
-## V-KYC Regulatory Framework
-
-### India (RBI) — Most Detailed V-KYC Guidelines
+### India (RBI) — Most detailed V-KYC guidelines
 
 RBI's January 2020 amendment to the KYC Master Direction formalized V-KYC:
 
@@ -85,7 +79,7 @@ RBI's January 2020 amendment to the KYC Master Direction formalized V-KYC:
 | **Random questions** | From ID data to verify customer knows their own details |
 | **Recording** | Session recorded, stored for 5 years |
 
-### Other Jurisdictions
+### Other jurisdictions
 
 | Country | V-KYC Status |
 |---------|-------------|
@@ -95,9 +89,7 @@ RBI's January 2020 amendment to the KYC Master Direction formalized V-KYC:
 | **Austria** | VideoIdent accepted under BWG |
 | **India** | Most comprehensive V-KYC framework globally |
 
----
-
-## V-KYC Technology Stack
+## V-KYC technology stack
 
 ```mermaid
 graph TD
@@ -140,10 +132,10 @@ graph TD
     P --> L
     Q --> R
 
-    style K fill:#4051B5,color:#fff
+    style K fill:#6366f126,stroke:#6366f1
 ```
 
-### Key Technology Components
+### Key technology components
 
 | Component | Technology | Purpose |
 |-----------|-----------|---------|
@@ -158,9 +150,7 @@ graph TD
 | **Encryption** | TLS 1.3 + E2E encryption | Secure video transmission |
 | **Queue management** | Custom or vendor (Twilio, Vonage) | Route customers to available agents |
 
----
-
-## V-KYC vs Other eKYC Methods
+## V-KYC vs other eKYC methods
 
 | Aspect | Automated eKYC | Video KYC | In-Person KYC |
 |--------|---------------|-----------|---------------|
@@ -174,9 +164,7 @@ graph TD
 | **User experience** | Best | Good (wait times) | Worst |
 | **Regulatory acceptance** | Growing | High | Universal |
 
----
-
-## When to Use Video KYC
+## When to use video KYC
 
 ```mermaid
 graph TD
@@ -192,8 +180,8 @@ graph TD
     E -->|Inconclusive| G[Escalate to Senior]
     E -->|Rejected| H[Rejection]
 
-    style C fill:#2E7D32,color:#fff
-    style D fill:#1565C0,color:#fff
+    style C fill:#10b98126,stroke:#10b981
+    style D fill:#6366f126,stroke:#6366f1
 ```
 
 **Typical V-KYC use cases:**
@@ -208,9 +196,7 @@ graph TD
 | **Customer preference** | Some customers prefer human interaction |
 | **Elderly users** | Users who struggle with automated selfie/liveness flow |
 
----
-
-## V-KYC Agent Training Requirements
+## V-KYC agent training requirements
 
 | Training Area | Topics |
 |--------------|--------|
@@ -223,9 +209,7 @@ graph TD
 | **Escalation** | When and how to escalate suspicious cases |
 | **Regulatory** | Specific V-KYC regulatory requirements |
 
----
-
-## V-KYC Challenges
+## V-KYC challenges
 
 | Challenge | Details | Mitigation |
 |-----------|---------|------------|
@@ -237,11 +221,7 @@ graph TD
 | **Language** | Multi-lingual customer base | Multi-lingual agents or translation AI |
 | **Spoofing** | Deepfake during video call | Real-time liveness + random challenges |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **V-KYC combines human judgment with AI assistance** for the highest remote verification assurance
     - **India has the most comprehensive V-KYC framework** — mandatory recording, geo-tagging, agent qualification
     - **Best used as a fallback or escalation path** — not primary verification (too expensive to scale)
@@ -249,12 +229,10 @@ graph TD
     - **Deepfakes pose a growing threat** even for V-KYC — real-time face swap can fool human agents
     - V-KYC agents need **specialized training** in documents, fraud, regulation, and technology
 
----
-
-## Related Articles
-
-- **Previous**: [← eKYC Deep Dive](ekyc-electronic-kyc-deep-dive.md)
-- **Next**: [Central KYC (cKYC) →](ckyc-central-kyc.md)
-- [Face Liveness Detection](../02-biometrics-face/face-liveness-detection-overview.md)
-- [Deepfake Detection](../02-biometrics-face/deepfake-detection.md)
-- [RBI V-KYC Guidelines](../07-regulations-standards/rbi-kyc-master-direction.md)
+<div class="ek-next" markdown>
+[eKYC Deep Dive](ekyc-electronic-kyc-deep-dive.md)
+[Central KYC (cKYC)](ckyc-central-kyc.md)
+[Face Liveness Detection](../02-biometrics-face/face-liveness-detection-overview.md)
+[Deepfake Detection](../02-biometrics-face/deepfake-detection.md)
+[RBI V-KYC Guidelines](../07-regulations-standards/rbi-kyc-master-direction.md)
+</div>

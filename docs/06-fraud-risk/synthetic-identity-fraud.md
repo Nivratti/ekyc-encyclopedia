@@ -1,12 +1,8 @@
-# Synthetic Identity Fraud
-
-## Definition
+# Synthetic identity fraud
 
 **Synthetic identity fraud** creates a new, fabricated identity by combining real data (e.g., a stolen SSN/Aadhaar number) with fake data (fabricated name, address, DOB) — or generating an entirely fictitious person. It is the **fastest-growing** and **hardest-to-detect** fraud type because there is no real victim to report the fraud.
 
----
-
-## How Synthetic Identities Are Created
+## How synthetic identities are created
 
 ```mermaid
 graph TD
@@ -18,10 +14,10 @@ graph TD
     C --> F["Generated SSN pattern + fake everything<br/>Passes format checks but no real person"]
     D --> G["StyleGAN face + forged ID document<br/>+ plausible but fabricated identity"]
 
-    style D fill:#e53935,color:#fff
+    style D fill:#f43f5e26,stroke:#f43f5e
 ```
 
-## Lifecycle of Synthetic Identity Fraud
+## Lifecycle of synthetic identity fraud
 
 | Phase | What Happens | Duration |
 |-------|-------------|----------|
@@ -30,9 +26,7 @@ graph TD
 | **3. Bust-out** | Max out all credit lines, take loans, cash out | Days-weeks |
 | **4. Disappearance** | Abandon identity — no real person to collect from | Permanent loss |
 
----
-
-## Why It's Hard to Detect
+## Why it's hard to detect
 
 | Reason | Details |
 |--------|---------|
@@ -42,7 +36,7 @@ graph TD
 | **Face doesn't exist** | AI-generated face passes liveness but has no database match |
 | **Document may be real** | Real SSN on a forged document with fabricated name |
 
-## Detection Methods
+## Detection methods
 
 | Method | How It Helps |
 |--------|-------------|
@@ -54,21 +48,15 @@ graph TD
 | **Network analysis** | Connections between synthetic identities (shared addresses, phones, devices) |
 | **AI face detection** | Detect GAN-generated face artifacts |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Synthetic identity fraud is the **#1 emerging threat** — $6B+ losses in US alone
     - **No victim reports it** — unlike stolen identity fraud, there's no alert
     - Cultivation phase (6-24 months) means losses are **delayed and massive**
     - Detection requires **cross-referencing multiple signals**: face dedup, database verification, device analysis, network analysis
     - **AI-generated faces** add a new dimension — synthetic people that have never existed
 
----
-
-## Related Articles
-
-- [Identity Fraud Overview](identity-fraud-overview.md)
-- [Face De-Duplication (1:N)](../02-biometrics-face/face-deduplication.md)
-- [AI-Powered Fraud](ai-powered-fraud.md)
+<div class="ek-next" markdown>
+[Identity Fraud Overview](identity-fraud-overview.md)
+[Face De-Duplication (1:N)](../02-biometrics-face/face-deduplication.md)
+[AI-Powered Fraud](ai-powered-fraud.md)
+</div>

@@ -1,12 +1,8 @@
-# eKYC Vendor Landscape
-
-## Overview
+# eKYC vendor landscape
 
 The eKYC vendor landscape is crowded, fast-evolving, and increasingly specialized. Choosing the right vendor — or combination of vendors — is one of the most impactful decisions an organization makes in its identity verification journey. This article provides a comprehensive vendor analysis across capabilities, strengths, weaknesses, and positioning.
 
----
-
-## Vendor Categories
+## Vendor categories
 
 ```mermaid
 graph TD
@@ -17,16 +13,14 @@ graph TD
     A --> F[Orchestration Platforms<br/>Connect & route multiple vendors]
     A --> G[Data Providers<br/>Government DBs, credit bureaus]
 
-    style A fill:#4051B5,color:#fff
+    style A fill:#6366f126,stroke:#6366f1
 ```
 
----
-
-## Full-Stack eKYC Providers
+## Full-stack eKYC providers
 
 These companies offer the complete package: document verification + biometrics + liveness + screening.
 
-### Detailed Comparison
+### Detailed comparison
 
 | Provider | HQ | Founded | Document Types | Countries | Liveness | NIST FRVT | iBeta | Pricing Model |
 |----------|-----|---------|---------------|-----------|----------|-----------|-------|---------------|
@@ -41,7 +35,7 @@ These companies offer the complete package: document verification + biometrics +
 | **Regula** | USA | 1992 | 14,000+ | 247 | — | — | — | License + per-verification |
 | **Socure** | USA | 2012 | — | USA focus | — | — | — | Per-verification |
 
-### Provider Deep Dives
+### Provider deep dives
 
 #### Jumio
 **Strengths:** Pioneer in AI-based ID verification, strong enterprise relationships, proven at scale, comprehensive compliance suite.
@@ -49,7 +43,7 @@ These companies offer the complete package: document verification + biometrics +
 **Best for:** Large enterprises, banks, regulated industries needing proven compliance.
 **Notable clients:** HSBC, United Airlines, Monzo, Nuvei.
 
-#### Onfido (acquired by Entrust, 2024)
+#### Onfido (acquired by entrust, 2024)
 **Strengths:** Atlas AI engine (single model for document + face), strong European presence, developer-friendly API, Entrust's digital certificate infrastructure.
 **Weaknesses:** Integration with Entrust still evolving, pricing increased post-acquisition.
 **Best for:** Fintechs and neobanks, especially in Europe and UK.
@@ -85,9 +79,7 @@ These companies offer the complete package: document verification + biometrics +
 **Best for:** US banks and fintechs focused on identity fraud prevention.
 **Notable clients:** Chime, SoFi, DraftKings, Capital One.
 
----
-
-## Biometric Specialists
+## Biometric specialists
 
 | Provider | HQ | Specialty | Key Technology | Notable Feature |
 |----------|-----|-----------|---------------|-----------------|
@@ -100,7 +92,7 @@ These companies offer the complete package: document verification + biometrics +
 | **BioID** | Germany | Liveness detection | Photo/video liveness | Privacy-focused |
 | **Paravision** | USA | Face recognition | NIST FRVT top-5 | Ethical AI focus |
 
-### When to Choose a Specialist Over Full-Stack
+### When to choose a specialist over full-stack
 
 | Scenario | Choose Specialist | Choose Full-Stack |
 |----------|------------------|-------------------|
@@ -111,9 +103,7 @@ These companies offer the complete package: document verification + biometrics +
 | Regulatory mandates specific certification | ✅ iBeta-certified specialist | |
 | Budget constrained startup | | ✅ All-in-one (Sumsub, IDenfy) |
 
----
-
-## Document AI Specialists
+## Document AI specialists
 
 | Provider | Specialty | Key Feature | Deployment |
 |----------|-----------|-------------|------------|
@@ -124,9 +114,7 @@ These companies offer the complete package: document verification + biometrics +
 | **AWS Textract** | Cloud OCR | Integrated with AWS ecosystem | Cloud API |
 | **Azure Document Intelligence** | Cloud OCR | Integrated with Azure | Cloud API |
 
----
-
-## AML & Screening Providers
+## AML & screening providers
 
 | Provider | Specialty | Data Sources | Key Differentiator |
 |----------|-----------|-------------|-------------------|
@@ -138,9 +126,7 @@ These companies offer the complete package: document verification + biometrics +
 | **Elliptic** | Crypto compliance | Blockchain analytics | Cross-chain analytics |
 | **NICE Actimize** | Enterprise AML | Transaction monitoring | Full AML platform for large banks |
 
----
-
-## Orchestration Platforms
+## Orchestration platforms
 
 These platforms let you connect multiple eKYC/AML vendors into a single workflow:
 
@@ -154,26 +140,24 @@ These platforms let you connect multiple eKYC/AML vendors into a single workflow
 | **Trulioo** | Canada | Global identity network | 500+ data sources, 195 countries |
 | **Prove** | USA | Phone-centric identity | Phone number intelligence for identity |
 
-### Why Orchestration is Growing
+### Why orchestration is growing
 
 ```mermaid
 graph TD
     A["Single Vendor<br/>(Monolith)"] --> B["Vendor Lock-in<br/>Limited to one vendor's capabilities"]
-    
+
     C["Orchestration<br/>(Best-of-Breed)"] --> D["Flexibility<br/>Mix & match best vendors"]
     C --> E["Redundancy<br/>Fallback if one vendor fails"]
     C --> F["A/B Testing<br/>Compare vendor performance"]
     C --> G["Cost Optimization<br/>Route to cheapest passing vendor"]
 
-    style A fill:#e53935,color:#fff
-    style C fill:#2E7D32,color:#fff
+    style A fill:#f43f5e26,stroke:#f43f5e
+    style C fill:#10b98126,stroke:#10b981
 ```
 
----
+## Vendor selection framework
 
-## Vendor Selection Framework
-
-### Step 1: Define Your Requirements
+### Step 1: Define your requirements
 
 | Requirement Category | Questions to Answer |
 |---------------------|-------------------|
@@ -187,7 +171,7 @@ graph TD
 | **Deployment** | Cloud only, or need on-premise/hybrid? |
 | **Budget** | What's your per-verification budget? |
 
-### Step 2: Evaluate Against Criteria
+### Step 2: Evaluate against criteria
 
 | Evaluation Criteria | Weight | How to Test |
 |--------------------|--------|-------------|
@@ -200,22 +184,20 @@ graph TD
 | **Pricing** | 10% | Total cost at projected volume |
 | **Compliance & certifications** | 5% | Check iBeta, NIST, SOC2, ISO 27001 |
 
-### Step 3: POC (Proof of Concept)
+### Step 3: POC (proof of concept)
 
 !!! tip "Always Run a POC"
     Never select an eKYC vendor based on demos and sales decks alone. Run a **2-4 week POC** with:
-    
+
     - **Real documents** from your target user base (not just US passports)
     - **Real spoofing attempts** (print attacks, screen replay at minimum)
     - **Real user testing** (actual target users, not internal team)
     - **Edge cases** — poor lighting, damaged documents, elderly users
     - **Volume testing** — ensure the system handles your peak load
 
----
+## Pricing landscape
 
-## Pricing Landscape
-
-### Typical Pricing Ranges (2024-2025)
+### Typical pricing ranges (2024-2025)
 
 | Vendor Tier | Per Verification | Monthly Minimum | Setup Fee |
 |-------------|-----------------|-----------------|-----------|
@@ -227,15 +209,13 @@ graph TD
 
 !!! info "Volume Discounts"
     All vendors offer significant volume discounts:
-    
+
     - **10K/month**: Standard pricing
     - **100K/month**: 20-40% discount
     - **1M/month**: 50-70% discount
     - **10M+/month**: Custom enterprise pricing (often < $0.50/verification)
 
----
-
-## Vendor Landscape by Region
+## Vendor landscape by region
 
 ### Best for India
 1. **HyperVerge** — Deep India expertise, Aadhaar integration, competitive pricing
@@ -243,7 +223,7 @@ graph TD
 3. **Digio** (India-based) — eKYC + eSigning for Indian market
 4. **Signzy** (India-based) — AI-powered KYC for Indian banks
 
-### Best for Europe
+### Best for europe
 1. **Onfido/Entrust** — Strong EU coverage, eIDAS awareness
 2. **Veriff** — Estonian-based, excellent European support
 3. **IDnow** (Germany) — VideoIdent specialist for German market
@@ -255,17 +235,13 @@ graph TD
 3. **Persona** — Developer-friendly, modern API
 4. **Alloy** — Orchestration for US financial institutions
 
-### Best for Crypto/Global
+### Best for crypto/global
 1. **Sumsub** — All-in-one crypto compliance
 2. **Jumio** — Enterprise-grade, global coverage
 3. **Veriff** — High fraud detection, global reach
 4. **Chainalysis** (for KYT/blockchain analytics)
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - The eKYC vendor landscape has **6 categories**: full-stack, biometric specialists, document AI, AML screening, orchestration platforms, and data providers
     - **No single vendor is best at everything** — the trend is toward best-of-breed via orchestration
     - **Always run a POC** with real documents, real users, and real attack attempts
@@ -274,14 +250,11 @@ graph TD
     - **Consolidation is accelerating** — today's independent vendor may be tomorrow's acquisition
     - The **orchestration model** gives maximum flexibility but adds integration complexity
 
----
-
-## Related Articles
-
-- **Previous**: [← Future Trends](ekyc-future-trends.md)
-- **Back to Foundations**: [Foundations Index](index.md)
-- [eKYC Ecosystem Overview](ekyc-ecosystem-overview.md)
-- [eKYC Market Landscape](ekyc-market-landscape.md)
-- [Build vs Buy](../11-business-strategy/build-vs-buy.md)
-- [eKYC Vendor Evaluation Matrix](../11-business-strategy/competitive-landscape.md)
-- [eKYC Competitive Analysis](../11-business-strategy/competitive-landscape.md)
+<div class="ek-next" markdown>
+[Future Trends](ekyc-future-trends.md)
+[Foundations Index](index.md)
+[eKYC Ecosystem Overview](ekyc-ecosystem-overview.md)
+[eKYC Market Landscape](ekyc-market-landscape.md)
+[Build vs Buy](../11-business-strategy/build-vs-buy.md)
+[eKYC Vendor Evaluation Matrix](../11-business-strategy/competitive-landscape.md)
+</div>

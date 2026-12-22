@@ -1,12 +1,8 @@
-# W3C Verifiable Credentials
-
-## Definition
+# W3C verifiable credentials
 
 **Verifiable Credentials (VCs)** are a W3C standard for expressing credentials (identity claims) in a way that is cryptographically verifiable, tamper-evident, and privacy-respecting. VCs are the technical building block of digital identity wallets.
 
----
-
-## The Trust Triangle
+## The trust triangle
 
 ```mermaid
 graph LR
@@ -15,18 +11,16 @@ graph LR
     A -.->|Publishes public key| D[Verifiable Data Registry<br/>Blockchain, DNS, web]
     C -.->|Checks issuer's key| D
 
-    style A fill:#1565C0,color:#fff
-    style B fill:#2E7D32,color:#fff
-    style C fill:#6A1B9A,color:#fff
+    style A fill:#6366f126,stroke:#6366f1
+    style B fill:#10b98126,stroke:#10b981
+    style C fill:#0ea5e926,stroke:#0ea5e9
 ```
 
 1. **Issuer** creates and signs a credential (e.g., government signs "Name: John, DOB: 1990-01-15, Citizen: India")
 2. **Holder** stores the credential in their wallet
 3. **Verifier** checks the issuer's cryptographic signature — if valid, the credential is trusted
 
----
-
-## VC Structure
+## VC structure
 
 ```json
 {
@@ -49,9 +43,7 @@ graph LR
 }
 ```
 
----
-
-## Selective Disclosure
+## Selective disclosure
 
 VCs support **Zero-Knowledge Proofs (ZKPs)** and **SD-JWT** for selective disclosure:
 
@@ -61,21 +53,15 @@ VCs support **Zero-Knowledge Proofs (ZKPs)** and **SD-JWT** for selective disclo
 | **Bank KYC** | Name, DOB, nationality, address | Health info, education, employment |
 | **Employer check** | Degree, university, year | GPA, other courses, personal info |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - VCs provide **cryptographic proof** of identity claims — tamper-evident, verifiable, portable
     - The **Issuer → Holder → Verifier** trust triangle enables decentralized identity
     - **Selective disclosure** allows sharing only what's needed — huge privacy improvement
     - VCs are the **technical standard behind EUDI Wallet** and other digital identity systems
     - For eKYC: verifying a VC is **instant and mathematically certain** — no OCR, no face matching needed
 
----
-
-## Related Articles
-
-- [Decentralized Identifiers (DIDs)](decentralized-identifiers.md)
-- [Self-Sovereign Identity](self-sovereign-identity.md)
-- [eIDAS & EU Digital Identity](eidas-eu-digital-identity.md)
+<div class="ek-next" markdown>
+[Decentralized Identifiers (DIDs)](decentralized-identifiers.md)
+[Self-Sovereign Identity](self-sovereign-identity.md)
+[eIDAS & EU Digital Identity](eidas-eu-digital-identity.md)
+</div>

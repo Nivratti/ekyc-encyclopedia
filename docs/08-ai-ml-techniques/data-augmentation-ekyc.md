@@ -1,12 +1,8 @@
-# Data Augmentation for eKYC
-
-## Definition
+# Data augmentation for eKYC
 
 Data augmentation creates training variations from existing data — expanding dataset diversity without collecting new samples. Critical for eKYC where real attack data is scarce.
 
----
-
-## Augmentation Strategies
+## Augmentation strategies
 
 | Strategy | Techniques | Best For |
 |----------|-----------|----------|
@@ -18,7 +14,7 @@ Data augmentation creates training variations from existing data — expanding d
 | **Adversarial** | Add adversarial perturbations during training | Adversarial robustness |
 | **Mixup/CutMix** | Blend/overlay two training images | Regularization |
 
-## eKYC-Specific Augmentation
+## eKYC-specific augmentation
 
 | Task | Augmentation | Purpose |
 |------|-------------|---------|
@@ -27,19 +23,13 @@ Data augmentation creates training variations from existing data — expanding d
 | **Document OCR** | Add shadows, glare, perspective distortion | Capture quality variation |
 | **Document forensics** | Synthetic manipulation (splicing, copy-move) | More tampering examples |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Augmentation is the **cheapest way** to improve model robustness
     - **Quality degradation** augmentation is critical for cross-quality matching (ID photo vs selfie)
     - **eKYC-specific** augmentations (moiré simulation, synthetic tampering) provide targeted improvements
     - **RandAugment** automates augmentation policy search — reduces manual tuning
 
----
-
-## Related Articles
-
-- [Synthetic Data Generation](synthetic-data-generation.md)
-- [Domain Generalization](domain-generalization.md)
+<div class="ek-next" markdown>
+[Synthetic Data Generation](synthetic-data-generation.md)
+[Domain Generalization](domain-generalization.md)
+</div>

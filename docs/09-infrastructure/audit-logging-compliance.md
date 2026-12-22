@@ -1,12 +1,8 @@
-# Audit Logging & Compliance
-
-## Definition
+# Audit logging & compliance
 
 Immutable, comprehensive logging of all eKYC operations — required for regulatory audit, fraud investigation, and compliance demonstration.
 
----
-
-## What Must Be Logged
+## What must be logged
 
 | Event | Details Logged |
 |-------|---------------|
@@ -19,7 +15,7 @@ Immutable, comprehensive logging of all eKYC operations — required for regulat
 | **Data access** | Who accessed what biometric data, when, why |
 | **Data deletion** | What was deleted, when, by whom/automation |
 
-## Log Requirements
+## Log requirements
 
 | Requirement | Implementation |
 |-------------|---------------|
@@ -29,19 +25,13 @@ Immutable, comprehensive logging of all eKYC operations — required for regulat
 | **Tamper evidence** | Hash chains or blockchain-based integrity verification |
 | **Access control** | Only compliance/audit team can query full logs |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Every verification decision** must be logged with full audit trail — regulatory requirement
     - Logs must be **immutable** — prevent tampering after the fact
     - **5-year minimum retention** aligned with AML record-keeping requirements
     - **Data access logging** is critical for GDPR/DPDP compliance — prove who accessed biometric data
 
----
-
-## Related Articles
-
-- [Building a Compliance Program](../07-regulations-standards/building-compliance-program.md)
-- [Security Architecture](security-architecture.md)
+<div class="ek-next" markdown>
+[Building a Compliance Program](../07-regulations-standards/building-compliance-program.md)
+[Security Architecture](security-architecture.md)
+</div>

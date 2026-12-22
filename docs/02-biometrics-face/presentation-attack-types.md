@@ -1,12 +1,8 @@
-# Presentation Attack Types
-
-## Definition
+# Presentation attack types
 
 A **Presentation Attack (PA)** is an attempt to interfere with a biometric system by presenting a fake biometric trait (a **Presentation Attack Instrument**, or PAI) to the capture device. This article catalogues every known attack type relevant to face-based eKYC.
 
----
-
-## Attack Taxonomy
+## Attack taxonomy
 
 ```mermaid
 graph TD
@@ -27,16 +23,14 @@ graph TD
     D --> D2[Partial Overlay<br/>Prosthetics, tattoo]
     D --> D3[Wearable Accessories<br/>Glasses with printed eyes]
 
-    style B1 fill:#2E7D32,color:#fff
-    style C2 fill:#e53935,color:#fff
-    style B2 fill:#F57F17,color:#000
+    style B1 fill:#10b98126,stroke:#10b981
+    style C2 fill:#f43f5e26,stroke:#f43f5e
+    style B2 fill:#f59e0b26,stroke:#f59e0b
 ```
 
----
+## 2D attacks (most common)
 
-## 2D Attacks (Most Common)
-
-### Print Attack
+### Print attack
 
 | Aspect | Details |
 |--------|---------|
@@ -46,7 +40,7 @@ graph TD
 | **Effectiveness** | Defeats basic systems without liveness |
 | **Detection cues** | Flat surface, paper texture, no 3D depth, moiré patterns, color/brightness uniformity |
 
-### Screen Replay
+### Screen replay
 
 | Aspect | Details |
 |--------|---------|
@@ -56,7 +50,7 @@ graph TD
 | **Effectiveness** | Can defeat some liveness if video includes blinking/movement |
 | **Detection cues** | Moiré patterns, screen bezel visible, screen refresh artifacts, pixel grid, color gamut differences |
 
-### Cut-out Attack
+### Cut-out attack
 
 | Aspect | Details |
 |--------|---------|
@@ -64,11 +58,9 @@ graph TD
 | **Purpose** | Defeat blink-based active liveness |
 | **Detection cues** | Edge discontinuity, inconsistent texture between real and paper regions |
 
----
+## 3D attacks (higher sophistication)
 
-## 3D Attacks (Higher Sophistication)
-
-### Silicone Mask
+### Silicone mask
 
 | Aspect | Details |
 |--------|---------|
@@ -78,7 +70,7 @@ graph TD
 | **Effectiveness** | Can defeat many liveness systems including active |
 | **Detection cues** | Material reflectance, skin texture uniformity, eye movement limitations, thermal signature |
 
-### 3D-Printed/Resin Mask
+### 3D-printed/resin mask
 
 | Aspect | Details |
 |--------|---------|
@@ -86,9 +78,7 @@ graph TD
 | **Cost** | $50-$500 |
 | **Detection cues** | Rigid (no expression), seams, material texture, no eye movement |
 
----
-
-## Attack Difficulty vs Detection Difficulty
+## Attack difficulty vs detection difficulty
 
 | Attack | Cost | Attacker Skill | Detection Difficulty |
 |--------|------|----------------|---------------------|
@@ -102,24 +92,18 @@ graph TD
 | **Silicone mask** | $300-3000 | High | Very Hard |
 | **Real-time deepfake** | $0 (free tools) | Medium | Very Hard |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Print and screen replay** are the most common attacks (90%+ of attempts) — and the easiest to detect
     - **3D masks** are rare but dangerous — silicone masks can defeat many liveness systems
     - **Cost is decreasing** across all attack types, especially deepfakes (free tools)
     - iBeta Level 1 tests against **prints and screens**; Level 2 adds **3D masks**
     - A robust liveness system must handle the **full spectrum** from cheap prints to sophisticated masks
 
----
-
-## Related Articles
-
-- **Previous**: [← Cross-Quality Face Matching](cross-quality-face-matching.md)
-- **Next**: [Active vs Passive Liveness →](active-vs-passive-liveness.md)
-- [Face Liveness Detection Overview](face-liveness-detection-overview.md)
-- [3D Mask Attacks](3d-mask-attacks.md)
-- [Deepfake Detection](deepfake-detection.md)
-- [iBeta Certification](ibeta-certification.md)
+<div class="ek-next" markdown>
+[Cross-Quality Face Matching](cross-quality-face-matching.md)
+[Active vs Passive Liveness](active-vs-passive-liveness.md)
+[Face Liveness Detection Overview](face-liveness-detection-overview.md)
+[3D Mask Attacks](3d-mask-attacks.md)
+[Deepfake Detection](deepfake-detection.md)
+[iBeta Certification](ibeta-certification.md)
+</div>

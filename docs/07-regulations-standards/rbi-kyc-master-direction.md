@@ -1,12 +1,8 @@
 # RBI KYC Master Direction
 
-## Definition
-
 The **RBI Master Direction on KYC** (updated periodically) is India's definitive regulation governing customer identification and verification for all Regulated Entities (REs) — banks, NBFCs, payment banks, and other financial institutions.
 
----
-
-## Accepted eKYC Methods
+## Accepted eKYC methods
 
 | Method | How It Works | Assurance |
 |--------|-------------|-----------|
@@ -18,9 +14,7 @@ The **RBI Master Direction on KYC** (updated periodically) is India's definitive
 | **cKYC download** | Download existing KYC from central registry (CERSAI) | Substantial |
 | **OVD-based digital** | Officially Valid Document scanned + verified | Varies |
 
----
-
-## Key Requirements
+## Key requirements
 
 | Requirement | Details |
 |-------------|---------|
@@ -33,7 +27,7 @@ The **RBI Master Direction on KYC** (updated periodically) is India's definitive
 | **Suspicious transaction reporting** | File STR with FIU-IND within 7 days |
 | **cKYC upload** | All REs must upload KYC to CERSAI |
 
-## V-CIP (Video KYC) Specific Requirements
+## V-CIP (video KYC) specific requirements
 
 | Requirement | Details |
 |-------------|---------|
@@ -45,11 +39,7 @@ The **RBI Master Direction on KYC** (updated periodically) is India's definitive
 | **Randomized questions** | To verify live interaction (not pre-recorded) |
 | **Concurrent sessions** | Agent cannot handle multiple sessions |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - RBI KYC Master Direction is **the definitive reference** for eKYC in India
     - **7 accepted eKYC methods** — Aadhaar-based methods dominate
     - **V-CIP** has the most detailed requirements — live video, agent, recording, geo-tag, Aadhaar OTP
@@ -57,11 +47,9 @@ The **RBI Master Direction on KYC** (updated periodically) is India's definitive
     - **cKYC upload mandatory** — all REs must contribute to central registry
     - **5-year record retention** after account closure
 
----
-
-## Related Articles
-
-- [India DPDP Act](india-dpdp-act.md)
-- [India Stack](../04-digital-identity/india-stack.md)
-- [Video KYC](../01-identity-verification/vkyc-video-kyc.md)
-- [Central KYC (cKYC)](../01-identity-verification/ckyc-central-kyc.md)
+<div class="ek-next" markdown>
+[India DPDP Act](india-dpdp-act.md)
+[India Stack](../04-digital-identity/india-stack.md)
+[Video KYC](../01-identity-verification/vkyc-video-kyc.md)
+[Central KYC (cKYC)](../01-identity-verification/ckyc-central-kyc.md)
+</div>

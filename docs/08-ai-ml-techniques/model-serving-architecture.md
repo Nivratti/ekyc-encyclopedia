@@ -1,12 +1,8 @@
-# Model Serving Architecture
-
-## Definition
+# Model serving architecture
 
 Infrastructure for serving ML models in production at scale — handling concurrent requests, GPU management, batching, and auto-scaling.
 
----
-
-## Serving Stack
+## Serving stack
 
 ```mermaid
 graph TD
@@ -19,10 +15,10 @@ graph TD
 
     C1 --> D[GPU Pool<br/>Auto-scaling based on queue]
 
-    style C1 fill:#4051B5,color:#fff
+    style C1 fill:#6366f126,stroke:#6366f1
 ```
 
-## Serving Frameworks
+## Serving frameworks
 
 | Framework | Key Feature | Best For |
 |-----------|-------------|----------|
@@ -32,29 +28,23 @@ graph TD
 | **Ray Serve** | Python-native, easy scaling | Complex pipelines |
 | **BentoML** | Model packaging + serving | Rapid deployment |
 
-## Key Optimizations
+## Key optimizations
 
 | Optimization | Impact |
 |-------------|--------|
 | **Dynamic batching** | Batch multiple requests → 2-8x throughput |
-| **Model concurrency** | Run multiple models on same GPU | 
+| **Model concurrency** | Run multiple models on same GPU |
 | **Model caching** | Keep hot models in GPU memory |
 | **Auto-scaling** | Scale GPU instances based on request queue depth |
 | **A/B model routing** | Route traffic between model versions |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Triton Inference Server** is the industry standard for GPU model serving
     - **Dynamic batching** is the biggest throughput optimization — batches individual requests automatically
     - **Auto-scaling** based on queue depth handles traffic spikes
     - Multiple eKYC models (liveness, recognition, OCR) can share GPU resources via Triton
 
----
-
-## Related Articles
-
-- [Model Optimization & Quantization](model-optimization-quantization.md)
-- [Document Processing at Scale](../03-document-verification/document-processing-at-scale.md)
+<div class="ek-next" markdown>
+[Model Optimization & Quantization](model-optimization-quantization.md)
+[Document Processing at Scale](../03-document-verification/document-processing-at-scale.md)
+</div>

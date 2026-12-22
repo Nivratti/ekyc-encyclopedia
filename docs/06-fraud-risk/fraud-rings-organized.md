@@ -1,12 +1,8 @@
-# Fraud Rings & Organized Fraud
-
-## Definition
+# Fraud rings & organized fraud
 
 **Fraud rings** are coordinated groups that create multiple fraudulent accounts in a systematic operation — using shared resources (devices, addresses, documents) to scale identity fraud.
 
----
-
-## How Fraud Rings Operate
+## How fraud rings operate
 
 ```mermaid
 graph TD
@@ -23,7 +19,7 @@ graph TD
     G --> G4[Same network/VPN]
 ```
 
-## Detection Signals
+## Detection signals
 
 | Signal | What It Reveals |
 |--------|----------------|
@@ -36,20 +32,14 @@ graph TD
 | **Temporal clustering** | Many accounts opened in short timeframe |
 | **Behavioral similarity** | Same interaction patterns across sessions |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Fraud rings are **the most damaging** fraud type — coordinated, high-volume, systematic
     - Detection requires **network/graph analysis** — individual account looks normal, pattern reveals the ring
     - **Device fingerprinting**, **IP analysis**, and **1:N face dedup** are the primary detection signals
     - Cross-institution **consortium data sharing** multiplies detection power
 
----
-
-## Related Articles
-
-- [Network Analysis for Fraud](network-analysis-fraud.md)
-- [Device Intelligence](device-intelligence.md)
-- [Consortium Data & Fraud Sharing](consortium-fraud-sharing.md)
+<div class="ek-next" markdown>
+[Network Analysis for Fraud](network-analysis-fraud.md)
+[Device Intelligence](device-intelligence.md)
+[Consortium Data & Fraud Sharing](consortium-fraud-sharing.md)
+</div>

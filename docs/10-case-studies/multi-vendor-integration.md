@@ -1,12 +1,8 @@
-# Multi-Vendor eKYC Integration
-
-## Overview
+# Multi-vendor eKYC integration
 
 Integrating multiple eKYC vendors for best-of-breed capabilities, redundancy, and cost optimization — the orchestration approach.
 
----
-
-## Common Multi-Vendor Patterns
+## Common multi-vendor patterns
 
 | Pattern | Setup |
 |---------|-------|
@@ -15,7 +11,7 @@ Integrating multiple eKYC vendors for best-of-breed capabilities, redundancy, an
 | **Geographic routing** | Vendor A for India/APAC, Vendor B for EU/US |
 | **A/B testing** | Split traffic to evaluate vendor performance |
 
-## Integration Challenges
+## Integration challenges
 
 | Challenge | Solution |
 |-----------|---------|
@@ -24,19 +20,13 @@ Integrating multiple eKYC vendors for best-of-breed capabilities, redundancy, an
 | **Latency variation** | Timeouts and fallback logic |
 | **Cost tracking** | Per-vendor, per-verification cost attribution |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Multi-vendor provides **redundancy, optimization, and vendor leverage**
     - **Orchestration platforms** (Alloy, Persona) simplify multi-vendor management
     - **Score normalization** is critical — different vendors use different scales
     - **Geographic routing** optimizes for document coverage and latency
 
----
-
-## Related Articles
-
-- [Vendor Orchestration](../05-onboarding-workflow/vendor-orchestration.md)
-- [Document Verification Vendors](../03-document-verification/document-verification-vendors.md)
+<div class="ek-next" markdown>
+[Vendor Orchestration](../05-onboarding-workflow/vendor-orchestration.md)
+[Document Verification Vendors](../03-document-verification/document-verification-vendors.md)
+</div>

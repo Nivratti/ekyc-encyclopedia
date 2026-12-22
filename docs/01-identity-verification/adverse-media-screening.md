@@ -1,12 +1,8 @@
-# Adverse Media Screening
-
-## Definition
+# Adverse media screening
 
 **Adverse media screening** (also called negative news screening) is the process of searching news sources, public records, and other media for negative information about customers that may indicate involvement in financial crime, fraud, corruption, or other activities that increase risk.
 
----
-
-## What Adverse Media Includes
+## What adverse media includes
 
 | Category | Examples |
 |----------|---------|
@@ -21,9 +17,7 @@
 | **Environmental crime** | Illegal dumping, pollution violations |
 | **Human rights** | Trafficking, forced labor associations |
 
----
-
-## How Adverse Media Screening Works
+## How adverse media screening works
 
 ```mermaid
 graph TD
@@ -49,13 +43,11 @@ graph TD
     L --> M[Risk reassessment]
     M --> N[Apply EDD if warranted]
 
-    style K fill:#F57F17,color:#000
-    style J fill:#2E7D32,color:#fff
+    style K fill:#f59e0b26,stroke:#f59e0b
+    style J fill:#10b98126,stroke:#10b981
 ```
 
----
-
-## Adverse Media Providers
+## Adverse media providers
 
 | Provider | Approach | Key Feature |
 |----------|----------|-------------|
@@ -65,11 +57,7 @@ graph TD
 | **LexisNexis** | Extensive news archives | Deep historical coverage |
 | **ACAMS / Kharon** | Specialized compliance data | Targeted for compliance teams |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Adverse media screening detects **negative news** that PEP and sanctions lists may not capture
     - **NLP and AI** are essential — processing millions of news articles to find relevant hits
     - **Entity resolution** is the biggest challenge — confirming the news article is about YOUR customer
@@ -77,11 +65,9 @@ graph TD
     - Screening should happen at **onboarding and on an ongoing basis**
     - Adverse media findings may trigger **risk reassessment and upgrade to EDD**
 
----
-
-## Related Articles
-
-- **Previous**: [← Sanctions Screening](sanctions-screening.md)
-- **Next**: [Ultimate Beneficial Owner (UBO) →](ubo-ultimate-beneficial-owner.md)
-- [Politically Exposed Persons (PEP)](pep-politically-exposed-persons.md)
-- [Enhanced Due Diligence (EDD)](edd-enhanced-due-diligence.md)
+<div class="ek-next" markdown>
+[Sanctions Screening](sanctions-screening.md)
+[Ultimate Beneficial Owner (UBO)](ubo-ultimate-beneficial-owner.md)
+[Politically Exposed Persons (PEP)](pep-politically-exposed-persons.md)
+[Enhanced Due Diligence (EDD)](edd-enhanced-due-diligence.md)
+</div>

@@ -1,12 +1,8 @@
-# Banking eKYC Implementation
-
-## Overview
+# Banking eKYC implementation
 
 Large banks transitioning from branch-based KYC to digital eKYC — covering regulatory requirements, technology stack, change management, and outcomes.
 
----
-
-## Typical Bank eKYC Journey
+## Typical bank eKYC journey
 
 | Phase | Duration | Activities |
 |-------|----------|-----------|
@@ -15,7 +11,7 @@ Large banks transitioning from branch-based KYC to digital eKYC — covering reg
 | **3. Scale** | 6-12 months | Multi-product, multi-channel rollout |
 | **4. Optimize** | Ongoing | Threshold tuning, UX optimization, cost reduction |
 
-## Typical Outcomes
+## Typical outcomes
 
 | Metric | Before eKYC | After eKYC |
 |--------|------------|------------|
@@ -24,19 +20,13 @@ Large banks transitioning from branch-based KYC to digital eKYC — covering reg
 | **Completion rate** | 60-70% | 80-90% |
 | **Fraud detection** | Manual, inconsistent | Automated, consistent |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Bank eKYC transformation takes **12-24 months** end-to-end including regulatory approval
     - **STP rate of 70-85%** is achievable with well-tuned thresholds
     - **V-KYC fallback** is essential for banks — regulatory requirement in many jurisdictions
     - **Change management** (training staff, updating policies) is as important as technology
 
----
-
-## Related Articles
-
-- [RBI KYC Master Direction](../07-regulations-standards/rbi-kyc-master-direction.md)
-- [Decision Engine Architecture](../05-onboarding-workflow/decision-engine-architecture.md)
+<div class="ek-next" markdown>
+[RBI KYC Master Direction](../07-regulations-standards/rbi-kyc-master-direction.md)
+[Decision Engine Architecture](../05-onboarding-workflow/decision-engine-architecture.md)
+</div>

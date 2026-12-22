@@ -1,12 +1,8 @@
 # CNNs for eKYC
 
-## Definition
-
 **Convolutional Neural Networks (CNNs)** are the backbone architecture for most eKYC vision tasks — face detection, recognition, liveness, document classification, and OCR.
 
----
-
-## Key CNN Families Used in eKYC
+## Key CNN families used in eKYC
 
 | Family | Models | Params | Use in eKYC |
 |--------|--------|--------|-------------|
@@ -17,7 +13,7 @@
 | **GhostNet** | 1.0x, 1.3x | 5-7M | Efficient mobile backbone |
 | **ConvNeXt** | Tiny/Small/Base | 28-89M | Modern CNN competitive with ViT |
 
-## Why CNNs Still Dominate eKYC
+## Why CNNs still dominate eKYC
 
 | Reason | Details |
 |--------|---------|
@@ -27,20 +23,14 @@
 | **Training data efficient** | CNNs need less data than ViT to train well |
 | **Tooling** | TensorRT, ONNX, CoreML all optimized for CNN ops |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **ResNet** (server) and **MobileNet** (mobile) remain the workhorse architectures for eKYC
     - **EfficientNet** provides the best accuracy-per-FLOP for many tasks
     - CNNs are **faster and more mobile-friendly** than ViTs — still dominant in production
     - **ConvNeXt** proves modern CNNs can match ViT accuracy with CNN efficiency
 
----
-
-## Related Articles
-
-- [Vision Transformers for eKYC](vision-transformers-ekyc.md)
-- [Knowledge Distillation](knowledge-distillation.md)
-- [Model Optimization & Quantization](model-optimization-quantization.md)
+<div class="ek-next" markdown>
+[Vision Transformers for eKYC](vision-transformers-ekyc.md)
+[Knowledge Distillation](knowledge-distillation.md)
+[Model Optimization & Quantization](model-optimization-quantization.md)
+</div>

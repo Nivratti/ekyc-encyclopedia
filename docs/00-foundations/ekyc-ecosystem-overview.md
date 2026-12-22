@@ -1,30 +1,26 @@
-# eKYC Ecosystem Overview
-
-## Overview
+# eKYC ecosystem overview
 
 The eKYC ecosystem is a complex network of **regulators, technology providers, data sources, financial institutions, and end users** working together to enable secure digital identity verification. Understanding who the players are, how they interact, and where value flows is essential for anyone building, buying, or consulting on eKYC solutions.
 
----
-
-## The Complete Ecosystem Map
+## The complete ecosystem map
 
 ```mermaid
 graph TB
-    subgraph "🏛️ Regulators & Standards Bodies"
+    subgraph "Regulators & Standards Bodies"
         R1[Central Banks<br/>RBI, FCA, MAS, OCC]
         R2[AML Authorities<br/>FATF, FinCEN, AMLA]
         R3[Data Protection<br/>GDPR, DPDP, CCPA]
         R4[Standards Bodies<br/>ISO, NIST, iBeta]
     end
 
-    subgraph "🪪 Identity Infrastructure"
+    subgraph "Identity Infrastructure"
         I1[Government ID Systems<br/>Aadhaar, Singpass, eIDAS]
         I2[Credit Bureaus<br/>CIBIL, Experian, Equifax]
         I3[Sanctions Databases<br/>OFAC, UN, EU, UK HMT]
         I4[PEP Databases<br/>Dow Jones, Refinitiv]
     end
 
-    subgraph "🤖 eKYC Technology Providers"
+    subgraph "eKYC Technology Providers"
         T1[Full-Stack Providers<br/>Jumio, Onfido, HyperVerge]
         T2[Biometric Specialists<br/>iProov, FacePhi, Aware]
         T3[Document AI<br/>Microblink, Regula, Anyline]
@@ -32,7 +28,7 @@ graph TB
         T5[Orchestration Platforms<br/>Alloy, Sardine, Unit21]
     end
 
-    subgraph "🏦 Customers (Regulated Entities)"
+    subgraph "Customers (Regulated Entities)"
         C1[Banks & NBFCs]
         C2[Fintechs & Neobanks]
         C3[Insurance Companies]
@@ -41,7 +37,7 @@ graph TB
         C6[Gaming Platforms]
     end
 
-    subgraph "👤 End Users"
+    subgraph "End Users"
         U1[Individual Customers]
         U2[Business Entities]
     end
@@ -52,19 +48,17 @@ graph TB
     T1 & T2 & T3 & T4 & T5 -->|eKYC Solutions| C1 & C2 & C3 & C4 & C5 & C6
     C1 & C2 & C3 & C4 & C5 & C6 -->|Onboarding Experience| U1 & U2
 
-    style R1 fill:#1565C0,color:#fff
-    style T1 fill:#6A1B9A,color:#fff
-    style C1 fill:#2E7D32,color:#fff
-    style U1 fill:#E65100,color:#fff
+    style R1 fill:#6366f126,stroke:#6366f1
+    style T1 fill:#0ea5e926,stroke:#0ea5e9
+    style C1 fill:#10b98126,stroke:#10b981
+    style U1 fill:#f59e0b26,stroke:#f59e0b
 ```
 
----
-
-## Layer 1: Regulators & Standards Bodies
+## Layer 1: Regulators & standards bodies
 
 These entities define the **rules of the game** — what KYC must achieve, how data must be handled, and what security levels are acceptable.
 
-### Financial Regulators (Mandate KYC)
+### Financial regulators (mandate KYC)
 
 | Regulator | Country/Region | Key Mandate |
 |-----------|---------------|-------------|
@@ -78,7 +72,7 @@ These entities define the **rules of the game** — what KYC must achieve, how d
 | **SEBI** | India | KYC for securities market participants |
 | **IRDAI** | India | KYC for insurance onboarding |
 
-### AML / Compliance Bodies
+### AML / compliance bodies
 
 | Body | Scope | Role |
 |------|-------|------|
@@ -89,7 +83,7 @@ These entities define the **rules of the game** — what KYC must achieve, how d
 | **NCA** | UK | National Crime Agency — financial intelligence |
 | **Egmont Group** | Global (166 FIUs) | International cooperation between financial intelligence units |
 
-### Data Protection Authorities
+### Data protection authorities
 
 | Authority | Regulation | Key eKYC Impact |
 |-----------|-----------|-----------------|
@@ -98,7 +92,7 @@ These entities define the **rules of the game** — what KYC must achieve, how d
 | **CCPA / CPRA** | California | Consumer rights over biometric data |
 | **PDPA** | Singapore | Consent and purpose limitation for personal data |
 
-### Standards & Certification Bodies
+### Standards & certification bodies
 
 | Body | Standard | What It Covers |
 |------|----------|----------------|
@@ -113,13 +107,11 @@ These entities define the **rules of the game** — what KYC must achieve, how d
 !!! info "Why Standards Matter"
     Enterprise clients (especially banks) increasingly require **iBeta Level 1/2 certification** and **NIST FRVT rankings** before purchasing eKYC solutions. These act as objective proof of a vendor's face recognition and liveness detection capabilities.
 
----
-
-## Layer 2: Identity Infrastructure
+## Layer 2: Identity infrastructure
 
 These are the **data sources** that eKYC systems verify against — the ground truth.
 
-### Government Identity Systems
+### Government identity systems
 
 ```mermaid
 graph LR
@@ -149,9 +141,9 @@ graph LR
         E2[DVLA<br/>Driving licence verification]
     end
 
-    style A1 fill:#FF6F00,color:#fff
-    style B1 fill:#1565C0,color:#fff
-    style C1 fill:#1565C0,color:#fff
+    style A1 fill:#f59e0b26,stroke:#f59e0b
+    style B1 fill:#6366f126,stroke:#6366f1
+    style C1 fill:#6366f126,stroke:#6366f1
 ```
 
 | System | Country | Records | API Access | eKYC Role |
@@ -163,7 +155,7 @@ graph LR
 | **Emirates ID** | UAE | 10+ million | Yes | Universal KYC document |
 | **SSN / DMV** | USA | 300+ million | Limited (varies by state) | Identity cross-check |
 
-### Credit Bureaus & Data Aggregators
+### Credit bureaus & data aggregators
 
 | Provider | Coverage | eKYC Role |
 |----------|----------|-----------|
@@ -172,7 +164,7 @@ graph LR
 | **Equifax** | Global | Identity data, address verification |
 | **CRIF** | Europe/India | Alternative data, identity verification |
 
-### Sanctions & Watchlist Databases
+### Sanctions & watchlist databases
 
 | Database | Maintained By | Scope |
 |----------|--------------|-------|
@@ -183,7 +175,7 @@ graph LR
 | **Interpol Notices** | Interpol | International wanted persons |
 | **FBI Most Wanted** | FBI | US law enforcement |
 
-### PEP & Adverse Media Data
+### PEP & adverse media data
 
 | Provider | What They Provide |
 |----------|-------------------|
@@ -193,13 +185,11 @@ graph LR
 | **LexisNexis** | Identity verification + risk data |
 | **Moody's (Bureau van Dijk)** | Corporate ownership (Orbis), PEP/sanctions |
 
----
-
-## Layer 3: eKYC Technology Providers
+## Layer 3: eKYC technology providers
 
 These companies build the **actual technology** that performs identity verification.
 
-### Full-Stack eKYC Providers
+### Full-stack eKYC providers
 
 These offer end-to-end solutions covering document verification, biometrics, liveness, and screening:
 
@@ -216,7 +206,7 @@ These offer end-to-end solutions covering document verification, biometrics, liv
 | **Au10tix** | Israel | High-speed, patented forensic technology | PayPal, Google, Uber |
 | **Socure** | USA | ML-driven identity decisioning | Chime, SoFi, DraftKings |
 
-### Biometric Specialists
+### Biometric specialists
 
 Focused specifically on face/biometric technology:
 
@@ -230,7 +220,7 @@ Focused specifically on face/biometric technology:
 | **BioID** | Liveness detection | Anti-spoofing specialist |
 | **ID R&D** | Voice + face biometrics | Passive liveness, voice anti-spoofing |
 
-### Document AI Specialists
+### Document AI specialists
 
 Focused on document capture, OCR, and classification:
 
@@ -243,7 +233,7 @@ Focused on document capture, OCR, and classification:
 | **AWS Textract** | Cloud OCR | Amazon's document extraction service |
 | **Azure AI Document Intelligence** | Cloud OCR | Microsoft's document processing |
 
-### AML & Screening Specialists
+### AML & screening specialists
 
 | Provider | Specialty |
 |----------|-----------|
@@ -254,7 +244,7 @@ Focused on document capture, OCR, and classification:
 | **Featurespace** | Adaptive behavioral analytics for fraud/AML |
 | **NICE Actimize** | Enterprise AML + fraud management |
 
-### Orchestration & Decision Platforms
+### Orchestration & decision platforms
 
 These don't build AI models — they **connect and orchestrate** multiple verification services:
 
@@ -295,16 +285,14 @@ graph LR
 
     R --> D{Decision}
 
-    style O fill:#6A1B9A,color:#fff
-    style R fill:#4051B5,color:#fff
+    style O fill:#0ea5e926,stroke:#0ea5e9
+    style R fill:#6366f126,stroke:#6366f1
 ```
 
 !!! tip "Build vs Orchestrate"
     Many fintechs don't build their own eKYC — they use an **orchestration platform** like Alloy or Persona to connect best-of-breed services (Jumio for documents, iProov for liveness, ComplyAdvantage for AML) into a single workflow. This allows swapping vendors without code changes.
 
----
-
-## Layer 4: Customers (Regulated Entities)
+## Layer 4: Customers (regulated entities)
 
 These are the organizations that **buy and deploy** eKYC solutions:
 
@@ -321,7 +309,7 @@ These are the organizations that **buy and deploy** eKYC solutions:
 | **Gig Economy** | Uber, Ola, Swiggy | Driver/partner verification |
 | **Real Estate** | NoBroker, Zillow | Tenant/buyer identity verification |
 
-### How They Typically Buy eKYC
+### How they typically buy eKYC
 
 ```mermaid
 graph TD
@@ -348,31 +336,27 @@ graph TD
     F --> F2[Buy document AI from vendor]
     F --> F3[Use screening API for AML]
 
-    style C5 fill:#e53935,color:#fff
-    style D2 fill:#2E7D32,color:#fff
-    style E3 fill:#F57F17,color:#000
-    style F fill:#1565C0,color:#fff
+    style C5 fill:#f43f5e26,stroke:#f43f5e
+    style D2 fill:#10b98126,stroke:#10b981
+    style E3 fill:#f59e0b26,stroke:#f59e0b
+    style F fill:#6366f126,stroke:#6366f1
 ```
 
----
-
-## Layer 5: End Users
+## Layer 5: End users
 
 The people and businesses being verified:
 
-### Individual Customers
+### Individual customers
 - Open bank accounts, apply for loans, activate SIM cards
 - Experience: capture ID + selfie in 2-5 minutes
 - Expectations: fast, seamless, mobile-first, minimal retries
 
-### Business Entities (KYB)
+### Business entities (KYB)
 - Open business accounts, apply for business loans
 - More complex: requires company registration documents, UBO identification, director verification
 - Often involves multiple stakeholders being verified
 
----
-
-## The Money Flow
+## The money flow
 
 Understanding who pays whom in the ecosystem:
 
@@ -385,11 +369,11 @@ graph LR
     C -->|Pays licensing<br/>annual fee| O[Orchestration<br/>Alloy/Persona]
     T -->|Pays for certification<br/>one-time| Cert[iBeta / NIST]
 
-    style C fill:#2E7D32,color:#fff
-    style T fill:#6A1B9A,color:#fff
+    style C fill:#10b98126,stroke:#10b981
+    style T fill:#0ea5e926,stroke:#0ea5e9
 ```
 
-### Typical Pricing Models
+### Typical pricing models
 
 | Model | How It Works | Typical Range |
 |-------|-------------|---------------|
@@ -399,9 +383,7 @@ graph LR
 | **Annual license** | Flat annual fee for unlimited use | $50K-$500K/year (enterprise) |
 | **Revenue share** | Percentage of customer's revenue | 0.1%-1% of transaction value |
 
----
-
-## Emerging Ecosystem Trends
+## Emerging ecosystem trends
 
 ### 1. Consolidation
 Large players are acquiring specialists to build full-stack offerings:
@@ -409,7 +391,7 @@ Large players are acquiring specialists to build full-stack offerings:
 - **Thales acquired Gemalto** — combined biometrics + smart cards + digital security
 - **LexisNexis acquired ThreatMetrix** — combined identity + device intelligence
 
-### 2. Decentralized Identity
+### 2. Decentralized identity
 New players building self-sovereign identity (SSI) infrastructure:
 - Users verify once, carry credentials in a digital wallet
 - Reduces repeated eKYC — verify once, reuse everywhere
@@ -420,17 +402,13 @@ eKYC becoming invisible — embedded directly into product flows:
 - "Verify your identity" is becoming as seamless as "enter your email"
 - API-first providers (Persona, Plaid) enabling this
 
-### 4. AI Arms Race
+### 4. AI arms race
 Attackers and defenders continuously escalating:
 - Deepfakes getting more realistic → detection models getting more sophisticated
 - Injection attacks becoming common → device integrity checks becoming standard
 - Synthetic identity fraud growing → cross-institution deduplication emerging
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - The eKYC ecosystem has **5 layers**: Regulators, Identity Infrastructure, Technology Providers, Regulated Entities, and End Users
     - **Regulators drive demand** — every new AML directive or data protection law expands the eKYC market
     - **Technology providers** range from full-stack platforms to narrow specialists (biometrics, documents, AML)
@@ -439,12 +417,10 @@ Attackers and defenders continuously escalating:
     - **Decentralized identity** is the next frontier — will reshape how eKYC works fundamentally
     - Understanding the ecosystem is critical for **positioning** as a consultant or vendor in the space
 
----
-
-## Related Articles
-
-- **Previous**: [← Why eKYC Matters](why-ekyc-matters.md)
-- **Next**: [eKYC End-to-End Flow →](ekyc-end-to-end-flow.md)
-- [eKYC Vendor Landscape](ekyc-vendor-landscape.md) — Detailed vendor comparison
-- [Build vs Buy](../11-business-strategy/build-vs-buy.md)
-- [eKYC System Architecture](../09-infrastructure/ekyc-system-architecture.md)
+<div class="ek-next" markdown>
+[Why eKYC Matters](why-ekyc-matters.md)
+[eKYC End-to-End Flow](ekyc-end-to-end-flow.md)
+[eKYC Vendor Landscape](ekyc-vendor-landscape.md)
+[Build vs Buy](../11-business-strategy/build-vs-buy.md)
+[eKYC System Architecture](../09-infrastructure/ekyc-system-architecture.md)
+</div>

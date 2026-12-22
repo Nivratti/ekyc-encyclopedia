@@ -1,10 +1,6 @@
-# Multi-Task Learning
-
-## Definition
+# Multi-task learning
 
 **Multi-task learning (MTL)** trains a single model on multiple related tasks simultaneously — sharing representations across tasks for better generalization and efficiency.
-
----
 
 ## MTL in eKYC
 
@@ -15,7 +11,7 @@ graph TD
     A --> D[Domain Head<br/>Which dataset/domain]
     A --> E[Quality Head<br/>Face quality score]
 
-    style A fill:#4051B5,color:#fff
+    style A fill:#6366f126,stroke:#6366f1
 ```
 
 | Task Combination | Benefit |
@@ -26,19 +22,13 @@ graph TD
 | **OCR detection + recognition** | Shared features improve both stages |
 | **Document classification + field extraction** | Document type informs field locations |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - MTL improves liveness accuracy by **2-5%** over single-task (binary) training
     - **Liveness + depth + domain** is the standard multi-task combination for face anti-spoofing
     - **Shared backbone** reduces total compute — one model serves multiple purposes
     - Task weighting (relative loss importance) requires careful tuning
 
----
-
-## Related Articles
-
-- [Liveness Model Architectures](../02-biometrics-face/liveness-model-architectures.md)
-- [Knowledge Distillation](knowledge-distillation.md)
+<div class="ek-next" markdown>
+[Liveness Model Architectures](../02-biometrics-face/liveness-model-architectures.md)
+[Knowledge Distillation](knowledge-distillation.md)
+</div>

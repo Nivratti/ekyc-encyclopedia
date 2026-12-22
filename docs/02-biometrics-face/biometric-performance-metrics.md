@@ -1,12 +1,8 @@
-# Biometric Performance Metrics
-
-## Definition
+# Biometric performance metrics
 
 Standardized metrics for measuring the accuracy of biometric systems. These metrics are essential for comparing models, setting thresholds, and meeting certification requirements.
 
----
-
-## Face Recognition Metrics
+## Face recognition metrics
 
 | Metric | Full Name | What It Measures | Ideal |
 |--------|-----------|-----------------|-------|
@@ -16,14 +12,12 @@ Standardized metrics for measuring the accuracy of biometric systems. These metr
 | **TAR@FAR** | True Accept Rate at fixed FAR | Acceptance rate at security operating point | Higher is better |
 | **d'** | Decidability | Separation between genuine and impostor score distributions | Higher is better |
 
-### ROC and DET Curves
+### ROC and DET curves
 
 - **ROC (Receiver Operating Characteristic)**: Plots TAR vs FAR — area under curve (AUC) measures overall performance
 - **DET (Detection Error Tradeoff)**: Plots FRR vs FAR on normal deviate scale — standard in biometrics (ISO 19795)
 
----
-
-## Liveness / PAD Metrics (ISO 30107-3)
+## Liveness / PAD metrics (ISO 30107-3)
 
 | Metric | Full Name | What It Measures | Ideal |
 |--------|-----------|-----------------|-------|
@@ -31,7 +25,7 @@ Standardized metrics for measuring the accuracy of biometric systems. These metr
 | **BPCER** | Bona Fide Presentation Classification Error Rate | % of real users incorrectly rejected as spoof | Lower is better |
 | **ACER** | Average Classification Error Rate | (APCER + BPCER) / 2 | Lower is better |
 
-### APCER Calculation
+### APCER calculation
 
 APCER is calculated **per PAI species** (per attack type):
 
@@ -41,9 +35,7 @@ APCER_PAI = (Number of attack presentations classified as bona fide) / (Total at
 
 The overall APCER is typically the **maximum APCER** across all PAI species (worst-case attack type).
 
----
-
-## End-to-End eKYC Metrics
+## End-to-end eKYC metrics
 
 | Metric | What It Measures | Typical Target |
 |--------|-----------------|----------------|
@@ -53,22 +45,16 @@ The overall APCER is typically the **maximum APCER** across all PAI species (wor
 | **Average verification time** | End-to-end duration | < 60 seconds |
 | **Manual review rate** | % requiring human review | < 15% |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **FAR and FRR** are the fundamental recognition metrics — always in tension (threshold tradeoff)
     - **EER** is the single-number model quality summary — lower is better
     - **APCER, BPCER, ACER** are the ISO 30107-3 standard for liveness/PAD evaluation
     - APCER should be reported **per PAI species** — overall APCER uses the worst-case species
     - **End-to-end metrics** (STP rate, completion rate) matter as much as model accuracy in production
 
----
-
-## Related Articles
-
-- [Face Matching & Thresholds](face-matching-thresholds.md)
-- [NIST FRVT](nist-frvt.md)
-- [ISO 30107 — PAD Testing](iso-30107-pad-testing.md)
-- [Biometric Fairness & Bias](biometric-fairness-bias.md)
+<div class="ek-next" markdown>
+[Face Matching & Thresholds](face-matching-thresholds.md)
+[NIST FRVT](nist-frvt.md)
+[ISO 30107 — PAD Testing](iso-30107-pad-testing.md)
+[Biometric Fairness & Bias](biometric-fairness-bias.md)
+</div>

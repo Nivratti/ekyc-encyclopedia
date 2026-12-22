@@ -1,12 +1,8 @@
-# Migrating from Manual to Automated KYC
-
-## Overview
+# Migrating from manual to automated KYC
 
 Phased migration from manual KYC (branch-based, paper forms) to automated eKYC — change management, parallel running, and measuring success.
 
----
-
-## Migration Phases
+## Migration phases
 
 | Phase | Activities | Duration |
 |-------|-----------|----------|
@@ -15,7 +11,7 @@ Phased migration from manual KYC (branch-based, paper forms) to automated eKYC �
 | **3. Automate** | Auto-approve clear cases, manual for borderline | 6-12 months |
 | **4. Optimize** | Tune thresholds, reduce manual review rate | Ongoing |
 
-## Critical Success Factors
+## Critical success factors
 
 | Factor | Why It Matters |
 |--------|---------------|
@@ -25,18 +21,12 @@ Phased migration from manual KYC (branch-based, paper forms) to automated eKYC �
 | **Gradual rollout** | Start with low-risk products, expand progressively |
 | **Metrics dashboard** | Real-time visibility into automated vs manual outcomes |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Migration takes **12-24 months** for large institutions — don't rush
     - **Parallel running** builds confidence — compare automated decisions with manual outcomes
     - **Staff retraining** (not just replacement) is critical — manual reviewers become exception handlers
 
----
-
-## Related Articles
-
-- [Banking eKYC Implementation](banking-ekyc.md)
-- [Manual Review Workflow](../05-onboarding-workflow/manual-review-workflow.md)
+<div class="ek-next" markdown>
+[Banking eKYC Implementation](banking-ekyc.md)
+[Manual Review Workflow](../05-onboarding-workflow/manual-review-workflow.md)
+</div>

@@ -1,12 +1,8 @@
-# Data Encryption Strategy
-
-## Definition
+# Data encryption strategy
 
 Comprehensive encryption approach for eKYC — covering data at rest, in transit, in processing, and key management.
 
----
-
-## Encryption Requirements
+## Encryption requirements
 
 | State | Standard | Implementation |
 |-------|----------|---------------|
@@ -16,7 +12,7 @@ Comprehensive encryption approach for eKYC — covering data at rest, in transit
 | **Key management** | HSM-backed | AWS KMS, GCP Cloud KMS, Azure Key Vault |
 | **Client-side** | SDK encryption | Encrypt images before upload |
 
-## Key Management
+## Key management
 
 | Approach | Security | Operational Complexity |
 |----------|---------|----------------------|
@@ -24,19 +20,13 @@ Comprehensive encryption approach for eKYC — covering data at rest, in transit
 | **Customer-managed keys (CMK)** | Higher — customer controls key | Medium |
 | **Bring Your Own Key (BYOK)** | Highest — HSM-generated keys | High |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **AES-256 at rest + TLS 1.3 in transit** is the minimum baseline
     - **Enterprise clients** typically require **customer-managed keys (CMK)**
     - **Key rotation** must be automated — annual rotation at minimum
     - Consider **field-level encryption** for biometric data — additional protection beyond full-disk encryption
 
----
-
-## Related Articles
-
-- [Security Architecture](security-architecture.md)
-- [Biometric Data Protection](../07-regulations-standards/biometric-data-protection.md)
+<div class="ek-next" markdown>
+[Security Architecture](security-architecture.md)
+[Biometric Data Protection](../07-regulations-standards/biometric-data-protection.md)
+</div>

@@ -1,12 +1,8 @@
-# Fintech / Neobank Onboarding
-
-## Overview
+# Fintech / neobank onboarding
 
 Fintechs and neobanks optimize eKYC for **speed and conversion** — mobile-first, minimal friction, API-integrated.
 
----
-
-## Fintech vs Bank Approach
+## Fintech vs bank approach
 
 | Aspect | Traditional Bank | Fintech/Neobank |
 |--------|-----------------|----------------|
@@ -16,7 +12,7 @@ Fintechs and neobanks optimize eKYC for **speed and conversion** — mobile-firs
 | **Technology** | Vendor SDK | API-first, custom UI |
 | **Fallback** | Branch visit | Chat support, simplified flow |
 
-## Typical Fintech Stack
+## Typical fintech stack
 
 | Component | Common Choices |
 |-----------|---------------|
@@ -26,19 +22,13 @@ Fintechs and neobanks optimize eKYC for **speed and conversion** — mobile-firs
 | **Orchestration** | Alloy, Persona, custom |
 | **Risk scoring** | Custom ML + vendor signals |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Fintechs achieve **< 2 minute** onboarding with **85%+ completion rate**
     - **API-first integration** with custom UI for brand consistency
     - **Higher risk tolerance** than banks — lower thresholds, fewer manual reviews
     - **Orchestration platforms** (Alloy, Persona) enable multi-vendor flexibility
 
----
-
-## Related Articles
-
-- [Conversion Optimization](../05-onboarding-workflow/conversion-optimization.md)
-- [Vendor Orchestration](../05-onboarding-workflow/vendor-orchestration.md)
+<div class="ek-next" markdown>
+[Conversion Optimization](../05-onboarding-workflow/conversion-optimization.md)
+[Vendor Orchestration](../05-onboarding-workflow/vendor-orchestration.md)
+</div>

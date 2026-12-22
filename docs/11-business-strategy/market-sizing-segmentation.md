@@ -1,12 +1,8 @@
-# eKYC Market Sizing & Segmentation
-
-## Definition
+# eKYC market sizing & segmentation
 
 The global eKYC market — size, growth rate, segments, and the key drivers accelerating adoption.
 
----
-
-## Market Size
+## Market size
 
 | Metric | Value | Source Period |
 |--------|-------|-------------|
@@ -14,7 +10,7 @@ The global eKYC market — size, growth rate, segments, and the key drivers acce
 | **CAGR** | 15-22% depending on scope | 2024-2030 |
 | **Identity verification subset** | $12-15B by 2028 | Broader identity market |
 
-## Market Segments
+## Market segments
 
 | Segment | Size Share | Growth | Key Buyers |
 |---------|-----------|--------|-----------|
@@ -27,7 +23,7 @@ The global eKYC market — size, growth rate, segments, and the key drivers acce
 | **Insurance** | ~4% | Medium | Life insurance, claims |
 | **Other** | ~3% | Medium | Healthcare, real estate, gig economy |
 
-## Growth Drivers
+## Growth drivers
 
 | Driver | Impact |
 |--------|--------|
@@ -37,19 +33,13 @@ The global eKYC market — size, growth rate, segments, and the key drivers acce
 | **Fraud increase** | Rising fraud drives investment in prevention |
 | **Financial inclusion** | Governments push digital identity for unbanked |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - eKYC market is **$3-4B** growing at **15-22% CAGR** to $8-12B by 2030
     - **Banking** is largest segment; **fintech and crypto** are fastest growing
     - **Regulatory expansion** is the primary driver — new laws create new demand
     - **Geographic expansion** (Africa, SEA, LatAm) is the next growth frontier
 
----
-
-## Related Articles
-
-- [Competitive Landscape](competitive-landscape.md)
-- [eKYC Market Overview](../00-foundations/ekyc-market-landscape.md)
+<div class="ek-next" markdown>
+[Competitive Landscape](competitive-landscape.md)
+[eKYC Market Overview](../00-foundations/ekyc-market-landscape.md)
+</div>

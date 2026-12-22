@@ -1,12 +1,8 @@
-# Risk Scoring Engines
-
-## Definition
+# Risk scoring engines
 
 A **risk scoring engine** aggregates multiple signals from verification, device, behavioral, and external data sources into a single risk score that drives the approve/review/reject decision.
 
----
-
-## Scoring Architecture
+## Scoring architecture
 
 ```mermaid
 graph TD
@@ -21,10 +17,10 @@ graph TD
     A --> A4[External signals<br/>Email age, phone risk, IP reputation]
     A --> A5[Historical signals<br/>Previous attempts, fraud history]
 
-    style C fill:#4051B5,color:#fff
+    style C fill:#6366f126,stroke:#6366f1
 ```
 
-## Feature Categories
+## Feature categories
 
 | Category | Example Features |
 |----------|-----------------|
@@ -36,7 +32,7 @@ graph TD
 | **Velocity** | Verifications per device/hour, IP address frequency, document reuse |
 | **Historical** | Previous failed attempts, fraud flags on linked accounts |
 
-## Model Approaches
+## Model approaches
 
 | Approach | Pros | Cons |
 |----------|------|------|
@@ -46,21 +42,15 @@ graph TD
 | **Neural network** | Captures complex patterns | Black box, needs large training data |
 | **Ensemble** | Rules + ML model combined | More complex operations |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Risk scoring combines **dozens of signals** into a single decision-ready score
     - **Gradient boosting (XGBoost/LightGBM)** is the industry standard for fraud scoring
     - **Feature engineering** (device age, behavioral patterns, velocity) matters more than model choice
     - **Rules + ML hybrid** is the most practical approach — rules for hard constraints, ML for patterns
     - Model must be **explainable** — regulators require justification for rejection decisions
 
----
-
-## Related Articles
-
-- [Decision Engine Architecture](../05-onboarding-workflow/decision-engine-architecture.md)
-- [Device Intelligence](device-intelligence.md)
-- [Behavioral Analytics for Fraud](behavioral-analytics-fraud.md)
+<div class="ek-next" markdown>
+[Decision Engine Architecture](../05-onboarding-workflow/decision-engine-architecture.md)
+[Device Intelligence](device-intelligence.md)
+[Behavioral Analytics for Fraud](behavioral-analytics-fraud.md)
+</div>

@@ -1,12 +1,8 @@
-# NFC Chip Reading
-
-## Definition
+# NFC chip reading
 
 **NFC (Near Field Communication) chip reading** extracts cryptographically signed data from the electronic chips embedded in ePassports, eIDs, and some driving licenses. This is the **highest assurance** document verification method — the chip data is digitally signed by the issuing government and cannot be altered without detection.
 
----
-
-## How It Works
+## How it works
 
 ```mermaid
 sequenceDiagram
@@ -32,9 +28,7 @@ sequenceDiagram
     Phone->>Phone: Passive Authentication<br/>(verify data group hashes + signature)
 ```
 
----
-
-## Data Groups on Chip
+## Data groups on chip
 
 | Data Group | Content | Access |
 |-----------|---------|--------|
@@ -46,7 +40,7 @@ sequenceDiagram
 | **DG14** | Security info for chip authentication | Basic access |
 | **SOD** | Document Security Object — digital signature | Basic access |
 
-## Authentication Types
+## Authentication types
 
 | Type | What It Proves | Method |
 |------|---------------|--------|
@@ -55,8 +49,6 @@ sequenceDiagram
 | **BAC** | Reader is authorized (basic) | Derive key from MRZ data |
 | **PACE** | Reader is authorized (modern) | Password-based key agreement |
 | **Chip Authentication** | Chip is genuine (alternative to AA) | Diffie-Hellman key agreement |
-
----
 
 ## NFC in eKYC
 
@@ -74,21 +66,15 @@ sequenceDiagram
 | **User experience** | Must hold phone against document — positioning can be tricky |
 | **BAC key derivation** | Need MRZ data first to access chip — requires OCR step |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - NFC chip reading provides the **highest assurance** document verification — cryptographically signed by government
     - **Passive authentication** verifies data integrity; **Active authentication** proves chip is genuine
     - DG2 provides a **high-quality face photo** — better for face matching than camera-captured ID photo
     - **Not universal** — only ePassports and newer eIDs have chips
     - NFC is becoming the **gold standard** for eKYC document verification where available
 
----
-
-## Related Articles
-
-- [MRZ Parsing](mrz-parsing.md)
-- [Security Feature Validation](security-feature-validation.md)
-- [Document Data Verification](document-data-verification.md)
+<div class="ek-next" markdown>
+[MRZ Parsing](mrz-parsing.md)
+[Security Feature Validation](security-feature-validation.md)
+[Document Data Verification](document-data-verification.md)
+</div>

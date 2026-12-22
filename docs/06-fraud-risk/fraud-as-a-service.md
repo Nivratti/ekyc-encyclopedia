@@ -1,12 +1,8 @@
-# Fraud-as-a-Service (FaaS)
-
-## Definition
+# Fraud-as-a-service (FaaS)
 
 **Fraud-as-a-Service** refers to the commercialized ecosystem on dark web marketplaces where fraud tools, stolen data, and attack services are sold as products — enabling non-technical criminals to conduct sophisticated identity fraud.
 
----
-
-## FaaS Marketplace
+## FaaS marketplace
 
 | Product | Price Range | What It Includes |
 |---------|-----------|------------------|
@@ -17,19 +13,13 @@
 | **Verified account** | $100-1,000 | Pre-verified accounts at banks/exchanges |
 | **Device farm access** | $20-100/day | Access to pool of devices for multi-account creation |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - FaaS has **industrialized fraud** — no technical skill needed, just money
     - **eKYC bypass guides** specifically target known providers — providers must continuously evolve
     - **Verified account sales** mean even perfect eKYC doesn't stop downstream fraud if account is sold
     - Defense: **continuous monitoring** post-onboarding + **behavioral biometrics** to detect account transfer
 
----
-
-## Related Articles
-
-- [AI-Powered Fraud](ai-powered-fraud.md)
-- [Identity Fraud Overview](identity-fraud-overview.md)
+<div class="ek-next" markdown>
+[AI-Powered Fraud](ai-powered-fraud.md)
+[Identity Fraud Overview](identity-fraud-overview.md)
+</div>

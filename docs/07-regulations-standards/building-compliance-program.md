@@ -1,12 +1,8 @@
-# Building a Compliance Program
-
-## Definition
+# Building a compliance program
 
 How financial institutions build and maintain an effective KYC/AML compliance program — covering organizational structure, policies, training, monitoring, and audit.
 
----
-
-## Compliance Program Components
+## Compliance program components
 
 | Component | What It Includes |
 |-----------|-----------------|
@@ -21,20 +17,14 @@ How financial institutions build and maintain an effective KYC/AML compliance pr
 | **Record keeping** | 5-year retention of all KYC and transaction records |
 | **Technology** | eKYC system, transaction monitoring, screening tools |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Every financial institution needs a **documented compliance program** — regulators audit it
     - **MLRO/CCO** is legally required and personally liable in most jurisdictions
     - **Annual training** for all customer-facing staff is mandatory
     - **Independent audit** provides assurance that the program is effective
     - eKYC technology is a **tool within the program** — not a substitute for the program itself
 
----
-
-## Related Articles
-
-- [AML (Anti-Money Laundering)](../01-identity-verification/aml-anti-money-laundering.md)
-- [eKYC Analytics & Reporting](../05-onboarding-workflow/ekyc-analytics-reporting.md)
+<div class="ek-next" markdown>
+[AML (Anti-Money Laundering)](../01-identity-verification/aml-anti-money-laundering.md)
+[eKYC Analytics & Reporting](../05-onboarding-workflow/ekyc-analytics-reporting.md)
+</div>

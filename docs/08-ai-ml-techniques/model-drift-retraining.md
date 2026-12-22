@@ -1,12 +1,8 @@
-# Model Drift & Retraining
-
-## Definition
+# Model drift & retraining
 
 **Model drift** occurs when a production model's performance degrades over time due to changes in input data distribution, new attack types, or evolving user demographics.
 
----
-
-## Types of Drift
+## Types of drift
 
 | Type | Cause | Example in eKYC |
 |------|-------|-----------------|
@@ -15,7 +11,7 @@
 | **Label drift** | Class distribution changes | Spoof ratio increases due to new tool availability |
 | **Upstream drift** | Changes in preprocessing | SDK update changes image quality/format |
 
-## Detection Methods
+## Detection methods
 
 | Method | How It Works |
 |--------|-------------|
@@ -24,7 +20,7 @@
 | **Population Stability Index (PSI)** | Compare current vs baseline feature distributions |
 | **Statistical tests** | KS test, chi-squared test on feature/score distributions |
 
-## Retraining Strategies
+## Retraining strategies
 
 | Strategy | When to Use |
 |----------|-------------|
@@ -33,19 +29,13 @@
 | **Continuous** | Ongoing training on new data | Highest accuracy, highest cost |
 | **Incremental** | Fine-tune on new data only | Balance freshness and stability |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Model drift is **inevitable** in eKYC — new phones, new attacks, new demographics
     - **Score distribution monitoring** is the fastest drift indicator (no labels needed)
     - **Trigger-based retraining** balances freshness with cost
     - Always validate retrained model on **held-out test sets** before deployment
 
----
-
-## Related Articles
-
-- [MLOps for eKYC](mlops-ekyc.md)
-- [eKYC Monitoring & Observability](../05-onboarding-workflow/ekyc-monitoring-observability.md)
+<div class="ek-next" markdown>
+[MLOps for eKYC](mlops-ekyc.md)
+[eKYC Monitoring & Observability](../05-onboarding-workflow/ekyc-monitoring-observability.md)
+</div>

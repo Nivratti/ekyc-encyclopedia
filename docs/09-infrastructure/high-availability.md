@@ -1,12 +1,8 @@
-# High Availability Architecture
-
-## Definition
+# High availability architecture
 
 Designing eKYC systems for **99.9%+ uptime** — redundancy, failover, health checks, and multi-region deployment to ensure verification is always available.
 
----
-
-## HA Components
+## HA components
 
 | Component | Strategy |
 |-----------|---------|
@@ -17,7 +13,7 @@ Designing eKYC systems for **99.9%+ uptime** — redundancy, failover, health ch
 | **Message Queue** | Kafka with replication factor 3, or SQS (managed) |
 | **Object Storage** | S3 (99.999999999% durability by design) |
 
-## Availability Targets
+## Availability targets
 
 | Tier | Uptime | Annual Downtime | For |
 |------|--------|----------------|-----|
@@ -25,19 +21,13 @@ Designing eKYC systems for **99.9%+ uptime** — redundancy, failover, health ch
 | **99.95%** | 4.38 hours/year | Enterprise eKYC |
 | **99.99%** | 52.6 minutes/year | Critical financial infrastructure |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **Queue-based architecture** is naturally HA — processing survives instance failures
     - **Multi-AZ** deployment is the minimum for production eKYC
     - **Multi-region** needed for global availability and data sovereignty
     - **99.9% uptime** is the standard SLA for enterprise eKYC platforms
 
----
-
-## Related Articles
-
-- [Disaster Recovery](disaster-recovery.md)
-- [eKYC System Architecture](ekyc-system-architecture.md)
+<div class="ek-next" markdown>
+[Disaster Recovery](disaster-recovery.md)
+[eKYC System Architecture](ekyc-system-architecture.md)
+</div>

@@ -1,12 +1,8 @@
-# Fraud Economics & ROI
-
-## Definition
+# Fraud economics & ROI
 
 Understanding the **cost-benefit economics** of fraud prevention — how much fraud costs, how much prevention costs, and how to optimize the investment in eKYC fraud controls.
 
----
-
-## Cost of Fraud
+## Cost of fraud
 
 | Cost Component | Multiplier | Details |
 |---------------|-----------|---------|
@@ -18,7 +14,7 @@ Understanding the **cost-benefit economics** of fraud prevention — how much fr
 
 **LexisNexis True Cost of Fraud**: Every $1 of fraud costs the institution **$3.75-$4.23** in total.
 
-## Cost of Prevention
+## Cost of prevention
 
 | Component | Cost per Verification | Annual (1M verifications) |
 |-----------|---------------------|--------------------------|
@@ -28,7 +24,7 @@ Understanding the **cost-benefit economics** of fraud prevention — how much fr
 | **Infrastructure** | Variable | $100K-$500K |
 | **False rejection cost** | $50-500 lost customer LTV | $500K-$5M |
 
-## ROI Calculation
+## ROI calculation
 
 ```
 ROI = (Fraud prevented × $4 multiplier - Cost of prevention) / Cost of prevention
@@ -42,19 +38,13 @@ Example:
 - ROI: ($570M - $3M) / $3M = 189x
 ```
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Every $1 of fraud costs **$3.75-$4.23** when including investigation, fines, and remediation
     - eKYC fraud prevention ROI is typically **50-200x** — one of the highest ROI investments in financial services
     - **False rejection** (turning away legitimate customers) is a real cost — often $50-500 in lost LTV
     - The optimal strategy balances **fraud catch rate** against **false rejection rate** and **prevention cost**
 
----
-
-## Related Articles
-
-- [Identity Fraud Overview](identity-fraud-overview.md)
-- [Conversion Optimization](../05-onboarding-workflow/conversion-optimization.md)
+<div class="ek-next" markdown>
+[Identity Fraud Overview](identity-fraud-overview.md)
+[Conversion Optimization](../05-onboarding-workflow/conversion-optimization.md)
+</div>

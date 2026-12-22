@@ -1,12 +1,8 @@
-# eKYC Pricing Models
-
-## Definition
+# eKYC pricing models
 
 How eKYC vendors charge for their services — pricing models, typical price ranges, and factors affecting cost.
 
----
-
-## Pricing Models
+## Pricing models
 
 | Model | How It Works | Best For |
 |-------|-------------|----------|
@@ -16,7 +12,7 @@ How eKYC vendors charge for their services — pricing models, typical price ran
 | **Platform fee + per-transaction** | Annual platform fee + per-verification | Enterprise |
 | **Component pricing** | Pay per component used (liveness, OCR, screening separately) | Custom builds |
 
-## Typical Price Ranges
+## Typical price ranges
 
 | Tier | Volume | Price per Verification |
 |------|--------|----------------------|
@@ -27,19 +23,13 @@ How eKYC vendors charge for their services — pricing models, typical price ran
 | **Mega** | 1M+/month | $0.05-$0.50 |
 | **Aadhaar eKYC** | Any | $0.04-$0.25 (government subsidized) |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - eKYC pricing ranges from **$0.04 (Aadhaar)** to **$5.00 (low-volume)** per verification
     - **Volume is the biggest pricing lever** — 10x volume often means 3-5x lower unit cost
     - Enterprise deals typically combine **platform fee + per-transaction** pricing
     - **Component pricing** allows paying only for what you use — but adds integration complexity
 
----
-
-## Related Articles
-
-- [Unit Economics](unit-economics.md)
-- [ROI of eKYC](roi-ekyc-implementation.md)
+<div class="ek-next" markdown>
+[Unit Economics](unit-economics.md)
+[ROI of eKYC](roi-ekyc-implementation.md)
+</div>

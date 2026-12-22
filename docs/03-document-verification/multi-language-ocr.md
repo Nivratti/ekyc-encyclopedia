@@ -1,12 +1,8 @@
-# Multi-Language OCR
-
-## Definition
+# Multi-language OCR
 
 Identity documents worldwide use **100+ writing systems** — Latin, Devanagari, Arabic, Chinese, Cyrillic, Thai, Korean, and more. Multi-language OCR must handle all of these with high accuracy.
 
----
-
-## Script-Specific Challenges
+## Script-specific challenges
 
 | Script | Challenge | Accuracy |
 |--------|-----------|----------|
@@ -19,7 +15,7 @@ Identity documents worldwide use **100+ writing systems** — Latin, Devanagari,
 | **Cyrillic** | Similar to Latin but distinct characters | 97-99% |
 | **Japanese** | Three scripts (kanji + hiragana + katakana) mixed | 94-97% |
 
-## Multi-Language Solutions
+## Multi-language solutions
 
 | Solution | Approach |
 |----------|----------|
@@ -29,19 +25,13 @@ Identity documents worldwide use **100+ writing systems** — Latin, Devanagari,
 | **EasyOCR** | Python library, 80+ languages |
 | **TrOCR** | Fine-tune per script family |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - **PaddleOCR** is the best practical multi-language solution (80+ languages, fast, mobile-ready)
     - **Script detection** before recognition improves accuracy — route to script-specific model
     - **Latin and Chinese** are well-solved; **Arabic and Devanagari** remain challenging
     - ID documents often have **bilingual text** — must handle multiple scripts in one image
 
----
-
-## Related Articles
-
-- [Text Recognition Models](text-recognition-models.md)
-- [Document Understanding Models](document-understanding-models.md)
+<div class="ek-next" markdown>
+[Text Recognition Models](text-recognition-models.md)
+[Document Understanding Models](document-understanding-models.md)
+</div>

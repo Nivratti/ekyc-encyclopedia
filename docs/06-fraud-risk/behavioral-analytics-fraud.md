@@ -1,12 +1,8 @@
-# Behavioral Analytics for Fraud
-
-## Definition
+# Behavioral analytics for fraud
 
 Analyzing user behavior patterns during the eKYC session to detect fraudulent intent — how fast they complete steps, hesitation patterns, interaction style, and session anomalies.
 
----
-
-## Behavioral Signals
+## Behavioral signals
 
 | Signal | Legitimate User | Fraud Indicator |
 |--------|----------------|-----------------|
@@ -18,19 +14,13 @@ Analyzing user behavior patterns during the eKYC session to detect fraudulent in
 | **Session time of day** | Business hours, evening | 2-5 AM (fraud peaks at odd hours) |
 | **Interaction velocity** | Natural variation | Unnaturally uniform (bot) |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Behavioral analytics adds a **layer that AI spoofing can't easily fake**
     - **Session timing and retry patterns** are the strongest individual behavioral signals
     - Combine with device + verification signals for comprehensive fraud detection
     - Key providers: **BioCatch, Sardine, Featurespace**
 
----
-
-## Related Articles
-
-- [Risk Scoring Engines](risk-scoring-engines.md)
-- [Behavioral Biometrics](../02-biometrics-face/behavioral-biometrics.md)
+<div class="ek-next" markdown>
+[Risk Scoring Engines](risk-scoring-engines.md)
+[Behavioral Biometrics](../02-biometrics-face/behavioral-biometrics.md)
+</div>

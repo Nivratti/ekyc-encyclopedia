@@ -1,12 +1,8 @@
-# Biometric Data Protection
-
-## Definition
+# Biometric data protection
 
 Specific requirements for protecting biometric data collected during eKYC — face images, embeddings, fingerprints, and iris templates — across different regulatory frameworks.
 
----
-
-## What Counts as Biometric Data
+## What counts as biometric data
 
 | Data Type | Biometric? | Notes |
 |-----------|-----------|-------|
@@ -18,9 +14,7 @@ Specific requirements for protecting biometric data collected during eKYC — fa
 | **Document photo** | No (usually) | Photo of document, not biometric identification |
 | **Liveness score** | No | Derived score, not biometric data itself |
 
----
-
-## Protection Requirements
+## Protection requirements
 
 | Requirement | Implementation |
 |-------------|---------------|
@@ -33,21 +27,15 @@ Specific requirements for protecting biometric data collected during eKYC — fa
 | **Breach notification** | Immediate notification per applicable law |
 | **Data minimization** | Store embeddings instead of raw images where possible |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Biometric data is the **most sensitive data** in eKYC — highest protection level across all jurisdictions
     - **Face embeddings are biometric data** — same protection as raw images
     - **Encryption (AES-256 at rest, TLS 1.3 in transit)** is the minimum baseline
     - **Template protection** (cancelable biometrics) provides defense against database breaches
     - **Data minimization**: prefer storing embeddings over raw face images
 
----
-
-## Related Articles
-
-- [GDPR & eKYC](gdpr-ekyc.md)
-- [Template Protection](../02-biometrics-face/template-protection.md)
-- [Global Privacy Laws](global-privacy-laws-ekyc.md)
+<div class="ek-next" markdown>
+[GDPR & eKYC](gdpr-ekyc.md)
+[Template Protection](../02-biometrics-face/template-protection.md)
+[Global Privacy Laws](global-privacy-laws-ekyc.md)
+</div>

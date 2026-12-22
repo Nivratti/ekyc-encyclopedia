@@ -1,12 +1,8 @@
-# Image & Video Storage
-
-## Definition
+# Image & video storage
 
 Storage strategy for eKYC images (document photos, selfies, liveness videos) — balancing access speed, cost, encryption, and regulatory retention requirements.
 
----
-
-## Storage Requirements
+## Storage requirements
 
 | Data Type | Size | Access Pattern | Encryption |
 |-----------|------|---------------|-----------|
@@ -16,7 +12,7 @@ Storage strategy for eKYC images (document photos, selfies, liveness videos) —
 | **Face embedding** | 2 KB | Frequent (dedup queries) | Encrypted, template-protected |
 | **OCR results** | < 10 KB | Frequent | Encrypted |
 
-## Estimated Storage (1M verifications/month)
+## Estimated storage (1M verifications/month)
 
 | Component | Per Verification | Monthly Total |
 |-----------|-----------------|---------------|
@@ -25,19 +21,13 @@ Storage strategy for eKYC images (document photos, selfies, liveness videos) —
 | **Metadata + results** | ~50 KB | ~50 GB |
 | **5-year retention** | ~25 MB | ~1.5 PB cumulative |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - At scale, image/video storage grows **10-25 TB/month** — cost management is essential
     - **Lifecycle policies** (hot → cold) reduce storage costs by 60-80%
     - All images must be **encrypted at rest** (AES-256) with **customer-managed keys** for enterprise
     - Consider storing **embeddings instead of raw images** where regulations allow — 1000x smaller
 
----
-
-## Related Articles
-
-- [Data Pipeline Architecture](data-pipeline-architecture.md)
-- [Biometric Data Protection](../07-regulations-standards/biometric-data-protection.md)
+<div class="ek-next" markdown>
+[Data Pipeline Architecture](data-pipeline-architecture.md)
+[Biometric Data Protection](../07-regulations-standards/biometric-data-protection.md)
+</div>

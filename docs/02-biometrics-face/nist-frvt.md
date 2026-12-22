@@ -1,12 +1,8 @@
 # NIST FRVT
 
-## Definition
-
 **NIST FRVT (Face Recognition Vendor Test)** is the most authoritative independent benchmark for face recognition technology, operated by the National Institute of Standards and Technology (USA). FRVT evaluates algorithms submitted by vendors and researchers against standardized datasets and protocols.
 
----
-
-## FRVT Tracks
+## FRVT tracks
 
 | Track | What It Tests | Key Metric |
 |-------|-------------|-----------|
@@ -16,16 +12,14 @@
 | **MORPH** | Age-related accuracy changes | Performance on age-separated pairs |
 | **Quality** | Face image quality estimation | Correlation with verification performance |
 
----
-
-## How FRVT Works
+## How FRVT works
 
 1. **Vendors submit compiled algorithms** (not source code) to NIST
 2. NIST runs them on **sequestered datasets** (images vendors have never seen)
 3. Results are published in **ongoing reports** (updated regularly)
 4. Vendors can resubmit improved versions
 
-### Key Datasets Used
+### Key datasets used
 
 | Dataset | Size | Source |
 |---------|------|--------|
@@ -34,9 +28,7 @@
 | **Wild/border** | Large | Various operational sources |
 | **Webcam** | Large | Various |
 
----
-
-## Top Performers (Recognition)
+## Top performers (recognition)
 
 The top-performing algorithms achieve:
 
@@ -48,9 +40,7 @@ The top-performing algorithms achieve:
 
 **Consistently top-ranked vendors:** NEC, Idemia, Sensetime, Innovatrics, Paravision, Clearview
 
----
-
-## FRVT FATE (Fairness)
+## FRVT FATE (fairness)
 
 NIST FATE evaluates demographic differentials:
 
@@ -61,21 +51,15 @@ NIST FATE evaluates demographic differentials:
 | **Gender** | Some algorithms less accurate for women |
 | **Improvement trend** | Top algorithms show much smaller differentials than average |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - NIST FRVT is the **gold standard** for face recognition evaluation — independent, rigorous, ongoing
     - Top algorithms achieve **99.9%+ accuracy** on controlled images, but degrade on cross-age/quality
     - **FRVT ranking is a major sales tool** for eKYC vendors selling to enterprises
     - **FATE fairness evaluation** is increasingly important — demographic bias is documented and measurable
     - FRVT tests **recognition only** — not liveness (that's ISO 30107 / iBeta territory)
 
----
-
-## Related Articles
-
-- [Biometric Performance Metrics](biometric-performance-metrics.md)
-- [Face Recognition Architectures](face-recognition-architectures.md)
-- [Biometric Fairness & Bias](biometric-fairness-bias.md)
+<div class="ek-next" markdown>
+[Biometric Performance Metrics](biometric-performance-metrics.md)
+[Face Recognition Architectures](face-recognition-architectures.md)
+[Biometric Fairness & Bias](biometric-fairness-bias.md)
+</div>

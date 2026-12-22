@@ -1,12 +1,8 @@
-# MRZ Parsing
-
-## Definition
+# MRZ parsing
 
 **MRZ (Machine Readable Zone)** is a standardized text block on passports, visas, and some national IDs — printed in OCR-B font following **ICAO 9303** specifications. MRZ provides machine-readable identity data with built-in error detection through check digits.
 
----
-
-## MRZ Formats
+## MRZ formats
 
 | Type | Lines | Characters/Line | Used On |
 |------|-------|-----------------|---------|
@@ -16,9 +12,7 @@
 | **MRVA** | 2 lines | 44 characters each | Visa Type A |
 | **MRVB** | 2 lines | 36 characters each | Visa Type B |
 
----
-
-## MRZ TD3 Structure (Passport)
+## MRZ TD3 structure (passport)
 
 ```
 Line 1: P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<
@@ -35,9 +29,7 @@ Line 2: L898902C36UTO7408122F1204159ZE184226B<<<<<10
 | **Personal number** | 29-42 | ZE184226B | Position 43 |
 | **Composite check** | 44 | 0 | Over doc# + DOB + expiry + personal# |
 
----
-
-## Check Digit Calculation
+## Check digit calculation
 
 MRZ uses a weighted checksum: weights cycle through 7, 3, 1 for each character position.
 
@@ -56,21 +48,15 @@ def mrz_check_digit(data):
     return str(total % 10)
 ```
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - MRZ provides **standardized, machine-readable** identity data on travel documents
     - **Check digits** enable mathematical verification of extracted data — catch OCR errors
     - **99.5%+ accuracy** achievable with OCR-B optimized recognition
     - MRZ data can be **cross-validated** with visually extracted (VIZ) data for additional confidence
     - Essential for **passport verification** in eKYC
 
----
-
-## Related Articles
-
-- [OCR Pipeline](ocr-pipeline-id-documents.md)
-- [NFC Chip Reading](nfc-chip-reading.md)
-- [Barcode & QR Code Reading](barcode-qr-reading.md)
+<div class="ek-next" markdown>
+[OCR Pipeline](ocr-pipeline-id-documents.md)
+[NFC Chip Reading](nfc-chip-reading.md)
+[Barcode & QR Code Reading](barcode-qr-reading.md)
+</div>

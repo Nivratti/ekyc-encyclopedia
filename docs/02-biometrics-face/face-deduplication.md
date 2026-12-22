@@ -1,10 +1,6 @@
-# Face De-Duplication (1:N Search)
-
-## Definition
+# Face de-duplication (1:N search)
 
 **Face de-duplication** uses 1:N face search to identify if a person already exists in the system — preventing the same individual from creating multiple accounts under different identities. This is a critical fraud prevention tool in eKYC.
-
----
 
 ## 1:1 vs 1:N
 
@@ -13,9 +9,7 @@
 | **1:1** | "Is this the same person as on the ID?" | Compare 2 embeddings | Identity verification |
 | **1:N** | "Does this face already exist in our database?" | Search 1 against N embeddings | De-duplication, fraud prevention |
 
----
-
-## 1:N Search Architecture
+## 1:N search architecture
 
 ```mermaid
 graph LR
@@ -26,7 +20,7 @@ graph LR
     D -->|No matches| F[New user - proceed]
 ```
 
-### Vector Search Technologies
+### Vector search technologies
 
 | Technology | Approach | Speed (1M vectors) | GPU Support |
 |-----------|----------|-------------------|------------|
@@ -35,8 +29,6 @@ graph LR
 | **Pinecone** | Managed vector DB | < 20ms | Managed |
 | **ScaNN** | Anisotropic quantization (Google) | < 5ms | Yes |
 | **Annoy** | Random projection trees (Spotify) | < 50ms | No |
-
----
 
 ## Challenges
 
@@ -49,19 +41,13 @@ graph LR
 | **Photo quality** | Different quality images reduce match scores |
 | **Privacy** | Storing face embeddings has privacy implications |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - 1:N de-duplication prevents **synthetic identity fraud** and multi-account fraud
     - **FAISS** with IVF+PQ indexing can search millions of faces in milliseconds
     - Threshold must be carefully tuned — too aggressive creates false duplicate alerts
     - **Critical for Aadhaar** (1.4B identities) and large financial institutions
 
----
-
-## Related Articles
-
-- [Face Recognition Overview](face-recognition-overview.md)
-- [Face Matching & Thresholds](face-matching-thresholds.md)
+<div class="ek-next" markdown>
+[Face Recognition Overview](face-recognition-overview.md)
+[Face Matching & Thresholds](face-matching-thresholds.md)
+</div>

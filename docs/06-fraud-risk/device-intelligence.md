@@ -1,12 +1,8 @@
-# Device Intelligence & Fingerprinting
-
-## Definition
+# Device intelligence & fingerprinting
 
 **Device intelligence** uses signals from the user's device — hardware attributes, software configuration, and behavioral patterns — to assess fraud risk before, during, and after eKYC verification.
 
----
-
-## Device Signals
+## Device signals
 
 | Signal | What It Reveals | Risk Indicator |
 |--------|----------------|---------------|
@@ -21,7 +17,7 @@
 | **Screen recording** | Screen capture active | Data exfiltration risk |
 | **Debug mode** | Debugger attached | Analysis/attack in progress |
 
-## Device Fingerprinting Techniques
+## Device fingerprinting techniques
 
 | Technique | Persistence | Accuracy |
 |-----------|------------|----------|
@@ -42,21 +38,15 @@
 | **Sardine** | Device + behavior + transaction |
 | **Castle** | Account security + device |
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
+!!! success "Key takeaways"
     - Device intelligence is a **critical pre-verification signal** — detect fraud before expensive processing
     - **Same device + multiple identities** is the strongest fraud ring indicator
     - **Root/emulator/virtual camera** detection prevents injection attacks
     - Device fingerprinting faces **privacy restrictions** (GDPR, App Tracking Transparency) — balance needed
     - Combine device signals with verification + behavioral signals for comprehensive risk scoring
 
----
-
-## Related Articles
-
-- [Risk Scoring Engines](risk-scoring-engines.md)
-- [Injection Attacks](../02-biometrics-face/injection-attack.md)
-- [Fraud Rings](fraud-rings-organized.md)
+<div class="ek-next" markdown>
+[Risk Scoring Engines](risk-scoring-engines.md)
+[Injection Attacks](../02-biometrics-face/injection-attack.md)
+[Fraud Rings](fraud-rings-organized.md)
+</div>
