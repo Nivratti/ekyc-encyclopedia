@@ -1,230 +1,81 @@
-# KYC vs eKYC — A comprehensive comparison
+# KYC vs eKYC
 
-KYC (Know Your Customer) and eKYC (Electronic Know Your Customer) share the same goal — verifying customer identity — but differ fundamentally in **how** they achieve it. This article provides a detailed, side-by-side comparison across every dimension.
+Paper KYC and eKYC have the same legal goal. The difference is the evidence: paper KYC relies on a person looking at a document, eKYC relies on software, official data and biometrics, with people handling the difficult cases.
 
-## The fundamental difference
+## Side by side
 
-```mermaid
-graph LR
-    subgraph "Traditional KYC"
-        A[Customer] -->|Physical Visit| B[Bank Branch]
-        B -->|Paper Documents| C[Manual Verification]
-        C -->|Days| D[Account Opened]
-    end
+| | Paper KYC | eKYC |
+|---|-----------|------|
+| **Where** | Branch or home visit | Anywhere with a phone or computer |
+| **Time** | Often days | Often minutes, longer if reviewed |
+| **Document check** | Visual check by staff | Text, codes, chip and forgery checks |
+| **Is it the right person?** | Staff compare face and photo | Face match and liveness detection |
+| **Data entry** | Typed by hand | Read automatically, then confirmed |
+| **Record** | Paper files and scans | Images, scores and timestamps |
+| **Consistency** | Depends on the person and the day | Same rules every time |
+| **Main weakness** | Slow, costly, tired eyes | Digital attacks, excluded customers |
+| **Scales by** | Hiring people | Adding servers |
 
-    subgraph "eKYC"
-        E[Customer] -->|Smartphone/Web| F[Digital Platform]
-        F -->|AI Processing| G[Automated Verification]
-        G -->|Seconds| H[Account Opened]
-    end
+## Where in-person checks still win
 
-    style B fill:#f43f5e26,stroke:#f43f5e
-    style F fill:#10b98126,stroke:#10b981
-```
+- **Complex customers:** trusts, large companies and private banking need conversation and judgment.
+- **People without a smartphone, a usable ID or good vision:** they need help from a person.
+- **Doubtful cases:** a specialist holding the original document sees more than a photo shows.
+- **Local law:** some products or countries still ask for a face-to-face or video step.
 
-## Detailed comparison table
-
-### Process & operations
-
-| Dimension | Traditional KYC | eKYC |
-|-----------|----------------|------|
-| **Customer location** | Must visit a physical branch | Anywhere with internet connection |
-| **Document handling** | Original documents physically inspected | Document images captured via camera |
-| **Verification method** | Human visual inspection | AI/ML-powered automated analysis |
-| **Data entry** | Manual by bank staff | Automatic via OCR |
-| **Face verification** | Visual comparison by staff | Automated face matching (ArcFace, etc.) |
-| **Liveness check** | Implicit (person is physically present) | Explicit (PAD: anti-spoofing AI models) |
-| **Document authenticity** | Manual inspection (limited) | AI forensics (tamper detection, liveness) |
-| **Database verification** | Manual lookup or batch processing | Real-time API calls |
-| **Risk assessment** | Staff judgment + basic checklists | ML-based risk scoring engine |
-| **Decision making** | Entirely human | Automated with human review for edge cases |
-| **Audit trail** | Paper records, photocopies | Full digital log with timestamps, scores, images |
-| **Storage** | Physical document archives | Cloud/digital storage with encryption |
-
-### Performance metrics
-
-| Metric | Traditional KYC | eKYC |
-|--------|----------------|------|
-| **Time to verify** | 3-7 days (can be weeks) | 30 seconds - 5 minutes |
-| **Cost per verification** | $15-$25 USD | $0.50-$5 USD |
-| **Error rate (data entry)** | ~5% manual error rate | <1% with good OCR |
-| **Fraud detection rate** | 60-70% (human dependent) | 90-99% (multi-layer AI) |
-| **Throughput** | 20-50 verifications/agent/day | Thousands per minute (cloud-scaled) |
-| **Availability** | Branch hours only (9-5) | 24/7/365 |
-| **Conversion rate** | 50-70% (many abandon mid-process) | 80-95% (single-session completion) |
-| **Re-verification speed** | Days (schedule appointment, visit) | Minutes (re-submit digitally) |
-
-### Customer experience
-
-| Aspect | Traditional KYC | eKYC |
-|--------|----------------|------|
-| **First interaction** | Travel to branch, wait in queue | Open app, start immediately |
-| **Documents needed** | Originals + photocopies + utility bills | Phone camera photo of ID |
-| **Number of visits** | 1-3 visits typically | Zero physical visits |
-| **Waiting time** | Hours at branch + days for processing | Real-time or minutes |
-| **Language support** | Limited to staff language skills | Multi-language UI + multi-script OCR |
-| **Accessibility** | Physical access required | Accessible to anyone with a smartphone |
-| **Retry on failure** | Must revisit branch | Instant retry from phone |
-| **Status tracking** | Call the branch | Real-time status in app |
-
-### Security & compliance
-
-| Aspect | Traditional KYC | eKYC |
-|--------|----------------|------|
-| **Spoofing risk** | Low (physical presence) | Higher (requires liveness detection) |
-| **Document forgery detection** | Limited (human judgment) | Advanced (AI forensics) |
-| **Deepfake risk** | None (in-person) | Significant (requires injection attack detection) |
-| **Data breach risk** | Physical theft of documents | Cyber attacks on digital storage |
-| **Compliance audit** | Painful (search paper records) | Easy (searchable digital records) |
-| **Regulatory acceptance** | Universal | Varies by country (growing acceptance) |
-| **Biometric data concerns** | Minimal (no biometric storage) | Significant (face data storage/processing) |
-| **Consent management** | Paper consent forms | Digital consent with timestamp proof |
-
-## Where traditional KYC still wins
-
-Despite eKYC's advantages, there are scenarios where traditional KYC is still preferred or required:
-
-!!! warning "When Traditional KYC is Better"
-    1. **Ultra-high-risk customers** — Some EDD scenarios require in-person meetings with senior management approval
-    2. **Complex corporate structures** — KYB for multi-layered holding companies may need physical document review
-    3. **Regulatory mandates** — Some jurisdictions still require in-person verification for certain products (e.g., large insurance policies in some countries)
-    4. **Edge cases** — Customers with severely damaged documents, rare document types, or biometric challenges
-    5. **Elderly/non-digital populations** — Customers who cannot use smartphones or webcams
-    6. **NFC-only documents** — Some secure verifications require physical chip reading in a controlled environment
-
-## Where eKYC is clearly superior
-
-!!! success "eKYC Advantages"
-    1. **Scale** — Can handle millions of verifications simultaneously
-    2. **Speed** — Seconds vs days
-    3. **Cost** — 5-50x cheaper per verification
-    4. **Consistency** — AI doesn't have bad days or varying skill levels
-    5. **Financial inclusion** — Reaches remote and rural populations
-    6. **Fraud detection** — Multi-layered AI detection far exceeds human capability
-    7. **Audit readiness** — Every step logged, timestamped, and searchable
-    8. **Customer satisfaction** — Dramatically better experience drives higher conversion
-    9. **Global reach** — Single platform can verify IDs from 190+ countries
-    10. **Continuous improvement** — ML models get better with more data; humans plateau
-
-## The hybrid approach
-
-In practice, most organizations use a **hybrid model** combining the best of both:
+## Most programs are hybrid
 
 ```mermaid
 graph TD
-    A[Customer Onboarding Request] --> B[eKYC Attempt]
-    B --> C{eKYC Result}
-
-    C -->|Auto-Approved| D[Account Opened]
-    C -->|Flagged/Uncertain| E[Manual Review Queue]
-    C -->|Failed| F[Video KYC / In-Person]
-
-    E --> G{Human Decision}
-    G -->|Approved| D
-    G -->|Needs More Info| F
-
-    F --> H[Video Call or Branch Visit]
-    H --> I{Verified?}
-    I -->|Yes| D
-    I -->|No| J[Rejected]
-
-    style D fill:#10b98126,stroke:#10b981
-    style J fill:#f43f5e26,stroke:#f43f5e
-    style E fill:#f59e0b26,stroke:#f59e0b
+    A["Customer applies online"] --> B{"Automated checks"}
+    B -->|Clear pass| C["Account opened"]
+    B -->|Unclear| D["Reviewer looks at the case"]
+    B -->|Clear fraud signal| E["Stop and investigate"]
+    D -->|Resolved| C
+    D -->|Still unclear| F["Video call or branch visit"]
+    F --> C
+    F --> E
+    style C fill:#10b98126,stroke:#10b981
+    style E fill:#f43f5e26,stroke:#f43f5e
+    style D fill:#f59e0b26,stroke:#f59e0b
+    style F fill:#f59e0b26,stroke:#f59e0b
 ```
 
-**Typical distribution in a mature eKYC system:**
+## Comparing the cost
 
-| Outcome | Percentage | Method |
-|---------|-----------|--------|
-| Auto-approved by eKYC | 70-85% | Fully automated |
-| Manual review (resolved) | 10-20% | Human + AI assisted |
-| Escalated to Video KYC / in-person | 3-8% | Hybrid |
-| Rejected | 2-5% | Automated or human |
+The cost of eKYC depends mostly on how many cases a person still has to look at:
 
-## Cost comparison (realistic breakdown)
-
-### Traditional KYC cost per verification
-
-| Cost Component | Amount |
-|---------------|--------|
-| Staff salary (15 min @ $20/hr) | $5.00 |
-| Branch overhead (space, utilities) | $3.00 |
-| Paper, printing, photocopying | $1.00 |
-| Physical document storage (per year) | $2.00 |
-| Manual database checks | $2.00 |
-| Compliance review | $3.00 |
-| Courier/logistics (if needed) | $2.00 |
-| **Total** | **$15-$25** |
-
-### eKYC cost per verification
-
-| Cost Component | Amount |
-|---------------|--------|
-| OCR/Document processing (API call) | $0.10-$0.50 |
-| Face matching (API call) | $0.05-$0.20 |
-| Liveness detection (API call) | $0.10-$0.50 |
-| Database verification APIs | $0.20-$1.00 |
-| Sanctions/PEP screening | $0.10-$0.50 |
-| Cloud infrastructure | $0.05-$0.20 |
-| Manual review (for flagged cases only) | $0.50-$2.00 (amortized) |
-| **Total** | **$0.50-$5.00** |
-
-!!! info "Volume Matters"
-    eKYC costs drop significantly at scale. A provider processing 1 million verifications/month can achieve costs as low as $0.30-$0.50 per verification, while traditional KYC costs remain relatively fixed regardless of volume.
-
-## Migration path: KYC → eKYC
-
-For organizations transitioning from traditional to electronic KYC:
-
-```mermaid
-graph TD
-    A[Phase 1: Digitize Records] --> B[Phase 2: Add Digital Capture]
-    B --> C[Phase 3: Integrate AI/ML]
-    C --> D[Phase 4: Full eKYC]
-    D --> E[Phase 5: Optimize & Scale]
-
-    A --> A1[Scan existing documents]
-    A --> A2[Implement digital storage]
-    A --> A3[Create digital audit trail]
-
-    B --> B1[Add document photography]
-    B --> B2[Implement OCR]
-    B --> B3[Digital form filling]
-
-    C --> C1[Face matching]
-    C --> C2[Liveness detection]
-    C --> C3[Document forensics]
-    C --> C4[Risk scoring]
-
-    D --> D1[Fully remote onboarding]
-    D --> D2[Auto-approval for low risk]
-    D --> D3[Video KYC for edge cases]
-
-    E --> E1[ML model optimization]
-    E --> E2[Conversion rate optimization]
-    E --> E3[Cross-border expansion]
-
-    style A fill:#0ea5e926,stroke:#0ea5e9
-    style B fill:#0ea5e926,stroke:#0ea5e9
-    style C fill:#0ea5e926,stroke:#0ea5e9
-    style D fill:#6366f126,stroke:#6366f1
-    style E fill:#6366f126,stroke:#6366f1
 ```
+cost per customer = technology cost + (review rate × cost of one review)
+```
+
+A worked example with **made-up inputs**: technology costs 1.00 per check, one manual review costs 5.00.
+
+| Review rate | Cost per customer |
+|-------------|-------------------|
+| 5% | 1.00 + 0.05 × 5.00 = **1.25** |
+| 20% | 1.00 + 0.20 × 5.00 = **2.00** |
+| 60% | 1.00 + 0.60 × 5.00 = **4.00** |
+
+Use your own numbers, and add the cost of customers who give up. The page on [unit economics](../11-business-strategy/unit-economics.md) goes further.
+
+## Moving from paper to digital
+
+1. **Start with assisted checks.** Staff use the software and still make the decision.
+2. **Compare.** Run old and new side by side and study every difference.
+3. **Automate the clear cases** for low-risk customers and products.
+4. **Extend** to more countries, documents and products.
+5. **Keep a fallback.** Never switch off the human path completely.
 
 !!! success "Key takeaways"
-    - eKYC is **not a replacement** for KYC — it's a **digital execution** of the same regulatory requirement
-    - eKYC is **5-50x cheaper**, **100-1000x faster**, and **more accurate** than traditional KYC
-    - **Hybrid models** are the reality — most organizations use eKYC as the primary path with human fallbacks
-    - The main tradeoff: eKYC introduces **new attack vectors** (spoofing, deepfakes, injection) that require dedicated AI defenses
-    - **Migration is gradual** — organizations typically move through phases over 1-3 years
-    - **ROI is compelling** — even partial eKYC adoption shows significant cost savings and conversion improvements
+    - The legal goal is the same. The evidence and the failure modes differ.
+    - eKYC is faster and more consistent, but it opens the door to digital attacks.
+    - The review rate drives the cost, so measure it from the first day.
+    - A hybrid design with a human fallback serves the most customers.
 
 <div class="ek-next" markdown>
 [What is eKYC](what-is-ekyc.md)
-[Why eKYC Matters](why-ekyc-matters.md)
-[What is KYC](what-is-kyc.md)
-[eKYC End-to-End Flow](ekyc-end-to-end-flow.md)
-[eKYC Challenges & Limitations](ekyc-challenges-and-limitations.md)
-[eKYC System Architecture](../09-infrastructure/ekyc-system-architecture.md)
+[Manual to automated KYC](../10-case-studies/manual-to-automated.md)
+[Manual review](../05-onboarding-workflow/manual-review-workflow.md)
+[Return on investment](../11-business-strategy/roi-ekyc-implementation.md)
 </div>

@@ -1,370 +1,69 @@
-# What is eKYC (electronic know your customer)?
+# What is eKYC?
 
-**eKYC (Electronic Know Your Customer)** is the digital process of verifying a customer's identity remotely using electronic means — without requiring a physical visit to a branch or in-person document inspection. It leverages technologies like AI/ML, biometrics, optical character recognition (OCR), document forensics, and government database APIs to perform identity verification in real-time.
+**Electronic Know Your Customer (eKYC)** verifies a customer's identity digitally and usually remotely. Instead of visiting a branch with photocopies, the customer uses a phone, and software checks the document, the data and the person.
 
-In simple terms: **eKYC does everything traditional KYC does, but digitally, faster, and at scale.**
+## The four questions eKYC answers
 
-## The evolution: From paper to pixels
+<div class="ek-outcomes ek-outcomes--two">
+<div class="ek-outcome ek-outcome--info"><span class="ek-outcome__title">Is the document genuine?</span><p>Look for tampering, copies and screens. Read the chip when there is one.</p></div>
+<div class="ek-outcome ek-outcome--info"><span class="ek-outcome__title">Is the data true?</span><p>Compare the name, date of birth and number with an official or trusted source.</p></div>
+<div class="ek-outcome ek-outcome--info"><span class="ek-outcome__title">Is this the right person?</span><p>Compare a selfie with the photo on the ID or in the chip.</p></div>
+<div class="ek-outcome ek-outcome--info"><span class="ek-outcome__title">Is the person really there?</span><p>Rule out printed photos, screens, masks and injected video.</p></div>
+</div>
 
-```mermaid
-timeline
-    title The Evolution of KYC
-    1970s-1990s : Paper-Based KYC
-                : In-branch verification
-                : Manual document inspection
-                : Days to weeks processing
-    2000s : Digital Records
-          : Scanned documents
-          : Electronic storage
-          : Still manual verification
-    2010-2015 : Early eKYC
-              : Aadhaar-based eKYC in India (2012)
-              : Basic OCR adoption
-              : Database-driven verification
-    2015-2020 : AI-Powered eKYC
-              : Face recognition integration
-              : Liveness detection
-              : Document forensics
-              : Video KYC (India, 2020)
-    2020-Present : Intelligent eKYC
-                 : Deep learning PAD
-                 : Injection attack detection
-                 : Reusable digital identity
-                 : Decentralized identity emerging
-```
+A process that skips one of these questions has a gap. For example, a face match without a liveness check accepts a good photo of the victim.
 
-### What changed?
+## How a typical check works
 
-The shift from KYC to eKYC was driven by three converging forces:
+<ol class="ek-flow ek-flow--numbered ek-flow--six">
+<li><strong>Capture</strong>The customer photographs the ID.</li>
+<li><strong>Read and check</strong>Software reads the text, codes or chip and looks for signs of fraud.</li>
+<li><strong>Selfie</strong>Liveness is checked and the face is compared.</li>
+<li><strong>Look up</strong>Data is compared with registers, sanctions lists and risk signals.</li>
+<li><strong>Decide</strong>Approve, reject or send to a person.</li>
+</ol>
 
-1. **Smartphone penetration** — Billions of people now carry high-quality cameras and internet connectivity in their pockets
-2. **AI/ML breakthroughs** — Face recognition, OCR, and liveness detection became accurate enough for production use
-3. **Regulatory acceptance** — Governments started accepting digital verification as legally equivalent to in-person verification
-
-## How eKYC works — The complete flow
-
-```mermaid
-graph TD
-    A[Customer Opens App/Web] --> B[Capture ID Document]
-    B --> C[Document Processing]
-    C --> C1[OCR / Data Extraction]
-    C --> C2[Document Classification]
-    C --> C3[Document Authenticity Check]
-    C --> C4[Document Liveness Check]
-
-    C1 --> D[Extracted Data]
-    C2 --> D
-    C3 --> D
-    C4 --> D
-
-    D --> E[Capture Selfie]
-    E --> F[Face Processing]
-    F --> F1[Face Detection]
-    F --> F2[Face Liveness / PAD]
-    F --> F3[Face Matching: Selfie ↔ ID Photo]
-
-    F1 --> G[Biometric Result]
-    F2 --> G
-    F3 --> G
-
-    G --> H[Backend Verification]
-    H --> H1[Government Database Check]
-    H --> H2[Sanctions / PEP Screening]
-    H --> H3[AML Screening]
-    H --> H4[Risk Scoring]
-
-    H1 --> I{Decision}
-    H2 --> I
-    H3 --> I
-    H4 --> I
-
-    I -->|Auto-Approved| J[KYC Complete]
-    I -->|Flagged| K[‍Manual Review]
-    I -->|Rejected| L[Rejected]
-
-    K -->|Approved| J
-    K -->|Rejected| L
-
-    style A fill:#6366f126,stroke:#6366f1
-    style J fill:#10b98126,stroke:#10b981
-    style L fill:#f43f5e26,stroke:#f43f5e
-    style K fill:#f59e0b26,stroke:#f59e0b
-```
-
-### Step-by-step breakdown
-
-#### Step 1: Document capture
-The customer photographs their government-issued ID (passport, driver's license, national ID, Aadhaar, PAN, etc.) using their phone camera or webcam.
-
-**What happens behind the scenes:**
-
-- **Auto-capture guidance** — On-screen rectangle guides the user to align the document
-- **Blur detection** — Rejects blurry images
-- **Glare detection** — Detects reflections that obscure text
-- **Edge detection** — Identifies document boundaries for cropping
-- **Image quality assessment** — Ensures the capture meets minimum quality thresholds
-
-#### Step 2: Document processing
-The captured image goes through multiple AI pipelines simultaneously:
-
-| Pipeline | Purpose | Technology |
-|----------|---------|------------|
-| **Document Classification** | Identify which type of document it is (passport, DL, national ID, etc.) | CNN classifier |
-| **OCR / Data Extraction** | Extract text fields (name, DOB, ID number, address, expiry) | LayoutLMv3, PaddleOCR, Tesseract |
-| **MRZ Reading** | Parse machine-readable zone on passports | Regex + OCR |
-| **Document Authenticity** | Check for tampering, forgery, digital manipulation | Document forensics models |
-| **Document Liveness** | Ensure it's a real physical document, not a screen/photocopy | Screen recapture detection |
-| **Security Features** | Verify holograms, microprint, UV features (where possible) | Specialized CV models |
-
-#### Step 3: Selfie capture & face processing
-The customer takes a selfie (or short video), which goes through:
-
-| Pipeline | Purpose | Technology |
-|----------|---------|------------|
-| **Face Detection** | Locate the face in the image | SCRFD, RetinaFace |
-| **Face Liveness (PAD)** | Verify the face is live — not a photo, screen, mask, or deepfake | CNN/ViT liveness models |
-| **Face Quality** | Check pose, lighting, occlusion, resolution | Quality assessment models |
-| **Face Matching** | Compare selfie face to face on the ID document (1:1 verification) | ArcFace, AdaFace embeddings |
-
-#### Step 4: Backend verification
-Extracted data is cross-checked against authoritative sources:
-
-- **Government databases** — Aadhaar (UIDAI), PAN (NSDL), DL (Vahan/Sarathi), Passport, Voter ID
-- **Sanctions lists** — OFAC, UN, EU, UK HMT sanctions
-- **PEP databases** — Politically Exposed Persons lists
-- **Adverse media** — Negative news screening
-- **Credit bureaus** — Identity cross-reference (CIBIL, Experian)
-- **Bank account verification** — Penny drop for account ownership confirmation
-
-#### Step 5: Risk scoring & decision
-All signals are aggregated into a risk score:
-
-```mermaid
-graph LR
-    A[Document Score] --> E[Risk Engine]
-    B[Face Match Score] --> E
-    C[Liveness Score] --> E
-    D[Database Check Results] --> E
-    F[Sanctions/PEP Results] --> E
-    G[Device/IP Signals] --> E
-
-    E --> H{Decision}
-    H -->|Score > 85| I[Auto-Approve]
-    H -->|Score 50-85| J[Manual Review]
-    H -->|Score < 50| K[Auto-Reject]
-
-    style E fill:#6366f126,stroke:#6366f1
-    style I fill:#10b98126,stroke:#10b981
-    style K fill:#f43f5e26,stroke:#f43f5e
-    style J fill:#f59e0b26,stroke:#f59e0b
-```
+The [end-to-end flow](ekyc-end-to-end-flow.md) explains each step.
 
 ## Types of eKYC
 
-Different approaches to electronic identity verification:
+| Type | How it works | Strong because | Watch out for |
+|------|--------------|----------------|---------------|
+| **Document and selfie** | Photo of an ID plus a live selfie | Works with almost any ID and phone | Forged documents, poor photos |
+| **Government e-ID or database** | Aadhaar e-KYC in India, Singpass Myinfo in Singapore | Data comes from the source | Only for people in that system, and only for permitted users |
+| **NFC chip** | The phone reads the chip in a passport or ID card | Data is digitally signed, very hard to forge | Needs an NFC phone and a chip document |
+| **Video KYC** | A trained official talks to the customer on a live call | Accepted where the law wants a person involved | Staff cost, waiting time, deepfakes |
+| **Identity wallet** | The customer shares a verified credential | Fast, shares only what is needed | New: EU wallets are only starting |
 
-### 1. Document-based eKYC (most common globally)
+Many products combine types, for example chip reading first and document photos as a fallback.
 
-```
-Document Photo + Selfie + Liveness → AI Verification → Decision
-```
+## The technology behind it
 
-- Customer photographs their ID and takes a selfie
-- AI extracts data, checks document authenticity, matches faces
-- Most widely adopted method worldwide
-- Used by: Jumio, Onfido, IDenfy, HyperVerge, Veriff, etc.
+| Layer | What it does | Read more |
+|-------|--------------|-----------|
+| Capture | Guides the camera and checks image quality | [Document capture](../03-document-verification/document-capture-quality.md) |
+| Reading | OCR, MRZ, barcodes and chips | [OCR pipeline](../03-document-verification/ocr-pipeline-id-documents.md) |
+| Document checks | Finds edits, copies and screens | [Document forensics](../03-document-verification/document-forensics-overview.md) |
+| Face match | Compares the selfie with the ID photo | [Matching and thresholds](../02-biometrics-face/face-matching-thresholds.md) |
+| Liveness | Finds photos, screens and masks | [Face liveness](../02-biometrics-face/face-liveness-detection-overview.md) |
+| Capture integrity | Finds virtual cameras and injected video | [Injection attacks](../02-biometrics-face/injection-attack.md) |
+| Screening and risk | Sanctions, PEPs, device and behavior | [Risk scoring](../06-fraud-risk/risk-scoring-engines.md) |
 
-### 2. Aadhaar-based eKYC (India-specific)
+## Limits
 
-```
-Aadhaar Number + Biometric/OTP → UIDAI Database → Verified Data Returned
-```
-
-- Customer provides Aadhaar number and authenticates via fingerprint, iris, or OTP
-- UIDAI returns verified demographic data directly
-- No document photography needed — data comes from the government database
-- World's largest digital identity system (1.4 billion enrolled)
-
-!!! info "Two Modes of Aadhaar eKYC"
-    - **Biometric mode**: Fingerprint or iris scan → highest assurance
-    - **OTP mode**: OTP sent to registered mobile → convenient but lower assurance
-    - **Offline Aadhaar**: Downloaded XML with digital signature → no real-time UIDAI connection needed
-
-### 3. Video KYC (V-KYC)
-
-```
-Live Video Call + Document Display + Agent Verification → Decision
-```
-
-- Live video call between customer and a trained KYC agent
-- Customer shows documents on camera, agent verifies in real-time
-- AI assists with face matching, liveness, document reading
-- Mandated as an option by RBI (India) since January 2020
-- Provides human-in-the-loop assurance for high-risk scenarios
-
-### 4. Database-driven eKYC
-
-```
-Customer Data Input → API Check Against Government/Credit Databases → Verified
-```
-
-- Customer provides basic details (name, DOB, ID number)
-- System verifies against government or credit databases via API
-- No biometric or document capture required
-- Used for lower-risk scenarios (e.g., pre-paid SIM activation in some countries)
-
-### 5. NFC-based eKYC
-
-```
-Tap e-Passport/Smart ID on Phone → Read Chip Data → Cryptographic Verification
-```
-
-- Customer taps their chip-enabled document (e-passport, smart national ID) on their NFC-enabled phone
-- Chip contains digitally signed data (photo, fingerprints, personal details)
-- Cryptographic verification ensures data hasn't been tampered with
-- Highest assurance level — data is signed by the issuing government
-- Growing adoption in EU (eIDAS), supported by newer phones
-
-### Comparison of eKYC types
-
-| Method | Assurance Level | Speed | Cost | User Effort | Where Used |
-|--------|----------------|-------|------|-------------|------------|
-| **Document + Selfie** | High | 30-60 sec | $$$ | Medium | Global |
-| **Aadhaar Biometric** | Very High | 5-10 sec | $ | Low | India |
-| **Aadhaar OTP** | Medium | 15-30 sec | $ | Low | India |
-| **Video KYC** | Very High | 5-10 min | $$$$ | High | India, some EU |
-| **Database Check** | Medium | 2-5 sec | $ | Low | Various |
-| **NFC Chip Read** | Highest | 10-20 sec | $$ | Medium | EU, some Asia-Pacific |
-
-## The technology stack behind eKYC
-
-```mermaid
-graph TB
-    subgraph "Client Layer"
-        A[Mobile SDK - Android/iOS]
-        B[Web SDK - JavaScript]
-        C[API Direct Integration]
-    end
-
-    subgraph "Capture & Preprocessing"
-        D[Camera Capture Engine]
-        E[Image Quality Assessment]
-        F[Auto-Crop & Alignment]
-    end
-
-    subgraph "AI/ML Pipeline"
-        G[Document Classification]
-        H[OCR Engine]
-        I[Document Forensics]
-        J[Document Liveness]
-        K[Face Detection]
-        L[Face Liveness / PAD]
-        M[Face Recognition / Matching]
-    end
-
-    subgraph "Verification Layer"
-        N[Government DB APIs]
-        O[Sanctions Screening]
-        P[PEP Screening]
-        Q[AML Check]
-        R[Credit Bureau]
-    end
-
-    subgraph "Decision Layer"
-        S[Risk Scoring Engine]
-        T[Rules Engine]
-        U[Manual Review Queue]
-    end
-
-    subgraph "Infrastructure"
-        V[Model Serving - Triton/TorchServe]
-        W[Message Queue - Kafka/RabbitMQ]
-        X[Object Storage - S3/GCS]
-        Y[Database - PostgreSQL]
-        Z[Logging & Monitoring]
-    end
-
-    A --> D
-    B --> D
-    C --> D
-    D --> E --> F
-    F --> G & H & I & J & K & L & M
-    H --> N
-    G --> S
-    I --> S
-    J --> S
-    L --> S
-    M --> S
-    N --> S
-    O --> S
-    P --> S
-    Q --> S
-    S --> T --> U
-
-    style S fill:#6366f126,stroke:#6366f1
-```
-
-## eKYC vs traditional KYC — Quick comparison
-
-| Dimension | Traditional KYC | eKYC |
-|-----------|----------------|------|
-| **Location** | Bank branch (in-person) | Anywhere (phone/laptop) |
-| **Time** | 3-7 days | 30 seconds - 5 minutes |
-| **Cost per verification** | $15-$25 | $0.50-$5 |
-| **Accuracy** | Depends on staff training | Consistent AI-driven accuracy |
-| **Scalability** | Linear (more staff = more capacity) | Near-infinite (cloud-based) |
-| **Customer experience** | Poor (multiple visits, waiting) | Smooth (single session) |
-| **Fraud detection** | Manual, error-prone | AI-powered, multi-layered |
-| **Audit trail** | Paper records, hard to search | Digital, fully searchable |
-| **Accessibility** | Excludes remote/rural populations | Includes anyone with a smartphone |
-| **24/7 availability** | Branch hours only | Always available |
-
-## Real-world impact numbers
-
-!!! success "eKYC in Action"
-    - **India (Aadhaar eKYC)**: Over 100 million eKYC transactions per month. Reduced bank account opening time from days to minutes.
-    - **Jio (Telecom)**: Onboarded 100 million subscribers in 170 days using Aadhaar eKYC — the fastest customer acquisition in telecom history.
-    - **Paytm Payments Bank**: Opened 10 million accounts in the first 5 months using eKYC.
-    - **Revolut (UK Neobank)**: eKYC-powered onboarding helped reach 35+ million customers across 38 countries.
-    - **Grab (Southeast Asia)**: Uses eKYC to onboard drivers and merchants in 8 countries with varying ID document types.
-    - **Binance (Crypto)**: Processes millions of KYC verifications monthly across 180+ countries using AI-powered eKYC.
-
-## Challenges and limitations of eKYC
-
-Despite its advantages, eKYC is not without challenges:
-
-### Technical challenges
-- **Spoofing attacks** — Print, screen replay, 3D masks, deepfakes, injection attacks
-- **Document forgery** — Sophisticated fake IDs can fool some OCR/forensic systems
-- **Cross-demographic accuracy** — Face recognition accuracy varies across skin tones, age groups
-- **Edge cases** — Damaged documents, poor lighting, low-quality cameras, unusual ID formats
-- **Aging gap** — Face on ID may be 5-10 years old, making matching harder
-
-### Regulatory challenges
-- **Varying acceptance** — Not all countries accept eKYC as legally equivalent to in-person KYC
-- **Data privacy** — Biometric data storage creates GDPR/DPDP compliance obligations
-- **Cross-border complexity** — Different countries have different ID types, formats, and verification APIs
-- **Evolving standards** — Regulations are constantly changing, requiring continuous adaptation
-
-### Inclusivity challenges
-- **Digital divide** — Populations without smartphones or internet access are excluded
-- **Biometric edge cases** — Elderly, manual laborers (worn fingerprints), visually impaired
-- **Literacy** — UI must be accessible to people with limited literacy
-- **Language diversity** — IDs come in hundreds of languages and scripts
+- **No check is perfect.** Every threshold trades false accepts against false rejects.
+- **Attackers adapt.** Deepfakes and injected video need separate defenses from printed photos.
+- **Not everyone can use it.** People without a smartphone, a readable ID or a steady hand need another way.
+- **Rules differ.** A method accepted in one country may not be enough in another. See [eKYC rules by country](../01-identity-verification/ekyc-electronic-kyc-deep-dive.md).
 
 !!! success "Key takeaways"
-    - **eKYC is the digital transformation of identity verification** — faster, cheaper, more accurate, and more accessible than paper-based KYC
-    - **Multiple approaches exist**: Document + Selfie, Aadhaar-based, Video KYC, Database-driven, NFC chip reading
-    - **AI/ML is the backbone**: Face detection, face recognition, liveness detection, OCR, document forensics — all powered by deep learning
-    - **Not a single product** — eKYC is a system of interconnected components that work together
-    - **Growing rapidly** — market expected to exceed $20 billion by 2030
-    - **Challenges remain** — spoofing attacks, cross-demographic fairness, regulatory fragmentation, and digital inclusion are ongoing concerns
+    - eKYC has to prove four things: a genuine document, true data, the right person and a live person.
+    - Reading a chip or a government source is stronger than reading a photo.
+    - A human review path and an offline alternative are part of a good design, not an afterthought.
 
 <div class="ek-next" markdown>
-[What is KYC](what-is-kyc.md)
 [KYC vs eKYC](kyc-vs-ekyc.md)
-[eKYC End-to-End Flow](ekyc-end-to-end-flow.md)
-[Face Liveness Detection](../02-biometrics-face/face-liveness-detection-overview.md)
-[Document Verification Overview](../03-document-verification/document-capture-quality.md)
-[eKYC System Architecture](../09-infrastructure/ekyc-system-architecture.md)
+[End-to-end flow](ekyc-end-to-end-flow.md)
+[Challenges and limits](ekyc-challenges-and-limitations.md)
+[India Stack](../04-digital-identity/india-stack.md)
 </div>

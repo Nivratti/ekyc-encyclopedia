@@ -1,363 +1,70 @@
-# eKYC challenges & limitations
-
-Despite its transformative impact, eKYC is far from perfect. From sophisticated spoofing attacks to demographic bias in AI models, from regulatory fragmentation to digital exclusion — the challenges are real, significant, and often underestimated. Understanding these limitations is critical for building robust systems, setting realistic expectations, and identifying areas for innovation.
-
-## Challenge categories
-
-```mermaid
-graph TD
-    A[eKYC Challenges] --> B[Technical]
-    A --> C[Security & Fraud]
-    A --> D[Regulatory]
-    A --> E[Inclusivity & Bias]
-    A --> F[Operational]
-    A --> G[Global Scalability]
-
-    B --> B1[AI accuracy limitations]
-    B --> B2[Edge cases in capture]
-    B --> B3[Cross-age matching]
-
-    C --> C1[Deepfakes & injection attacks]
-    C --> C2[Synthetic identity fraud]
-    C --> C3[Document forgery evolution]
-
-    D --> D1[Regulatory fragmentation]
-    D --> D2[Data privacy conflicts]
-    D --> D3[Cross-border complexity]
-
-    E --> E1[Demographic bias]
-    E --> E2[Digital divide]
-    E --> E3[Accessibility]
-
-    style A fill:#6366f126,stroke:#6366f1
-    style C fill:#f43f5e26,stroke:#f43f5e
-    style E fill:#f59e0b26,stroke:#f59e0b
-```
-
-## 1. Technical challenges
-
-### Cross-age face matching
-
-One of the most persistent challenges: the photo on an ID document can be **5-15 years old**, making face matching difficult.
-
-| Age Gap | Typical Face Match Score Impact |
-|---------|-------------------------------|
-| 0-2 years | Minimal impact (< 2% drop) |
-| 2-5 years | Slight impact (2-5% drop) |
-| 5-10 years | Moderate impact (5-15% drop) |
-| 10-15 years | Significant impact (15-30% drop) |
-| 15+ years | Severe — often fails threshold |
-
-**Why it's hard:**
-
-- Facial structure changes (especially ages 18-30)
-- Weight gain/loss
-- Facial hair changes
-- Hair loss / color change
-- Glasses, cosmetic changes
-- Image quality difference (old ID photo vs modern selfie)
-
-**Mitigations:**
-
-- Use models trained specifically on cross-age datasets (MORPH, CACD, FG-NET)
-- Lower matching threshold for older documents (with compensating liveness rigor)
-- Allow manual review path for edge cases
-- Encourage periodic document renewal
-
-### Poor capture conditions
-
-Real-world conditions are nothing like lab conditions:
-
-| Condition | Impact | Frequency |
-|-----------|--------|-----------|
-| **Low light** | Poor face/document quality | 15-25% of attempts |
-| **Backlighting** | Face silhouette, glare on document | 10-15% |
-| **Motion blur** | Unreadable text, unclear face | 5-10% |
-| **Damaged document** | Missing text, cracked lamination | 3-5% |
-| **Screen glare** | Hides document content | 5-10% |
-| **Low-quality camera** | Insufficient resolution | 5-15% (budget phones) |
-| **Shaky hands** | Blur, multiple captures needed | 10-20% (elderly users) |
-
-### Document diversity
-
-| Challenge | Scale |
-|-----------|-------|
-| Countries with eKYC need | 190+ |
-| Unique document types globally | 6,000+ |
-| Languages / scripts on documents | 100+ |
-| Document format changes per year | Hundreds (countries update designs) |
-| Documents without standardized layout | Many (especially older formats) |
-
-Every new document format requires training data, template creation, and testing. Supporting "global coverage" is an ongoing, never-ending effort.
-
-### OCR accuracy limitations
-
-| Scenario | Typical OCR Accuracy | Challenge |
-|----------|---------------------|-----------|
-| Clean, modern document | 98-99.5% | Minimal |
-| Handwritten fields | 70-85% | Handwriting variation |
-| Non-Latin scripts (Arabic, Thai, Devanagari) | 90-96% | Less training data |
-| Damaged/faded text | 60-80% | Missing information |
-| Embossed text (older cards) | 75-90% | 3D texture confuses OCR |
-| Multiple languages on one document | 85-95% | Script switching |
-
-## 2. Security & fraud challenges
+# Challenges and limits of eKYC
 
-### The attack taxonomy
+eKYC fails in two directions: it lets a fraudster in, or it keeps an honest person out. Most of the challenges below push one of these errors up. Knowing them helps you design the fallback before you need it.
 
-```mermaid
-graph TD
-    A[eKYC Attack Vectors] --> B[Presentation Attacks]
-    A --> C[Injection Attacks]
-    A --> D[Document Attacks]
-    A --> E[System Attacks]
+## Capture and documents
 
-    B --> B1[Print attack - photo]
-    B --> B2[Screen replay - video]
-    B --> B3[3D mask]
-    B --> B4[Makeup/disguise]
+| Challenge | Why it is hard | What helps |
+|-----------|----------------|------------|
+| Blur, glare, low light | Phones and rooms differ | Live guidance, automatic capture, clear retry messages |
+| Thousands of document types | New versions appear every year | Generic checks, chip reading, a process for unknown IDs |
+| Old ID photos | Faces change over ten years or more | Chip photo, step-up check, manual review |
+| Many scripts and name formats | Names are written in several ways | Read the MRZ, compare names with tolerant rules |
 
-    C --> C1[Virtual camera injection]
-    C --> C2[API-level injection]
-    C --> C3[Emulator-based injection]
-    C --> C4[Deepfake real-time generation]
-
-    D --> D1[Forged document]
-    D --> D2[Altered genuine document]
-    D --> D3[Stolen/borrowed document]
-    D --> D4[Synthetic document]
+Do not lower the face match threshold for old photos. That helps impostors with old IDs just as much. Move the case to [a stronger check](../02-biometrics-face/cross-age-face-matching.md) instead.
 
-    E --> E1[API abuse]
-    E --> E2[Bot attacks]
-    E --> E3[Man-in-the-middle]
-    E --> E4[Model extraction]
+## Attacks
 
-    style C fill:#f43f5e26,stroke:#f43f5e
-    style C4 fill:#f43f5e26,stroke:#f43f5e
-```
+| Attack | What it does | Main defense |
+|--------|--------------|--------------|
+| Printed photo, screen, mask | Shows a fake face to a real camera | [Liveness detection](../02-biometrics-face/face-liveness-detection-overview.md) |
+| Virtual camera, modified app | Sends fake video behind the camera | [Capture integrity checks](../02-biometrics-face/injection-attack.md) |
+| Deepfake | Makes the fake face move and speak | Both of the above, plus [deepfake detection](../02-biometrics-face/deepfake-detection.md) |
+| Edited or generated ID | Shows data that is not true | Chip reading, register lookup, [forensics](../03-document-verification/document-forensics-overview.md) |
+| [Synthetic identity](../06-fraud-risk/synthetic-identity-fraud.md) | Combines real and invented data | Register lookup, device and behavior links |
+| Money mule | A real person with a real ID sells the account | [Monitoring after opening](../06-fraud-risk/money-mule-detection.md) |
 
-### Deepfakes — The escalating threat
+Head turns and blinks do not stop deepfakes or injected video by themselves. A real-time deepfake follows the instructions too.
 
-Deepfake technology is advancing faster than detection:
+## Rare events make false alarms
 
-| Year | Deepfake Capability | eKYC Impact |
-|------|-------------------|-------------|
-| 2018 | Basic face swap (obvious artifacts) | Easy to detect |
-| 2020 | Convincing face swap in video | Started defeating basic liveness |
-| 2022 | Real-time face swap (DeepFaceLive) | Defeats many active liveness checks |
-| 2024 | AI-generated faces indistinguishable from real | Challenges even advanced PAD |
-| 2025+ | Full head synthesis with expressions | Major threat to all current systems |
+Fraud is rare in most portfolios, so even a good detector mostly flags honest people.
 
-**Why deepfakes are particularly dangerous for eKYC:**
+<figure class="ek-chart" markdown>
+![1,000 dots for 1,000 applicants. 9 of 10 fraudsters are caught, 30 genuine people are flagged and 1 fraudster is missed](../assets/images/base-rate-light.svg#only-light)
+![1,000 dots for 1,000 applicants. 9 of 10 fraudsters are caught, 30 genuine people are flagged and 1 fraudster is missed](../assets/images/base-rate-dark.svg#only-dark)
+<figcaption>Example: 1% of applicants are fraudsters, and the detector finds 90% of them and wrongly flags 3% of genuine people.</figcaption>
+</figure>
 
-- **Real-time generation**: Attacker can respond to active liveness challenges (blink, smile, turn) in real-time
-- **Injection path**: Virtual cameras or API injection bypass device-level checks
-- **Commodity tools**: Free/cheap tools (DeepFaceLab, FaceSwap, Roop) make attacks accessible
-- **Scale**: Once a deepfake pipeline is built, it can be used thousands of times
+This is why alerts need a second look and why rejecting automatically on one signal is risky.
 
-### Synthetic identity fraud
+## Fairness and access
 
-A growing threat where attackers combine **real and fake data** to create entirely new identities:
+- **Error rates differ between groups.** Test by age, sex, skin tone and document type, and publish the results internally. See [fairness and bias](../02-biometrics-face/biometric-fairness-bias.md).
+- **Not everyone can take a selfie.** Blind users, people with tremors and older people need more time, voice guidance or a person to help. See [accessibility](../05-onboarding-workflow/accessibility-ekyc.md).
+- **Not everyone has a good phone, network or ID.** Offer a branch, an agent or a video call.
 
-```mermaid
-graph LR
-    A[Real SSN<br/>stolen from child/deceased] --> D[Synthetic Identity]
-    B[Fake name & DOB] --> D
-    C[AI-generated face<br/>for document] --> D
+## Law and privacy
 
-    D --> E[Apply for credit card]
-    E --> F[Build credit history<br/>over 1-2 years]
-    F --> G[Max out credit<br/>then disappear]
-    G --> H[Fraud loss]
+- **Rules differ by country** and change often. One global flow rarely fits all.
+- **Two duties pull in opposite directions:** anti-money laundering law says keep records for years, privacy law says delete what you do not need. The answer is a [clear retention rule](../07-regulations-standards/gdpr-ekyc.md) for each data type.
+- **Biometric data needs special protection** almost everywhere.
 
-    style D fill:#f43f5e26,stroke:#f43f5e
-    style H fill:#f43f5e26,stroke:#f43f5e
-```
+## Operations
 
-Synthetic identities are extremely difficult to detect because the individual components may each appear legitimate — only the combination is fraudulent.
-
-### Injection attacks — The new frontier
-
-| Attack Method | How It Works | Detection Difficulty |
-|--------------|-------------|---------------------|
-| **Virtual camera** | OBS Virtual Camera, ManyCam feed pre-recorded/deepfake video | Medium (device integrity checks) |
-| **Emulator** | Android emulator with virtual camera | Medium (emulator detection) |
-| **API injection** | Directly send images/video to API bypassing the SDK entirely | Hard (requires server-side checks) |
-| **App hooking** | Frida/Xposed framework modifies SDK behavior | Hard (runtime integrity checks) |
-| **Camera API hijack** | Intercept camera feed at OS level | Very Hard (requires OS-level protection) |
-
-!!! warning "The Industry's Biggest Gap"
-    Most eKYC providers have invested heavily in **presentation attack detection** (detecting photos/screens held in front of camera) but are still catching up on **injection attack detection** (fake data inserted directly into the pipeline). This is currently the most exploited vulnerability in the eKYC ecosystem.
-
-## 3. Regulatory challenges
-
-### Fragmentation across jurisdictions
-
-| Regulatory Aspect | Example of Fragmentation |
-|-------------------|-------------------------|
-| **Accepted documents** | India: Aadhaar/PAN. US: State-issued DL. EU: National ID. Each with different formats |
-| **Biometric rules** | EU: Explicit consent required. India: Aadhaar biometric optional. China: Mandatory |
-| **Data storage** | GDPR: Minimize storage. RBI: Store for 5 years. Some: Data must stay in-country |
-| **Video KYC rules** | India: Specific V-KYC guidelines. Germany: VideoIdent rules. US: No specific framework |
-| **eKYC legal equivalence** | Some countries fully accept eKYC. Others require in-person for certain products |
-| **AI regulation** | EU AI Act: Biometrics classified as high-risk. Others: No specific AI rules yet |
-
-### Data privacy vs AML tension
-
-A fundamental conflict exists between two regulatory goals:
-
-```mermaid
-graph LR
-    A["AML/KYC Rules<br/>Collect & retain more data<br/>Monitor everything<br/>Share with authorities"] <-->|"TENSION"| B["Data Protection Rules<br/>Collect minimum data<br/>Delete when not needed<br/>Protect from sharing"]
-
-    style A fill:#f43f5e26,stroke:#f43f5e
-    style B fill:#6366f126,stroke:#6366f1
-```
-
-| AML/KYC Says | Data Protection Says |
-|-------------|---------------------|
-| Collect full identity data | Minimize data collection |
-| Store records for 5-10 years | Delete data when purpose is fulfilled |
-| Share suspicious activity with FIU | Don't share personal data without consent |
-| Monitor all transactions | Don't conduct mass surveillance |
-| Use biometrics for authentication | Biometrics require explicit consent + DPIA |
-
-### Cross-border KYC complexity
-
-Verifying an Indian passport holder opening an account in Singapore, funded from a UAE bank, with a UK address — every step involves different regulations, different document formats, and different verification APIs.
-
-## 4. Inclusivity & bias challenges
-
-### Demographic bias in face recognition
-
-Multiple studies have documented that face recognition systems perform unequally across demographics:
-
-| Demographic Factor | Impact on Accuracy | Root Cause |
-|-------------------|-------------------|------------|
-| **Skin tone** | Higher error rates for darker skin tones | Training data imbalance, lighting bias |
-| **Gender** | Some models less accurate for women | Training data ratio, makeup variation |
-| **Age** | Higher error rates for elderly | Fewer elderly faces in training data |
-| **Facial features** | Performance varies by ethnicity | Training data geographic bias |
-
-!!! warning "The Fairness Imperative"
-    NIST FRVT FATE (Face Analysis Technology Evaluation) found that many commercial face recognition algorithms had **10-100x higher false positive rates** for certain demographics. For eKYC, this means some people are systematically more likely to be incorrectly rejected, creating a discriminatory experience.
-
-**Mitigations:**
-
-- Balanced training datasets across demographics
-- Separate threshold tuning per demographic group
-- Regular bias audits using NIST FATE methodology
-- Diverse test datasets representing target user population
-- Fallback paths (manual review, video KYC) for rejected users
-
-### The digital divide
-
-| Barrier | Affected Population | Scale |
-|---------|-------------------|-------|
-| **No smartphone** | Rural populations, elderly, low-income | ~3 billion people globally |
-| **No internet** | Remote areas | ~2.6 billion people globally |
-| **Low-quality camera** | Budget phone users | Hundreds of millions |
-| **Digital illiteracy** | Elderly, first-time smartphone users | Significant in developing countries |
-| **No ID document** | Stateless, refugees, undocumented | ~1 billion people globally |
-| **Language barriers** | Non-English speakers with English-only apps | Billions |
-
-### Accessibility challenges
-
-| Disability | eKYC Challenge |
-|-----------|----------------|
-| **Visual impairment** | Cannot follow visual guidance for document capture/selfie |
-| **Motor impairment** | Difficulty holding phone steady for capture |
-| **Cognitive impairment** | Complex multi-step process may be confusing |
-| **Hearing impairment** | Audio guidance not accessible (though eKYC is primarily visual) |
-| **Facial differences** | Face matching may fail for people with facial burns, prosthetics, or conditions affecting facial structure |
-
-## 5. Operational challenges
-
-### False rejection rate problem
-
-Even a 5% false rejection rate has massive impact at scale:
-
-| Volume | 5% False Rejection | Impact |
-|--------|-------------------|--------|
-| 100K verifications/month | 5,000 wrongly rejected | 5,000 frustrated customers, support tickets |
-| 1M verifications/month | 50,000 wrongly rejected | Massive support burden, lost revenue |
-| 10M verifications/month | 500,000 wrongly rejected | Millions in lost revenue, brand damage |
-
-The tension: **lowering thresholds reduces false rejections but increases fraud risk. Raising thresholds reduces fraud but rejects more legitimate users.**
-
-### Manual review bottleneck
-
-| Challenge | Impact |
-|-----------|--------|
-| **Volume spikes** | Marketing campaigns or crypto bull markets cause 5-10x verification volume |
-| **Reviewer quality** | Human reviewers make inconsistent decisions |
-| **Cost scaling** | Each manual reviewer handles 50-100 cases/day at $15-25/hour |
-| **24/7 coverage** | Global platforms need round-the-clock review teams |
-| **Reviewer fatigue** | Quality drops after hours of repetitive review |
-
-### Model maintenance
-
-AI models degrade over time as attacks evolve and populations change:
-
-| Maintenance Need | Frequency | Effort |
-|-----------------|-----------|--------|
-| **Attack pattern updates** | Quarterly | Retrain liveness models with new attack data |
-| **Document template updates** | Monthly | New document formats, design changes |
-| **Demographic drift** | Semi-annual | Ensure continued fairness as user base changes |
-| **Regulatory changes** | As needed | Update workflows, data handling, consent flows |
-| **Model retraining** | Quarterly | Full retraining cycle with fresh data |
-
-## 6. Global scalability challenges
-
-### Document coverage gap
-
-No single eKYC provider supports every document from every country:
-
-| Provider | Claimed Coverage | Practical Reality |
-|----------|-----------------|-------------------|
-| Major vendors | "190+ countries, 6000+ documents" | Core accuracy for ~50 countries, basic for rest |
-| Actual high-accuracy support | ~30-50 countries | Where they have deep training data |
-| Frequent failures | Rare document types, older formats | Requires manual review fallback |
-
-### Infrastructure variations
-
-| Region | Connectivity | Typical Latency | Impact on eKYC |
-|--------|-------------|-----------------|----------------|
-| North America / Europe | Excellent | 20-50ms to server | No issues |
-| Urban India / China | Good | 50-200ms | Manageable |
-| Rural India / SEA | Variable | 200-2000ms | Requires optimization |
-| Sub-Saharan Africa | Poor in many areas | 500-5000ms | Needs offline capability |
-
-## The improvement roadmap
-
-Despite these challenges, the industry is rapidly innovating:
-
-| Challenge | Current State | Near-Future Solution |
-|-----------|--------------|---------------------|
-| Deepfakes | Arms race, defenders slightly behind | Multi-modal detection, device attestation |
-| Bias | Improving but persistent | Fairer training data, per-demographic thresholds |
-| Injection attacks | Major gap for many providers | Device integrity APIs (Android, iOS), secure enclaves |
-| Cross-border | Fragmented | EU Digital Identity Wallet, W3C Verifiable Credentials |
-| Digital divide | ~3 billion excluded | Agent-assisted models, offline-capable eKYC, voice-based |
-| Document coverage | 30-50 countries well-covered | Generalized document AI, fewer template dependencies |
-| Cost | $0.50-$5 per check | On-device processing, open-source models |
+- **Manual review becomes the bottleneck** when automation is tuned too strictly.
+- **Models age.** New phones, documents and attacks reduce accuracy, so measure every week.
+- **Vendors fail.** Plan for an outage before it happens.
 
 !!! success "Key takeaways"
-    - **Deepfakes and injection attacks** are the most serious and rapidly growing threats to eKYC
-    - **Demographic bias** in face recognition is real and documented — requires active mitigation
-    - **Regulatory fragmentation** makes global eKYC extremely complex
-    - **The digital divide** excludes billions — eKYC must be designed for inclusion
-    - **False rejections at scale** are a massive operational and business problem
-    - The **tension between AML and privacy** creates conflicting compliance obligations
-    - Despite challenges, the industry is innovating rapidly — every problem is also an opportunity
-    - Understanding these limitations is essential for **building robust systems** and **setting realistic expectations** with clients
+    - Every threshold trades fraud against rejected customers. Decide that trade openly.
+    - Attacks on the camera and attacks behind the camera need different defenses.
+    - Because fraud is rare, most alerts are false. Design the review process for that.
+    - A fallback with a human being is part of the product.
 
 <div class="ek-next" markdown>
-[Global Adoption](ekyc-global-adoption.md)
-[Future Trends](ekyc-future-trends.md)
-[Deepfake Detection](../02-biometrics-face/deepfake-detection.md)
-[Injection Attack](../02-biometrics-face/injection-attack.md)
-[Model Fairness & Bias](../02-biometrics-face/biometric-fairness-bias.md)
-[Face Liveness Detection](../02-biometrics-face/face-liveness-detection-overview.md)
-[GDPR and eKYC](../07-regulations-standards/gdpr-ekyc.md)
+[Fraud prevention framework](../06-fraud-risk/fraud-prevention-framework.md)
+[Fairness and bias](../02-biometrics-face/biometric-fairness-bias.md)
+[Retry and fallback](../05-onboarding-workflow/retry-fallback-strategies.md)
+[Drift and retraining](../08-ai-ml-techniques/model-drift-retraining.md)
 </div>
