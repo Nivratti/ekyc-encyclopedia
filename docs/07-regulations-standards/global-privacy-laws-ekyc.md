@@ -1,40 +1,51 @@
-# Global privacy laws for eKYC
+# Privacy laws worldwide
 
-A comparative overview of data protection laws worldwide that impact eKYC operations — focusing on biometric data handling, consent requirements, and cross-border data transfers.
+Almost every country now has a privacy law, and most of them mention biometrics. They agree on the basics: tell people, have a reason, protect the data, delete it. They differ in how strict consent is and in who can sue.
 
-## Major privacy laws
+## Overview
 
-| Law | Region | Biometric Rules | Consent | Cross-Border Transfer |
-|-----|--------|----------------|---------|----------------------|
-| **GDPR** | EU/EEA | Special category — explicit consent or legal obligation | Explicit for biometrics | Adequacy/SCCs required |
-| **DPDP Act** | India | Personal data — consent required | Free, specific, informed | Allowed except restricted countries |
-| **CCPA/CPRA** | California | Sensitive data — opt-out right | Opt-out model | No restrictions |
-| **BIPA** | Illinois | Biometric information — written consent | Written consent mandatory | No specific rules |
-| **LGPD** | Brazil | Sensitive data — specific consent or legal basis | Specific consent | Adequacy or contractual safeguards |
-| **PDPA** | Singapore | Personal data — consent or legitimate basis | Consent framework | Transfer rules via contract |
-| **PDPA** | Thailand | Sensitive data — explicit consent | Explicit for biometrics | Adequacy required |
-| **POPIA** | South Africa | Special personal information | Consent or legal obligation | Adequate protection required |
-| **PIPL** | China | Sensitive data — separate consent + impact assessment | Separate consent | Security assessment for cross-border |
+| Law | Region | Biometric data | Legal ground | Transfer abroad |
+|-----|--------|----------------|--------------|-----------------|
+| **GDPR** | EU and EEA | Special category | Explicit consent or a specific law | Adequacy decision or contract clauses |
+| **UK GDPR** | United Kingdom | Special category | As in the EU | Similar tools |
+| **DPDP Act** | India | Personal data without an extra category | Consent or listed legitimate uses | Allowed unless the government restricts a country |
+| **BIPA** | Illinois, USA | Its only subject | Written notice and consent | No rule |
+| **CCPA** | California, USA | Sensitive information | Notice, right to limit use | No rule |
+| **LGPD** | Brazil | Sensitive data | Consent or listed grounds, one of them is preventing fraud in identification | Adequacy or safeguards |
+| **PDPA** | Singapore | Personal data | Consent or exceptions | Comparable protection |
+| **PDPA** | Thailand | Sensitive data | Explicit consent | Adequate protection |
+| **POPIA** | South Africa | Special information | Consent or legal ground | Adequate protection |
+| **PIPL** | China | Sensitive information | Separate consent and an impact assessment | Official assessment or standard contract |
 
-## BIPA (Illinois) — Special significance
+## Biometric lawsuits in the USA
 
-| Aspect | Details |
-|--------|---------|
-| **Why it matters** | Most aggressive biometric privacy law — private right of action (individuals can sue) |
-| **Requirements** | Written consent before collection, retention policy, purpose disclosure |
-| **Penalties** | $1,000 per negligent violation, $5,000 per intentional violation |
-| **Notable cases** | Meta/Facebook $1.4B settlement (2022), Google $100M settlement |
-| **Impact on eKYC** | Any eKYC provider processing Illinois residents' biometrics must comply |
+Illinois is the special case: under **BIPA** every affected person can sue.
+
+| Case | Law | Amount |
+|------|-----|--------|
+| Facebook, 2021 | Illinois BIPA | $650 million |
+| Google Photos, 2022 | Illinois BIPA | $100 million |
+| TikTok, 2022 | BIPA and other claims | $92 million |
+| Meta, 2024 | **Texas** biometric law, brought by the state | $1.4 billion |
+
+BIPA sets $1,000 for a negligent and $5,000 for an intentional or reckless violation. Since a change in August 2024, repeated scans of one person count as one violation, not as thousands.
+
+If one user in Illinois can reach your selfie screen, you need written notice, consent and a public deletion schedule.
+
+## A practical approach
+
+1. Take the strictest rule you face as the default: clear notice, explicit consent, an alternative, a short retention period.
+2. Store in the region where the customer lives when the law or the regulator expects it.
+3. Keep a table of countries with legal ground, retention period and breach deadline, and let the system use it.
 
 !!! success "Key takeaways"
-    - **Every major jurisdiction** now has privacy laws affecting eKYC biometric processing
-    - **GDPR** (EU) and **BIPA** (Illinois) are the most restrictive for biometrics
-    - **Consent models vary**: explicit (GDPR), written (BIPA), opt-out (CCPA), informed (DPDP)
-    - **Cross-border transfers** are restricted differently — GDPR strictest, DPDP most permissive
-    - eKYC providers operating globally must implement **jurisdiction-aware** data handling
+    - Notice, reason, security and deletion are needed everywhere.
+    - Illinois has the highest risk of lawsuits. Texas has the largest single settlement.
+    - India's law has no separate category for biometrics, but the general duties apply.
 
 <div class="ek-next" markdown>
-[GDPR & eKYC](gdpr-ekyc.md)
+[GDPR](gdpr-ekyc.md)
 [India DPDP Act](india-dpdp-act.md)
-[Biometric Data Protection](biometric-data-protection.md)
+[Protecting biometric data](biometric-data-protection.md)
+[eKYC rules by country](../01-identity-verification/ekyc-electronic-kyc-deep-dive.md)
 </div>

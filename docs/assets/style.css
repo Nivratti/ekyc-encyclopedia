@@ -1196,7 +1196,7 @@
 /* A few key numbers in a row. */
 .md-typeset ul.ek-stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(7.4rem, 1fr));
   gap: 0.7rem;
   margin: 1rem 0 1.4rem;
   padding: 0;

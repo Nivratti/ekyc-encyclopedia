@@ -1,27 +1,58 @@
-# ISO 19795 (biometric performance testing)
+# ISO/IEC 19795 - testing biometric accuracy
 
-**ISO/IEC 19795** defines the methodology for testing and reporting the performance of biometric systems — establishing standardized testing protocols so that performance claims are comparable and reproducible.
+**ISO/IEC 19795** describes how to test a biometric system and how to report the result, so that two test reports can be compared. It does not say what a good result is.
 
-## Key parts
+## The parts
 
-| Part | Title | Content |
-|------|-------|---------|
-| **19795-1** | Principles and framework | General testing methodology, experimental design |
-| **19795-2** | Testing methodologies for technology and scenario evaluation | Lab and scenario-based testing |
-| **19795-4** | Interoperability performance testing | Testing across different vendors' systems |
-| **19795-7** | Testing of on-card biometric comparison | For smart card-based biometrics |
+| Part | Topic |
+|------|-------|
+| **1** | Principles: test design, sample sizes, error rates, reporting (2021) |
+| **2** | Technology and scenario tests in a laboratory |
+| **4** | Do systems of different vendors work together? |
+| **5** | Access control |
+| **6** | Operational tests with real users |
+| **7** | Matching on a chip card |
+| **9** | Mobile devices |
+| **10** | Differences between groups of people (2024) |
 
-## Key metrics defined
+## Three kinds of test
 
-FAR, FRR, EER, FTA (Failure to Acquire), FTE (Failure to Enroll), FTC (Failure to Capture) — all standardized in ISO 19795.
+<ol class="ek-flow">
+<li><strong>Technology test</strong>Algorithm against a fixed set of images. Repeatable, but without capture.</li>
+<li><strong>Scenario test</strong>Real people use the full system in a controlled room.</li>
+<li><strong>Operational test</strong>The real system with real customers.</li>
+</ol>
+
+An excellent technology test does not guarantee a good operational result. Light, phones and habits are missing in the first one.
+
+## The terms
+
+| Term | Meaning |
+|------|---------|
+| **FMR, FNMR** | Errors of one comparison |
+| **FAR, FRR** | Errors of a whole attempt, including failed captures |
+| **FTA** | Failure to acquire: no usable image |
+| **FTE** | Failure to enroll: the person cannot be registered |
+| **FPIR, FNIR** | Errors of a search in a database |
+
+See [error rates explained](../02-biometrics-face/biometric-performance-metrics.md) for formulas and examples.
+
+## Reading a report
+
+- Which part of the standard was followed, and which kind of test was it?
+- How many different people, not only how many images?
+- At which threshold, and is it the one you will use?
+- Were failed captures counted or quietly removed?
+- Are results shown by age, sex and skin tone?
 
 !!! success "Key takeaways"
-    - ISO 19795 ensures **biometric performance claims are standardized and comparable**
-    - Defines the methodology for measuring FAR, FRR, EER, and other metrics
-    - Referenced by NIST FRVT, iBeta, and other testing programs
-    - Essential for **vendor evaluation** — performance must be tested per ISO 19795
+    - The standard makes tests comparable. It has no pass mark.
+    - Ask for scenario or operational results, not only algorithm results.
+    - Part 10 from 2024 is the reference for fairness tests.
 
 <div class="ek-next" markdown>
-[Biometric Performance Metrics](../02-biometrics-face/biometric-performance-metrics.md)
-[NIST FRVT](../02-biometrics-face/nist-frvt.md)
+[Error rates explained](../02-biometrics-face/biometric-performance-metrics.md)
+[NIST FRTE](../02-biometrics-face/nist-frvt.md)
+[ISO/IEC 30107](iso-30107-overview.md)
+[Fairness and bias](../02-biometrics-face/biometric-fairness-bias.md)
 </div>

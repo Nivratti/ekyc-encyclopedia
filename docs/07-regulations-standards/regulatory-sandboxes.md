@@ -1,25 +1,37 @@
-# Regulatory sandboxes for eKYC
+# Regulatory sandboxes
 
-**Regulatory sandboxes** allow fintech companies and eKYC providers to test innovative verification approaches in a controlled environment with regulatory oversight — before full market deployment.
+A **regulatory sandbox** lets a company test a new idea with real customers under the eyes of the regulator, for a limited time and with limits on volume. It helps when a rule does not fit a new method, or when nobody knows whether it does.
 
-## Notable sandboxes
+## Examples
 
-| Sandbox | Country | eKYC Relevance |
-|---------|---------|---------------|
-| **RBI Sandbox** | India | Tested digital KYC innovations, V-KYC enhancements |
-| **FCA Sandbox** | UK | Tested biometric verification, digital identity solutions |
-| **MAS Sandbox** | Singapore | Tested AI-based KYC, blockchain identity |
-| **ADGM RegLab** | Abu Dhabi | Tested remote onboarding, biometric solutions |
-| **BaFin Sandbox** | Germany | Tested VideoIdent processes |
-| **EU Regulatory Sandbox (AI Act)** | EU | Specifically for AI systems including biometric verification |
+| Program | Country | Good to know |
+|---------|---------|--------------|
+| **RBI Regulatory Sandbox** | India | Works with themes and an open application route |
+| **FCA Regulatory Sandbox** | United Kingdom | Started in 2016, the model for many others |
+| **MAS FinTech Regulatory Sandbox** | Singapore | Includes a faster version for simple cases |
+| **HKMA Supervisory Sandbox** | Hong Kong | For banks and their technology partners |
+| **ADGM RegLab** | Abu Dhabi | For firms in the financial free zone |
+| **AI sandboxes** | EU | Every member state needs one by August 2027 under the AI Act |
+
+Not every country has a financial sandbox. Germany's BaFin, for example, offers an innovation contact point but applies the same rules to everyone.
+
+## Before you apply
+
+- **Is there a real rule problem?** If your product already fits the rules, you do not need a sandbox.
+- **What will you measure?** Define success, failure and stop criteria in advance.
+- **How are customers protected?** Consent, limits, a fallback and compensation.
+- **What happens at the end?** Leaving the sandbox means a full license, a change of the rule or closing the test.
+
+!!! warning "What a sandbox is not"
+    Taking part is not an approval of the product. Privacy law and anti-money laundering law still apply unless the regulator says otherwise in writing.
 
 !!! success "Key takeaways"
-    - Sandboxes enable **testing innovative eKYC** approaches with regulatory safety net
-    - **RBI, FCA, MAS** have the most active sandboxes for eKYC innovation
-    - **EU AI Act** mandates regulatory sandboxes specifically for AI — including biometric eKYC
-    - Sandbox success often leads to **regulatory acceptance** of new verification methods
+    - Useful for new methods that the rules do not cover yet.
+    - Agree on measures, limits and the exit before the start.
+    - Not a quality seal and not a shortcut to a license.
 
 <div class="ek-next" markdown>
-[eKYC Future Trends](../00-foundations/ekyc-future-trends.md)
-[RBI KYC Master Direction](rbi-kyc-master-direction.md)
+[Compliance program](building-compliance-program.md)
+[EU AI Act](eu-ai-act-biometrics.md)
+[Rules in other regions](regional-kyc-regulations.md)
 </div>

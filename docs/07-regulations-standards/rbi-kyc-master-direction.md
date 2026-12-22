@@ -1,55 +1,72 @@
-# RBI KYC Master Direction
+# India: RBI KYC rules
 
-The **RBI Master Direction on KYC** (updated periodically) is India's definitive regulation governing customer identification and verification for all Regulated Entities (REs) — banks, NBFCs, payment banks, and other financial institutions.
+The **Reserve Bank of India (RBI)** sets the KYC rules for banks, finance companies and payment firms. On **28 November 2025** it replaced the well-known Master Direction of 2016 with **ten separate KYC Directions**, one for each type of institution. The core duties stayed largely the same, but old paragraph numbers are no longer valid.
 
-## Accepted eKYC methods
+## How a customer can be identified
 
-| Method | How It Works | Assurance |
-|--------|-------------|-----------|
-| **Aadhaar OTP eKYC** | Customer enters Aadhaar number + OTP sent to registered mobile | Substantial |
-| **Aadhaar biometric eKYC** | Fingerprint/iris matched against UIDAI database | High |
-| **Aadhaar offline XML** | Customer downloads signed XML from UIDAI, shares with FI | Substantial |
-| **Video-based Customer Identification (V-CIP)** | Live video call with trained RE official | High |
-| **DigiLocker** | Pull verified documents from government repository | Substantial |
-| **cKYC download** | Download existing KYC from central registry (CERSAI) | Substantial |
-| **OVD-based digital** | Officially Valid Document scanned + verified | Varies |
+| Method | How it works | Good to know |
+|--------|--------------|--------------|
+| **Aadhaar e-KYC, biometric** | Fingerprint, iris or face checked by UIDAI | For permitted institutions, always voluntary |
+| **Aadhaar e-KYC, OTP** | Code sent to the registered mobile number | Account limits apply, see below |
+| **Offline Aadhaar** | Signed XML file or Secure QR code | Check the signature |
+| **Video KYC (V-CIP)** | Live call with an official of the bank | Equal to face to face |
+| **Digital KYC** | Officer takes live photos of customer and ID with location | Officer must be present |
+| **DigiLocker** | Digitally signed documents from the issuer | Counts as an equivalent e-document |
+| **Central KYC record** | Download with the KYC identifier and consent | Must be current |
 
-## Key requirements
+**Officially valid documents** are the passport, driving licence, proof of Aadhaar number, voter ID, NREGA job card and a letter from the National Population Register. PAN or Form 60 is needed in addition.
 
-| Requirement | Details |
-|-------------|---------|
-| **Risk categorization** | Customers must be categorized as low/medium/high/very high risk |
-| **CDD for all** | Customer Due Diligence mandatory for all account types |
-| **EDD for high-risk** | Enhanced Due Diligence for PEPs, high-risk countries, complex structures |
-| **Beneficial ownership** | UBO identification for non-individual accounts |
-| **Record keeping** | 5 years after account closure — all KYC records |
-| **Re-KYC frequency** | High risk: 2 years, Medium: 8 years, Low: 10 years |
-| **Suspicious transaction reporting** | File STR with FIU-IND within 7 days |
-| **cKYC upload** | All REs must upload KYC to CERSAI |
+## Limits for accounts opened with OTP
 
-## V-CIP (video KYC) specific requirements
+<ul class="ek-stats">
+<li><strong>₹1 lakh</strong>maximum balance</li>
+<li><strong>₹2 lakh</strong>maximum credits per financial year</li>
+<li><strong>₹60,000</strong>maximum term loans per year</li>
+<li><strong>1 year</strong>to complete full KYC, otherwise the account is closed</li>
+</ul>
 
-| Requirement | Details |
-|-------------|---------|
-| **Agent** | Must be RE official (not outsourced) |
-| **Recording** | Full video recorded, stored securely |
-| **Geo-tagging** | GPS location captured |
-| **Aadhaar OTP** | Must be verified during session |
-| **Face match** | Customer face matched against OVD photo |
-| **Randomized questions** | To verify live interaction (not pre-recorded) |
-| **Concurrent sessions** | Agent cannot handle multiple sessions |
+## Risk and review
+
+| Risk level | Full review at least every |
+|------------|----------------------------|
+| **High** | 2 years |
+| **Medium** | 8 years |
+| **Low** | 10 years |
+
+The bank sets the level and checks it at least every six months. Before a review is due it sends three notices, and three reminders afterwards. Low-risk individuals may use the account for one more year under monitoring. See [Re-KYC](../01-identity-verification/re-kyc-periodic-reverification.md).
+
+## Other duties
+
+| Topic | Rule |
+|-------|------|
+| **Beneficial owner** | More than 10% of a company or partnership, more than 15% of an association |
+| **Central registry** | File a new record within 10 days, updates within 7 days |
+| **Suspicious transaction** | Report to FIU-IND within 7 working days after the suspicion is confirmed |
+| **Sanctions** | Screen against the UN lists and the lists of the Home Ministry |
+| **Records** | At least five years after the relationship ends |
+| **People with disabilities** | No rejection without a human decision, and accessible liveness checks |
+| **Alternatives** | A customer who does not want to use Aadhaar must have another option |
+
+## Recent changes
+
+<ol class="ek-timeline">
+<li><b>Jun 2025</b><span>Easier updates of KYC, with fixed notices and reminders.</span></li>
+<li><b>Aug 2025</b><span>Accessibility for people with disabilities after a Supreme Court ruling.</span></li>
+<li><b>28 Nov 2025</b><span>Ten new KYC Directions replace the Master Direction of 2016.</span></li>
+<li><b>Dec 2025</b><span>A current central KYC record can be used without checking identity and address again.</span></li>
+<li><b>Nov 2026</b><span>Procedure for suspected mule accounts added.</span></li>
+</ol>
 
 !!! success "Key takeaways"
-    - RBI KYC Master Direction is **the definitive reference** for eKYC in India
-    - **7 accepted eKYC methods** — Aadhaar-based methods dominate
-    - **V-CIP** has the most detailed requirements — live video, agent, recording, geo-tag, Aadhaar OTP
-    - **Risk-based approach** mandated — different CDD levels for different risk categories
-    - **cKYC upload mandatory** — all REs must contribute to central registry
-    - **5-year record retention** after account closure
+    - Look for the direction for your type of institution. The single Master Direction of 2016 is history.
+    - OTP-based accounts are limited until full KYC is done.
+    - Video KYC equals a personal visit when all its conditions are met.
+
+<p class="ek-sources" markdown="span">**Sources:** [Reserve Bank of India](https://www.rbi.org.in/), [KYC requirements in India](https://complead.ai/blog/kyc-requirements-in-india) and [RBI replaces the 2016 rules](https://taxguru.in/rbi/rbi-replaces-2016-kyc-rules-2025-framework.html). Checked in December 2026.</p>
 
 <div class="ek-next" markdown>
+[Video KYC](../01-identity-verification/vkyc-video-kyc.md)
+[Central KYC](../01-identity-verification/ckyc-central-kyc.md)
 [India DPDP Act](india-dpdp-act.md)
 [India Stack](../04-digital-identity/india-stack.md)
-[Video KYC](../01-identity-verification/vkyc-video-kyc.md)
-[Central KYC (cKYC)](../01-identity-verification/ckyc-central-kyc.md)
 </div>

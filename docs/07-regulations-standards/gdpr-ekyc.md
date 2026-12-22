@@ -1,78 +1,65 @@
-# GDPR & eKYC
+# GDPR and eKYC
 
-The **General Data Protection Regulation (GDPR)** is the EU's comprehensive data protection law that significantly impacts eKYC operations — particularly the processing of **biometric data**, which GDPR classifies as a special category requiring enhanced protections.
+The **General Data Protection Regulation (GDPR)** applies whenever you process data of people in the EU. eKYC touches its strictest part, because a face used to recognize someone is a **special category** of data.
 
-## Key GDPR provisions for eKYC
+## Two legal grounds, not one
 
-| Provision | Impact on eKYC |
-|-----------|---------------|
-| **Article 6** — Lawful basis | eKYC processing typically relies on legal obligation (AML compliance) or legitimate interest |
-| **Article 9** — Special categories | Biometric data (face photos, embeddings) requires explicit consent OR legal obligation exemption |
-| **Article 13/14** — Transparency | Must inform users what data is collected, why, how long it's kept, who processes it |
-| **Article 15** — Right of access | Users can request copies of their eKYC data |
-| **Article 17** — Right to erasure | Users can request deletion (limited by AML record-keeping requirements) |
-| **Article 22** — Automated decisions | Individuals have right not to be subject to solely automated decisions with legal effects |
-| **Article 25** — Privacy by design | eKYC systems must implement data minimization and protection by design |
-| **Article 35** — DPIA | Data Protection Impact Assessment required for biometric processing |
+| Question | Article | Typical answer for eKYC |
+|----------|---------|-------------------------|
+| Why may you process personal data at all? | 6 | Legal obligation, because anti-money laundering law requires the check |
+| Why may you process biometric data? | 9 | **Explicit consent**, or a law that allows it for an important public interest |
 
-## Biometric data under GDPR
+A legal obligation to check identity does not automatically allow face recognition. Consent must be free, so people need **another way** to complete the check, for example a branch or an e-ID.
 
-| Aspect | GDPR Requirement |
-|--------|-----------------|
-| **Classification** | Article 9: "special category" — highest protection level |
-| **Lawful basis** | Explicit consent OR necessary for legal obligation (AML/KYC) |
-| **DPIA required** | Yes — mandatory for systematic biometric processing |
-| **Data minimization** | Only collect biometric data necessary for verification purpose |
-| **Storage limitation** | Delete biometric data when no longer needed (but AML: retain 5 years) |
-| **Security** | Encryption at rest and in transit, access controls, pseudonymization |
+## The articles that matter most
 
-## GDPR vs AML record-keeping tension
+| Article | Meaning for eKYC |
+|---------|------------------|
+| **5** | Collect little, use it for one purpose, delete it on time |
+| **13, 14** | Explain who processes what, why, for how long and with whom it is shared |
+| **15 to 17** | People can see, correct and in some cases delete their data |
+| **22** | A person must be reachable when a machine makes an important decision |
+| **25** | Privacy built into the design |
+| **28** | Contract with the eKYC vendor as processor |
+| **33, 34** | Report a data breach within 72 hours |
+| **35** | Impact assessment before you start using biometrics |
+| **44 to 49** | Conditions for sending data outside the EU |
 
-```mermaid
-graph TD
-    A[GDPR says] --> B["Delete data when purpose fulfilled<br/>(right to erasure)"]
-    C[AML law says] --> D["Retain KYC records for 5 years<br/>after relationship ends"]
+## Delete or keep?
 
-    B --> E{Conflict?}
-    D --> E
+Anti-money laundering law says keep, GDPR says delete. Both are right, one after the other:
 
-    E --> F["Resolution: AML legal obligation<br/>overrides erasure right during<br/>retention period (GDPR Art. 17(3)(b))"]
+<ol class="ek-flow">
+<li><strong>During the relationship</strong>Keep what the check requires.</li>
+<li><strong>Five years after it ends</strong>Keep the KYC evidence, because the law requires it. A deletion request can be refused for these records.</li>
+<li><strong>After that</strong>Delete, also in backups, unless another law applies.</li>
+</ol>
 
-    style F fill:#10b98126,stroke:#10b981
-```
+Data that the law does **not** require, such as extra video frames or data of people who never became customers, has to go much earlier.
 
-## Practical compliance steps
+## Checklist
 
-| Step | Implementation |
-|------|---------------|
-| **1. Lawful basis** | Document reliance on legal obligation (AML) for identity verification |
-| **2. Consent for biometrics** | Obtain explicit, specific, informed consent for biometric processing (or rely on AML legal obligation exemption per member state) |
-| **3. Privacy notice** | Clear information about eKYC data processing, purposes, retention, rights |
-| **4. DPIA** | Conduct Data Protection Impact Assessment before deploying biometric eKYC |
-| **5. Data minimization** | Only capture what's needed — don't store raw images if embeddings suffice |
-| **6. Retention policy** | 5-year retention (AML), then automatic deletion |
-| **7. Sub-processor agreements** | DPA with eKYC vendor (processor) covering Article 28 requirements |
-| **8. Cross-border transfers** | SCCs or adequacy decision for data transfers outside EU |
+1. Write down both legal grounds for each data type.
+2. Offer an alternative without biometrics.
+3. Do the impact assessment before launch.
+4. Sign a processor contract, and list all sub-processors and countries.
+5. Set deletion dates in the system, not only in a policy.
+6. Do not train models with customer data unless you have a separate legal ground.
 
-## Penalties
+## Fines
 
-| Violation Level | Maximum Fine | Example Violation |
-|----------------|-------------|-------------------|
-| **Article 83(4)** | €10M or 2% global turnover | Inadequate security, no DPIA |
-| **Article 83(5)** | €20M or 4% global turnover | Unlawful processing of biometric data, no consent |
-
-**Notable case**: Meta — €1.2B fine (2023) for inadequate data transfer safeguards.
+Up to €10 million or 2% of worldwide turnover for organizational failures, and up to €20 million or 4% for violations of the basic principles or people's rights, whichever is higher.
 
 !!! success "Key takeaways"
-    - GDPR classifies biometrics as **special category data** — highest protection level
-    - eKYC typically relies on **AML legal obligation** as lawful basis, but some member states require explicit consent for biometrics
-    - **DPIA is mandatory** before deploying biometric eKYC in the EU
-    - AML 5-year retention **overrides** right to erasure during the retention period
-    - **Data minimization** is key — don't store more than needed (prefer embeddings over raw images)
-    - Fines up to **€20M or 4% global turnover** for non-compliance
+    - Biometric data needs a second legal ground on top of the first.
+    - Consent is only valid when there is a real alternative.
+    - Keep KYC evidence for five years, and delete the rest much earlier.
+
+<p class="ek-sources" markdown="span">**Source:** [Regulation (EU) 2016/679](https://eur-lex.europa.eu/eli/reg/2016/679/oj)</p>
 
 <div class="ek-next" markdown>
-[India DPDP Act](india-dpdp-act.md)
-[Biometric Data Protection](biometric-data-protection.md)
-[Global Privacy Laws for eKYC](global-privacy-laws-ekyc.md)
+[Protecting biometric data](biometric-data-protection.md)
+[EU AI Act](eu-ai-act-biometrics.md)
+[Privacy laws worldwide](global-privacy-laws-ekyc.md)
+[Explaining decisions](algorithmic-accountability.md)
 </div>
