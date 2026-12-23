@@ -1,6 +1,7 @@
 name: Documentation
 
-# Pull requests build and check the site. A push to main also publishes it to the gh-pages branch.
+# Pull requests build and check the site. A push to main also publishes it.
+# Settings > Pages > Source must be "GitHub Actions".
 on:
   push:
     branches: [main]
@@ -28,32 +29,25 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: zensical build --clean --strict
       - run: python tools/check_docs.py
-      - name: Keep the site for publishing
+      - name: Upload the site for GitHub Pages
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-pages-artifact@v4
         with:
-          name: site
           path: site
-          if-no-files-found: error
-          retention-days: 7
 
-  publish:
+  deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: write
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: site
-          path: site
-      - run: python3 -m pip install ghp-import==2.1.0
-      - name: Publish to gh-pages
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch --depth=1 origin gh-pages:refs/remotes/origin/gh-pages || true
-          python3 -m ghp_import --no-jekyll --push --force --message "Deploy ${GITHUB_SHA::7} with Zensical" site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
