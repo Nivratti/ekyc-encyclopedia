@@ -1,129 +1,61 @@
-# 📚 eKYC Knowledge Base
+# eKYC Encyclopedia
 
-**The Complete Encyclopedia of Electronic Know Your Customer**
+A plain-language reference for electronic Know Your Customer: identity checks, biometrics, documents, fraud, regulation, engineering and business.
 
-212 in-depth articles · 105,000+ words · 12 sections · Built with MkDocs Material
+**Read it here:** [https://nivratti.github.io/ekyc-encyclopedia/](https://nivratti.github.io/ekyc-encyclopedia/)
 
----
+## Sections
 
-## What is this?
+| Tab | Folder | Content |
+|-----|--------|---------|
+| **Basics** | `docs/00-foundations` | What KYC and eKYC are, complete flow, market, glossary |
+| **KYC & AML** | `docs/01-identity-verification`, `docs/07-regulations-standards` | Due diligence, screening, laws by region, ISO and NIST |
+| **Biometrics** | `docs/02-biometrics-face` | Face match, liveness, deepfakes, error rates |
+| **Documents** | `docs/03-document-verification` | Capture, reading, chips, forgery checks |
+| **Digital ID** | `docs/04-digital-identity` | Aadhaar, Singpass, EU wallet, verifiable credentials |
+| **Onboarding** | `docs/05-onboarding-workflow` | UX, SDK, API, decisions, review |
+| **Fraud** | `docs/06-fraud-risk` | Attack types, signals, prevention |
+| **Engineering** | `docs/09-infrastructure`, `docs/08-ai-ml-techniques` | Architecture, security, operation, machine learning |
+| **Business** | `docs/11-business-strategy`, `docs/10-case-studies` | Market, cost, product, selling, case studies |
 
-A comprehensive, structured knowledge base covering **everything about eKYC** — from foundational concepts and biometric algorithms to fraud prevention, regulatory compliance, system architecture, and business strategy. Designed as a reference for engineers, product managers, compliance officers, and anyone building or evaluating eKYC systems.
+## Work on it locally
 
-## 🔗 Live Site
+Use Python 3.12 from the project root. The site is built with [Zensical](https://zensical.org/), which reads `mkdocs.yml`.
 
-👉 **[View the Knowledge Base](https://nivratti.github.io/ekyc-encyclopedia/)** *(update after deploying to GitHub Pages)*
-
----
-
-## 📖 Sections
-
-| # | Section | Articles | Topics |
-|---|---------|----------|--------|
-| 00 | **🏗️ Foundations** | 12 | What is KYC/eKYC, ecosystem, market, use cases, trends |
-| 01 | **🔐 Identity Verification** | 18 | V-KYC, cKYC, KYB, AML/CFT, FATF, PEP, sanctions |
-| 02 | **👤 Biometrics & Face** | 34 | Face detection, recognition, liveness, deepfakes, PAD, iBeta, NIST FRVT |
-| 03 | **📄 Document Verification** | 20 | OCR pipeline, forensics, NFC, MRZ, document liveness |
-| 04 | **🌐 Digital Identity** | 12 | eIDAS, VCs, DIDs, SSI, EUDI Wallet, India Stack, Singpass |
-| 05 | **🚀 Onboarding Workflow** | 15 | SDK architecture, UX, decision engine, webhooks, orchestration |
-| 06 | **🛡️ Fraud & Risk** | 15 | Synthetic identity, fraud rings, device intelligence, AI fraud |
-| 07 | **⚖️ Regulations & Standards** | 18 | GDPR, DPDP, RBI, EU AI Act, ISO 30107, NIST 800-63 |
-| 08 | **🧠 AI/ML Techniques** | 20 | Transfer learning, ViTs, distillation, MLOps, XAI |
-| 09 | **🏗️ Infrastructure** | 18 | System architecture, GPU infra, security, HA, DR |
-| 10 | **📋 Case Studies** | 15 | Banking, fintech, crypto, telecom, regional deployments |
-| 11 | **💼 Business Strategy** | 15 | Market sizing, pricing, build vs buy, GTM, emerging markets |
-
----
-
-## 🚀 Quick Start
-
-### Prerequisites
-
-```bash
-pip install mkdocs-material
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+zensical serve
 ```
 
-### Local Development
+Open http://localhost:8000. Before you push, run the same checks as the workflow:
 
-```bash
-# Clone the repo
-git clone https://github.com/nivratti/ekyc-encyclopedia.git
-cd ekyc-encyclopedia
-
-# Serve locally with hot reload
-mkdocs serve
-
-# Open http://127.0.0.1:8000
+```sh
+zensical build --clean --strict
+python tools/check_docs.py
 ```
 
-### Build Static Site
+`tools/check_docs.py` tests every internal link, anchor and image of the built site, and that each page is in the navigation.
 
-```bash
-mkdocs build
-# Output in ./site/
+## Add or change a page
+
+1. Create the Markdown file in the matching folder, and add it to `nav` in `mkdocs.yml` and to the list in the section's `index.md`.
+2. Keep file names. They are the public addresses.
+3. Write short sentences in plain English. Start with what the thing is, use one visual where it helps, and end with *Key takeaways* and related pages.
+4. Give a source for numbers, laws and dates. Mark invented example values as such.
+5. Write HTML components as in the existing pages. Styles are in `docs/assets/style.css` with the prefix `ek-`.
+
+Charts and illustrations come from a script. Change the numbers there, not in the SVG files:
+
+```sh
+python tools/make_figures.py
 ```
 
----
+## Publishing
 
-## 🌐 Deploy to GitHub Pages
+A pull request builds and checks the site. A push to `main` also publishes it to the `gh-pages` branch, which GitHub Pages serves.
 
-### Option 1: One-Command Deploy
+## Note
 
-```bash
-mkdocs gh-deploy
-```
-
-This builds the site and pushes to the `gh-pages` branch automatically.
-
-### Option 2: GitHub Actions (Automated)
-
-Add `.github/workflows/deploy.yml` (included in this repo) to auto-deploy on every push to `main`.
-
----
-
-## 📁 Project Structure
-
-```
-ekyc-encyclopedia/
-├── mkdocs.yml              # MkDocs configuration + nav
-├── README.md               # This file
-├── MASTER_PLAN.md           # Original planning document
-├── .github/
-│   └── workflows/
-│       └── deploy.yml       # GitHub Actions CI/CD
-└── docs/
-    ├── index.md             # Home page
-    ├── 00-foundations/       # 12 articles
-    ├── 01-identity-verification/  # 18 articles
-    ├── 02-biometrics-face/   # 34 articles
-    ├── 03-document-verification/  # 20 articles
-    ├── 04-digital-identity/  # 12 articles
-    ├── 05-onboarding-workflow/  # 15 articles
-    ├── 06-fraud-risk/        # 15 articles
-    ├── 07-regulations-standards/  # 18 articles
-    ├── 08-ai-ml-techniques/  # 20 articles
-    ├── 09-infrastructure/    # 18 articles
-    ├── 10-case-studies/      # 15 articles
-    └── 11-business-strategy/ # 15 articles
-```
-
----
-
-## 🛠️ Tech Stack
-
-- **[MkDocs](https://www.mkdocs.org/)** — Static site generator
-- **[Material for MkDocs](https://squidfunk.github.io/mkdocs-material/)** — Theme with search, dark mode, navigation
-- **Mermaid** — Diagrams and flowcharts
-- **GitHub Pages** — Hosting
-
----
-
-## 📄 License
-
-This knowledge base is intended for educational and reference purposes.
-
----
-
-## 🙏 Acknowledgments
-
-Built as a comprehensive reference for the eKYC industry, synthesizing knowledge from academic papers, industry standards (NIST, ISO, ICAO, FATF), regulatory frameworks, and vendor documentation.
+Educational reference, not legal advice. The main legal dates and figures were last checked in December 2026. Corrections are welcome as an issue or a pull request.

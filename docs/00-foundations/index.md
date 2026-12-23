@@ -18,6 +18,7 @@ Start here if eKYC is new to you. These pages explain what an identity check has
 - [What is eKYC](what-is-ekyc.md): types of eKYC and the technology behind them
 - [KYC vs eKYC](kyc-vs-ekyc.md): side-by-side comparison and a simple cost formula
 - [Why eKYC matters](why-ekyc-matters.md): benefits, and what it does not solve
+- [Glossary](glossary.md): abbreviations and terms in one line each
 
 **How it works**
 
