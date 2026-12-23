@@ -1,60 +1,60 @@
 # Document understanding models
 
-**Document understanding models** go beyond OCR — they jointly process text, visual layout, and image features to extract structured data from documents. Instead of detecting text, reading it, then mapping fields separately, these models understand the entire document holistically.
+OCR returns lines of text. **Document understanding** answers the next question: what does each line mean? These models look at the words, their position and the image together, the way a person does.
 
-## Key models
+## Three generations
 
-| Model | Year | Architecture | Key Innovation |
-|-------|------|-------------|----------------|
-| **LayoutLM** | 2020 | BERT + 2D position embeddings | First to combine text + layout |
-| **LayoutLMv2** | 2021 | Multimodal (text + layout + image) | Added visual features from image |
-| **LayoutLMv3** | 2022 | Unified multimodal pretraining | Unified text-image pretraining, no CNN needed |
-| **LiLT** | 2022 | Language-Independent Layout Transformer | Layout knowledge transfers across languages |
-| **Donut** | 2022 | Swin Transformer → BART decoder | End-to-end: image → JSON, no separate OCR |
-| **DocFormer** | 2021 | Multi-modal transformer | Shared positional encoding across modalities |
-| **UDOP** | 2023 | Unified Document Processing | Single model for all document tasks |
-
-## LayoutLMv3 (most used in eKYC)
+| Generation | Examples | How it works |
+|------------|----------|--------------|
+| **OCR plus layout model** | LayoutLM, LayoutLMv3, LiLT | Reads text and positions from OCR, then labels each word |
+| **Without OCR** | Donut | Looks at the image and writes the fields directly |
+| **Vision-language models** | Large general models, open and commercial | Answers questions about any image: "What is the date of birth?" |
 
 ```mermaid
-graph TD
-    A[Document Image] --> B[Patch Embeddings<br/>Visual features from image patches]
-    C[OCR Text] --> D[Word Embeddings<br/>Token-level text features]
-    E[Bounding Boxes] --> F[Layout Embeddings<br/>2D position features]
-
-    B & D & F --> G[Multimodal Transformer<br/>Cross-attention across modalities]
-    G --> H[Field Classification Head<br/>name / DOB / id_number / address / ...]
-
-    style G fill:#6366f126,stroke:#6366f1
+graph LR
+    A["Card image"] --> B["OCR:<br/>words and positions"]
+    A --> C["Layout model"]
+    B --> C
+    C --> D["name, birth date,<br/>number, expiry"]
+    D --> E["Validation"]
+    style E fill:#6366f126,stroke:#6366f1
 ```
 
-### LayoutLMv3 for eKYC
+## Choosing a model
 
-| Aspect | Details |
-|--------|---------|
-| **Input** | Document image + OCR text + bounding boxes |
-| **Training** | Pre-trained on 11M documents, fine-tune on ID-specific data |
-| **Output** | Token-level labels: which text belongs to which field |
-| **Languages** | Works across languages (pre-trained on multilingual data) |
-| **Accuracy** | 95%+ field extraction accuracy on standard ID cards |
-| **Speed** | 50-200ms per document (GPU) |
+| Model | Languages | License of the weights | Note |
+|-------|-----------|------------------------|------|
+| **LayoutLMv3** | English, plus a Chinese version | Non-commercial (CC BY-NC-SA) | Often recommended, but not free for products |
+| **LayoutXLM** | Many | Non-commercial (CC BY-NC-SA) | The multilingual relative |
+| **LiLT** | Any, combine it with a text model of your choice | MIT | Good choice for products and mixed scripts |
+| **Donut** | Depends on training | MIT | Needs many examples of your documents |
 
-## Donut (OCR-free alternative)
+Licenses change. Read the model card before you build on it.
 
-| Advantage | Disadvantage |
-|-----------|-------------|
-| No separate OCR needed | Requires large training data |
-| End-to-end trainable | Slower than LayoutLMv3 + dedicated OCR |
-| Naturally handles complex layouts | Less interpretable (no intermediate OCR output) |
+## Large vision-language models
+
+They read documents they have never seen, which is valuable for rare types and for proof of address. Their weaknesses matter in eKYC:
+
+- They **invent** unreadable characters without a warning.
+- The same image can give different answers.
+- They have no reliable confidence value.
+- Text on the document can contain instructions for the model.
+- An external service means that ID images leave your system.
+
+Use them to **propose** values. Accept a value only when a check digit, a second reading or a register confirms it.
+
+## How many examples do you need?
+
+For a layout model, 50 to 200 labeled images per document type are a common start. Include poor photos. Label difficult cases by hand twice and compare, because labeling errors limit the result.
 
 !!! success "Key takeaways"
-    - **LayoutLMv3** is the standard for document field extraction — multimodal (text + layout + image)
-    - **LiLT** is ideal for multilingual eKYC — layout knowledge transfers across languages
-    - **Donut** offers an OCR-free alternative — image directly to structured JSON
-    - These models **replace template-based extraction** for diverse document types
-    - Fine-tuning on ID-specific data is essential — general document models need adaptation
+    - Layout models help when templates no longer scale.
+    - Check the license. Popular weights are not free for commercial use.
+    - Vision-language models propose, rules decide.
 
 <div class="ek-next" markdown>
-[OCR Pipeline for ID Documents](ocr-pipeline-id-documents.md)
-[Multi-Language OCR](multi-language-ocr.md)
+[OCR pipeline](ocr-pipeline-id-documents.md)
+[Foundation models](../08-ai-ml-techniques/foundation-models-ekyc.md)
+[Check the data](document-data-verification.md)
+[Active learning](../08-ai-ml-techniques/active-learning.md)
 </div>

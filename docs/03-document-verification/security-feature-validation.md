@@ -1,40 +1,56 @@
-# Security feature validation
+# Security features
 
-Modern identity documents contain multiple **physical and digital security features** — holograms, UV patterns, microprint, watermarks, and NFC chips. Validating these features confirms the document is a genuine government-issued original.
+ID documents contain features that are hard to copy: holograms, special inks, tiny print, patterns under ultraviolet light. They were designed for a person who holds the card. A phone camera sees only some of them.
 
-## Security feature types
+## What a phone can see
 
-| Feature | What It Is | Verifiable via Camera? |
-|---------|-----------|----------------------|
-| **Hologram/OVD** | Optically variable device that changes appearance with viewing angle | Partially — multi-frame video capture |
-| **UV features** | Patterns visible only under ultraviolet light | No — requires UV light source |
-| **Microprint** | Extremely small text visible only under magnification | Partially — high-res camera |
-| **Watermark** | Pattern embedded in document material | Partially — with backlighting |
-| **Intaglio printing** | Raised ink detectable by touch | No — requires physical inspection |
-| **Laser perforation** | Micro-holes forming patterns | Partially — with backlighting |
-| **Security thread** | Embedded metallic thread | Partially — with close-up |
-| **Color-shifting ink** | Ink that changes color with viewing angle | Yes — multi-frame capture |
-| **NFC chip** | Cryptographically signed digital data | Yes — NFC-enabled phone |
+| Feature | With a normal phone? | How |
+|---------|----------------------|-----|
+| **Hologram and similar images** | Partly | Short video while tilting |
+| **Color-changing ink** | Partly | Short video while tilting |
+| **Second, transparent photo** | Yes | Compare with the main photo |
+| **Fine line patterns (guilloche)** | Partly | Sharp close-up |
+| **Micro text** | Rarely | Needs a macro photo |
+| **Raised print, laser engraving** | Hardly | Light from the side can show it |
+| **Watermark, security thread** | No | Needs light from behind |
+| **Ultraviolet patterns** | No | Needs a UV lamp |
+| **Chip** | **Yes** | [NFC](nfc-chip-reading.md), the strongest feature of all |
 
-## Hologram detection via camera
+Do not promise a customer or a bank that your app "checks 50 security features". Ask which of them really work on a normal phone photo.
+
+## Checking a hologram on video
 
 ```mermaid
-graph TD
-    A[Multi-Frame Video Capture] --> B[User tilts document]
-    B --> C[Detect color/brightness changes<br/>in expected hologram region]
-    C --> D{Expected hologram response?}
-    D -->|Yes - optical change detected| E[Hologram present]
-    D -->|No change - likely flat reproduction| F[Hologram absent]
+graph LR
+    A["Ask to tilt the card<br/>slowly"] --> B["Follow the card<br/>and flatten each frame"]
+    B --> C{"Does the hologram area<br/>change color and shape?"}
+    C -->|"as expected"| D["Supports a genuine card"]
+    C -->|"no change"| E["Copy, or poor light"]
+    E --> F["Try again, then review"]
+    style D fill:#10b98126,stroke:#10b981
+    style F fill:#f59e0b26,stroke:#f59e0b
 ```
 
+A cheap sticker also shines. The model has to know the **right** pattern for this document and version, not only that something glitters.
+
+## Knowing what should be there
+
+Each version of a document has its own features at its own places. Good sources:
+
+- The EU's **PRADO** collection, public and free
+- **Keesing Documentchecker** and similar commercial databases
+- Descriptions published by the issuing authorities
+
+Keep one reference sheet per document version: features, position, what a camera can see, known fakes.
+
 !!! success "Key takeaways"
-    - Most security features **cannot be fully verified** through a phone camera alone
-    - **Holograms** can be partially verified by detecting optical variability in multi-frame video
-    - **NFC chips** provide the strongest remote verification — cryptographically signed data
-    - Phone-based eKYC relies primarily on **document forensics + document liveness** rather than physical security features
-    - **V-KYC agents** can instruct users to tilt documents for hologram verification
+    - Most features were made for hands and eyes, not for phones.
+    - Video with a tilted card can support the check for holograms and inks.
+    - The chip replaces almost all of them, where it exists.
 
 <div class="ek-next" markdown>
-[NFC Chip Reading](nfc-chip-reading.md)
-[Document Forensics Overview](document-forensics-overview.md)
+[NFC chips](nfc-chip-reading.md)
+[Document liveness](document-liveness.md)
+[Video KYC](../01-identity-verification/vkyc-video-kyc.md)
+[ID documents worldwide](id-document-types-worldwide.md)
 </div>

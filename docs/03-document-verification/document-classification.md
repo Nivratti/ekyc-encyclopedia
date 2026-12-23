@@ -1,80 +1,71 @@
 # Document classification
 
-**Document classification** automatically identifies the type and country of an identity document from a captured image. With **6,000+ document types globally** (and hundreds of format variants), classification must determine: What country? What document type? What version/generation?
+Before you can read a document you have to know what it is: which **country**, which **type**, which **version** and which **side**. The answer decides where each field is, which checks apply and whether you accept the document at all.
 
-## Classification hierarchy
+## From general to specific
 
 ```mermaid
-graph TD
-    A[Document Image] --> B[Level 1: Document Category]
-    B --> B1[Passport]
-    B --> B2[National ID]
-    B --> B3[Driving License]
-    B --> B4[Residence Permit]
-    B --> B5[Utility Bill]
-    B --> B6[Other]
-
-    B2 --> C[Level 2: Country]
-    C --> C1[India]
-    C --> C2[USA]
-    C --> C3[UK]
-    C --> C4[...]
-
-    C1 --> D[Level 3: Document Variant]
-    D --> D1[Aadhaar Card]
-    D --> D2[PAN Card]
-    D --> D3[Voter ID]
-    D --> D4[Driving License]
-
-    D1 --> E[Level 4: Version/Generation]
-    E --> E1[Aadhaar letter format]
-    E --> E2[Aadhaar PVC card]
-    E --> E3[mAadhaar digital]
-
-    style B fill:#6366f126,stroke:#6366f1
+graph LR
+    A["Photo"] --> B["Type<br/>passport, ID card,<br/>licence"]
+    B --> C["Country"]
+    C --> D["Version<br/>old or new design"]
+    D --> E["Side<br/>front or back"]
+    E --> F["Right template,<br/>rules and checks"]
+    B -.->|"not sure"| G["Unknown"]
+    C -.->|"not sure"| G
+    style G fill:#f59e0b26,stroke:#f59e0b
 ```
 
-## Model architectures
+Going step by step keeps each decision small, and a mistake is easier to find.
 
-| Approach | Architecture | Accuracy | Speed | Notes |
-|----------|-------------|----------|-------|-------|
-| **CNN classifier** | EfficientNet-B0/B2 | 98-99% | 10-30ms | Standard approach |
-| **ViT classifier** | ViT-Small/Base | 99%+ | 20-50ms | Better on diverse layouts |
-| **Hierarchical** | Level1 CNN → Level2 CNN | 99%+ | 20-60ms | Separate models per level |
-| **Multi-task** | Shared backbone + multiple heads | 98%+ | 15-30ms | Country + type + version jointly |
+## Use every clue
 
-## Challenges
+| Clue | Tells you |
+|------|-----------|
+| **MRZ** | Type and issuing country, with check digits |
+| **Barcode** | Format and issuer, for example on US licences |
+| **Words** | "REPUBLIC OF INDIA", "PERSONALAUSWEIS" |
+| **Look** | Colors, emblem, layout |
+| **Shape** | Card, passport page or paper |
+| **What the customer selected** | A hint, not proof |
 
-| Challenge | Details | Mitigation |
-|-----------|---------|------------|
-| **6000+ classes** | Massive classification space | Hierarchical: country first, then type |
-| **Visual similarity** | Many IDs look alike (same template, different country) | Fine-grained features, MRZ/text cues |
-| **New document versions** | Countries update ID formats regularly | Continuous model updates, few-shot learning |
-| **Poor image quality** | Blur, glare, partial capture | Quality-gate before classification |
-| **Double-sided** | Front and back look very different | Separate front/back classifiers |
-| **Rare documents** | Long-tail distribution — some types seen rarely | Data augmentation, few-shot approaches |
+An MRZ is more reliable than any image model. Read it first when there is one.
 
-## Document coverage by vendor
+## Methods
 
-| Vendor | Document Types | Countries |
-|--------|---------------|-----------|
-| **Regula** | 14,000+ | 247 |
-| **Sumsub** | 14,000+ | 220 |
-| **Veriff** | 12,000+ | 230 |
-| **Jumio** | 5,000+ | 200 |
-| **Onfido** | 2,500+ | 195 |
-| **HyperVerge** | 1,000+ | 150 |
-| **Microblink** | 2,500+ | 140 |
+| Method | Good for |
+|--------|----------|
+| **Image classifier** | Documents you see every day, with plenty of examples |
+| **Image embeddings with a library of samples** | Many rare types. A new document needs only a few samples and no training |
+| **Text and rules** | Documents with clear words or numbers |
+| **Vision-language model** | Unknown documents, as a helper. Check its answer |
+
+Most products combine the first two.
+
+## The answer "unknown" is important
+
+A classifier without this option will call a library card a driving licence. Set a minimum confidence for each type, and test with images that are **not** IDs: bank cards, screenshots, pets. Unknown documents go to the customer ("please choose") or to a reviewer.
+
+## Keeping up with changes
+
+Countries issue new designs every year and old ones stay valid for a long time. You need:
+
+- A list of accepted documents by country, version and expiry
+- Alerts when the share of unknown documents rises
+- A quick path from "new sample arrived" to "supported", without retraining everything
+- Reference sources such as the EU's PRADO collection for security features
+
+Vendors advertise thousands of supported documents. Ask instead: *which versions of the ten documents my customers really use, and since when?*
 
 !!! success "Key takeaways"
-    - Classification must handle **6,000+ document types** across 200+ countries
-    - **Hierarchical classification** (category → country → type → version) is the standard approach
-    - **EfficientNet/ViT** classifiers achieve 99%+ accuracy on known types
-    - **New document versions** require continuous model updates — this is ongoing maintenance
-    - Document coverage (number of supported types) is a **key vendor differentiator**
+    - Country, type, version and side, in this order.
+    - Read codes first, look at the picture second.
+    - "Unknown" must be a possible answer.
+    - Maintenance never ends, so plan for it.
 
 <div class="ek-next" markdown>
-[Document Capture & Quality](document-capture-quality.md)
-[ID Document Types Worldwide](id-document-types-worldwide.md)
-[OCR Pipeline](ocr-pipeline-id-documents.md)
+[ID documents worldwide](id-document-types-worldwide.md)
+[MRZ](mrz-parsing.md)
+[Few-shot and zero-shot](../08-ai-ml-techniques/few-shot-zero-shot.md)
+[Capture and quality](document-capture-quality.md)
 </div>

@@ -1,80 +1,95 @@
-# Document capture & quality
+# Document capture and quality
 
-**Document capture** is the process of acquiring a high-quality image of an identity document through a phone camera or scanner. Quality at capture directly determines the accuracy of all downstream processing — OCR, forensics, and face extraction.
+Every later step depends on the first photo. A sharp, complete image without glare makes reading and forgery checks easy. A poor one cannot be repaired. Good capture is therefore mostly **guidance**: help the customer take the right photo at once.
 
-## Auto-capture system
+## What a usable photo looks like
+
+<div class="ek-figs ek-figs--four" markdown>
+<figure class="ek-fig" markdown>
+![The whole card is visible and sharp](../assets/images/doc-good.svg)
+<figcaption><strong><span class="ek-dot ek-dot--ok"></span>Good</strong>All corners, sharp, even light.</figcaption>
+</figure>
+<figure class="ek-fig" markdown>
+![A bright reflection covers part of the text](../assets/images/doc-glare.svg)
+<figcaption><strong><span class="ek-dot ek-dot--bad"></span>Glare</strong>"Tilt the card a little."</figcaption>
+</figure>
+<figure class="ek-fig" markdown>
+![The card is blurred](../assets/images/doc-blur.svg)
+<figcaption><strong><span class="ek-dot ek-dot--bad"></span>Blur</strong>"Hold still."</figcaption>
+</figure>
+<figure class="ek-fig" markdown>
+![Part of the card is outside the frame](../assets/images/doc-cut.svg)
+<figcaption><strong><span class="ek-dot ek-dot--bad"></span>Cut off</strong>"Show the whole card."</figcaption>
+</figure>
+</div>
+
+## Automatic capture
 
 ```mermaid
-graph TD
-    A[Camera Preview] --> B[Real-Time Analysis]
-    B --> C{Document detected?}
-    C -->|No| D["Guide: 'Place document in frame'"]
-    C -->|Yes| E[Quality Checks]
-
-    E --> F{All checks pass?}
-    F -->|No| G["Guide: 'Move closer' / 'Reduce glare' / 'Hold steady'"]
-    F -->|Yes| H[Auto-Capture Triggered]
-    H --> I[High-res image saved]
-
-    D --> A
-    G --> A
-
-    style H fill:#10b98126,stroke:#10b981
+graph LR
+    A["Camera preview"] --> B{"Card found,<br/>four corners?"}
+    B -->|no| C["Show one<br/>clear hint"]
+    C --> A
+    B -->|yes| D{"Sharp, large enough,<br/>no glare?"}
+    D -->|no| C
+    D -->|"yes, for several frames"| E["Take the photo"]
+    style E fill:#10b98126,stroke:#10b981
 ```
 
-## Quality checks
+Let the app take the picture when the image is good. Pressing a button shakes the phone. Offer a manual button after a while for documents the detector does not know.
 
-| Check | Metric | Threshold | Detection Method |
-|-------|--------|-----------|-----------------|
-| **Document presence** | Detection confidence | > 0.9 | Object detection model |
-| **Full document visible** | All 4 corners detected | All inside frame | Corner detection |
-| **Blur** | Laplacian variance | > 100 | Laplacian filter |
-| **Glare/reflection** | Specular highlight area | < 5% of doc area | Highlight detection |
-| **Shadow** | Luminance uniformity | Variance < threshold | Regional brightness analysis |
-| **Resolution** | DPI equivalent | > 300 DPI | Pixel density calculation |
-| **Tilt/skew** | Angle from horizontal | < 10° | Corner-based angle computation |
-| **Distance** | Document size in frame | 60-90% of frame | Bounding box ratio |
-| **Lighting** | Mean brightness | 80-220 | Histogram analysis |
-| **Occlusion** | Finger/thumb overlap | < 3% overlap | Hand detection model |
+## Checks and starting values
 
-## Perspective correction
+| Check | Starting point |
+|-------|----------------|
+| **Corners** | All four visible, with a small margin |
+| **Size** | The card fills 60% to 90% of the frame and is at least 1,000 pixels wide |
+| **Angle** | Less than about 15° in each direction |
+| **Sharpness** | Measured on the text, after scaling to a fixed size. Calibrate it yourself |
+| **Glare** | No bright spot over text, photo or MRZ |
+| **Fingers** | Do not cover text or photo |
 
-After capture, apply perspective transform to get a flat, rectangular document image:
+At 1,000 pixels a bank-sized card has about 300 dots per inch, which is enough for small print and MRZ.
+
+## Straighten the image
 
 ```python
 import cv2
 import numpy as np
 
-def perspective_correct(image, corners):
-    """
-    corners: 4 detected document corners [TL, TR, BR, BL]
-    Returns: perspective-corrected rectangular image
-    """
-    # Target dimensions (standard ID card aspect ratio)
-    width, height = 856, 540  # ~CR80 card at 100 DPI
+WIDTH, HEIGHT = 1011, 638        # 85.60 x 53.98 mm at 300 dpi
 
-    dst = np.array([[0, 0], [width, 0], [width, height], [0, height]], dtype=np.float32)
-    M = cv2.getPerspectiveTransform(corners.astype(np.float32), dst)
-    corrected = cv2.warpPerspective(image, M, (width, height))
-    return corrected
+def order_corners(points):
+    """Return the corners as top left, top right, bottom right, bottom left."""
+    points = np.asarray(points, dtype=np.float32)
+    total, difference = points.sum(axis=1), points[:, 0] - points[:, 1]
+    return np.array([points[total.argmin()], points[difference.argmax()],
+                     points[total.argmax()], points[difference.argmin()]], dtype=np.float32)
+
+def straighten(image, corners):
+    target = np.array([[0, 0], [WIDTH - 1, 0], [WIDTH - 1, HEIGHT - 1], [0, HEIGHT - 1]], dtype=np.float32)
+    matrix = cv2.getPerspectiveTransform(order_corners(corners), target)
+    return cv2.warpPerspective(image, matrix, (WIDTH, HEIGHT), flags=cv2.INTER_AREA)
 ```
 
-## Front vs back capture
+Use 1476 × 1039 for a passport page (125 × 88 mm). Keep the **original** photo as well. Forgery and copy detection need the untouched pixels and the area around the card.
 
-| Side | What's Extracted | Special Challenges |
-|------|-----------------|-------------------|
-| **Front** | Photo, name, DOB, document number, expiry | Hologram glare over photo area |
-| **Back** | MRZ, barcode, additional data, signature | Low contrast text, barcode readability |
+## Practical advice
+
+- Ask for front **and** back when the back holds data, a barcode or an MRZ.
+- Do not accept uploads from the gallery unless you must. A live capture is much harder to fake.
+- Suggest a dark, plain background and switch off the flash.
+- Show one hint at a time, for at least a second.
+- After three failed tries, offer another document or a person to help.
 
 !!! success "Key takeaways"
-    - **Quality at capture determines everything** — poor capture = poor OCR + poor forensics
-    - **Auto-capture with real-time guidance** dramatically improves first-attempt success rate
-    - Critical checks: blur, glare, all corners visible, resolution > 300 DPI
-    - **Perspective correction** after capture normalizes the document for downstream processing
-    - Both **front and back** capture are typically needed for full data extraction
+    - Guide the customer live instead of repairing images later.
+    - At least 1,000 pixels across the card.
+    - Keep the original image for forgery checks.
 
 <div class="ek-next" markdown>
-[Document Classification](document-classification.md)
-[OCR Pipeline for ID Documents](ocr-pipeline-id-documents.md)
-[Face Quality Assessment](../02-biometrics-face/face-quality-assessment.md)
+[Classification](document-classification.md)
+[OCR pipeline](ocr-pipeline-id-documents.md)
+[Document liveness](document-liveness.md)
+[UX best practices](../05-onboarding-workflow/ekyc-ux-best-practices.md)
 </div>
