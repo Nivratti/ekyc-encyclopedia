@@ -35,7 +35,7 @@ Ask for each piece of data at the moment when the customer sees why. That raises
 | **Starling** (UK) | 2024, £29 million | Gaps in sanctions screening, new high-risk customers despite an agreed stop |
 | **Monzo** (UK) | 2025, £21 million | Controls did not keep up with growth, implausible addresses were accepted |
 
-The pattern is always the same: customers grew faster than controls. Tie growth to capacity. When the review queue is too long, slow down the marketing.
+The common thread: customers grew faster than controls. Tie growth to capacity. When the review queue is too long, slow down the marketing.
 
 ## Special risks
 
