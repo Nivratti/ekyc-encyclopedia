@@ -1,36 +1,36 @@
-# 📋 Case Studies & Implementation
+# Case studies
 
-## Real-World eKYC Implementations
+These pages look at eKYC from the user's side: what is different in each industry and region, which path works there, and how to run the project. They describe typical situations, not single companies.
 
-This section covers real-world eKYC implementations across industries and regions — what worked, what failed, lessons learned, and benchmarks for comparison.
+<ol class="ek-flow">
+<li><strong>Industry</strong>What must be proven, and what can go wrong?</li>
+<li><strong>Region</strong>Which ID, register and rules exist?</li>
+<li><strong>Delivery</strong>How do you introduce, connect and test it?</li>
+</ol>
 
----
+## Start here
 
-## Articles in This Section
+<div class="ek-cards ek-cards--three" markdown>
+[:lucide-landmark: **Banking** <span>The strictest rules, several paths and a careful rollout.</span>](banking-ekyc.md){ .ek-card }
+[:lucide-map: **India - Aadhaar at scale** <span>What the largest identity system can teach others.</span>](india-aadhaar-ekyc-scale.md){ .ek-card }
+[:lucide-clipboard-check: **Benchmarking vendors** <span>A fair test, and how many samples it needs.</span>](ekyc-benchmarking.md){ .ek-card }
+</div>
 
-### Industry Case Studies
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 1 | [Banking eKYC Implementation](banking-ekyc.md) | Full-stack bank onboarding — from legacy to digital |
-| 2 | [Fintech / Neobank Onboarding](fintech-neobank.md) | Mobile-first, speed-optimized verification |
-| 3 | [Cryptocurrency Exchange KYC](crypto-exchange-kyc.md) | High-volume, global, regulatory patchwork |
-| 4 | [Insurance KYC](insurance-kyc.md) | Document-heavy, underwriting integration |
-| 5 | [Telecom KYC](telecom-kyc.md) | SIM registration, high-volume, low-cost |
-| 6 | [Gaming & Age Verification](gaming-age-verification.md) | Minimal friction, age-only verification |
-| 7 | [Government Digital Services](government-digital-services.md) | National-scale, inclusive, multi-channel |
+## All pages
 
-### Regional Case Studies
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 8 | [India: Aadhaar-Based eKYC at Scale](india-aadhaar-ekyc-scale.md) | 100M+ monthly, multiple methods, regulatory framework |
-| 9 | [EU: eIDAS Compliant Onboarding](eu-eidas-onboarding.md) | Cross-border, NFC, EUDI Wallet preparation |
-| 10 | [USA: No National ID Challenge](usa-no-national-id.md) | 50+ DL formats, database verification, CIP compliance |
-| 11 | [Southeast Asia: Emerging Markets](southeast-asia-ekyc.md) | Mobile-first, diverse documents, financial inclusion |
-| 12 | [Africa: Financial Inclusion](africa-financial-inclusion.md) | Low connectivity, feature phones, agent-assisted |
+**By industry**
 
-### Technical Case Studies
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 13 | [Migrating from Manual to Automated KYC](manual-to-automated.md) | Change management, phased rollout |
-| 14 | [Multi-Vendor eKYC Integration](multi-vendor-integration.md) | Orchestration, best-of-breed, failover |
-| 15 | [eKYC Performance Benchmarking](ekyc-benchmarking.md) | How to evaluate vendors, run POCs, measure results |
+- [Banking](banking-ekyc.md), [fintech and neobanks](fintech-neobank.md), [crypto exchanges](crypto-exchange-kyc.md)
+- [Insurance](insurance-kyc.md), [telecom](telecom-kyc.md)
+- [Gaming and age checks](gaming-age-verification.md), [government services](government-digital-services.md)
+
+**By region**
+
+- [India](india-aadhaar-ekyc-scale.md), [European Union](eu-eidas-onboarding.md), [United States](usa-no-national-id.md)
+- [Southeast Asia](southeast-asia-ekyc.md), [Africa](africa-financial-inclusion.md)
+
+**Delivery**
+
+- [Manual to automated KYC](manual-to-automated.md)
+- [Multi-vendor integration](multi-vendor-integration.md)
+- [Benchmarking vendors](ekyc-benchmarking.md)
