@@ -1,33 +1,70 @@
-# Image & video storage
+# Image and video storage
 
-Storage strategy for eKYC images (document photos, selfies, liveness videos) — balancing access speed, cost, encryption, and regulatory retention requirements.
+Photos are the largest and the most sensitive part of eKYC data. They belong in **object storage** with encryption and clear rights, not in the database. This page helps to plan size, format, access and deletion.
 
-## Storage requirements
+## How much space?
 
-| Data Type | Size | Access Pattern | Encryption |
-|-----------|------|---------------|-----------|
-| **Document image** | 1-5 MB | Frequent during processing, rare after | AES-256 at rest |
-| **Selfie image** | 0.5-2 MB | Frequent during processing, rare after | AES-256 at rest |
-| **Liveness video** | 5-20 MB | Processing only, then archive | AES-256 at rest |
-| **Face embedding** | 2 KB | Frequent (dedup queries) | Encrypted, template-protected |
-| **OCR results** | < 10 KB | Frequent | Encrypted |
+```
+space = checks per month × size per check × months kept
+```
 
-## Estimated storage (1M verifications/month)
+| Example: 1 million checks per month | Per check | Per month | After five years |
+|-------------------------------------|-----------|-----------|------------------|
+| ID photos and selfie | 4 MB | 4 TB | 240 TB |
+| The same with a short video | 9 MB | 9 TB | 540 TB |
 
-| Component | Per Verification | Monthly Total |
-|-----------|-----------------|---------------|
-| **Images** | ~10 MB | ~10 TB |
-| **Videos** | ~15 MB (if captured) | ~15 TB |
-| **Metadata + results** | ~50 KB | ~50 GB |
-| **5-year retention** | ~25 MB | ~1.5 PB cumulative |
+The sizes are assumptions. Measure yours. And remember that many records stay longer, because the time starts when the relationship **ends**.
+
+## Format and quality
+
+- **Keep the original** exactly as the camera delivered it. Each new compression destroys traces that [forgery detection](../03-document-verification/document-forensics-overview.md) needs.
+- Make a small copy for the review screen, and use the original for models.
+- Convert special formats such as HEIC once, at the entrance, and keep both or note the change.
+- Remove location data from copies for display. Keep it with the original only if you have a purpose for it.
+- Store a **checksum**. It proves that the evidence is unchanged.
+
+## Upload without detours
+
+```mermaid
+sequenceDiagram
+    participant A as App
+    participant B as Your API
+    participant S as Storage
+    A->>B: I want to upload an ID photo
+    B-->>A: Address, valid once<br/>for five minutes
+    A->>S: Sends the photo directly
+    A->>B: Done
+    B->>S: Checks size, type, checksum
+```
+
+The large file does not pass through your API. Limit size and type already in the address.
+
+## Access
+
+| Who | What |
+|-----|------|
+| **Models** | Read originals of open sessions |
+| **Reviewers** | Small copy in the browser, with an address that expires quickly |
+| **Support** | No photos |
+| **Engineers** | No photos in production |
+| **Auditors** | Single cases on request, logged |
+
+Never use guessable names such as `customer-123/front.jpg`, and block public access for the whole account.
+
+## Cheaper storage for old data
+
+After a few months photos are hardly ever opened. Move them automatically to a cheaper class. Look at the details: archives charge for reading, for early deletion, and some need hours to answer. For small files the cost per operation can be higher than the cost of space.
+
+Versioned storage keeps "deleted" files as old versions. Set a rule that removes them, too.
 
 !!! success "Key takeaways"
-    - At scale, image/video storage grows **10-25 TB/month** — cost management is essential
-    - **Lifecycle policies** (hot → cold) reduce storage costs by 60-80%
-    - All images must be **encrypted at rest** (AES-256) with **customer-managed keys** for enterprise
-    - Consider storing **embeddings instead of raw images** where regulations allow — 1000x smaller
+    - Keep originals untouched, with a checksum.
+    - Upload directly to storage with an address that expires.
+    - Plan archive and real deletion from the start.
 
 <div class="ek-next" markdown>
-[Data Pipeline Architecture](data-pipeline-architecture.md)
-[Biometric Data Protection](../07-regulations-standards/biometric-data-protection.md)
+[Data pipeline](data-pipeline-architecture.md)
+[Encryption](data-encryption-strategy.md)
+[Document capture](../03-document-verification/document-capture-quality.md)
+[Cost](cost-optimization.md)
 </div>

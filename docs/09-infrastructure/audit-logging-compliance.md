@@ -1,37 +1,69 @@
-# Audit logging & compliance
+# Audit logs
 
-Immutable, comprehensive logging of all eKYC operations — required for regulatory audit, fraud investigation, and compliance demonstration.
+An **audit log** answers questions that are asked a year later: why was this customer approved, which model and list were used, and who looked at the photo? It is written for people outside the team, so it needs clear events and must be hard to change.
 
-## What must be logged
+## What to record
 
-| Event | Details Logged |
-|-------|---------------|
-| **Verification initiated** | Session ID, timestamp, client, user identifier |
-| **Document processed** | Document type, OCR results, forensic scores, authenticity decision |
-| **Face processed** | Liveness score, match score, decision |
-| **Screening performed** | Sanctions/PEP results, data source, timestamp |
-| **Decision made** | Auto-approve/reject/review, reason, model versions, scores |
-| **Manual review** | Agent ID, decision, reason, duration |
-| **Data access** | Who accessed what biometric data, when, why |
-| **Data deletion** | What was deleted, when, by whom/automation |
+| Event | Details |
+|-------|---------|
+| **Consent** | Text version, time, language |
+| **Check** | Result, score, threshold, version of model or list |
+| **Decision** | Outcome, rule or person, reason |
+| **Review** | Who, what was shown, decision, reason |
+| **Access** | Who opened which record, when, for which purpose |
+| **Change** | Old and new value of a rule, threshold, right or setting, and who approved it |
+| **Deletion** | What, when, by which rule |
 
-## Log requirements
+## What does not belong in it
 
-| Requirement | Implementation |
-|-------------|---------------|
-| **Immutability** | Write-once storage (S3 Object Lock, WORM) |
-| **Retention** | 5+ years (matching AML record-keeping) |
-| **Searchability** | Indexed for quick regulatory query response |
-| **Tamper evidence** | Hash chains or blockchain-based integrity verification |
-| **Access control** | Only compliance/audit team can query full logs |
+Photos, face embeddings, full ID numbers, one-time codes and passwords. Use a session ID and masked numbers. A log is copied to many places and read by many people. It must not become a second customer database.
+
+Also keep it apart from **technical logs**. Those are for finding errors and disappear after a few weeks.
+
+## Making changes visible
+
+Each entry contains the hash of the one before. Whoever changes or removes an entry breaks the chain:
+
+```python
+import hashlib
+import json
+
+def seal(entry, previous):
+    """Hash of an entry together with the hash of the entry before it."""
+    text = json.dumps(entry, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(previous.encode() + text.encode()).hexdigest()
+
+def append(log, entry):
+    log.append({"entry": entry, "hash": seal(entry, log[-1]["hash"] if log else "")})
+
+def first_error(log):
+    """Position of the first changed, removed or inserted entry, or None."""
+    previous = ""
+    for position, row in enumerate(log):
+        if row["hash"] != seal(row["entry"], previous):
+            return position
+        previous = row["hash"]
+    return None
+```
+
+A person who controls the whole log could calculate a new chain, or cut off the end. Therefore write the latest hash to a **different place** regularly, for example to write-once storage in another account. A blockchain is not needed.
+
+## How long?
+
+As long as the KYC record: in most countries at least five years **after the relationship ends**, not after the check. Records of access can have other periods. The [law overview](../01-identity-verification/ekyc-electronic-kyc-deep-dive.md) shows details by country.
+
+## Test it like an auditor
+
+Take five random customers from last year. Can you show within one hour: consent, evidence, results with versions, the decision with its reason, and everyone who saw the data? If not, you know what to improve.
 
 !!! success "Key takeaways"
-    - **Every verification decision** must be logged with full audit trail — regulatory requirement
-    - Logs must be **immutable** — prevent tampering after the fact
-    - **5-year minimum retention** aligned with AML record-keeping requirements
-    - **Data access logging** is critical for GDPR/DPDP compliance — prove who accessed biometric data
+    - Record decisions, access and changes, with versions and reasons.
+    - No photos and no full numbers in the log.
+    - Make changes visible, and keep the latest hash elsewhere.
 
 <div class="ek-next" markdown>
-[Building a Compliance Program](../07-regulations-standards/building-compliance-program.md)
-[Security Architecture](security-architecture.md)
+[Explaining decisions](../07-regulations-standards/algorithmic-accountability.md)
+[Security architecture](security-architecture.md)
+[Analytics](../05-onboarding-workflow/ekyc-analytics-reporting.md)
+[MLOps](../08-ai-ml-techniques/mlops-ekyc.md)
 </div>

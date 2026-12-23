@@ -1,33 +1,50 @@
-# CI/CD for eKYC
+# CI/CD
 
-Continuous Integration and Deployment pipelines for eKYC — deploying code changes, model updates, and configuration changes safely.
+**Continuous integration and delivery (CI/CD)** brings changes into production quickly and safely. In eKYC "changes" are more than code: a new model, another threshold or a new watchlist can change decisions about people as much as a new program version.
 
-## Deployment strategies
+## What changes, and how
 
-| Strategy | How It Works | Risk Level |
-|----------|-------------|-----------|
-| **Blue-green** | Deploy to identical environment, switch traffic | Low |
-| **Canary** | Route 5-10% traffic to new version, monitor | Low |
-| **Rolling** | Gradually replace instances | Medium |
-| **Shadow** | New version processes real traffic but doesn't serve results | Lowest |
+| Change | How often | Safe way |
+|--------|-----------|----------|
+| **Program code** | Daily to weekly | Tests, small share of traffic, everyone |
+| **Models** | Monthly | [Silent run](../08-ai-ml-techniques/mlops-ekyc.md), small share, everyone |
+| **Thresholds and rules** | Weekly | Approval by a second person, replay on old cases, switchable |
+| **Watchlists** | Daily | Automatic, with a check of size and format |
+| **SDK in apps** | Monthly | Old versions work for months, minimum version set on the server |
+| **Infrastructure** | As needed | Described as code, reviewed like code |
 
-## What gets deployed
+## What the pipeline checks
 
-| Component | Frequency | Strategy |
-|-----------|-----------|---------|
-| **API code** | Weekly-monthly | Blue-green or canary |
-| **ML models** | Monthly-quarterly | Shadow → canary → full rollout |
-| **SDK** | Monthly | Version-gated, backward compatible |
-| **Rules/thresholds** | Weekly | Feature flags, instant rollback |
-| **Screening lists** | Daily | Automated, no deployment needed |
+<ol class="ek-flow ek-flow--numbered ek-flow--six">
+<li><strong>Code</strong>Tests, types, style.</li>
+<li><strong>Secrets</strong>No keys in the change.</li>
+<li><strong>Parts</strong>Known holes in libraries, fixed versions.</li>
+<li><strong>Decisions</strong>A fixed set of cases gives the expected results.</li>
+<li><strong>Borders</strong>Tenant A cannot read data of tenant B.</li>
+<li><strong>Speed</strong>Not slower than before.</li>
+</ol>
+
+Step 4 is special for eKYC. Keep 200 to 1,000 cases with known answers: genuine people, prints, screens, forged cards, bad photos. Every change runs through them. If one decision changes, a person has to confirm it. Use test people and self-made fakes, not customer data.
+
+## Way back
+
+- Return to the previous version in minutes, without a new build.
+- Database changes in two steps: first add, later remove. Then old and new code work side by side.
+- Switches for new functions, thresholds and single checks.
+- A list of who may do this at night.
+
+## Proof
+
+Auditors want to see who changed what, who approved it, and which tests ran. A normal Git history with reviews and stored test reports provides that. Sign the finished packages, so that nobody can exchange them on the way.
 
 !!! success "Key takeaways"
-    - **ML model deployments** require shadow testing before serving — a bad model update is catastrophic
-    - **Canary deployments** for API changes — monitor error rates before full rollout
-    - **Feature flags** for threshold/rule changes — enable instant rollback without deployment
-    - **Automated rollback** on error rate spike is essential
+    - Treat models, thresholds and lists like code.
+    - Fixed cases with known answers catch the dangerous changes.
+    - A fast way back is worth more than a perfect test.
 
 <div class="ek-next" markdown>
-[MLOps for eKYC](../08-ai-ml-techniques/mlops-ekyc.md)
-[eKYC Monitoring & Observability](../05-onboarding-workflow/ekyc-monitoring-observability.md)
+[MLOps](../08-ai-ml-techniques/mlops-ekyc.md)
+[A/B testing](../05-onboarding-workflow/ab-testing-ekyc.md)
+[Monitoring](../05-onboarding-workflow/ekyc-monitoring-observability.md)
+[Audit logs](audit-logging-compliance.md)
 </div>

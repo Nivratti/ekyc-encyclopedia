@@ -222,6 +222,58 @@ def face_angle(t):
     return "\n".join(out)
 
 
+def bar(x, y, width, height, fill):
+    """Horizontal bar with a square start and a rounded end."""
+    r = min(4, width / 2)
+    return f'<path d="M{x:g} {y:g}h{width - r:.1f}a{r:g} {r:g} 0 0 1 {r:g} {r:g}v{height - 2 * r:g}a{r:g} {r:g} 0 0 1 -{r:g} {r:g}h-{width - r:.1f}z" fill="{fill}"/>'
+
+
+def waiting_time(t):
+    """Steps of one check on a time axis. Invented times. A step starts when the steps it needs are done."""
+    steps = [("Upload", 1.2, []), ("Read the document", 0.8, ["Upload"]), ("Forgery checks", 1.1, ["Upload"]), ("Liveness", 0.6, ["Upload"]),
+             ("Face match", 0.3, ["Read the document"]), ("Watchlists", 0.5, ["Read the document"]), ("Official register", 1.8, ["Read the document"]),
+             ("Decision", 0.1, ["Forgery checks", "Liveness", "Face match", "Watchlists", "Official register"])]
+    start, end, needs = {}, {}, {}
+    for name, seconds, before in steps:
+        start[name] = max((end[b] for b in before), default=0.0)
+        end[name], needs[name] = start[name] + seconds, before
+    critical, step = {"Decision"}, "Decision"
+    while needs[step]:
+        step = max(needs[step], key=end.get)
+        critical.add(step)
+    left, top, row, scale = 150, 44, 29, 440 / 4
+    out = []
+    for s in range(5):
+        x = left + s * scale
+        out += [line(x, top - 14, x, top + row * len(steps) - 6, t["grid"]), text(x, top - 22, f"{s} s", t["muted"], 13, 400, "middle")]
+    for i, (name, seconds, _) in enumerate(steps):
+        y, on = top + i * row, name in critical
+        width = max(5, seconds * scale)
+        out += [text(left - 14, y + 13, name, t["ink"], 13.5, 600 if on else 400, "end"),
+                bar(left + start[name] * scale, y, width, 17, t["a"] if on else t["quiet"]),
+                text(left + start[name] * scale + width + 8, y + 13, f"{seconds:.1f}", t["ink"] if on else t["muted"], 13, 600 if on else 400)]
+    y = top + row * len(steps) + 16
+    out += [f'<rect x="{left}" y="{y - 10}" width="12" height="12" rx="3" fill="{t["a"]}"/>', text(left + 19, y, f"decides the waiting time: {end['Decision']:.1f} seconds", t["ink"], 13.5),
+            f'<rect x="{left}" y="{y + 12}" width="12" height="12" rx="3" fill="{t["quiet"]}"/>',
+            text(left + 19, y + 22, f"runs at the same time (one after another: {sum(s[1] for s in steps):.1f} seconds)", t["ink"], 13.5)]
+    return "\n".join(out)
+
+
+# Cost of one check in the examples on the cost and unit economics pages. Invented values.
+COST = [("Data sources", 0.35), ("Fixed costs", 0.20), ("Manual review", 0.12), ("Storage, messages", 0.03), ("Computing", 0.02)]
+
+
+def cost_per_check(t):
+    left, scale, y = 150, 400 / COST[0][1], 14
+    out = [line(left, 6, left, 14 + 34 * len(COST) - 6, t["axis"])]
+    for name, value in COST:
+        out += [text(left - 14, y + 14, name, t["ink"], 14, 400, "end"), bar(left, y, value * scale, 18, t["a"]),
+                text(left + value * scale + 10, y + 14, f"{value:.2f}", t["ink"], 14, 600)]
+        y += 34
+    out.append(text(left, y + 14, f"Total {sum(v for _, v in COST):.2f} per check", t["ink"], 14, 600))
+    return "\n".join(out)
+
+
 # ------------------------------------------------------------------ illustrations
 
 BG = ('<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe6fb"/><stop offset="1" stop-color="#eef2fb"/></linearGradient>')
@@ -316,6 +368,8 @@ def main():
     chart("attack-map", 600, 234, attack_map)
     chart("document-sizes", 620, 236, document_sizes)
     chart("face-angle", 620, 246, face_angle)
+    chart("waiting-time", 640, 324, waiting_time)
+    chart("cost-per-check", 620, 206, cost_per_check)
     documents()
     attacks()
     hero()
