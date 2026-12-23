@@ -274,6 +274,27 @@ def cost_per_check(t):
     return "\n".join(out)
 
 
+def cost_by_volume(t, price=1.10, monthly_fixed=20_000):
+    """Cost of one check at different volumes: variable costs stay, fixed costs are shared by more checks."""
+    variable = sum(v for name, v in COST if name != "Fixed costs")
+    volumes = [20_000, 50_000, 100_000, 500_000]
+    left, scale, top = 134, 424 / 1.6, 52
+    out = []
+    for i, n in enumerate(volumes):
+        y, fixed = top + i * 38, monthly_fixed / n
+        w1, w2 = variable * scale, fixed * scale
+        out += [text(left - 14, y + 15, f"{n:,}", t["ink"], 14, 600, "end"),
+                f'<path d="M{left} {y}h{w1 - 1:.1f}v20h-{w1 - 1:.1f}z" fill="{t["b"]}"/>', bar(left + w1 + 1, y, w2 - 1, 20, t["a"]),
+                text(left + w1 + w2 + 10, y + 15, f"{variable + fixed:.2f}", t["ink"], 14, 600)]
+    x, bottom = left + price * scale, top + 38 * len(volumes) - 8
+    out += [line(left, top - 8, left, bottom, t["axis"]), line(x, top - 14, x, bottom, t["bad"], 2, 'stroke-dasharray="6 5"'),
+            text(x, top - 22, f"Price {price:.2f}", t["ink"], 13.5, 600, "middle"), text(left - 14, top - 22, "Checks per month", t["muted"], 13, 400, "end")]
+    y = bottom + 26
+    for x, color, label in ((left, t["b"], f"Cost of each check: {variable:.2f}"), (left + 190, t["a"], f"Share of the fixed {monthly_fixed:,} per month")):
+        out += [f'<rect x="{x}" y="{y - 11}" width="12" height="12" rx="3" fill="{color}"/>', text(x + 19, y, label, t["ink"], 13.5)]
+    return "\n".join(out)
+
+
 # ------------------------------------------------------------------ illustrations
 
 BG = ('<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe6fb"/><stop offset="1" stop-color="#eef2fb"/></linearGradient>')
@@ -370,6 +391,7 @@ def main():
     chart("face-angle", 620, 246, face_angle)
     chart("waiting-time", 640, 324, waiting_time)
     chart("cost-per-check", 620, 206, cost_per_check)
+    chart("cost-by-volume", 620, 234, cost_by_volume)
     documents()
     attacks()
     hero()

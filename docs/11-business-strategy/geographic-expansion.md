@@ -1,37 +1,55 @@
-# Geographic expansion strategy
+# Geographic expansion
 
-Expanding eKYC operations into new geographic markets — document coverage, regulatory compliance, and localization challenges.
+A new country is more than a new language file. It has another ID, another law, another register and other fraud. The countries that look largest are not always the ones that are easiest to win.
 
-## Expansion checklist
+## Choosing the country
 
-| Step | Details |
-|------|---------|
-| **1. Regulatory analysis** | Understand local AML/KYC laws, data residency requirements |
-| **2. Document coverage** | Add support for local ID documents (national ID, DL, utility bills) |
-| **3. Language support** | OCR for local scripts, UI localization |
-| **4. Data residency** | Deploy infrastructure in-region if required |
-| **5. Local partnerships** | Database verification APIs, local screening data |
-| **6. Testing** | Accuracy validation on local documents and demographics |
-| **7. Compliance certification** | Meet local certification requirements |
+Fill in one sheet per country. If you cannot answer a line, that is your next task.
 
-## Market attractiveness
+| Question | Why it matters |
+|----------|----------------|
+| **Which customer already asks for it?** | One existing customer who moves there is worth more than any market study |
+| **Which law and which regulator?** | Some methods may be [forbidden or prescribed](../01-identity-verification/ekyc-electronic-kyc-deep-dive.md) |
+| **Is there a state service, and may we use it?** | It can be your source, or it can make you unnecessary |
+| **Which five documents cover 90% of the people?** | Defines the work on models |
+| **Must data stay in the country?** | Decides about cloud, cost and time |
+| **Who are the local providers, and what do they charge?** | Shows whether your cost fits |
+| **Which fraud is typical?** | Test cases for your models |
 
-| Market | Opportunity | Regulatory Maturity | Infrastructure |
-|--------|------------|-------------------|---------------|
-| **India** | Massive (1.4B people, Aadhaar) | High (RBI well-defined) | Excellent (India Stack) |
-| **SEA** | High growth (600M people) | Medium (varying by country) | Medium |
-| **Africa** | Huge potential (1.4B people) | Low-Medium (developing) | Challenging |
-| **LatAm** | Growing (650M people) | Medium | Medium |
-| **Middle East** | High value (wealthy markets) | Medium-High | Good |
-| **EU** | Mature, regulated | Very High (GDPR, AMLD, eIDAS) | Excellent |
+## The way in
+
+<ol class="ek-flow ek-flow--numbered ek-flow--six">
+<li><strong>Research</strong>One sheet, five talks with possible buyers.</li>
+<li><strong>Law</strong>Local lawyer checks method, data and contract.</li>
+<li><strong>Samples</strong>Documents and faces from the country, with consent.</li>
+<li><strong>Test</strong>Accuracy by document, phone and group.</li>
+<li><strong>Pilot</strong>One paying customer, limited volume.</li>
+<li><strong>Grow</strong>Support, sales, second data source.</li>
+</ol>
+
+Stop after step 2 or 4 if the answer is no. That is cheap. Stopping after step 6 is not.
+
+## Costs that are often forgotten
+
+- Minimum fees of registers and data suppliers
+- A second data center or cloud region, with monitoring at night
+- Local certificates and audits
+- Reviewers who read the language
+- Travel, tax, invoices in local currency
+- Keeping documents up to date for years
+
+## Reuse what you have
+
+Neighbors often share something: a script, a document standard, a legal family. After India, Bangladesh or Nepal may use similar scripts but have completely different registers. Within the EU, chips follow the same standard everywhere, so one [chip reader](../03-document-verification/nfc-chip-reading.md) opens many countries at once.
 
 !!! success "Key takeaways"
-    - Geographic expansion requires **document coverage + regulatory compliance + data residency** per market
-    - **India** and **SEA** offer the best growth-to-difficulty ratio currently
-    - **Africa** has the highest long-term potential but requires investment in infrastructure and document support
-    - **EU** is high-value but high-compliance — GDPR, AMLD, AI Act add cost
+    - Follow customers, not maps.
+    - Law and data location first, models second.
+    - Set points at which you may stop.
 
 <div class="ek-next" markdown>
-[eKYC Global Adoption](../00-foundations/ekyc-global-adoption.md)
-[Regional KYC Regulations](../07-regulations-standards/regional-kyc-regulations.md)
+[KYC rules in other regions](../07-regulations-standards/regional-kyc-regulations.md)
+[Privacy laws worldwide](../07-regulations-standards/global-privacy-laws-ekyc.md)
+[Emerging markets](ekyc-emerging-markets.md)
+[ID documents worldwide](../03-document-verification/id-document-types-worldwide.md)
 </div>

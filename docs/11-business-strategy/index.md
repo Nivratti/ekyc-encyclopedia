@@ -1,44 +1,49 @@
-# 💼 Business Strategy
+# Business
 
-## Building and Growing an eKYC Business
+These pages cover the business side of eKYC: the market, prices and costs, product decisions and selling. They are written for people who build or buy identity checks. The [case studies](../10-case-studies/index.md) show how it looks in single industries and regions.
 
-This section covers the **business side** of eKYC — market sizing, pricing models, go-to-market strategy, competitive positioning, build-vs-buy decisions, and the economics of running an eKYC operation. Whether you're building an eKYC product, buying one, or investing in the space, this section provides the strategic framework.
+<ol class="ek-flow">
+<li><strong>Market</strong>Who buys, how much, and who else is there?</li>
+<li><strong>Money</strong>What does a check cost, and what is it worth?</li>
+<li><strong>Product</strong>What to build, what to buy, what comes next?</li>
+<li><strong>Selling</strong>What do banks and fintechs need to say yes?</li>
+</ol>
 
----
+## Start here
 
-## Articles in This Section
+<div class="ek-cards ek-cards--three" markdown>
+[:lucide-calculator: **Unit economics** <span>Cost, price and break-even of a single check.</span>](unit-economics.md){ .ek-card }
+[:lucide-blocks: **Build or buy** <span>Which parts to own and which to license.</span>](build-vs-buy.md){ .ek-card }
+[:lucide-route: **Product roadmap** <span>Fixed dates until the end of 2027.</span>](ekyc-product-roadmap.md){ .ek-card }
+</div>
 
-### Market & Positioning
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 1 | [eKYC Market Sizing & Segmentation](market-sizing-segmentation.md) | TAM/SAM/SOM, market segments, growth drivers |
-| 2 | [Competitive Landscape](competitive-landscape.md) | Major players, positioning, differentiation |
-| 3 | [Build vs Buy eKYC](build-vs-buy.md) | When to build in-house vs buy vendor solution |
+## All pages
 
-### Pricing & Economics
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 4 | [eKYC Pricing Models](ekyc-pricing-models.md) | Per-verification, subscription, tiered, platform fees |
-| 5 | [Unit Economics of eKYC](unit-economics.md) | Cost structure, margins, scale economics |
-| 6 | [ROI of eKYC Implementation](roi-ekyc-implementation.md) | Business case for eKYC adoption |
+**Market**
 
-### Go-to-Market
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 7 | [Selling to Banks & Enterprises](selling-banks-enterprises.md) | Enterprise sales cycle, procurement, compliance requirements |
-| 8 | [Selling to Fintechs & Startups](selling-fintechs-startups.md) | Developer-first, self-serve, quick integration |
-| 9 | [Geographic Expansion Strategy](geographic-expansion.md) | Entering new markets, document coverage, regulatory compliance |
+- [Market size](market-sizing-segmentation.md), [competitors](competitive-landscape.md)
+- [Emerging markets](ekyc-emerging-markets.md), [geographic expansion](geographic-expansion.md)
 
-### Product Strategy
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 10 | [eKYC Product Roadmap](ekyc-product-roadmap.md) | Feature prioritization, platform evolution |
-| 11 | [Platform vs Point Solution](platform-vs-point-solution.md) | Full-stack vs specialized component |
-| 12 | [Partner Ecosystem](partner-ecosystem.md) | Data providers, system integrators, technology partners |
+**Money**
 
-### Future Strategy
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 13 | [Impact of Digital Identity on eKYC Business](digital-identity-business-impact.md) | Revenue shifts, new opportunities, disintermediation risk |
-| 14 | [AI Arms Race Strategy](ai-arms-race-strategy.md) | Staying ahead of AI-powered fraud |
-| 15 | [eKYC in Emerging Markets](ekyc-emerging-markets.md) | Africa, SEA, LatAm — unique challenges and opportunities |
+- [Pricing models](ekyc-pricing-models.md), [unit economics](unit-economics.md), [ROI](roi-ekyc-implementation.md)
+
+**Product**
+
+- [Build or buy](build-vs-buy.md), [platform or point solution](platform-vs-point-solution.md)
+- [Product roadmap](ekyc-product-roadmap.md), [partners](partner-ecosystem.md)
+
+**Selling**
+
+- [To banks](selling-banks-enterprises.md), [to fintechs](selling-fintechs-startups.md)
+
+**Outlook**
+
+- [Effect of digital identity](digital-identity-business-impact.md), [AI arms race](ai-arms-race-strategy.md)
+
+**Case studies**
+
+- [Industries, regions and delivery](../10-case-studies/index.md)
+
+!!! note "Examples and advice"
+    Prices, costs and volumes in the examples are invented and marked as such. Replace them with your own numbers. The pages are no legal or financial advice.
