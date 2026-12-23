@@ -1,35 +1,40 @@
-# Multi-spectral liveness
+# Infrared, depth and thermal liveness
 
-**Multi-spectral liveness** uses sensors beyond standard RGB cameras — including Near-Infrared (NIR), depth (ToF/structured light), and thermal — to detect presentation attacks based on physical properties invisible to RGB cameras.
+Special sensors see what a normal camera cannot: distance, infrared light or heat. They make most fakes obvious. The problem is availability, because you do not choose your customer's phone.
 
-## Sensor types
+## What each sensor shows
 
-| Sensor | What It Captures | Spoof Detection Advantage |
-|--------|-----------------|--------------------------|
-| **NIR (Near-Infrared)** | 850-940nm reflected light | Skin has unique NIR reflectance; paper/screen differ dramatically |
-| **Structured Light** | 3D depth via projected dot pattern | Detects flatness of 2D attacks, mask edges |
-| **Time-of-Flight (ToF)** | Distance measurement per pixel | 3D shape verification |
-| **Thermal** | Heat emission (8-14μm) | Real faces emit heat; masks/prints don't |
-| **SWIR** | Short-wave infrared (1-2.5μm) | Deep material classification |
+| Sensor | Real face | Print | Screen | Mask |
+|--------|-----------|-------|--------|------|
+| **Near infrared** | Skin with its typical reflection | Different, often pale | Usually **black**, because screens emit no infrared | Material looks different |
+| **Depth** (dot pattern or time of flight) | Nose and cheeks in relief | Flat | Flat | Has relief, so not enough alone |
+| **Thermal** | Warm, with typical pattern | Room temperature | Even warmth | Cold or uneven |
+| **Short-wave infrared** | Skin is dark because of its water | Bright | No image | Clearly different |
 
-## Device availability
+## Where you can use them
 
-| Sensor | Consumer Phones | Dedicated Hardware |
-|--------|----------------|-------------------|
-| **NIR** | Limited (some phones have IR) | Widely available |
-| **Structured light** | iPhone FaceID, some Android | Yes |
-| **ToF** | Samsung, some flagships | Yes |
-| **Thermal** | FLIR add-ons only | Specialized devices |
+| Situation | Sensors |
+|-----------|---------|
+| **Customer's own phone, app** | Normal camera. Depth on iPhones with Face ID, if your app asks for it |
+| **Customer's browser** | Normal camera only |
+| **Bank branch, ATM, border gate, kiosk** | Free choice. Infrared with depth is the usual pair |
+
+!!! warning "Face ID is not your liveness check"
+    When a customer unlocks an iPhone with Face ID, your app learns only that the phone recognized **its owner**. It does not learn who that is, and it gets no image. Use it to protect a login on a known phone, not to verify a new customer's identity. An app can read depth data from the front camera separately.
+
+## Combining sensors
+
+Fuse the results on the level of decisions first: every sensor has to agree. It is simple, and one broken sensor is easy to notice. Joint models that read all signals at once can be more accurate, but need synchronized training data from the same hardware.
+
+Calibrate after installation. Sunlight contains strong infrared and can blind sensors near windows.
 
 !!! success "Key takeaways"
-    - Multi-spectral approaches are **significantly more robust** than RGB-only, especially against 3D masks
-    - **NIR** is the most practical additional sensor — detects material differences RGB cannot
-    - **iPhone FaceID** (structured light + NIR) is the gold standard for consumer multi-spectral liveness
-    - **Most eKYC operates RGB-only** because users have diverse phone models — multi-spectral is for premium/dedicated devices
-    - For RGB-only systems, **strong AI models must compensate** for the lack of additional sensor data
+    - Infrared stops screens, depth stops flat fakes, together they stop most attacks.
+    - On customers' phones you have to plan with the normal camera.
+    - Use special sensors where you control the hardware.
 
 <div class="ek-next" markdown>
-[3D Mask Attacks](3d-mask-attacks.md)
-[Face Anti-Spoofing Feature Extraction](face-anti-spoofing-features.md)
-[Liveness Datasets](liveness-datasets.md)
+[3D masks](3d-mask-attacks.md)
+[Face liveness](face-liveness-detection-overview.md)
+[Channels](../05-onboarding-workflow/multi-channel-onboarding.md)
 </div>

@@ -1,52 +1,47 @@
-# Adversarial attacks on face models
+# Adversarial attacks
 
-**Adversarial attacks** add carefully crafted perturbations to input images — imperceptible to humans — that cause deep learning models to make incorrect predictions. In eKYC, these can target face recognition (make attacker match victim) or liveness detection (make spoof classified as live).
+An **adversarial attack** changes an input on purpose so that a neural network makes a mistake, while a person sees nothing unusual. In eKYC it can target the face match, the liveness check or the face detector.
 
-## Attack types in eKYC
+## Goals
 
-| Attack | Target | Goal | Method |
-|--------|--------|------|--------|
-| **Evasion** | Recognition | Make faces unmatchable | Add noise to reduce similarity score |
-| **Impersonation** | Recognition | Match attacker to victim | Optimize perturbation to maximize similarity to target |
-| **Anti-spoofing bypass** | Liveness | Make spoof classified as live | Adversarial patch/noise on spoof image |
-| **Physical adversarial** | Both | Real-world attack | Printed glasses, makeup patterns, patches |
+| Goal | Target | Effect |
+|------|--------|--------|
+| **Impersonation** | Face match | The attacker's photo gets a high score against the victim |
+| **Evasion** | Duplicate search, watchlist | The own face is no longer found |
+| **Passing liveness** | Liveness model | A fake is rated as live |
+| **Hiding** | Face detector | No face is found at all |
 
-## Digital vs physical adversarial attacks
+## Digital and physical
 
-| Aspect | Digital | Physical |
-|--------|---------|----------|
-| **Threat in eKYC** | Requires injection (digital manipulation) | Works with normal camera capture |
-| **Perturbation** | Pixel-level noise | Printed accessories, makeup |
-| **Robustness** | Fragile to transformations | Must survive printing, viewing angle, lighting |
-| **Examples** | FGSM, PGD, C&W attacks | Adversarial glasses, patches, makeup |
+| | Digital noise | Physical object |
+|---|---------------|-----------------|
+| **How** | Tiny changes of pixel values | Printed glasses, stickers, make-up |
+| **Needs** | A way to [inject](injection-attack.md) the image | Only the normal camera |
+| **Survives** | Often destroyed by resizing and compression | Must work at every angle and light |
+| **Knowledge needed** | Access to the model or many test queries | The same, plus careful production |
 
-### Notable physical adversarial attacks
+In practice, photos, screens and injected deepfakes are cheaper and more common. Adversarial attacks become relevant when an attacker can try very often or has a copy of your model.
 
-| Attack | Method | Target |
-|--------|--------|--------|
-| **Adversarial glasses** | Specially printed eyeglass frames | Fool face recognition into misidentification |
-| **Adversarial patches** | Printed patterns worn on clothing/hat | Evade face detection entirely |
-| **Adversarial makeup** | Specific makeup patterns | Alter identity embedding |
+## Defense
 
-## Defenses
+1. **Limit tries.** Without feedback and with few attempts, an attacker cannot optimize.
+2. **Do not return raw scores** to the client. A pass or a neutral message is enough.
+3. **Block injection.** It removes the digital variant.
+4. **Protect the model file.** A model inside an app can be extracted and attacked offline. Decide on the server with a different model.
+5. **Use several different models.** One pattern rarely fools all of them.
+6. **Train with attacks.** It helps against known methods and may cost some accuracy.
+7. **Look for the obvious:** unusual glasses, patterns on the face, stickers.
 
-| Defense | Approach | Effectiveness |
-|---------|----------|---------------|
-| **Adversarial training** | Include adversarial examples during training | Medium — helps but doesn't solve |
-| **Input preprocessing** | JPEG compression, spatial smoothing, bit-depth reduction | Low-Medium — simple but bypassed |
-| **Ensemble models** | Multiple models — harder to fool all simultaneously | Medium-High |
-| **Certified robustness** | Randomized smoothing provides provable guarantees | High but reduces clean accuracy |
-| **Detection networks** | Separate model to detect adversarial inputs | Medium |
+Simple input filters such as JPEG compression stop only simple attacks. Do not count on them.
 
 !!! success "Key takeaways"
-    - Adversarial attacks are a **theoretical and practical threat** to face models in eKYC
-    - **Digital adversarial attacks** require injection — combining two attack vectors
-    - **Physical adversarial attacks** (glasses, patches) work in the real world but are less reliable
-    - **No single defense is complete** — defense-in-depth with ensemble + preprocessing + adversarial training
-    - In practice, **injection attacks and deepfakes** are currently more common threats than adversarial perturbations
+    - The attack needs many tries or your model. Deny both.
+    - Digital noise needs injection. Physical patterns do not.
+    - Hidden scores, few attempts and a server decision remove most of the risk.
 
 <div class="ek-next" markdown>
-[Face Recognition Architectures](face-recognition-architectures.md)
-[Injection Attacks](injection-attack.md)
-[Deepfake Detection](deepfake-detection.md)
+[Injection attacks](injection-attack.md)
+[Duplicate search](face-deduplication.md)
+[Security architecture](../09-infrastructure/security-architecture.md)
+[AI arms race](../11-business-strategy/ai-arms-race-strategy.md)
 </div>

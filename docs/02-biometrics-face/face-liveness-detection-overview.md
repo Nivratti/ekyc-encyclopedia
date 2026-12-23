@@ -1,221 +1,84 @@
-# Face liveness detection overview
+# Face liveness detection
 
-**Face liveness detection** (also called **Presentation Attack Detection** or **PAD**) determines whether the face presented to the camera is a real, live human being — as opposed to a spoofed representation such as a printed photo, a screen replay, a 3D mask, or a deepfake.
+**Liveness detection** decides whether a real, living person is in front of the camera, and not a photo, a screen or a mask. The technical name is **presentation attack detection (PAD)**. Without it, face matching is useless: anyone can hold up a photo of the ID owner.
 
-It is arguably the **most critical AI component** in eKYC. If liveness fails, an attacker with a stolen ID can use the victim's photo to pass face matching — making the entire verification meaningless.
+## Why a face match is not enough
 
-## Why liveness is critical
+<div class="ek-figs ek-figs--four" markdown>
+<figure class="ek-fig" markdown>
+![A person looks into the camera](../assets/images/frame-good.svg)
+<figcaption><strong><span class="ek-dot ek-dot--ok"></span>Real person</strong>Match: yes. Live: yes.</figcaption>
+</figure>
+<figure class="ek-fig" markdown>
+![A hand holds a printed photo of the person](../assets/images/present-print.svg)
+<figcaption><strong><span class="ek-dot ek-dot--bad"></span>Printed photo</strong>Match: yes. Live: no.</figcaption>
+</figure>
+<figure class="ek-fig" markdown>
+![A phone screen shows the person](../assets/images/present-screen.svg)
+<figcaption><strong><span class="ek-dot ek-dot--bad"></span>Screen</strong>Match: yes. Live: no.</figcaption>
+</figure>
+<figure class="ek-fig" markdown>
+![A person wears a mask of another face](../assets/images/present-mask.svg)
+<figcaption><strong><span class="ek-dot ek-dot--bad"></span>Mask</strong>Match: perhaps. Live: no.</figcaption>
+</figure>
+</div>
 
-```mermaid
-graph TD
-    A[Attacker has victim's ID document] --> B[ID passes document verification ✅]
-    B --> C{Liveness Check?}
-    C -->|No liveness| D[Attacker holds up photo of victim]
-    D --> E[Face matches ID photo ✅]
-    E --> F[Account opened fraudulently]
+All four can show the right face. Only the first one is the right person.
 
-    C -->|With liveness| G[Attacker's spoof detected]
-    G --> H[Attack blocked]
+## Two places to attack
 
-    style F fill:#f43f5e26,stroke:#f43f5e
-    style H fill:#10b98126,stroke:#10b981
-```
+<figure class="ek-chart" markdown>
+![The capture path from face to camera, app and server. Presentation attacks happen in front of the camera, injection attacks behind it](../assets/images/attack-map-light.svg#only-light)
+![The capture path from face to camera, app and server. Presentation attacks happen in front of the camera, injection attacks behind it](../assets/images/attack-map-dark.svg#only-dark)
+<figcaption>Liveness detection guards the front of the camera. Everything behind it needs its own protection.</figcaption>
+</figure>
 
-## Liveness vs face recognition
+A liveness model judges **what the picture shows**. It cannot know whether the picture came from the camera. A perfect video of a real person, sent through a virtual camera, looks alive. See [injection attacks](injection-attack.md).
 
-| Aspect | Face Recognition | Face Liveness |
-|--------|-----------------|---------------|
-| **Question** | Is this the same person as on the ID? | Is this a live, real person? |
-| **Input** | Face image → embedding → comparison | Face image/video → real/spoof classification |
-| **Output** | Similarity score (0-1) | Binary: live or spoof (with confidence) |
-| **Threat model** | Wrong person | Right person's photo/video/mask/deepfake |
-| **Complementary** | Useless without liveness | Useless without recognition |
+## How liveness is detected
 
-## Attack taxonomy
+| Approach | What the user does | How it works |
+|----------|--------------------|--------------|
+| **Passive** | Looks at the camera | Software examines texture, light, depth and surroundings |
+| **Active** | Turns, blinks, follows a dot | Software checks whether the movement fits the instruction |
+| **Colored light** | Looks at a flashing screen | Software checks how the skin reflects a random color sequence |
 
-```mermaid
-graph TD
-    A[Spoofing Attacks] --> B[Presentation Attacks<br/>Physical artifacts held to camera]
-    A --> C[Injection Attacks<br/>Digital manipulation of camera feed]
+Many products combine them. The page on [active and passive liveness](active-vs-passive-liveness.md) compares strengths.
 
-    B --> B1[2D Attacks]
-    B --> B2[3D Attacks]
+The clues are described in [what models look for](face-anti-spoofing-features.md), the networks in [model architectures](liveness-model-architectures.md).
 
-    B1 --> B1a[Print attack - photo on paper]
-    B1 --> B1b[Screen replay - photo/video on device]
-    B1 --> B1c[Cut-out attack - face cut from photo]
+## The hard part: new attacks
 
-    B2 --> B2a[Silicone mask]
-    B2 --> B2b[Resin/3D-printed mask]
-    B2 --> B2c[Flexible mask - latex, paper-craft]
+A model does very well on the attacks it was trained with, and often badly on the next printer, screen, phone or room. Researchers call this [domain generalization](domain-generalization-liveness.md). Three habits help more than any architecture:
 
-    C --> C1[Virtual camera - OBS, ManyCam]
-    C --> C2[API injection - bypass SDK]
-    C --> C3[Emulator - Android emulator]
-    C --> C4[Real-time deepfake - face swap]
-    C --> C5[App hooking - Frida, Xposed]
+- Collect attacks continuously, with many phones, screens, papers and lighting conditions.
+- Keep a test set of devices and attacks that the model has **never** seen.
+- Watch production: a sudden rise of failed or borderline cases often means a new attack.
 
-    style B fill:#f59e0b26,stroke:#f59e0b
-    style C fill:#f43f5e26,stroke:#f43f5e
-```
+## Setting the threshold
 
-## Detection approaches
+Like every biometric check, liveness trades two errors:
 
-### Passive liveness
+- **APCER:** share of attacks that get through, reported for the worst attack type
+- **BPCER:** share of genuine people who are stopped
 
-Analyzes a **single image or short video** without requiring the user to perform any action:
+Choose the threshold on your own attack and customer data. A default of 0.5 has no meaning, because the output of a network is not a probability until it has been [calibrated](../08-ai-ml-techniques/evaluation-methodology.md).
 
-| Feature Type | What It Detects | Model Approach |
-|-------------|----------------|----------------|
-| **Texture analysis** | Moiré patterns, print dots, screen pixels | CNN feature extraction |
-| **Color analysis** | Color distribution differences (real skin vs paper/screen) | Color space analysis (HSV, YCbCr) |
-| **Frequency analysis** | High-frequency artifacts from printing/display | Fourier/wavelet features |
-| **Depth cues** | Flatness of 2D attacks | Monocular depth estimation |
-| **Reflection** | Specular reflections differ between skin and paper/screen | Reflection pattern analysis |
-| **Edge artifacts** | Boundaries between face and spoof medium | Edge gradient analysis |
-
-### Active liveness
-
-Requires the user to perform **specific actions** (challenges):
-
-| Challenge | What It Proves | User Action |
-|-----------|---------------|-------------|
-| **Blink** | Face can blink naturally | Close and open eyes |
-| **Head turn** | Face has 3D structure, responds to instructions | Turn head left/right |
-| **Smile** | Face can change expression | Smile naturally |
-| **Random gaze** | Eyes track a moving target | Follow on-screen dot |
-| **Illumination response** | Skin reflects light differently than paper/screen | Screen flashes colors, observe face response |
-
-### Comparison
-
-| Aspect | Passive | Active |
-|--------|---------|--------|
-| **User experience** | Seamless — just look at camera | Requires following instructions |
-| **Speed** | < 1 second | 3-10 seconds |
-| **Spoof resistance** | Good (with strong models) | Higher (harder to replay) |
-| **Deepfake resistance** | Moderate | Higher (dynamic actions) |
-| **Accessibility** | Better (no action needed) | Challenging for some disabilities |
-| **Failure rate** | Lower | Higher (users confused by challenges) |
-| **Industry trend** | Growing preference | Declining (UX concerns) |
-
-## Model architecture overview
-
-### Typical pipeline
-
-```mermaid
-graph TD
-    A[Face Image 224×224] --> B[Backbone]
-    B --> C[Feature Maps]
-    C --> D[Classification Head]
-    D --> E["Output: P(real), P(spoof)"]
-
-    B -.->|Options| F[ResNet-18/34]
-    B -.->|Options| G[EfficientNet-B0/B1]
-    B -.->|Options| H[MobileNetV3]
-    B -.->|Options| I[ViT-Small/Base]
-    B -.->|Options| J[CDCN]
-
-    style E fill:#10b98126,stroke:#10b981
-```
-
-### Key architectures
-
-| Architecture | Type | Key Feature | Params |
-|-------------|------|-------------|--------|
-| **CDCN** | CNN | Central Difference Convolution — captures fine-grained patterns | 2M |
-| **ResNet-18 + binary head** | CNN | Simple, proven baseline | 11M |
-| **EfficientNet-B0** | CNN | Good accuracy-efficiency tradeoff | 5M |
-| **ViT-Small** | Transformer | Self-attention captures global patterns | 22M |
-| **FLIP-MCL** | Hybrid | Foundation model with multimodal contrastive learning | — |
-
-### Auxiliary supervision
-
-Instead of just binary classification, modern models add auxiliary tasks during training:
-
-| Auxiliary Task | What It Adds | Benefit |
-|---------------|-------------|---------|
-| **Depth map estimation** | Predict face depth (real face = 3D, spoof = flat) | Provides geometric reasoning |
-| **Reflection map** | Predict specular reflection patterns | Captures material properties |
-| **Binary mask** | Predict which pixels are real face vs spoof medium | Fine-grained spatial understanding |
-| **Domain label** | Predict which dataset the sample came from | Encourages domain-invariant features |
-
-## The generalization problem
-
-The biggest challenge in face liveness: **models trained on known attacks fail on unseen attacks**.
-
-```mermaid
-graph LR
-    A["Trained on:<br/>OULU-NPU<br/>(Nokia phones, 2 printers)"] -->|Test on| B["OULU-NPU Test<br/>ACER: 1-3%<br/>Great"]
-    A -->|Test on| C["CASIA-FASD<br/>ACER: 15-25%<br/>Poor"]
-    A -->|Test on| D["Real-world attacks<br/>ACER: ???<br/>Unknown"]
-
-    style B fill:#10b98126,stroke:#10b981
-    style C fill:#f43f5e26,stroke:#f43f5e
-    style D fill:#f43f5e26,stroke:#f43f5e
-```
-
-**Why this happens:**
-
-- Models overfit to specific attack instruments (specific printers, screens)
-- Models overfit to specific capture devices (specific phones, cameras)
-- Lab conditions don't represent real-world diversity
-- New attack types (deepfakes) not in training data
-
-**Solutions:**
-
-| Approach | How It Helps |
-|----------|-------------|
-| **Domain generalization** | Train to be invariant to source domain |
-| **Self-supervised pretraining** | Learn robust representations without labels |
-| **Diverse training data** | Cover many attack types, devices, environments |
-| **Synthetic data augmentation** | Generate novel attacks for training |
-| **Test-time adaptation** | Adapt to new domains at inference time |
-
-See: [Domain Generalization for Liveness](domain-generalization-liveness.md)
-
-## Liveness in the eKYC pipeline
-
-```mermaid
-graph TD
-    A[Selfie Captured] --> B[Face Detection]
-    B --> C[Face Alignment]
-    C --> D[Face Quality Check]
-    D -->|Quality OK| E["Liveness Model<br/>P(real) vs P(spoof)"]
-
-    E --> F{P(real) > threshold?}
-    F -->|Yes - Live| G[Continue to face matching]
-    F -->|No - Spoof| H[Reject + alert]
-
-    F -->|Borderline| I[Escalate to V-KYC or retry]
-
-    style G fill:#10b98126,stroke:#10b981
-    style H fill:#f43f5e26,stroke:#f43f5e
-```
-
-### Threshold setting
-
-| Threshold Strategy | FAR | FRR | Use Case |
-|-------------------|-----|-----|----------|
-| **Low threshold (0.3)** | Higher (more spoofs pass) | Lower (fewer real users rejected) | Convenience-first |
-| **Balanced (0.5)** | Moderate | Moderate | Standard eKYC |
-| **High threshold (0.7)** | Lower (fewer spoofs pass) | Higher (more real users rejected) | High-security |
-| **Very high (0.9)** | Very low | Very high | Critical systems (border control) |
+| Result | Action |
+|--------|--------|
+| Clearly live | Continue |
+| Unclear | One more try with better guidance, then another method |
+| Clearly fake | Stop, tell the customer only that the selfie could not be confirmed, and raise the risk of the session |
 
 !!! success "Key takeaways"
-    - Face liveness is the **most critical AI component** in eKYC — without it, face matching is meaningless
-    - Attacks range from **simple prints to sophisticated real-time deepfakes**
-    - **Passive liveness** (single image) is trending over active (challenge-response) for better UX
-    - **Domain generalization** is the biggest open challenge — models fail on unseen attacks
-    - **Auxiliary supervision** (depth maps, reflection maps) improves robustness beyond binary classification
-    - **Threshold tuning** balances security (low FAR) against usability (low FRR)
-    - The field is rapidly evolving — new attacks and defenses emerge continuously
+    - Liveness proves presence, face matching proves identity. You need both.
+    - It protects the front of the camera only.
+    - Unknown attacks are the real test. Keep collecting them.
+    - Judge a product by its worst attack type, not by an average.
 
 <div class="ek-next" markdown>
-[Presentation Attack Types](presentation-attack-types.md)
-[Active vs Passive Liveness](active-vs-passive-liveness.md)
-[Liveness Model Architectures](liveness-model-architectures.md)
-[Domain Generalization for Liveness](domain-generalization-liveness.md)
-[Deepfake Detection](deepfake-detection.md)
-[Injection Attacks](injection-attack.md)
-[iBeta Certification](ibeta-certification.md)
+[Attack types](presentation-attack-types.md)
+[Active vs passive](active-vs-passive-liveness.md)
+[Injection attacks](injection-attack.md)
+[iBeta PAD testing](ibeta-certification.md)
 </div>

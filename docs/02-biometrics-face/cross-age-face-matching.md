@@ -1,58 +1,62 @@
-# Cross-age face matching
+# Old ID photos
 
-**Cross-age face matching** addresses the challenge of matching a live selfie against an ID photo that may be **5-15 years old**. Facial appearance changes significantly over time due to aging, weight changes, and lifestyle — making this one of the hardest practical problems in eKYC face recognition.
+Many IDs are valid for ten years, and some never expire. The selfie then shows a face that has changed: weight, beard, wrinkles, glasses. The match score of the **right** person drops, and honest customers are rejected.
 
-## Impact on match scores
+## How much does age matter?
 
-| Age Gap | Typical Score Drop | Match Rate Impact |
-|---------|-------------------|-------------------|
-| 0-2 years | < 2% | Negligible |
-| 2-5 years | 2-5% | Minor |
-| 5-10 years | 5-15% | Significant — may fall below threshold |
-| 10-15 years | 15-30% | Major — high false rejection risk |
-| 15+ years | 30%+ | Often fails standard thresholds |
+There is no universal number. The drop depends on the model, the years between the photos, the age at the first photo and above all the photo quality. Three patterns are stable:
 
-## Facial changes with age
+- **Adults change slowly.** With good photos, leading models still work well after ten years.
+- **Children and teenagers change fast.** Two or three years can be too much.
+- **Old and poor quality together are the hard case.** A small, faded print from fifteen years ago loses more to print quality than to age.
 
-| Change | Impact on Recognition |
-|--------|---------------------|
-| **Facial fat redistribution** | Changes face shape, jawline, cheek fullness |
-| **Wrinkles and skin texture** | Alters texture features models rely on |
-| **Hair changes** | Loss, graying, style changes (less impact on cropped face) |
-| **Weight gain/loss** | Changes face shape significantly |
-| **Facial hair** | Beard/mustache alters lower face features |
-| **Glasses** | Partially occlude eye region (critical for recognition) |
-| **Surgical changes** | Cosmetic surgery can dramatically alter features |
+Measure it: group your genuine pairs by photo age, and plot the share that falls below the threshold.
 
-## Cross-age datasets
+## What to do with a borderline score
 
-| Dataset | Pairs | Age Range | Key Feature |
-|---------|-------|-----------|-------------|
-| **MORPH-II** | 55K images, 13K subjects | 16-77 | Largest cross-age dataset |
-| **CACD** | 163K images, 2K celebrities | Multi-decade | Celebrity cross-age |
-| **FG-NET** | 1,002 images, 82 subjects | 0-69 | Small but wide age range |
-| **AgeDB-30** | 16K images, 568 subjects | 30-year gaps | Standard benchmark |
-| **CALFW** | 12K pairs | Cross-age LFW | Cross-age evaluation protocol |
+```mermaid
+graph TD
+    A["Score slightly below<br/>the threshold"] --> B{"Is there a better<br/>reference photo?"}
+    B -->|"chip or register photo"| C["Match again with it"]
+    B -->|"newer ID"| D["Ask for that document"]
+    B -->|no| E["Trained reviewer or<br/>video call, plus more<br/>evidence for identity"]
+    C --> F["Decide"]
+    D --> F
+    E --> F
+    style F fill:#6366f126,stroke:#6366f1
+```
 
-## Strategies for cross-age robustness
+!!! danger "Two common mistakes"
+    **Lowering the threshold for old documents.** An impostor will choose an old stolen ID, because it is easier.
 
-| Strategy | How It Works |
-|----------|-------------|
-| **Age-invariant training** | Include cross-age pairs in training data |
-| **Age augmentation** | Synthetically age/de-age training faces using GANs |
-| **Lower threshold for old documents** | Accept lower similarity for documents > 5 years old |
-| **Compensating liveness weight** | If face match is lower, require stronger liveness proof |
-| **Document renewal encouragement** | Prompt users to use most recent ID |
-| **Manual review fallback** | Route low-confidence cross-age matches to human review |
+    **Asking for stronger liveness to balance a weak match.** Liveness proves that somebody is there. It says nothing about who it is.
+
+## Improve the model
+
+- Train with photos of the same people over many years.
+- Synthetic aging can add variety. Test whether it helps with real pairs, because generated faces also change identity details.
+- Keep a separate test set of old ID photos and report it with every model version.
+
+## Public datasets
+
+| Dataset | Content |
+|---------|---------|
+| **MORPH II** | 55,000 photos of 13,600 people, taken over several years |
+| **CACD** | 163,000 photos of 2,000 celebrities over ten years |
+| **AgeDB-30** | 6,000 test pairs with 30 years between the photos |
+| **CALFW** | 6,000 test pairs with large age differences |
+| **FG-NET** | 1,002 photos of 82 people from childhood to old age |
+
+Celebrity photos are professional and sharp. They overestimate how well a model handles ID cards.
 
 !!! success "Key takeaways"
-    - Cross-age matching is a **major practical challenge** — ID photos can be 5-15+ years old
-    - Match scores drop **5-30%** over a decade, often causing false rejections
-    - **AdaFace** and **AgeDB-30** training help, but no model fully solves this
-    - Practical mitigations: adaptive thresholds, compensating liveness weight, manual review path
+    - The right answer to an old photo is better evidence, not a softer threshold.
+    - The chip photo solves many cases, because it is larger and not printed.
+    - Track the rejection rate by photo age, so you notice the problem.
 
 <div class="ek-next" markdown>
-[Face Matching & Thresholds](face-matching-thresholds.md)
-[Cross-Quality Face Matching](cross-quality-face-matching.md)
-[Face Recognition Architectures](face-recognition-architectures.md)
+[Low-quality ID photos](cross-quality-face-matching.md)
+[Matching and thresholds](face-matching-thresholds.md)
+[NFC chips](../03-document-verification/nfc-chip-reading.md)
+[Manual review](../05-onboarding-workflow/manual-review-workflow.md)
 </div>

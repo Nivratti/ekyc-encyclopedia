@@ -1,34 +1,47 @@
-# Biometric template protection
+# Template protection
 
-**Template protection** secures stored biometric data (face embeddings, fingerprint templates) against theft, misuse, and unauthorized reconstruction. If a database of face embeddings is stolen, template protection ensures the biometric data cannot be reverse-engineered to reconstruct faces or used for unauthorized matching.
+A stored face embedding looks like harmless numbers. It is not: with the right tools an attacker can rebuild a similar face from it, or compare it with embeddings from another leak. **Template protection** makes stolen templates useless.
 
-## Why template protection matters
+## Three goals
 
-| Threat | Impact Without Protection |
-|--------|--------------------------|
-| **Database breach** | Stolen embeddings could be used to impersonate users at other services |
-| **Cross-matching** | Stolen embeddings from one service matched against another |
-| **Reconstruction** | Face images partially reconstructed from embeddings |
-| **Regulatory compliance** | GDPR/DPDP consider biometric templates as sensitive personal data |
+The standard **ISO/IEC 24745** names what a protected template should offer:
 
-## Protection approaches
+<ol class="ek-flow">
+<li><strong>Irreversible</strong>Nobody can get back to the face.</li>
+<li><strong>Unlinkable</strong>Templates of one person in two databases cannot be matched.</li>
+<li><strong>Renewable</strong>After a leak you can issue a new template from the same face.</li>
+</ol>
 
-| Approach | How It Works | Tradeoff |
-|----------|-------------|----------|
-| **Cancelable biometrics** | Apply one-way transform to embedding — if compromised, generate new transform | Slight accuracy loss |
-| **Fuzzy vault** | Lock cryptographic key with biometric — key released only with matching biometric | Complex implementation |
-| **Homomorphic encryption** | Compare encrypted embeddings without decrypting | Significant computational overhead |
-| **Secure enclaves** | Process biometrics in hardware-isolated environment (TEE) | Requires hardware support |
-| **Feature-level encryption** | Encrypt individual embedding dimensions | Moderate overhead |
+## Encryption is the start, not the end
+
+Normal encryption protects the data on the disk. To compare two faces, the server has to decrypt them, and at this moment they are open. Whoever controls the server or the keys sees everything.
+
+| Method | How it works | Cost |
+|--------|--------------|------|
+| **Encryption at rest** with a key service | Protects against stolen disks and backups | Low. Always do this |
+| **Hardware enclave** | Decrypts and compares inside a protected part of the processor | Medium |
+| **Cancelable templates** | A secret, changeable transformation is applied before storing | Some loss of accuracy. Needs a careful design |
+| **Homomorphic encryption** | Compares while the data stays encrypted | Slow for large searches, practical for 1:1 |
+| **Split computation** | Two parties each hold a part and compare together | Complex to operate |
+| **Match on the user's device or chip** | The template never leaves the customer | Best for privacy, not possible for duplicate search |
+
+## What to do in practice
+
+1. **Do you need to store it?** For a one-time selfie check, delete the embedding after the decision.
+2. Encrypt every template with its own data key, and keep the main key in a hardware-backed service.
+3. Store templates apart from names. Link them by a random ID.
+4. Save the **model version** with each template. When the model changes, old templates cannot be compared with new ones.
+5. Plan renewal: can you create new templates without inviting every customer again? That needs a stored source photo, which is a new risk. Decide on purpose.
+6. Limit and log exports. Most leaks start with a copy for "testing".
 
 !!! success "Key takeaways"
-    - **Biometric templates are irrevocable** — unlike passwords, you can't change your face if data is stolen
-    - Template protection is **increasingly required** by privacy regulations (GDPR, BIPA, DPDP)
-    - **Cancelable biometrics** are the most practical approach — apply revocable transforms
-    - **Homomorphic encryption** enables matching without decryption but is computationally expensive
-    - Every eKYC system storing face embeddings should implement some form of template protection
+    - An embedding is personal and biometric data, even without a photo.
+    - Encryption at rest is the minimum. It does not protect during the comparison.
+    - The best protection is not to store the template at all.
 
 <div class="ek-next" markdown>
-[Face Recognition Overview](face-recognition-overview.md)
-[Biometric Fairness & Bias](biometric-fairness-bias.md)
+[Protecting biometric data](../07-regulations-standards/biometric-data-protection.md)
+[Encryption](../09-infrastructure/data-encryption-strategy.md)
+[Duplicate search](face-deduplication.md)
+[Vector search](../09-infrastructure/vector-database-face-search.md)
 </div>

@@ -1,75 +1,61 @@
-# On-device biometric processing
+# On-device processing
 
-**On-device biometric processing** runs face detection, liveness detection, and/or recognition models directly on the user's phone, rather than sending images to a remote server. This provides faster feedback, better privacy, offline capability, and lower infrastructure costs.
+Modern phones can run face detection, quality checks and even matching themselves. That gives instant feedback and saves bandwidth. The rule for eKYC is simple: **the phone guides, the server decides**, because an attacker controls the phone.
 
-## On-device ML frameworks
+## Who does what
 
-| Framework | Platform | Key Feature |
-|-----------|----------|-------------|
-| **CoreML** | iOS | Apple's native ML inference, Neural Engine support |
-| **TensorFlow Lite** | Android/iOS | Cross-platform, GPU delegate, NNAPI |
-| **ONNX Runtime Mobile** | Android/iOS | Cross-framework model compatibility |
-| **MediaPipe** | Android/iOS/Web | Google's real-time ML pipeline |
-| **MNN** | Android/iOS | Alibaba's mobile inference engine |
-| **NCNN** | Android | Tencent's efficient mobile inference |
-| **PyTorch Mobile** | Android/iOS | PyTorch's mobile deployment |
-
-## Model optimization for mobile
-
-| Technique | What It Does | Typical Speedup |
-|-----------|-------------|----------------|
-| **Quantization (INT8)** | Reduce weights from FP32 to INT8 | 2-4x faster, 4x smaller |
-| **Pruning** | Remove unimportant weights | 1.5-3x faster |
-| **Knowledge distillation** | Train small model to mimic large model | Smaller model with near-large accuracy |
-| **Architecture search** | Design mobile-specific architectures | MobileFaceNet, GhostNet |
-| **Operator fusion** | Combine multiple operations into one | 1.2-1.5x faster |
-
-## Typical on-device performance
-
-| Task | Model | Size | Latency (Mobile) |
-|------|-------|------|------------------|
-| **Face detection** | SCRFD-500M | 2.5MB | 5-15ms |
-| **Face detection** | BlazeFace | 0.2MB | 1-3ms |
-| **Face recognition** | MobileFaceNet | 4MB | 15-30ms |
-| **Face liveness** | MobileNetV3-Small | 6MB | 10-25ms |
-| **Full pipeline** | Detection + Liveness + Recognition | ~15MB | 30-80ms |
-
-## Hybrid architecture (recommended)
+| Task | Phone | Server |
+|------|-------|--------|
+| Find the face, guide the user | Yes | |
+| Check blur, light, size | Yes | Again, with the same rules |
+| First liveness impression | For guidance | **Decision** |
+| Face match with the ID photo | | **Decision** |
+| Injection checks | Collects signals | **Evaluates them** |
 
 ```mermaid
-graph TD
-    A[Camera] --> B[On-Device]
-    B --> B1[Face detection]
-    B --> B2[Quality check]
-    B --> B3[Quick liveness]
-    B --> B4[Guide user in real-time]
-
-    B1 & B2 & B3 --> C{On-device pass?}
-    C -->|No| D[Immediate retry guidance]
-    C -->|Yes| E[Send to Server]
-
-    E --> F[Server Processing]
-    F --> F1[Deep liveness analysis]
-    F --> F2[Face recognition + matching]
-    F --> F3[Document processing]
-    F --> F4[Database verification]
-
-    F1 & F2 & F3 & F4 --> G[Final Decision]
-
-    style B fill:#10b98126,stroke:#10b981
-    style F fill:#6366f126,stroke:#6366f1
+graph LR
+    A["Camera"] --> B["On the phone:<br/>detect, check quality,<br/>guide"]
+    B -->|"not good yet"| A
+    B -->|"good recording,<br/>signed for this session"| C["On the server:<br/>liveness, integrity,<br/>face match"]
+    C --> D["Decision"]
+    style C fill:#6366f126,stroke:#6366f1
 ```
 
+## Tools
+
+| Tool | Platforms | Note |
+|------|-----------|------|
+| **Core ML** | iOS | Uses the Neural Engine |
+| **LiteRT** (formerly TensorFlow Lite) | Android, iOS | Runs on processor, graphics chip or accelerator |
+| **ONNX Runtime** | Android, iOS, web | One model format for all |
+| **ExecuTorch** | Android, iOS | Successor of PyTorch Mobile |
+| **NCNN, MNN** | Android, iOS and others | Small and fast C++ libraries |
+| **MediaPipe** | Android, iOS, web | Ready-made face detection and landmarks |
+
+Android's old interface NNAPI is deprecated. Use the accelerator support of your runtime instead.
+
+## Making it fit
+
+1. Choose a small network. For guidance, a face detector of 1 to 3 MB is enough.
+2. Convert the weights to 8-bit or 16-bit numbers. See [optimization and quantization](../08-ai-ml-techniques/model-optimization-quantization.md).
+3. Measure on a **cheap, three-year-old phone**, warm, after a minute of use.
+4. Keep 15 to 30 checks per second for the preview. More only drains the battery.
+5. Download models after installation, or keep the SDK small. Every megabyte costs installations in regions with slow networks.
+
+## When matching on the device makes sense
+
+For a **returning** customer, the phone can compare the face with a template that never leaves the device, or use Face ID or fingerprint. This is good privacy. For the **first** identity check it is not enough, because the server has to trust the result.
+
+Models inside an app can be extracted. Do not ship your best liveness model to every attacker's phone.
+
 !!! success "Key takeaways"
-    - On-device processing provides **instant feedback**, better privacy, and offline capability
-    - **ONNX Runtime** and **TFLite** are the most versatile cross-platform options
-    - **INT8 quantization** gives 2-4x speedup with minimal accuracy loss
-    - **MobileFaceNet** (4MB, 15-30ms) is the standard for on-device face recognition
-    - **Hybrid architecture** is the practical approach — on-device for speed + server for depth
-    - Full on-device pipeline runs in **30-80ms** on modern phones
+    - Feedback on the phone, decision on the server.
+    - Test on cheap phones, not on your own.
+    - Everything the phone reports can be faked, so verify it.
 
 <div class="ek-next" markdown>
-[Face Detection](face-detection.md)
-[Face Recognition Architectures](face-recognition-architectures.md)
-[Face Liveness Detection Overview](face-liveness-detection-overview.md)
+[SDK architecture](../05-onboarding-workflow/ekyc-sdk-architecture.md)
+[Edge deployment](../08-ai-ml-techniques/edge-ai-deployment.md)
+[Injection attacks](injection-attack.md)
+[Optimization and quantization](../08-ai-ml-techniques/model-optimization-quantization.md)
 </div>

@@ -1,32 +1,46 @@
 # Behavioral biometrics
 
-**Behavioral biometrics** identifies individuals based on patterns in their behavior — how they type, swipe, hold their phone, and interact with devices. Unlike physiological biometrics (face, fingerprint), behavioral biometrics provides **continuous, passive authentication** without requiring explicit user action.
+**Behavioral biometrics** looks at how a person uses a device: typing rhythm, swipes, the way the phone is held. It runs in the background and never asks the user for anything. It is a fraud signal rather than proof of identity.
 
-## Behavioral signals
+## What is measured
 
-| Signal | What's Analyzed | eKYC Application |
-|--------|----------------|-----------------|
-| **Keystroke dynamics** | Typing speed, pressure, rhythm, flight time | Continuous authentication during form filling |
-| **Touch/swipe patterns** | Pressure, speed, angle, gesture shape | Passive identity during app interaction |
-| **Device motion** | Accelerometer/gyroscope patterns during hold | Distinguish human from bot/emulator |
-| **Mouse dynamics** | Movement speed, click patterns, trajectory | Web-based verification |
-| **Navigation patterns** | How user moves through app screens | Fraud detection during onboarding |
+| Signal | Shows |
+|--------|-------|
+| **Typing** | Rhythm, corrections, pasted text |
+| **Touch** | Swipe length, speed, pressure |
+| **Motion** | Whether the phone is in a hand, on a table or not a real phone |
+| **Mouse** | Smooth curves of a person, straight lines of a script |
+| **Navigation** | Hesitation, jumping between fields, repeated paths |
 
-## Role in eKYC
+## Where it helps
 
-Behavioral biometrics complements face verification as an **additional signal**:
+**During onboarding** there is no history yet, so you compare with **typical** customers and typical fraudsters:
 
-- During onboarding: detect bots, emulators, automated attacks
-- Post-onboarding: continuous authentication without explicit re-verification
-- Risk scoring: behavioral anomalies trigger step-up verification
+- Forms filled in seconds, or with the same rhythm a hundred times
+- A person who pastes their own birth date, but types a stranger's address fluently
+- A phone that never moves, a sign of an emulator or a phone farm
+
+**After onboarding** you compare with the **same** customer:
+
+- A new way of typing after a login from a new device
+- Long pauses and small mouse movements during a call, as in remote-control scams
+
+## Limits
+
+- It takes several sessions to learn a customer.
+- Injury, a new phone or walking change the pattern.
+- **Assistive technology looks unusual.** A screen reader or switch control must not lead to a rejection.
+- Password managers and autofill paste data. That is normal behavior.
+
+Use it to decide whether to ask for more, not to refuse. Tell users in the privacy notice, keep the raw signals only for a short time, and check whether your use counts as biometric data in your country.
 
 !!! success "Key takeaways"
-    - Behavioral biometrics provides **passive, continuous** identity assurance
-    - Complements face biometrics — adds a layer that deepfakes and injection attacks cannot easily replicate
-    - Most useful for **ongoing authentication** rather than initial onboarding
-    - Key providers: BioCatch, BehavioSec (LexisNexis), Callsign
+    - A quiet signal in the background, strongest after onboarding.
+    - Useful for finding bots, emulators and remote control.
+    - Leads to a step-up check, never directly to a rejection.
 
 <div class="ek-next" markdown>
-[Face Liveness Detection Overview](face-liveness-detection-overview.md)
-[On-Device Biometric Processing](on-device-biometric-processing.md)
+[Behavioral analytics](../06-fraud-risk/behavioral-analytics-fraud.md)
+[Device intelligence](../06-fraud-risk/device-intelligence.md)
+[Account takeover](../06-fraud-risk/account-takeover.md)
 </div>

@@ -1,102 +1,56 @@
 # Domain generalization for liveness
 
-**Domain Generalization (DG)** for face liveness aims to train models that perform well on **unseen domains** — new devices, new attack types, new environments, and new demographics — without requiring data from those domains during training. This is the **holy grail** of face anti-spoofing research.
+A liveness model can be nearly perfect in the laboratory and poor in the field. The new phone, the new printer or the new room is a different **domain**. Domain generalization is the work of training a model that keeps its accuracy where it has never been.
 
-## Why domain generalization matters
+## The test that shows it
 
-```mermaid
-graph LR
-    A["Model trained on<br/>Lab data (OULU + CASIA)"] -->|Deploy to| B["Real world"]
-    B --> C["New phone models<br/>Different cameras"]
-    B --> D["New attack types<br/>Deepfakes, new masks"]
-    B --> E["Different lighting<br/>Indoor/outdoor/night"]
-    B --> F["Different demographics<br/>New populations"]
+Researchers use four classic datasets: **O**ULU-NPU, **C**ASIA-FASD, **I**diap Replay-Attack and **M**SU-MFSD. A model trains on three and is tested on the fourth. The result is the **HTER**, the average of both error rates in percent. Lower is better.
 
-    C & D & E & F --> G["Performance drops<br/>10-30% ACER increase"]
+| Method | Test on M | Test on C | Test on I | Test on O | Average |
+|--------|-----------|-----------|-----------|-----------|---------|
+| **MADDG** (2019) | 17.7 | 24.5 | 22.2 | 28.0 | **23.1** |
+| **SSDG** (2020) | 7.4 | 10.4 | 11.7 | 15.6 | **11.3** |
+| **SSAN** (2022) | 6.7 | 10.0 | 8.9 | 13.7 | **9.8** |
+| **Vision transformer** (2022) | 1.6 | 5.7 | 9.3 | 7.5 | **6.0** |
+| **FLIP-MCL** (2023) | 5.0 | 0.5 | 4.3 | 2.3 | **3.0** |
 
-    style G fill:#f43f5e26,stroke:#f43f5e
-```
+The last two also used the large CelebA-Spoof dataset for training, so part of the gain comes from **more data**.
 
-## Key approaches
+Within one dataset the same methods reach error rates close to zero. That is why a result on a single dataset says little.
 
-### 1. SSDG (single-side domain generalization)
+!!! note "These datasets are old and small"
+    They contain prints and screen replays from 2012 to 2017. A low number here does not prove safety against today's phones, masks or deepfakes.
 
-| Aspect | Details |
-|--------|---------|
-| **Paper** | Single-Side Domain Generalization for FAS (CVPR 2020) |
-| **Approach** | Adversarial training to make features domain-invariant while preserving live/spoof discriminability |
-| **Key idea** | Align feature distributions from different source domains |
-| **Performance** | Significant improvement over baselines on cross-dataset protocols |
+## Main ideas
 
-### 2. MADDG (multi-adversarial domain generalization)
+| Idea | In simple words |
+|------|-----------------|
+| **Domain-adversarial training** | Punish the network when its features reveal which camera was used |
+| **Single-side alignment** (SSDG) | Real faces should look alike from every source. Fakes may differ, because they really are different |
+| **Meta-learning** | Practice domain change during training: train on two sources, check on the third |
+| **Style mixing** | Combine the content of one image with the look of another |
+| **Large pretrained models** | Start from a network that has already seen millions of cameras |
 
-| Aspect | Details |
-|--------|---------|
-| **Paper** | Multi-Adversarial Discriminative Deep DG for FAS (CVPR 2019) |
-| **Approach** | Multiple domain discriminators at different feature levels |
-| **Key idea** | Feature alignment at multiple scales |
+## What helps most in practice
 
-### 3. Meta-learning approaches
+1. **Diverse data.** New phones, screens, papers, rooms and people beat every clever loss.
+2. **The same devices for real and fake.** Otherwise the network learns the device.
+3. **Realistic changes** during training: compression, blur, color shift, resizing.
+4. **A hidden test set** with devices, places and attacks that never appear in training.
+5. **A loop from production** back to training, with checked labels.
 
-| Aspect | Details |
-|--------|---------|
-| **Approach** | MAML-style meta-learning — simulate domain shift during training |
-| **Key idea** | Split source domains into meta-train and meta-test, optimize for fast adaptation |
-| **Benefit** | Model learns to generalize, not just memorize |
-
-### 4. Self-supervised / foundation model approaches
-
-| Approach | How It Works |
-|----------|-------------|
-| **Contrastive learning** | Learn representations by contrasting real vs spoof without explicit labels |
-| **FLIP-MCL** | Foundation model + multimodal contrastive learning using CLIP features |
-| **MAE pretraining** | Masked autoencoder pretrained on large face data, fine-tuned for liveness |
-
-```mermaid
-graph TD
-    A[Large Unlabeled Face Data] --> B[Self-Supervised Pretraining<br/>MAE / Contrastive]
-    B --> C[Rich Face Representations<br/>Domain-agnostic]
-    C --> D[Fine-tune with Small Labeled Liveness Data]
-    D --> E[Domain-Generalized Liveness Model]
-
-    style C fill:#6366f126,stroke:#6366f1
-    style E fill:#10b98126,stroke:#10b981
-```
-
-## Cross-dataset benchmark results (HTER %)
-
-| Method | O&C&I→M | O&M&I→C | O&C&M→I | I&C&M→O | Average |
-|--------|---------|---------|---------|---------|---------|
-| **Binary CNN baseline** | 29.2 | 28.5 | 27.6 | 25.4 | 27.7 |
-| **MADDG (2019)** | 17.7 | 24.5 | 22.2 | 27.9 | 23.1 |
-| **SSDG-R (2020)** | 7.4 | 10.4 | 11.7 | 15.6 | 11.3 |
-| **D2AM (2020)** | 12.7 | 20.9 | 15.4 | 15.3 | 16.1 |
-| **FLIP-MCL (2023)** | 5.8 | 7.5 | 8.6 | 10.2 | 8.0 |
-| **Recent SOTA** | ~3-5 | ~5-8 | ~5-8 | ~8-12 | ~5-8 |
-
-## Practical strategies for domain generalization
-
-| Strategy | Complexity | Effectiveness |
-|----------|-----------|---------------|
-| **Diverse training data** | Low (data collection) | High — most impactful single factor |
-| **Strong augmentation** | Low (code) | Medium — helps with environmental variation |
-| **Domain adversarial training** | Medium | Medium-High |
-| **Self-supervised pretraining** | High (compute) | High — best current approach |
-| **Synthetic attack generation** | Medium | High — covers attacks not in training data |
-| **Test-time adaptation** | High | Medium — adapts at inference but adds latency |
+If you know the new domain in advance, a small number of examples from it often helps more than any generalization method.
 
 !!! success "Key takeaways"
-    - Domain generalization is the **#1 research challenge** in face liveness detection
-    - Models trained on lab data **degrade 10-30%** when deployed to real-world conditions
-    - **Self-supervised pretraining** + fine-tuning is the current best approach
-    - **SSDG** and **FLIP-MCL** are landmark methods in this space
-    - Practically, **diverse training data** remains the most impactful single improvement
-    - Cross-dataset protocols (O&C&I→M) are the standard evaluation method
+    - Always test across datasets and devices.
+    - Better methods and more data cut the average error from 23% to 3% on the classic test.
+    - The classic test is easier than reality. Build your own.
+
+<p class="ek-sources" markdown="span">**Source:** Results from table 1 of the [FLIP paper](https://arxiv.org/abs/2309.16649), which lists all methods under the same protocol.</p>
 
 <div class="ek-next" markdown>
-[Liveness Datasets](liveness-datasets.md)
-[iBeta Certification](ibeta-certification.md)
-[Face Liveness Detection Overview](face-liveness-detection-overview.md)
-[Liveness Model Architectures](liveness-model-architectures.md)
-[Domain Generalization (AI/ML Techniques)](../08-ai-ml-techniques/domain-generalization.md)
+[Datasets](liveness-datasets.md)
+[Model architectures](liveness-model-architectures.md)
+[Domain generalization in general](../08-ai-ml-techniques/domain-generalization.md)
+[Data augmentation](../08-ai-ml-techniques/data-augmentation-ekyc.md)
 </div>

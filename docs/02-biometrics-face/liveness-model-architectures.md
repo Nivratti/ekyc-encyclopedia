@@ -1,87 +1,64 @@
 # Liveness model architectures
 
-This article covers the deep learning architectures specifically designed for face anti-spoofing / liveness detection, including CNN-based, transformer-based, and hybrid approaches with auxiliary supervision.
+Most liveness models are ordinary image networks trained for one question: real or fake? The differences lie in **what** they are asked to predict during training and **how much** data they have seen before. Both matter more than the name of the network.
 
-## Architecture categories
+## Four families
 
-```mermaid
-graph TD
-    A[Liveness Architectures] --> B[Binary Classification<br/>Real vs Spoof]
-    A --> C[Pixel-wise Supervision<br/>Depth/Reflection maps]
-    A --> D[Multi-Task Learning<br/>Spoof type + binary]
-    A --> E[Domain-Generalized<br/>Cross-dataset robust]
-    A --> F[Foundation Model<br/>Pre-trained + fine-tuned]
+| Family | Idea | Good for |
+|--------|------|----------|
+| **Plain classifier** | A normal network (ResNet, MobileNet, EfficientNet) with one output | Simple start, easy to run on a phone |
+| **Extra supervision** | The network also predicts a depth map, a mask of fake pixels or the attack type | Better use of little data |
+| **Domain generalization** | Training forces the network to ignore the camera and the room | Unknown phones and places |
+| **Pretrained large models** | A vision transformer or CLIP, trained on huge image collections, is fine-tuned | Best results in cross-dataset tests, higher cost |
 
-    style E fill:#6366f126,stroke:#6366f1
-    style F fill:#0ea5e926,stroke:#0ea5e9
-```
-
-## Key architectures
-
-### CDCN (Central Difference convolution network)
-
-| Aspect | Details |
-|--------|---------|
-| **Paper** | Searching Central Difference Convolutional Networks for FAS (CVPR 2020) |
-| **Key innovation** | Central Difference Convolution — captures fine-grained gradient patterns that regular convolution misses |
-| **Supervision** | Pixel-wise depth map estimation |
-| **Why it works** | Real faces have 3D depth structure; spoofs are flat — CDC is sensitive to these subtle gradient differences |
-| **Performance** | Strong cross-dataset results, small model size (~2M params) |
-
-### ViT for liveness
-
-| Aspect | Details |
-|--------|---------|
-| **Approach** | Vision Transformer with self-attention captures global patterns |
-| **Benefit** | Attends to both local (texture) and global (layout, context) spoof cues |
-| **Models** | ViT-Small (22M), ViT-Tiny (5.7M) |
-| **Patch-based** | Each image patch is a token — model learns which patches contain spoof evidence |
-
-### Auxiliary supervision tasks
-
-| Auxiliary Task | What the Model Predicts | Why It Helps |
-|---------------|------------------------|-------------|
-| **Depth map** | Per-pixel depth of face | Real face = 3D structure, spoof = flat |
-| **Reflection map** | Specular reflection patterns | Paper/screen reflect differently than skin |
-| **Binary mask** | Which pixels are face vs spoof medium | Fine-grained spatial understanding |
-| **Domain label** | Which dataset/domain the sample is from | Adversarial: forces domain-invariant features |
+## Extra supervision in one picture
 
 ```mermaid
-graph TD
-    A[Face Image 256×256] --> B[Shared Backbone<br/>ResNet-18 / CDCN]
-    B --> C[Depth Head<br/>Predicts face depth map]
-    B --> D[Classification Head<br/>Real vs Spoof]
-    B --> E[Reflection Head<br/>Predicts reflection map]
-
-    C --> F[Depth Loss<br/>MSE with ground truth]
-    D --> G[BCE Loss<br/>Binary cross-entropy]
-    E --> H[Reflection Loss]
-
-    F & G & H --> I[Total Loss = λ1·L_depth + λ2·L_cls + λ3·L_ref]
-
-    style B fill:#6366f126,stroke:#6366f1
+graph LR
+    A["Face with some<br/>background"] --> B["Shared network"]
+    B --> C["Real or fake"]
+    B --> D["Depth map:<br/>face or flat"]
+    B --> E["Where is the<br/>fake material?"]
+    C --> F["Combined loss"]
+    D --> F
+    E --> F
 ```
 
-## Model comparison
+The extra outputs are used for training only. They push the network to look at real clues instead of the background, and they can help a reviewer to understand a decision.
 
-| Model | Params | OULU-NPU (ACER%) | Cross-Dataset | Mobile-Ready |
-|-------|--------|-------------------|---------------|-------------|
-| **CDCN** | 2M | 1.0% | Good | ✅ |
-| **ResNet-18 + Binary** | 11M | 3-5% | Fair | ✅ |
-| **ViT-Small** | 22M | 1-2% | Good | |
-| **SSDG (ResNet-18)** | 11M | 2-4% | Very Good | ✅ |
-| **FLIP-MCL** | Large | 0.5-1% | Excellent | ❌ |
+## Well-known designs
+
+| Design | Year | Main idea |
+|--------|------|-----------|
+| **Auxiliary supervision** (Liu and others) | 2018 | Depth and pulse signal as extra targets |
+| **CDCN** | 2020 | Central difference convolution finds fine patterns |
+| **SSDG** | 2020 | Real faces from all sources form one group, fakes may spread |
+| **ViT with adapters** (ViTAF) | 2022 | Transformer that adapts with very few examples |
+| **FLIP** | 2023 | Image and text encoder of CLIP, with descriptions of real and fake faces |
+
+Compare them on [cross-dataset tests](domain-generalization-liveness.md), not on results within one dataset. There, almost every network is nearly perfect.
+
+## Choosing for production
+
+1. **Start with a small pretrained network** and good, diverse data. It is often enough.
+2. **Use several crops or scales:** one of the face, one with surroundings. Fakes show in both.
+3. **Combine frames.** Three to five frames of one recording give a steadier score than one.
+4. **Combine models only when their errors differ.** Two copies of the same idea add cost without safety.
+5. **Measure on the phone** you want to support, with the real camera pipeline.
+
+A small model on the device can guide the user. The **decision** belongs on the server, where nobody can tamper with it.
 
 !!! success "Key takeaways"
-    - **CDCN** introduced Central Difference Convolution — captures fine gradient patterns missed by regular CNN
-    - **Auxiliary supervision** (depth maps, reflection maps) significantly outperforms pure binary classification
-    - **ViT** brings global attention to liveness — can attend to context cues across the full image
-    - **Multi-task learning** with depth + binary is the most common production approach
-    - Model size matters for mobile: **CDCN (2M)** and **ResNet-18 (11M)** are practical; ViT-Base (86M) is not
+    - Data and supervision matter more than the network's name.
+    - Extra tasks such as depth help when data is limited.
+    - Large pretrained models generalize best and cost most.
+    - Decide on the server.
+
+<p class="ek-sources" markdown="span">**Papers:** [CDCN](https://arxiv.org/abs/2003.04092), [SSDG](https://arxiv.org/abs/2004.14043), [FLIP](https://arxiv.org/abs/2309.16649).</p>
 
 <div class="ek-next" markdown>
-[Active vs Passive Liveness](active-vs-passive-liveness.md)
-[Liveness Datasets](liveness-datasets.md)
-[Domain Generalization for Liveness](domain-generalization-liveness.md)
-[Face Anti-Spoofing Feature Extraction](face-anti-spoofing-features.md)
+[What models look for](face-anti-spoofing-features.md)
+[Domain generalization](domain-generalization-liveness.md)
+[Vision transformers](../08-ai-ml-techniques/vision-transformers-ekyc.md)
+[Edge deployment](../08-ai-ml-techniques/edge-ai-deployment.md)
 </div>

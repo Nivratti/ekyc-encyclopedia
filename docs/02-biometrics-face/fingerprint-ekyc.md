@@ -1,33 +1,44 @@
 # Fingerprint in eKYC
 
-**Fingerprint biometrics** in eKYC uses fingerprint capture and matching for identity verification, primarily in systems like India's Aadhaar where fingerprint data is available for authentication.
+Fingerprints are accurate and well understood, but they need a sensor that the checking party trusts. That is why they play a role in **Aadhaar**, at agents, in branches and at borders, and hardly any role in remote onboarding on the customer's own phone.
 
-## Fingerprint in different eKYC contexts
+## Where it is used
 
-| Context | How Fingerprint Is Used |
-|---------|----------------------|
-| **Aadhaar biometric eKYC** | Customer places finger on certified scanner, matched against UIDAI database |
-| **Phone fingerprint sensor** | On-device authentication (not identity verification against database) |
-| **Border control** | Live fingerprint matched against passport chip or database |
-| **Law enforcement** | AFIS (Automated Fingerprint Identification System) |
+| Place | How it works |
+|-------|--------------|
+| **Aadhaar authentication and e-KYC** | A registered device captures the finger, encrypts it and sends it to UIDAI for comparison |
+| **Aadhaar Enabled Payment System** | Cash withdrawal at an agent with Aadhaar number and finger |
+| **Passports and visas** | Fingerprints in the chip or a visa database, readable only for authorities |
+| **Phone unlock** | Proves that the phone's owner is present, nothing about identity |
 
-## Aadhaar fingerprint eKYC
+!!! note "The sensor in the phone is not an identity check"
+    Your app only learns "the finger is registered on this phone". It never receives the fingerprint and cannot compare it with an ID.
 
-| Aspect | Details |
-|--------|---------|
-| **Capture device** | Certified fingerprint scanner (STQC approved) |
-| **Template format** | Minutiae-based (ISO 19794-2) |
-| **Matching** | Against UIDAI central database |
-| **Accuracy** | ~95% first-attempt success (lower for manual laborers with worn fingerprints) |
-| **Challenge** | Worn/dry fingerprints in elderly and manual workers |
+## Strengths and weak points
+
+| Strength | Weak point |
+|----------|------------|
+| Ten fingers, very different between people | Worn or dry skin: manual workers, older people |
+| Mature standards for images and templates | Needs a sensor, and contact with it |
+| Fast comparison, also in huge databases | Copies from silicone or glue |
+
+## Fraud with copied fingers
+
+In India criminals made silicone copies from fingerprints in leaked documents, for example property papers, and withdrew cash at agents. The countermeasures show what matters everywhere:
+
+- **Registered devices** that sign and encrypt the capture inside the sensor (level L1)
+- **Liveness for fingers,** in the sensor and in UIDAI's own check
+- **Biometric lock:** customers can lock their Aadhaar biometrics in the app
+- **An alternative:** iris or face when the finger does not work
 
 !!! success "Key takeaways"
-    - Fingerprint is primarily relevant in **Aadhaar-based eKYC** (India) and border control
-    - **Worn fingerprints** in elderly and manual laborers reduce accuracy (~5-10% failure rate)
-    - Phone fingerprint sensors are for **device authentication**, not identity verification against databases
-    - Face is **replacing fingerprint** as the primary biometric for eKYC due to contactless capture
+    - Good for supervised places with certified sensors.
+    - Fingerprints need liveness detection too.
+    - Always offer a second method, because some people have no readable fingerprints.
 
 <div class="ek-next" markdown>
-[Face Liveness Detection Overview](face-liveness-detection-overview.md)
-[Iris Recognition](iris-recognition.md)
+[India Stack](../04-digital-identity/india-stack.md)
+[Iris](iris-recognition.md)
+[Biometrics overview](biometrics-overview.md)
+[Aadhaar at scale](../10-case-studies/india-aadhaar-ekyc-scale.md)
 </div>

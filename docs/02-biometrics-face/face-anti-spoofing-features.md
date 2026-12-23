@@ -1,53 +1,59 @@
-# Face anti-spoofing feature extraction
+# What liveness models look for
 
-This article covers the specific features and cues that liveness detection models use to distinguish real faces from spoofs — texture, frequency, depth, reflection, and temporal features.
+A liveness model searches for traces that a fake leaves behind. Knowing them helps you to collect the right training data, to capture better images and to explain a rejection.
 
-## Feature categories
+## The clues
 
-| Feature Type | What It Captures | Detection Target |
-|-------------|-----------------|-----------------|
-| **Texture** | Surface patterns, print dots, moiré, skin pores | Print, screen replay |
-| **Frequency** | Spectral characteristics, high-frequency details | GAN artifacts, print patterns |
-| **Depth** | 3D structure of face | 2D attacks (flat) |
-| **Reflection** | Specular reflection patterns | Material differences (skin vs paper/screen) |
-| **Color** | Color distribution, chrominance | Screen color gamut, paper white point |
-| **Temporal** | Motion patterns, flickering, blinking | Video replay, deepfake inconsistency |
-| **Contextual** | Background, edges, device frame | Screen bezel, paper edges |
+| Clue | What it reveals | Prints | Screens | Masks |
+|------|-----------------|--------|---------|-------|
+| **Print dots and paper fibers** | Halftone pattern of the printer | Yes | | |
+| **Moiré stripes** | Pixel grid of the screen meets the camera | | Yes | |
+| **Color** | Paper and screens show fewer or shifted colors | Yes | Yes | Some |
+| **Shine and reflections** | Glass, glossy paper and silicone reflect differently from skin | Yes | Yes | Yes |
+| **Depth and shape** | A flat object has no nose | Yes | Yes | |
+| **Edges and surroundings** | Phone frame, fingers, paper border | Yes | Yes | |
+| **Movement over time** | Skin moves in detail, a print moves as one piece | Yes | Some | Yes |
+| **Light response** | How the face reacts to a changing screen color | Yes | Yes | Some |
 
-## Texture features
+No clue works alone. A good print has no moiré, a bright screen has no paper texture, and a mask has real depth.
 
-| Technique | How It Works |
-|-----------|-------------|
-| **LBP (Local Binary Patterns)** | Encode local texture patterns — paper/screen have different micro-texture than skin |
-| **Central Difference Convolution** | Capture gradient information that regular convolution misses — key innovation of CDCN |
-| **Gabor filters** | Multi-scale, multi-orientation texture analysis |
-| **Deep CNN features** | Learned texture representations from convolutional layers |
+## How software uses them
 
-## Frequency features
+**Classic methods** described one clue by hand, such as texture (local binary patterns) or frequency peaks (Fourier transform). They are fast and easy to understand, and they fail when the camera or the attack changes.
 
-| Technique | How It Works |
-|-----------|-------------|
-| **FFT/DFT analysis** | Moiré patterns create distinctive frequency peaks |
-| **Wavelet decomposition** | Multi-resolution frequency analysis |
-| **High-frequency analysis** | Real faces have fine detail; prints/screens lose high-frequency information |
+**Neural networks** learn the clues from data. Some designs push them in the right direction:
 
-## Depth features
+- **Central difference convolution** looks at small differences between neighboring pixels, where print dots and moiré live.
+- **Depth supervision** asks the network to predict a depth map: a face for real people, zero for flat fakes.
+- **Patch learning** judges many small pieces, so that the network cannot rely on the background.
 
-| Technique | How It Works |
-|-----------|-------------|
-| **Monocular depth estimation** | Predict depth map from single RGB image — real face is 3D, spoof is flat |
-| **Structured light** | Project pattern, measure distortion for depth (iPhone FaceID) |
-| **Stereo depth** | Two cameras compute depth via parallax |
+## Protect the clues during capture
+
+The clues are tiny. Everyday processing destroys them:
+
+| Step | Damage |
+|------|--------|
+| Strong JPEG compression | Removes print dots and moiré, adds its own pattern |
+| Resizing before the model | Creates or hides moiré |
+| Beauty filters and noise reduction | Make skin as smooth as a mask |
+| Tight face crop | Cuts off phone frames and paper edges |
+| Video calls | Heavy compression leaves mostly movement and shape |
+
+Send the camera image to the model with as little processing as possible, and train with the **same** processing that production uses.
+
+## A trap: learning the wrong thing
+
+If all real photos in the training set come from one phone and all attacks from another, the network learns to recognize the **phone**. It scores 99% in the laboratory and fails outside. Record both classes with the same devices, rooms and people.
 
 !!! success "Key takeaways"
-    - Multiple feature types work together — no single feature catches all attacks
-    - **Texture + depth** is the most effective combination for RGB-only systems
-    - **Central Difference Convolution** is the key architectural innovation for fine-grained texture
-    - **Frequency analysis** is particularly effective against print attacks (moiré detection)
-    - **Temporal features** add significant value when video is available
+    - Clues differ by attack, so a model needs several of them.
+    - Moiré means screen, dots mean print.
+    - Compression and filters erase the evidence.
+    - Balanced recording prevents the model from learning shortcuts.
 
 <div class="ek-next" markdown>
-[Liveness Model Architectures](liveness-model-architectures.md)
-[Face Liveness Detection Overview](face-liveness-detection-overview.md)
-[Multi-Spectral Liveness](multi-spectral-liveness.md)
+[Model architectures](liveness-model-architectures.md)
+[Domain generalization](domain-generalization-liveness.md)
+[Attack types](presentation-attack-types.md)
+[Datasets](liveness-datasets.md)
 </div>

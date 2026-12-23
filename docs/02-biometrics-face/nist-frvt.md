@@ -1,65 +1,55 @@
-# NIST FRVT
+# NIST FRTE (formerly FRVT)
 
-**NIST FRVT (Face Recognition Vendor Test)** is the most authoritative independent benchmark for face recognition technology, operated by the National Institute of Standards and Technology (USA). FRVT evaluates algorithms submitted by vendors and researchers against standardized datasets and protocols.
+The US standards institute **NIST** tests face algorithms on millions of real photos that no developer has seen. It is the best-known independent comparison. In 2023 the program **FRVT** was split into **FRTE**, which measures recognition, and **FATE**, which analyzes images. Many documents still use the old name.
 
-## FRVT tracks
+## What is tested
 
-| Track | What It Tests | Key Metric |
-|-------|-------------|-----------|
-| **1:1 Verification** | Same-person verification accuracy | FNMR at fixed FMR thresholds |
-| **1:N Identification** | Search accuracy in large galleries | FNIR at fixed FPIR |
-| **FATE (Fairness)** | Demographic performance differentials | FMR/FNMR ratios across demographics |
-| **MORPH** | Age-related accuracy changes | Performance on age-separated pairs |
-| **Quality** | Face image quality estimation | Correlation with verification performance |
+| Track | Question | Main number |
+|-------|----------|-------------|
+| **FRTE 1:1** | Are these two photos the same person? | False non-match rate at a fixed false match rate |
+| **FRTE 1:N** | Who is this, in a gallery of millions? | Misses at a fixed rate of false alarms |
+| **Demographics** | Do errors differ by sex, age and country of birth? | Ratio between groups |
+| **FATE Quality** | Can software predict poor photos? | |
+| **FATE PAD** | Can software detect fakes in a single image or video? | Miss rate by attack type |
+| **FATE MORPH** | Can software detect two faces blended into one photo? | |
+| **FATE Age** | How well does software estimate age? | |
 
-## How FRVT works
+MORPH is about **face morphing**, a passport fraud, and not about aging. The name is easily confused with the MORPH dataset.
 
-1. **Vendors submit compiled algorithms** (not source code) to NIST
-2. NIST runs them on **sequestered datasets** (images vendors have never seen)
-3. Results are published in **ongoing reports** (updated regularly)
-4. Vendors can resubmit improved versions
+## How good are the best?
 
-### Key datasets used
+In mid-2026 the best algorithms missed about **0.14%** of genuine pairs when a visa photo was compared with a border photo, and about **0.06%** for two visa photos. The false match rate was fixed at 1 in a million.
 
-| Dataset | Size | Source |
-|---------|------|--------|
-| **Visa photos** | Millions | US State Department |
-| **Mugshots** | Millions | Law enforcement |
-| **Wild/border** | Large | Various operational sources |
-| **Webcam** | Large | Various |
+Two warnings before you use such numbers:
 
-## Top performers (recognition)
+- **The photos are good.** Visa and border photos are frontal and large. A selfie against a printed ID card is harder, so expect clearly more errors.
+- **The best are close together.** Differences of a few hundredths of a percent do not decide your project. Capture and document quality do.
 
-The top-performing algorithms achieve:
+## How it works
 
-| Metric | Top Performance (2024) |
-|--------|----------------------|
-| **1:1 FNMR @ FMR=1e-6** | ~0.1% (visa photos) |
-| **1:N FNIR @ FPIR=1e-3** | ~0.5% (1M gallery) |
-| **Cross-age (10+ years)** | ~2% FNMR |
+1. Developers send a compiled library, free of charge.
+2. NIST runs it on its own computers with secret data.
+3. Results appear in public tables, updated several times a year.
 
-**Consistently top-ranked vendors:** NEC, Idemia, Sensetime, Innovatrics, Paravision, Clearview
+## Reading a vendor claim
 
-## FRVT FATE (fairness)
-
-NIST FATE evaluates demographic differentials:
-
-| Finding | Details |
-|---------|---------|
-| **Skin tone** | Many algorithms show higher FMR for darker skin tones |
-| **Age** | Higher error rates for elderly and very young |
-| **Gender** | Some algorithms less accurate for women |
-| **Improvement trend** | Top algorithms show much smaller differentials than average |
+| Claim | Ask |
+|-------|-----|
+| "Top 10 at NIST" | In which track, on which photos, at which date? |
+| "99.9% accurate" | At which false match rate? |
+| "NIST certified" | There is no NIST certificate. NIST publishes measurements |
+| "Our NIST algorithm" | Is the same version inside the product you buy? |
 
 !!! success "Key takeaways"
-    - NIST FRVT is the **gold standard** for face recognition evaluation — independent, rigorous, ongoing
-    - Top algorithms achieve **99.9%+ accuracy** on controlled images, but degrade on cross-age/quality
-    - **FRVT ranking is a major sales tool** for eKYC vendors selling to enterprises
-    - **FATE fairness evaluation** is increasingly important — demographic bias is documented and measurable
-    - FRVT tests **recognition only** — not liveness (that's ISO 30107 / iBeta territory)
+    - FRTE and FATE replaced the name FRVT in 2023.
+    - Compare algorithms on the photo type closest to yours, at a fixed false match rate.
+    - A place in the table does not replace a test with your own data.
+
+<p class="ek-sources" markdown="span">**Sources:** [NIST FRTE 1:1](https://pages.nist.gov/frvt/html/frvt11.html), [FRTE 1:N](https://pages.nist.gov/frvt/html/frvt1N.html), [demographics](https://pages.nist.gov/frvt/html/frvt_demographics.html), [Biometric Update, August 2026](https://www.biometricupdate.com/202608/nist-frte-11-shows-facial-verification-accuracy-converging).</p>
 
 <div class="ek-next" markdown>
-[Biometric Performance Metrics](biometric-performance-metrics.md)
-[Face Recognition Architectures](face-recognition-architectures.md)
-[Biometric Fairness & Bias](biometric-fairness-bias.md)
+[Error rates explained](biometric-performance-metrics.md)
+[Fairness and bias](biometric-fairness-bias.md)
+[ISO/IEC 19795](../07-regulations-standards/iso-19795-biometric-performance.md)
+[Benchmarking vendors](../10-case-studies/ekyc-benchmarking.md)
 </div>
