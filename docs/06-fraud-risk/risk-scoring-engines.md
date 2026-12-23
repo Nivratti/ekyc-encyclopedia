@@ -1,56 +1,60 @@
-# Risk scoring engines
+# Risk scoring
 
-A **risk scoring engine** aggregates multiple signals from verification, device, behavioral, and external data sources into a single risk score that drives the approve/review/reject decision.
+A **risk score** summarizes many weak signals in one number: a new email address, a phone from an unusual country, three applications from one device. No single signal is proof. Together they show where to look more closely.
 
-## Scoring architecture
+## Two different scores
 
-```mermaid
-graph TD
-    A[Input Signals] --> B[Feature Engineering]
-    B --> C[Risk Model]
-    C --> D[Risk Score 0-100]
-    D --> E[Decision Rules]
+| | Customer risk (AML) | Fraud risk |
+|---|---------------------|------------|
+| **Question** | How closely must we watch this customer? | Is this application genuine? |
+| **Signals** | Country, job, product, PEP | Device, behavior, speed, links |
+| **Result** | [Due diligence level](../01-identity-verification/cdd-customer-due-diligence.md) and review date | Continue, ask for more, review |
+| **Owner** | Compliance | Fraud team |
 
-    A --> A1[Verification scores<br/>Liveness, match, OCR]
-    A --> A2[Device signals<br/>Fingerprint, root, emulator]
-    A --> A3[Behavioral signals<br/>Session timing, interaction patterns]
-    A --> A4[External signals<br/>Email age, phone risk, IP reputation]
-    A --> A5[Historical signals<br/>Previous attempts, fraud history]
+Keep them apart. A minister is a high AML risk and usually no fraud risk.
 
-    style C fill:#6366f126,stroke:#6366f1
-```
+## Signals for fraud risk
 
-## Feature categories
+| Group | Examples |
+|-------|----------|
+| **Checks** | Scores of liveness, match and document, number of tries |
+| **Device** | Emulator, root, virtual camera, seen before |
+| **Network** | Distance to the address, data center, anonymizing service |
+| **Contact data** | Age of the email, type of phone number, recent SIM change |
+| **Speed** | Applications per device, address or document in one hour |
+| **Behavior** | Pasted name, very fast or very even typing |
+| **Links** | Connections to known fraud |
 
-| Category | Example Features |
-|----------|-----------------|
-| **Verification** | Face match score, liveness score, document forensic score, OCR confidence |
-| **Device** | Device age, root status, emulator detection, virtual camera, multiple accounts from device |
-| **Behavioral** | Time to complete flow, number of retries, interaction velocity, hesitation patterns |
-| **Network** | IP reputation, VPN/proxy detection, geographic consistency, ASN risk |
-| **Identity** | Email age, phone carrier risk, SSN/Aadhaar consistency, credit bureau match |
-| **Velocity** | Verifications per device/hour, IP address frequency, document reuse |
-| **Historical** | Previous failed attempts, fraud flags on linked accounts |
+## Rules, model or both?
 
-## Model approaches
+<ol class="ek-flow">
+<li><strong>Rules</strong>For the law and for known patterns. Easy to explain, quick to change.</li>
+<li><strong>Model</strong>For combinations nobody wrote down. Gradient boosted trees are the usual choice.</li>
+<li><strong>Together</strong>Rules set the limits, the model ranks the rest.</li>
+</ol>
 
-| Approach | Pros | Cons |
-|----------|------|------|
-| **Rules-based** | Interpretable, easy to update, no training data needed | Brittle, misses complex patterns |
-| **Logistic regression** | Interpretable, fast, decent performance | Limited to linear relationships |
-| **Gradient boosting (XGBoost/LightGBM)** | High accuracy, handles mixed features well | Less interpretable, needs training data |
-| **Neural network** | Captures complex patterns | Black box, needs large training data |
-| **Ensemble** | Rules + ML model combined | More complex operations |
+Good signals matter more than the type of model.
+
+## Problems to expect
+
+- **Few examples.** Fraud is rare and confirmed late. Wait 60 to 90 days before you call a case "good".
+- **You only see what you approved.** Rejected people never show whether they were honest. Approve a small random share under strict limits, or review them by hand, to learn.
+- **Hidden discrimination.** Postal code, name or phone price can stand for origin or income. Test results by group, and remove signals you cannot justify.
+- **Aging.** Attackers adapt within weeks. Watch and retrain.
+- **Meaningless numbers.** "72" helps nobody. Calibrate: of 100 cases with a risk of 10%, about ten should be fraud.
+
+## Explain the result
+
+Store the three strongest reasons with every score: "third application from this device today", "email created yesterday". Reviewers work faster, and you can answer an appeal.
 
 !!! success "Key takeaways"
-    - Risk scoring combines **dozens of signals** into a single decision-ready score
-    - **Gradient boosting (XGBoost/LightGBM)** is the industry standard for fraud scoring
-    - **Feature engineering** (device age, behavioral patterns, velocity) matters more than model choice
-    - **Rules + ML hybrid** is the most practical approach — rules for hard constraints, ML for patterns
-    - Model must be **explainable** — regulators require justification for rejection decisions
+    - The score decides where to look, not who is guilty.
+    - It never replaces a [mandatory check](../05-onboarding-workflow/decision-engine-architecture.md).
+    - Calibrate, explain and test for unfair effects.
 
 <div class="ek-next" markdown>
-[Decision Engine Architecture](../05-onboarding-workflow/decision-engine-architecture.md)
-[Device Intelligence](device-intelligence.md)
-[Behavioral Analytics for Fraud](behavioral-analytics-fraud.md)
+[Decision engine](../05-onboarding-workflow/decision-engine-architecture.md)
+[Device intelligence](device-intelligence.md)
+[Explainable AI](../08-ai-ml-techniques/explainable-ai-ekyc.md)
+[Fraud economics](fraud-economics-roi.md)
 </div>

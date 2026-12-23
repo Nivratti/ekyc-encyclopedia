@@ -1,66 +1,52 @@
-# Fraud prevention framework
+# Prevention framework
 
-A **layered defense framework** that combines multiple fraud prevention signals at different stages — pre-verification, during verification, and post-verification — for comprehensive protection.
+No control stops every kind of fraud. A good defense has several **different** layers, so that an attack has to pass all of them, and it puts the cheap ones first.
 
-## The three-layer defense
+## Three layers
 
-```mermaid
-graph TD
-    subgraph "Layer 1: Pre-Verification"
-        A1[Device fingerprinting]
-        A2[IP/geo risk assessment]
-        A3[Email/phone intelligence]
-        A4[Velocity checks]
-    end
+<ol class="ek-flow ek-flow--numbered">
+<li><strong>Before the check</strong>Device, network, phone, speed. Invisible, cheap, stops automation.</li>
+<li><strong>During the check</strong>Document, liveness, capture integrity, face match, registers, duplicates.</li>
+<li><strong>After opening</strong>Payments, behavior, links, step-up checks, reviews.</li>
+</ol>
 
-    subgraph "Layer 2: During Verification"
-        B1[Face liveness / PAD]
-        B2[Document forensics & liveness]
-        B3[Face matching]
-        B4[Sanctions/PEP screening]
-        B5[1:N face deduplication]
-        B6[Database verification]
-    end
+## Which layer catches what
 
-    subgraph "Layer 3: Post-Verification"
-        C1[Transaction monitoring]
-        C2[Behavioral biometrics]
-        C3[Re-authentication triggers]
-        C4[Network analysis]
-        C5[Periodic re-KYC]
-    end
+| Attack | Before | During | After |
+|--------|--------|--------|-------|
+| **Bots** | **Main defense** | Limits | |
+| **Stolen ID with photo or screen** | Helps | **Liveness** | |
+| **Deepfake by injection** | Helps | **Capture integrity** | |
+| **Forged document** | | **Chip, register, forensics** | |
+| **Synthetic identity** | Helps | **Register, duplicates** | Links |
+| **Fraud ring** | Helps | Duplicates | **Links** |
+| **Money mule** | | Passes | **Payments, behavior** |
+| **Account takeover** | Device | | **Step-up check** |
+| **Scam victim** | | Passes | **Warnings, payment delay** |
 
-    A1 & A2 & A3 & A4 --> D[Pre-score]
-    D --> B1 & B2 & B3 & B4 & B5 & B6
-    B1 & B2 & B3 & B4 & B5 & B6 --> E[Verification score]
-    E --> C1 & C2 & C3 & C4 & C5
-    C1 & C2 & C3 & C4 & C5 --> F[Ongoing risk score]
+Look at the empty fields. A company that invests only in the second column has no answer to mules, takeovers and scams.
 
-    style D fill:#f59e0b26,stroke:#f59e0b
-    style E fill:#6366f126,stroke:#6366f1
-    style F fill:#10b98126,stroke:#10b981
-```
+## Building it
 
-## Defense by attack type
+1. **List your attacks** with frequency and loss. Start with the three most expensive ones.
+2. **Find the gaps** in the table above.
+3. **Prefer independent controls.** Two liveness models from one vendor fail together.
+4. **Make each layer switchable,** so that you can react within hours.
+5. **Measure each control:** what did it stop that others missed? How many honest people did it hurt?
+6. **Attack yourself** twice a year, and after every large change.
 
-| Attack | Layer 1 | Layer 2 | Layer 3 |
-|--------|---------|---------|---------|
-| **Stolen document + photo** | Device risk | Liveness detection | — |
-| **Deepfake + injection** | Emulator/root detection | Injection prevention | — |
-| **Synthetic identity** | Velocity, device reuse | Database verification, dedup | Network analysis |
-| **Fraud ring** | Shared device/IP detection | Document similarity | Cross-institution linking |
-| **Money mule** | — | Normal eKYC passes | Transaction monitoring |
-| **Account takeover** | — | — | Behavioral change detection |
+## Organization
+
+Fraud, compliance, product and support see different parts of the same attack. A short weekly meeting with the new cases of all four finds more than another tool.
 
 !!! success "Key takeaways"
-    - **No single layer catches all fraud** — layered defense is essential
-    - **Pre-verification** (device, IP) is the cheapest gate — reject obvious fraud before expensive processing
-    - **During verification** (liveness, forensics, screening) is the core eKYC defense
-    - **Post-verification** (monitoring, behavioral) catches fraud that passes initial checks
-    - Each fraud type requires **different layers** — synthetic identity needs post-verification network analysis
+    - Different layers, cheap ones first.
+    - Mules, takeovers and scams need defense after opening.
+    - Judge each control by what it alone stops.
 
 <div class="ek-next" markdown>
-[Identity Fraud Overview](identity-fraud-overview.md)
-[Risk Scoring Engines](risk-scoring-engines.md)
-[Decision Engine Architecture](../05-onboarding-workflow/decision-engine-architecture.md)
+[Identity fraud](identity-fraud-overview.md)
+[Risk scoring](risk-scoring-engines.md)
+[Fraud economics](fraud-economics-roi.md)
+[Decision engine](../05-onboarding-workflow/decision-engine-architecture.md)
 </div>

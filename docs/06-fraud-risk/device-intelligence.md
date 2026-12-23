@@ -1,52 +1,50 @@
-# Device intelligence & fingerprinting
+# Device intelligence
 
-**Device intelligence** uses signals from the user's device — hardware attributes, software configuration, and behavioral patterns — to assess fraud risk before, during, and after eKYC verification.
+The phone or computer tells a story of its own: is it a real device, was it changed, has it been here before under another name? These checks run in the background and cost almost nothing, so they come first.
 
-## Device signals
+## Signals
 
-| Signal | What It Reveals | Risk Indicator |
-|--------|----------------|---------------|
-| **Device fingerprint** | Unique device identifier | Multiple accounts from same device |
-| **Root/jailbreak** | Device security compromised | Can inject camera, modify app |
-| **Emulator** | Not a real phone | Likely automated attack |
-| **Virtual camera** | Fake camera feed | Injection attack |
-| **GPS spoofing** | Fake location | Location fraud |
-| **VPN/proxy** | Hidden real IP | Masking true location |
-| **Device age** | How long device has been seen | New device = higher risk |
-| **App tampering** | Modified app binary | Bypass security checks |
-| **Screen recording** | Screen capture active | Data exfiltration risk |
-| **Debug mode** | Debugger attached | Analysis/attack in progress |
+| Signal | What it can mean | How strong |
+|--------|------------------|------------|
+| **Emulator or phone farm** | Automated or organized attack | Strong |
+| **Virtual camera or changed app** | [Injection](../02-biometrics-face/injection-attack.md) | Strong |
+| **App or device proof fails** (Play Integrity, App Attest) | Modified app or system | Strong with others |
+| **Same device, many names** | Ring, agent or family phone | Strong from about three |
+| **Rooted or jailbroken** | Easier to manipulate, but also used by hobbyists | Medium |
+| **VPN or data center** | Hidden place. Also normal for privacy-minded people | Weak alone |
+| **Location far from the address** | Travel, or somebody else | Weak alone |
+| **Remote-control app running** | Victim is being guided by a scammer | Strong during payments |
 
-## Device fingerprinting techniques
+## Recognizing a device again
 
-| Technique | Persistence | Accuracy |
-|-----------|------------|----------|
-| **Hardware ID** (IMEI, serial) | Permanent | High but privacy-restricted |
-| **Canvas fingerprint** | Semi-persistent (web) | Medium |
-| **WebGL fingerprint** | Semi-persistent (web) | Medium |
-| **Audio fingerprint** | Semi-persistent | Medium |
-| **SDK-generated ID** | Per-install | High within app |
-| **Behavioral fingerprint** | Session-level | Medium |
+| Method | Lasts | Note |
+|--------|-------|------|
+| **ID created by your app** | Until the app is removed | The normal case |
+| **Protected storage** (Keychain, Keystore) | Often longer | Good for a key bound to the device |
+| **Marks at Apple or Google** (DeviceCheck, device recall) | After a new installation | A few bits, enough for "used for fraud" |
+| **Browser features** | Days to weeks | Imprecise and restricted by browsers |
 
-## Providers
+Apps **cannot** read the serial number or IMEI on current phones. Older guides still recommend it.
 
-| Provider | Key Feature |
-|----------|-------------|
-| **SEON** | Device fingerprinting + email/phone intelligence |
-| **ThreatMetrix (LexisNexis)** | Largest device identity network (6B+ devices) |
-| **BioCatch** | Behavioral biometrics + device |
-| **Sardine** | Device + behavior + transaction |
-| **Castle** | Account security + device |
+## Privacy
+
+Recognizing a device is a kind of tracking. In the EU reading data from a device needs consent unless it is strictly necessary for the service the user asked for. Security can be such a reason, but document it. Use the data for fraud prevention only, keep it short and explain it in the privacy notice.
+
+## In the decision
+
+- **Ask for more, do not block,** when a signal is weak.
+- **Do not show the reason.** "Emulator detected" helps only the attacker.
+- **Evaluate on the server.** Anything the app reports can be faked.
+- **Expect errors.** Used phones have had other owners, and families share one.
 
 !!! success "Key takeaways"
-    - Device intelligence is a **critical pre-verification signal** — detect fraud before expensive processing
-    - **Same device + multiple identities** is the strongest fraud ring indicator
-    - **Root/emulator/virtual camera** detection prevents injection attacks
-    - Device fingerprinting faces **privacy restrictions** (GDPR, App Tracking Transparency) — balance needed
-    - Combine device signals with verification + behavioral signals for comprehensive risk scoring
+    - Cheap, early and invisible. The best first filter.
+    - Combine at least two signals before you act.
+    - Device numbers such as the IMEI are not available. Plan without them.
 
 <div class="ek-next" markdown>
-[Risk Scoring Engines](risk-scoring-engines.md)
-[Injection Attacks](../02-biometrics-face/injection-attack.md)
-[Fraud Rings](fraud-rings-organized.md)
+[Injection attacks](../02-biometrics-face/injection-attack.md)
+[Behavioral analytics](behavioral-analytics-fraud.md)
+[Risk scoring](risk-scoring-engines.md)
+[SDK architecture](../05-onboarding-workflow/ekyc-sdk-architecture.md)
 </div>
