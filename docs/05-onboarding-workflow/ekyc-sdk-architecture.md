@@ -1,3 +1,7 @@
+---
+description: "An eKYC SDK is the part of the product that lives inside the customer's app or website."
+---
+
 # SDK architecture
 
 An **eKYC SDK** is the part of the product that lives inside the customer's app or website. It opens the camera, guides the user, protects the recording and sends it to the server. It does not decide anything, because it runs on a device you do not control.

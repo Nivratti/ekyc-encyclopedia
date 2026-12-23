@@ -1,3 +1,7 @@
+---
+description: "A new country is more than a new language file. It has another ID, another law, another register and other fraud."
+---
+
 # Geographic expansion
 
 A new country is more than a new language file. It has another ID, another law, another register and other fraud. The countries that look largest are not always the ones that are easiest to win.

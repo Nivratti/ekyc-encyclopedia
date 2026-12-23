@@ -1,3 +1,7 @@
+---
+description: "The EU law eIDAS defines electronic identification and trust services such as signatures. Technical standards describe how to meet it."
+---
+
 # eIDAS standards
 
 The EU law **eIDAS** defines electronic identification and trust services such as signatures. Technical standards describe how to meet it. For eKYC the most important one is **ETSI TS 119 461**, which covers identity proofing.

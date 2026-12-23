@@ -1,3 +1,7 @@
+---
+description: "A multi-tenant system serves many business customers, called tenants, with one installation. That saves money and work."
+---
+
 # Multi-tenancy
 
 A **multi-tenant** system serves many business customers, called tenants, with one installation. That saves money and work. The danger is obvious: bank A must never see a photo from bank B, not even because of a programming error.

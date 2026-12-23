@@ -1,3 +1,7 @@
+---
+description: "This page covers countries outside India, the EU and the USA. All of them accept remote onboarding in some form. They differ in how much they prescribe."
+---
+
 # KYC rules in other regions
 
 This page covers countries outside [India](rbi-kyc-master-direction.md), the [EU](eu-aml-regulations.md) and the [USA](usa-bsa-cip-cdd.md). All of them accept remote onboarding in some form. They differ in how much they prescribe.

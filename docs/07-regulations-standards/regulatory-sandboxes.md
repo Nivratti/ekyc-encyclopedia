@@ -1,3 +1,7 @@
+---
+description: "A regulatory sandbox lets a company test a new idea with real customers under the eyes of the regulator, for a limited time and with limits on volume."
+---
+
 # Regulatory sandboxes
 
 A **regulatory sandbox** lets a company test a new idea with real customers under the eyes of the regulator, for a limited time and with limits on volume. It helps when a rule does not fit a new method, or when nobody knows whether it does.

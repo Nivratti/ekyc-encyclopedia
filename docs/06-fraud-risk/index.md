@@ -1,3 +1,7 @@
+---
+description: "These pages describe how criminals attack identity checks, which signals give them away and how to combine the signals into a defense that works before, during and after onboarding."
+---
+
 # Fraud
 
 These pages describe how criminals attack identity checks, which signals give them away and how to combine the signals into a defense that works before, during and after onboarding.

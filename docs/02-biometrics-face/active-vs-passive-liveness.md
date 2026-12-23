@@ -1,3 +1,7 @@
+---
+description: "Active liveness asks the user to do something, such as turning the head. Passive liveness only asks the user to look at the camera. Neither is safer in general."
+---
+
 # Active vs passive liveness
 
 **Active** liveness asks the user to do something, such as turning the head. **Passive** liveness only asks the user to look at the camera. Neither is safer in general. What counts is how each one behaves against the attacks you face.

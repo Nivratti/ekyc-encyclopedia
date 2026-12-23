@@ -1,3 +1,7 @@
+---
+description: "The General Data Protection Regulation (GDPR) applies whenever you process data of people in the EU. eKYC touches its strictest part, because a face used to recognize someone is a special category of data."
+---
+
 # GDPR and eKYC
 
 The **General Data Protection Regulation (GDPR)** applies whenever you process data of people in the EU. eKYC touches its strictest part, because a face used to recognize someone is a **special category** of data.

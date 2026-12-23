@@ -1,3 +1,7 @@
+---
+description: "Every biometric system makes two kinds of mistakes: it accepts the wrong person, or it rejects the right one."
+---
+
 # Error rates explained
 
 Every biometric system makes two kinds of mistakes: it accepts the wrong person, or it rejects the right one. The terms differ for face matching, for liveness and for database search, but the idea is always the same.

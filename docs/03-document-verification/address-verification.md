@@ -1,3 +1,7 @@
+---
+description: "A business often has to know where a customer lives: for the risk assessment, for letters and because the law asks for it. Addresses are harder to verify than names."
+---
+
 # Proof of address
 
 A business often has to know where a customer lives: for the risk assessment, for letters and because the law asks for it. Addresses are harder to verify than names. They change often, every country writes them differently, and the usual proof is a simple PDF.

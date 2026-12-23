@@ -1,3 +1,7 @@
+---
+description: "Unit economics answers a simple question: do we earn or lose money with each check? For a provider it decides about the price, for a bank about build or buy."
+---
+
 # Unit economics
 
 **Unit economics** answers a simple question: do we earn or lose money with each check? For a provider it decides about the price, for a bank about build or buy. All numbers on this page are **invented** and continue the example from the [cost](../09-infrastructure/cost-optimization.md) page.

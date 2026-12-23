@@ -1,3 +1,7 @@
+---
+description: "An assurance level says how sure you can be that a claimed identity is true. A newsletter needs almost nothing, a tax office a lot."
+---
+
 # Assurance levels
 
 An **assurance level** says how sure you can be that a claimed identity is true. A newsletter needs almost nothing, a tax office a lot. Levels help two parties to speak the same language: "we need substantial".

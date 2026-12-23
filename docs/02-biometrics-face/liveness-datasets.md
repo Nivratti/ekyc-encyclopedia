@@ -1,3 +1,7 @@
+---
+description: "Public datasets make research comparable and give a first idea of how a model behaves."
+---
+
 # Liveness datasets
 
 Public datasets make research comparable and give a first idea of how a model behaves. They are not enough for a product: most are for research only, and the attacks are older than your customers' phones.

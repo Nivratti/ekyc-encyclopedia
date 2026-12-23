@@ -1,3 +1,7 @@
+---
+description: "Most fake IDs are not masterpieces. They are made quickly, from templates, for a person who looks at a screen for ten seconds."
+---
+
 # Document fraud patterns
 
 Most fake IDs are not masterpieces. They are made quickly, from templates, for a person who looks at a screen for ten seconds. Knowing the common patterns helps reviewers and shows where automation pays off.

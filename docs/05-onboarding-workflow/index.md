@@ -1,3 +1,7 @@
+---
+description: "These pages cover the path from the first tap to the decision: building the capture into an app, helping customers through it, deciding fairly and running it every day."
+---
+
 # Onboarding
 
 These pages cover the path from the first tap to the decision: building the capture into an app, helping customers through it, deciding fairly and running it every day.

@@ -1,3 +1,7 @@
+---
+description: "About 1.3 billion adults have no account at all, and most of them live in emerging markets. Many own a phone."
+---
+
 # Emerging markets
 
 About **1.3 billion adults** have no account at all, and most of them live in emerging markets. Many own a phone. That is a large need, but not automatically a large business: prices are low, conditions are difficult, and the state is often both partner and competitor.

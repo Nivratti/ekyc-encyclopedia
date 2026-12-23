@@ -1,3 +1,7 @@
+---
+description: "Start here if eKYC is new to you. These pages explain what an identity check has to prove, how it works from the first tap to the decision, and who is involved."
+---
+
 # Basics
 
 Start here if eKYC is new to you. These pages explain what an identity check has to prove, how it works from the first tap to the decision, and who is involved.

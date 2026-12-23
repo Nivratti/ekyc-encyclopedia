@@ -1,3 +1,7 @@
+---
+description: "Why and when to use several vendors is described on another page."
+---
+
 # Multi-vendor integration
 
 Why and when to use [several vendors](../05-onboarding-workflow/vendor-orchestration.md) is described on another page. This one shows how to connect them so that your application does not notice who does the work, and so that leaving a vendor takes weeks and not years.

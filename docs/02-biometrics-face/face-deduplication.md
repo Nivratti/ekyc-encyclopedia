@@ -1,3 +1,7 @@
+---
+description: "A duplicate search compares a new face with every face already stored."
+---
+
 # Duplicate search (1:N)
 
 A **duplicate search** compares a new face with every face already stored. It finds one person who opens many accounts under different names, something a 1:1 check can never see.

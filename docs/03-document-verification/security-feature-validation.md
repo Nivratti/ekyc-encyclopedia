@@ -1,3 +1,7 @@
+---
+description: "ID documents contain features that are hard to copy: holograms, special inks, tiny print, patterns under ultraviolet light."
+---
+
 # Security features
 
 ID documents contain features that are hard to copy: holograms, special inks, tiny print, patterns under ultraviolet light. They were designed for a person who holds the card. A phone camera sees only some of them.

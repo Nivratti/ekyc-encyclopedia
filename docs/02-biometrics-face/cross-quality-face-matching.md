@@ -1,3 +1,7 @@
+---
+description: "A selfie shows a face with several hundred pixels. The photo on an ID card is the size of a thumbnail, printed with dots, covered by plastic and photographed with a phone."
+---
+
 # Low-quality ID photos
 
 A selfie shows a face with several hundred pixels. The photo on an ID card is the size of a thumbnail, printed with dots, covered by plastic and photographed with a phone. Matching the two is the everyday problem of eKYC.

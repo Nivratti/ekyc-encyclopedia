@@ -1,3 +1,7 @@
+---
+description: "Artificial intelligence did not invent identity fraud. It made it cheaper, faster and better looking. What once needed a specialist now needs an app."
+---
+
 # AI-powered fraud
 
 Artificial intelligence did not invent identity fraud. It made it **cheaper, faster and better looking**. What once needed a specialist now needs an app. The defense has to stop relying on "that looks real".

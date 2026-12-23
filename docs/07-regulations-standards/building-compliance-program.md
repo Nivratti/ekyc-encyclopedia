@@ -1,3 +1,7 @@
+---
+description: "A compliance program turns the law into daily work: who decides, which rules apply, how staff are trained and how mistakes are found. Software supports the program."
+---
+
 # Building a compliance program
 
 A compliance program turns the law into daily work: who decides, which rules apply, how staff are trained and how mistakes are found. Software supports the program. It does not replace it.

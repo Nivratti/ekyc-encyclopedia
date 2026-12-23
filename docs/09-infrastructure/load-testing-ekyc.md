@@ -1,3 +1,7 @@
+---
+description: "A load test shows how the system behaves before real customers do it for you: on salary day, during a campaign or after a report on television."
+---
+
 # Load testing
 
 A **load test** shows how the system behaves before real customers do it for you: on salary day, during a campaign or after a report on television. It answers two questions: how much can it handle, and what happens when more arrives?

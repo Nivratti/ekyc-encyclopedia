@@ -1,3 +1,7 @@
+---
+description: "There is no world ID. Passports follow one standard, driving licences follow almost none, and national ID cards lie in between."
+---
+
 # ID documents worldwide
 
 There is no world ID. Passports follow one standard, driving licences follow almost none, and national ID cards lie in between. This page shows what to expect and where the traps are.

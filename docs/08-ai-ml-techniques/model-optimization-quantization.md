@@ -1,3 +1,7 @@
+---
+description: "A faster model answers sooner, costs less and runs on cheaper phones. Most of the gain comes without changing the network at all."
+---
+
 # Optimization and quantization
 
 A faster model answers sooner, costs less and runs on cheaper phones. Most of the gain comes without changing the network at all. The rule for eKYC: a faster model must make the **same decisions**.

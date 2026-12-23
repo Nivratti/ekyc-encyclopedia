@@ -1,3 +1,7 @@
+---
+description: "Know Your Customer (KYC) is how a regulated business finds out who a customer is, how risky the relationship is, and whether the customer's activity still makes sense later."
+---
+
 # What is KYC?
 
 **Know Your Customer (KYC)** is how a regulated business finds out who a customer is, how risky the relationship is, and whether the customer's activity still makes sense later. Banks must do it by law before they open an account.

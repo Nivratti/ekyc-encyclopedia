@@ -1,3 +1,7 @@
+---
+description: "Electronic Know Your Customer (eKYC) verifies a customer's identity digitally and usually remotely."
+---
+
 # What is eKYC?
 
 **Electronic Know Your Customer (eKYC)** verifies a customer's identity digitally and usually remotely. Instead of visiting a branch with photocopies, the customer uses a phone, and software checks the document, the data and the person.

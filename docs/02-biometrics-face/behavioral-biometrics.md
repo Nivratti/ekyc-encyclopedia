@@ -1,3 +1,7 @@
+---
+description: "Behavioral biometrics looks at how a person uses a device: typing rhythm, swipes, the way the phone is held."
+---
+
 # Behavioral biometrics
 
 **Behavioral biometrics** looks at how a person uses a device: typing rhythm, swipes, the way the phone is held. It runs in the background and never asks the user for anything. It is a fraud signal rather than proof of identity.

@@ -1,3 +1,7 @@
+---
+description: "FATF is the international body that sets the standards against money laundering, terrorism financing and the financing of weapons of mass destruction."
+---
+
 # FATF - Financial Action Task Force
 
 **FATF** is the international body that sets the standards against money laundering, terrorism financing and the financing of weapons of mass destruction. It was founded at the G7 summit in 1989. It has no power to fine a bank, but almost every national KYC rule is built on its 40 Recommendations.

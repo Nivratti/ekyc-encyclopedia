@@ -1,3 +1,7 @@
+---
+description: "These pages explain how the models behind eKYC are trained, tested and kept in good shape. They cover methods."
+---
+
 # Machine learning
 
 These pages explain how the models behind eKYC are trained, tested and kept in good shape. They cover methods. What the models do is described under [Biometrics](../02-biometrics-face/index.md) and [Documents](../03-document-verification/index.md).

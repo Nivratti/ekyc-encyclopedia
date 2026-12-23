@@ -1,3 +1,7 @@
+---
+description: "Graphics cards (GPUs) are expensive and often badly used. Before you buy or rent, calculate how many you need."
+---
+
 # GPU sizing
 
 Graphics cards (GPUs) are expensive and often badly used. Before you buy or rent, calculate how many you need. The answer is usually smaller than expected, and sometimes it is zero.

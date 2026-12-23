@@ -1,3 +1,7 @@
+---
+description: "The return on investment (ROI) shows whether an eKYC project pays off for the company that uses it. Sales material often promises a payback within weeks."
+---
+
 # ROI of eKYC
 
 The **return on investment (ROI)** shows whether an eKYC project pays off for the company that uses it. Sales material often promises a payback within weeks. A calculation that survives the finance department is more modest, and more convincing.

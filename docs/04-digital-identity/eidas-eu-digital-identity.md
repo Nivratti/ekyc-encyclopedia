@@ -1,3 +1,7 @@
+---
+description: "eIDAS is the EU law for electronic identification and trust services. The first version from 2014 connected national e-IDs."
+---
+
 # EU: eIDAS and the EUDI Wallet
 
 **eIDAS** is the EU law for electronic identification and trust services. The first version from 2014 connected national e-IDs. The revision of 2024 adds the **European Digital Identity Wallet (EUDI Wallet)**, which every member state has to offer and which banks will have to accept.

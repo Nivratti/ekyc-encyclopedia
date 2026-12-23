@@ -1,3 +1,7 @@
+---
+description: "The MRZ is the block of letters, digits and < signs at the bottom of a passport or on the back of an ID card."
+---
+
 # MRZ - the machine-readable zone
 
 The **MRZ** is the block of letters, digits and `<` signs at the bottom of a passport or on the back of an ID card. It follows [ICAO 9303](../07-regulations-standards/icao-9303-travel-documents.md), uses one fixed font and contains check digits. It is the easiest and most reliable printed text on a document.

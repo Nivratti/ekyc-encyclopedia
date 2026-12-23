@@ -1,3 +1,7 @@
+---
+description: "Edge deployment runs models on the customer's phone or in the browser. It gives instant feedback, and photos that are not good enough never leave the device."
+---
+
 # Edge deployment
 
 **Edge deployment** runs models on the customer's phone or in the browser. It gives instant feedback, and photos that are not good enough never leave the device. Decisions about security [stay on the server](../02-biometrics-face/on-device-biometric-processing.md).

@@ -1,3 +1,7 @@
+---
+description: "A risk score summarizes many weak signals in one number: a new email address, a phone from an unusual country, three applications from one device."
+---
+
 # Risk scoring
 
 A **risk score** summarizes many weak signals in one number: a new email address, a phone from an unusual country, three applications from one device. No single signal is proof. Together they show where to look more closely.

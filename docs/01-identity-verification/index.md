@@ -1,3 +1,7 @@
+---
+description: "These pages explain the rules behind identity checks: what a business has to find out about a customer, how deep it has to look, and which laws and standards ask for it."
+---
+
 # KYC and AML
 
 These pages explain the rules behind identity checks: what a business has to find out about a customer, how deep it has to look, and which laws and standards ask for it.

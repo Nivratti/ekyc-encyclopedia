@@ -1,3 +1,7 @@
+---
+description: "An adversarial attack changes an input on purpose so that a neural network makes a mistake, while a person sees nothing unusual."
+---
+
 # Adversarial attacks
 
 An **adversarial attack** changes an input on purpose so that a neural network makes a mistake, while a person sees nothing unusual. In eKYC it can target the face match, the liveness check or the face detector.

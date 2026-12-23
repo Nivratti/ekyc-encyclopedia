@@ -1,3 +1,7 @@
+---
+description: "No control stops every kind of fraud. A good defense has several different layers, so that an attack has to pass all of them, and it puts the cheap ones first."
+---
+
 # Prevention framework
 
 No control stops every kind of fraud. A good defense has several **different** layers, so that an attack has to pass all of them, and it puts the cheap ones first.

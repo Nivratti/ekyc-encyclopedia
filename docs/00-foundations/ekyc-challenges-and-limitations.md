@@ -1,3 +1,7 @@
+---
+description: "eKYC fails in two directions: it lets a fraudster in, or it keeps an honest person out. Most of the challenges below push one of these errors up."
+---
+
 # Challenges and limits of eKYC
 
 eKYC fails in two directions: it lets a fraudster in, or it keeps an honest person out. Most of the challenges below push one of these errors up. Knowing them helps you design the fallback before you need it.

@@ -1,3 +1,7 @@
+---
+description: "Modern phones can run face detection, quality checks and even matching themselves. That gives instant feedback and saves bandwidth."
+---
+
 # On-device processing
 
 Modern phones can run face detection, quality checks and even matching themselves. That gives instant feedback and saves bandwidth. The rule for eKYC is simple: **the phone guides, the server decides**, because an attacker controls the phone.

@@ -1,3 +1,7 @@
+---
+description: "Adverse media screening, also called negative news screening, searches news, court records and official notices for signs that a customer is involved in financial crime."
+---
+
 # Adverse media screening
 
 **Adverse media screening**, also called negative news screening, searches news, court records and official notices for signs that a customer is involved in financial crime. It finds risks that sanctions and PEP lists do not show, often years earlier.
@@ -10,7 +14,7 @@
 | **Corruption** | Bribery, misuse of public office |
 | **Terrorism and organized crime** | Links to violent groups, trafficking, drugs |
 | **Cybercrime** | Hacking, ransomware, data theft |
-| **Regulatory action** | Fines, withdrawn licences, bans from office |
+| **Regulatory action** | Fines, withdrawn licenses, bans from office |
 | **Environment and human rights** | Illegal dumping, forced labor |
 
 ## How it works

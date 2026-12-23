@@ -1,3 +1,7 @@
+---
+description: "Countries take four different routes to digital identity checks."
+---
+
 # eKYC adoption by country
 
 Countries take four different routes to digital identity checks. The route depends mostly on one question: does the state offer a trusted digital identity that businesses may use?

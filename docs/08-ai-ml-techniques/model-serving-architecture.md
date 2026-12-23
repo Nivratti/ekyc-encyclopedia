@@ -1,3 +1,7 @@
+---
+description: "Model serving turns a file with weights into a service that answers requests reliably. For many eKYC systems a simple setup is enough."
+---
+
 # Model serving
 
 **Model serving** turns a file with weights into a service that answers requests reliably. For many eKYC systems a simple setup is enough. Special servers pay off when several models share graphics cards.

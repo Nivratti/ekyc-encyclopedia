@@ -1,3 +1,7 @@
+---
+description: "Know Your Transaction (KYT) watches what customers do after the account is open. KYC tells you who someone is. KYT tells you whether their activity still fits."
+---
+
 # Know Your Transaction (KYT)
 
 **Know Your Transaction (KYT)** watches what customers do after the account is open. KYC tells you who someone is. KYT tells you whether their activity still fits.

@@ -1,3 +1,7 @@
+---
+description: "The phone or computer tells a story of its own: is it a real device, was it changed, has it been here before under another name?"
+---
+
 # Device intelligence
 
 The phone or computer tells a story of its own: is it a real device, was it changed, has it been here before under another name? These checks run in the background and cost almost nothing, so they come first.

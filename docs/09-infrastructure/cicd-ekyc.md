@@ -1,3 +1,7 @@
+---
+description: "Continuous integration and delivery (CI/CD) brings changes into production quickly and safely."
+---
+
 # CI/CD
 
 **Continuous integration and delivery (CI/CD)** brings changes into production quickly and safely. In eKYC "changes" are more than code: a new model, another threshold or a new watchlist can change decisions about people as much as a new program version.

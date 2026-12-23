@@ -1,3 +1,7 @@
+---
+description: "For a long time an email address was enough to trade crypto. At regulated exchanges that is over."
+---
+
 # Crypto exchanges
 
 For a long time an email address was enough to trade crypto. At regulated exchanges that is over. They are treated like financial institutions, with two extra problems: customers come from everywhere, and transfers cannot be called back.

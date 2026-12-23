@@ -1,3 +1,7 @@
+---
+description: "Many IDs are valid for ten years, and some never expire. The selfie then shows a face that has changed: weight, beard, wrinkles, glasses."
+---
+
 # Old ID photos
 
 Many IDs are valid for ten years, and some never expire. The selfie then shows a face that has changed: weight, beard, wrinkles, glasses. The match score of the **right** person drops, and honest customers are rejected.

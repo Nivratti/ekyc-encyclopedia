@@ -1,3 +1,7 @@
+---
+description: "\"How big is the market?\" has two answers. The first one comes from analysts and helps in a presentation."
+---
+
 # Market size
 
 "How big is the market?" has two answers. The first one comes from analysts and helps in a presentation. The second one you calculate yourself, from the bottom up, and it helps you to decide.

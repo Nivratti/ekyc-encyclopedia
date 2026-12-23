@@ -1,3 +1,7 @@
+---
+description: "NIST SP 800-63 tells US federal agencies how to verify and log in people online. Many companies outside government use it too, because it is precise and free."
+---
+
 # NIST SP 800-63 - digital identity guidelines
 
 **NIST SP 800-63** tells US federal agencies how to verify and log in people online. Many companies outside government use it too, because it is precise and free. Revision 4 became final in **July 2025** and replaces revision 3.

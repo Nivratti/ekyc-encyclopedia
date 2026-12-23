@@ -1,3 +1,7 @@
+---
+description: "Conversion is the share of people who start the check and finish it successfully. Every lost customer costs money."
+---
+
 # Conversion
 
 **Conversion** is the share of people who start the check and finish it successfully. Every lost customer costs money. But conversion alone is a dangerous goal: the easiest way to raise it is to let fraudsters in.

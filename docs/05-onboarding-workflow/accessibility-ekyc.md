@@ -1,3 +1,7 @@
+---
+description: "An identity check decides who gets a bank account, a phone or a benefit. If blind people or people with a tremor cannot complete it, they are shut out of daily life."
+---
+
 # Accessibility
 
 An identity check decides who gets a bank account, a phone or a benefit. If blind people or people with a tremor cannot complete it, they are shut out of daily life. In many countries that is illegal, and everywhere it is avoidable.

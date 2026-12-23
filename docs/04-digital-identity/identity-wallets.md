@@ -1,3 +1,7 @@
+---
+description: "An identity wallet is an app that keeps signed credentials: an ID, a driving licence, a diploma. The owner decides what to show."
+---
+
 # Identity wallets
 
 An **identity wallet** is an app that keeps signed credentials: an ID, a driving licence, a diploma. The owner decides what to show. The receiver checks the issuer's signature instead of looking at a picture.

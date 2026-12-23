@@ -1,3 +1,7 @@
+---
+description: "Customers feel the total time, from the first screen to the answer. In most systems the models are not the slowest part."
+---
+
 # Performance
 
 Customers feel the **total** time, from the first screen to the answer. In most systems the models are not the slowest part. Taking the photo, uploading it and waiting for outside registers take longer.

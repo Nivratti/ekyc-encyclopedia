@@ -1,3 +1,7 @@
+---
+description: "Document forensics asks whether a document is genuine: made by the real issuer and not changed since. From a phone photo this can never be answered with certainty."
+---
+
 # Document forensics
 
 **Document forensics** asks whether a document is genuine: made by the real issuer and not changed since. From a phone photo this can never be answered with certainty. The goal is to find most fakes, to send doubtful cases to better checks, and to leave honest customers alone.

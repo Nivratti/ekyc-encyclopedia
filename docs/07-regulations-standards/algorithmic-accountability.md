@@ -1,3 +1,7 @@
+---
+description: "When software approves or rejects a customer, the business must be able to say why, let a person look again, and show that the system treats groups fairly."
+---
+
 # Explaining automated decisions
 
 When software approves or rejects a customer, the business must be able to say **why**, let a person look again, and show that the system treats groups fairly. This is called algorithmic accountability.

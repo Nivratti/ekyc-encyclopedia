@@ -1,3 +1,7 @@
+---
+description: "Labeling costs time and needs experts, above all for forgeries and liveness."
+---
+
 # Active learning
 
 Labeling costs time and needs experts, above all for forgeries and liveness. **Active learning** chooses the images from which the model learns the most, instead of labeling everything.

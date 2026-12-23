@@ -1,3 +1,7 @@
+---
+description: "Banks have the strictest rules, the oldest systems and the most to lose. A good project therefore does not start with a tool."
+---
+
 # Banking
 
 Banks have the strictest rules, the oldest systems and the most to lose. A good project therefore does not start with a tool. It starts with the question which customers may use which path.

@@ -44,7 +44,8 @@ python tools/check_docs.py
 2. Keep file names. They are the public addresses.
 3. Write short sentences in plain English. Start with what the thing is, use one visual where it helps, and end with *Key takeaways* and related pages.
 4. Give a source for numbers, laws and dates. Mark invented example values as such.
-5. Write HTML components as in the existing pages. Styles are in `docs/assets/style.css` with the prefix `ek-`.
+5. The `description` at the top of a page is the text for search engines. Keep it in line with the first sentence.
+6. Write HTML components as in the existing pages. Styles are in `docs/assets/style.css` with the prefix `ek-`.
 
 Charts and illustrations come from a script. Change the numbers there, not in the SVG files:
 

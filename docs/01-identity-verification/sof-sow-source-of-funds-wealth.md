@@ -1,3 +1,7 @@
+---
+description: "Source of funds asks where the money for this account or payment comes from. Source of wealth asks how the customer became as wealthy as they are."
+---
+
 # Source of funds and source of wealth
 
 **Source of funds** asks where the money for this account or payment comes from. **Source of wealth** asks how the customer became as wealthy as they are. Both questions exist for the same reason: a plausible answer with evidence is hard to give for criminal money.

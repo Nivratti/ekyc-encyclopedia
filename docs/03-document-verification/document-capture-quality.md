@@ -1,3 +1,7 @@
+---
+description: "Every later step depends on the first photo. A sharp, complete image without glare makes reading and forgery checks easy. A poor one cannot be repaired."
+---
+
 # Document capture and quality
 
 Every later step depends on the first photo. A sharp, complete image without glare makes reading and forgery checks easy. A poor one cannot be repaired. Good capture is therefore mostly **guidance**: help the customer take the right photo at once.

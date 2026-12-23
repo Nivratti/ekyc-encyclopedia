@@ -1,3 +1,7 @@
+---
+description: "Sanctions screening compares customers and payments with official lists of people, companies, ships and countries that you may not do business with."
+---
+
 # Sanctions screening
 
 **Sanctions screening** compares customers and payments with official lists of people, companies, ships and countries that you may not do business with. Unlike most KYC rules, this one is not risk-based. Serving a listed person is illegal, whatever the amount.

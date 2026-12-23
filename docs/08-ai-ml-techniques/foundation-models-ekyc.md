@@ -1,3 +1,7 @@
+---
+description: "A foundation model has learned from enormous amounts of images or text and can be used for many tasks."
+---
+
 # Foundation models
 
 A **foundation model** has learned from enormous amounts of images or text and can be used for many tasks. For a team without millions of labeled IDs this is a great shortcut, as long as you know what it can and cannot do.

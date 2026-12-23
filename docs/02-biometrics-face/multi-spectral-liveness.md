@@ -1,3 +1,7 @@
+---
+description: "Special sensors see what a normal camera cannot: distance, infrared light or heat. They make most fakes obvious."
+---
+
 # Infrared, depth and thermal liveness
 
 Special sensors see what a normal camera cannot: distance, infrared light or heat. They make most fakes obvious. The problem is availability, because you do not choose your customer's phone.

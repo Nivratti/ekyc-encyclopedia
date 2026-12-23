@@ -1,3 +1,7 @@
+---
+description: "Engineers like to save graphics cards. The larger amounts are usually elsewhere: fees for registers and lists, people in manual review, and customers who give up."
+---
+
 # Cost
 
 Engineers like to save graphics cards. The larger amounts are usually elsewhere: fees for registers and lists, people in manual review, and customers who give up. Start with a complete list before you optimize one line.

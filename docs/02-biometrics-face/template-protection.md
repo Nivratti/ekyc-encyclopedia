@@ -1,3 +1,7 @@
+---
+description: "A stored face embedding looks like harmless numbers. It is not: with the right tools an attacker can rebuild a similar face from it, or compare it with embeddings from another leak."
+---
+
 # Template protection
 
 A stored face embedding looks like harmless numbers. It is not: with the right tools an attacker can rebuild a similar face from it, or compare it with embeddings from another leak. **Template protection** makes stolen templates useless.

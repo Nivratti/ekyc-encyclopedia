@@ -1,3 +1,7 @@
+---
+description: "In an account takeover the criminal does not open an account. They steal one that has already passed KYC."
+---
+
 # Account takeover
 
 In an **account takeover** the criminal does not open an account. They steal one that has already passed KYC. The identity check at the start does not help, unless you repeat a part of it at the right moment.

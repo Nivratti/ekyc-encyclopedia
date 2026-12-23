@@ -1,3 +1,7 @@
+---
+description: "Face detection finds faces in an image and returns a box, a confidence score and usually five landmarks for each one."
+---
+
 # Face detection
 
 **Face detection** finds faces in an image and returns a box, a confidence score and usually five landmarks for each one. It is the first step for matching and for liveness, so a mistake here spoils everything after it.

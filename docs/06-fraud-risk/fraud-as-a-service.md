@@ -1,3 +1,7 @@
+---
+description: "Criminals specialize like any other industry. One group steals data, another makes documents, a third sells opened accounts."
+---
+
 # Fraud-as-a-service
 
 Criminals specialize like any other industry. One group steals data, another makes documents, a third sells opened accounts. **Fraud-as-a-service** means that a beginner can buy each part, including support.

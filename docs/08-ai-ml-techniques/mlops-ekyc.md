@@ -1,3 +1,7 @@
+---
+description: "MLOps is the routine that brings a model safely from an idea into production and back when something goes wrong."
+---
+
 # MLOps
 
 **MLOps** is the routine that brings a model safely from an idea into production and back when something goes wrong. In eKYC it has one more purpose: a year later you must be able to say which model decided a case, and how it had been tested.

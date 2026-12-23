@@ -1,3 +1,7 @@
+---
+description: "Most countries accept electronic identity checks, but they regulate them in different ways. Some list the exact methods."
+---
+
 # eKYC rules by country
 
 Most countries accept electronic identity checks, but they regulate them in different ways. Some list the exact methods. Others only describe the result and leave the method to you. For the technology, start with [What is eKYC](../00-foundations/what-is-ekyc.md).

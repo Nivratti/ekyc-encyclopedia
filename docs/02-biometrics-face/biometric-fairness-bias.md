@@ -1,3 +1,7 @@
+---
+description: "A biometric system is fair when it works about equally well for everyone. Many do not."
+---
+
 # Fairness and bias
 
 A biometric system is fair when it works about equally well for everyone. Many do not. The first step is to understand **which** error is higher for a group, because the two errors harm people in opposite ways.

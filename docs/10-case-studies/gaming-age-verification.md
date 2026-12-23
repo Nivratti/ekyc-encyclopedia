@@ -1,3 +1,7 @@
+---
+description: "Two questions are often mixed up. A betting site must know who the player is. A website with adult content only needs to know whether the visitor is old enough."
+---
+
 # Gaming and age checks
 
 Two questions are often mixed up. A betting site must know **who** the player is. A website with adult content only needs to know whether the visitor is **old enough**. The second question can and should be answered without collecting identities.

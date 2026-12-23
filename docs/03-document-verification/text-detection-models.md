@@ -1,3 +1,7 @@
+---
+description: "Text detection finds where text is, before another model reads it. The result is a box or polygon around every line or word."
+---
+
 # Text detection models
 
 Text detection finds **where** text is, before another model reads it. The result is a box or polygon around every line or word.

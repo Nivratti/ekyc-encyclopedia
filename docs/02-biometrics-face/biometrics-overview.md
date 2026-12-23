@@ -1,3 +1,7 @@
+---
+description: "Biometrics recognize people by their body or behavior: a face, a fingerprint, an iris, a voice."
+---
+
 # Biometrics overview
 
 **Biometrics** recognize people by their body or behavior: a face, a fingerprint, an iris, a voice. In eKYC they answer one question that documents cannot: does this ID belong to the person who is using it?

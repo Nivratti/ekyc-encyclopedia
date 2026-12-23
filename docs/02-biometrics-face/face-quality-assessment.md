@@ -1,3 +1,7 @@
+---
+description: "A quality check decides whether a photo is good enough to use. A blurred or dark selfie makes genuine customers fail and gives attackers cover."
+---
+
 # Face image quality
 
 A quality check decides whether a photo is good enough to use. A blurred or dark selfie makes genuine customers fail and gives attackers cover. The best moment to fix it is while the customer still holds the phone.

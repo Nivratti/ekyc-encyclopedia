@@ -1,3 +1,7 @@
+---
+description: "Re-KYC checks and refreshes customer data after onboarding. People move, change names and jobs, and documents expire. Old data makes every later control weaker."
+---
+
 # Re-KYC - keeping customer data current
 
 **Re-KYC** checks and refreshes customer data after onboarding. People move, change names and jobs, and documents expire. Old data makes every later control weaker.

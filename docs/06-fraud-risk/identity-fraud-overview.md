@@ -1,3 +1,7 @@
+---
+description: "Identity fraud means using a false or stolen identity to get money, services or access."
+---
+
 # Identity fraud
 
 **Identity fraud** means using a false or stolen identity to get money, services or access. For an eKYC system the first question is not "is this document fake?" but "what kind of attacker is this?", because each kind needs another defense.

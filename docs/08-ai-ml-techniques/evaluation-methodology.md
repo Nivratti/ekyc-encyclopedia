@@ -1,3 +1,7 @@
+---
+description: "A model is only as good as the test that says so. Most disappointments in production come from a test that was too easy, too small or accidentally contained the answers."
+---
+
 # Evaluation method
 
 A model is only as good as the test that says so. Most disappointments in production come from a test that was too easy, too small or accidentally contained the answers.

@@ -1,3 +1,7 @@
+---
+description: "iBeta is an accredited laboratory in the USA that tests liveness detection against ISO/IEC 30107-3."
+---
+
 # iBeta PAD testing
 
 **iBeta** is an accredited laboratory in the USA that tests liveness detection against **ISO/IEC 30107-3**. A confirmation letter from iBeta has become the most common proof that banks ask for. This page explains what the three levels mean and what they do not prove.

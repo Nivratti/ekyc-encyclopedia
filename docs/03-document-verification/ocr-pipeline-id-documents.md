@@ -1,3 +1,7 @@
+---
+description: "OCR turns the photo of a document into text. For eKYC that is only half of the job: you need to know which text is the name, the birth date or the number, and whether it can be right."
+---
+
 # OCR pipeline for ID documents
 
 **OCR** turns the photo of a document into text. For eKYC that is only half of the job: you need to know **which** text is the name, the birth date or the number, and whether it can be right.

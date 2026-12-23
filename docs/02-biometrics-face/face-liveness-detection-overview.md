@@ -1,3 +1,7 @@
+---
+description: "Liveness detection decides whether a real, living person is in front of the camera, and not a photo, a screen or a mask."
+---
+
 # Face liveness detection
 
 **Liveness detection** decides whether a real, living person is in front of the camera, and not a photo, a screen or a mask. The technical name is **presentation attack detection (PAD)**. Without it, face matching is useless: anyone can hold up a photo of the ID owner.

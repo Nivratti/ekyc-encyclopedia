@@ -1,3 +1,7 @@
+---
+description: "FATF does not only write standards. It also checks whether countries follow them. Experts from other countries visit, test the system and publish a report."
+---
+
 # FATF evaluations and lists
 
 FATF does not only write standards. It also checks whether countries follow them. Experts from other countries visit, test the system and publish a report. Countries with serious gaps end up on one of two public lists.

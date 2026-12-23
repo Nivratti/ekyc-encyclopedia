@@ -1,3 +1,7 @@
+---
+description: "On-premise means that the software runs in the customer's own data center. Banks and authorities still ask for it, because they want control over biometric data."
+---
+
 # On-premise or cloud
 
 **On-premise** means that the software runs in the customer's own data center. Banks and authorities still ask for it, because they want control over biometric data. For the supplier it is a different product, not just another installation.

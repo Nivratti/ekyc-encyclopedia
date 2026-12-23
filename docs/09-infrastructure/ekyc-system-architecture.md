@@ -1,3 +1,7 @@
+---
+description: "An eKYC system has few parts, but they handle very sensitive data and depend on services you do not control."
+---
+
 # System architecture
 
 An eKYC system has few parts, but they handle very sensitive data and depend on services you do not control. A good structure keeps the parts separate, runs independent checks at the same time and survives the failure of any one of them.

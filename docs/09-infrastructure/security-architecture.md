@@ -1,3 +1,7 @@
+---
+description: "An eKYC system is a treasure chest: ID copies, faces, addresses and phone numbers of many people in one place. A password can be changed after a theft."
+---
+
 # Security architecture
 
 An eKYC system is a treasure chest: ID copies, faces, addresses and phone numbers of many people in one place. A password can be changed after a theft. A face and a date of birth cannot. Security therefore starts with **having less to steal**.

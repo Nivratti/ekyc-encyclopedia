@@ -1,3 +1,7 @@
+---
+description: "High availability deals with small failures. Disaster recovery deals with the big one: a region is gone, an administrator deleted the wrong thing, or attackers have encrypted everything."
+---
+
 # Disaster recovery
 
 [High availability](high-availability.md) deals with small failures. **Disaster recovery** deals with the big one: a region is gone, an administrator deleted the wrong thing, or attackers have encrypted everything. It is a plan that has been practiced, not a product.

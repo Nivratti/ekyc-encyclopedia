@@ -1,3 +1,7 @@
+---
+description: "A roadmap for an eKYC product has two sources: what customers need next, and dates that are fixed by law."
+---
+
 # Product roadmap
 
 A roadmap for an eKYC product has two sources: what customers need next, and **dates that are fixed by law**. The second group is easy to plan and surprisingly often forgotten.

@@ -1,3 +1,7 @@
+---
+description: "A vision transformer (ViT) cuts an image into small squares and lets every square look at every other one."
+---
+
 # Vision transformers
 
 A **vision transformer (ViT)** cuts an image into small squares and lets every square look at every other one. It understands relations across the whole image early, for example between a face and the edge of a phone around it.

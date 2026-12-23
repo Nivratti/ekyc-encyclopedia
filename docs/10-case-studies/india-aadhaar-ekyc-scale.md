@@ -1,3 +1,7 @@
+---
+description: "In 2008 only a small part of India's adults had a bank account, and many had no document that a bank would accept. Aadhaar changed that."
+---
+
 # India: Aadhaar at scale
 
 In 2008 only a small part of India's adults had a bank account, and many had no document that a bank would accept. Aadhaar changed that. It is the largest identity system in the world, and its successes and mistakes are useful for every eKYC project.

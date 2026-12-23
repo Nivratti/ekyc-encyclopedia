@@ -1,3 +1,7 @@
+---
+description: "US banks follow the Bank Secrecy Act (BSA) and two rules built on it: the Customer Identification Program (CIP) for identity and the Customer Due Diligence (CDD) Rule for companies and ongoing monitoring."
+---
+
 # USA: BSA, CIP and CDD
 
 US banks follow the **Bank Secrecy Act (BSA)** and two rules built on it: the **Customer Identification Program (CIP)** for identity and the **Customer Due Diligence (CDD) Rule** for companies and ongoing monitoring. None of them prescribes a technology.

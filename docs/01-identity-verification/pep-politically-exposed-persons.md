@@ -1,3 +1,7 @@
+---
+description: "A politically exposed person (PEP) holds, or recently held, an important public function."
+---
+
 # Politically exposed persons (PEP)
 
 A **politically exposed person (PEP)** holds, or recently held, an important public function. The position gives access to public money and influence, so the risk of bribery is higher. Being a PEP is not an accusation. It means more questions, not a refusal.

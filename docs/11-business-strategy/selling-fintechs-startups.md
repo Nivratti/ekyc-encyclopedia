@@ -1,3 +1,7 @@
+---
+description: "At a bank you convince a committee. At a fintech you convince a developer on Tuesday and a founder on Friday."
+---
+
 # Selling to fintechs
 
 At a bank you convince a committee. At a fintech you convince a developer on Tuesday and a founder on Friday. They want to try it now, without a meeting, and they compare you with three others the same evening.

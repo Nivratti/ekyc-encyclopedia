@@ -1,3 +1,7 @@
+---
+description: "Orchestration means that your own rules decide which vendor checks which customer. It protects against outages and lets you use the best tool for each country."
+---
+
 # Several vendors
 
 **Orchestration** means that your own rules decide which vendor checks which customer. It protects against outages and lets you use the best tool for each country. Used carelessly, it also opens a gap for fraud.

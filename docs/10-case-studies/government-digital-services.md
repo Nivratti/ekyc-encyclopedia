@@ -1,3 +1,7 @@
+---
+description: "A company can lose a customer who fails the identity check. A state cannot lose a citizen."
+---
+
 # Government services
 
 A company can lose a customer who fails the identity check. A state cannot lose a citizen. Pensions, health care and taxes must be reachable for **everyone**, also for people without a smartphone, without a fixed address or with worn fingerprints.

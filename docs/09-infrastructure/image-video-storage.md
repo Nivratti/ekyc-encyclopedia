@@ -1,3 +1,7 @@
+---
+description: "Photos are the largest and the most sensitive part of eKYC data. They belong in object storage with encryption and clear rights, not in the database."
+---
+
 # Image and video storage
 
 Photos are the largest and the most sensitive part of eKYC data. They belong in **object storage** with encryption and clear rights, not in the database. This page helps to plan size, format, access and deletion.

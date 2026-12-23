@@ -1,3 +1,7 @@
+---
+description: "Before you can read a document you have to know what it is: which country, which type, which version and which side."
+---
+
 # Document classification
 
 Before you can read a document you have to know what it is: which **country**, which **type**, which **version** and which **side**. The answer decides where each field is, which checks apply and whether you accept the document at all.

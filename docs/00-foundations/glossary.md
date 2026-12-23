@@ -1,3 +1,7 @@
+---
+description: "Short explanations of the abbreviations and terms used on these pages. Each term links to the page that explains it in detail."
+---
+
 # Glossary
 
 Short explanations of the abbreviations and terms used on these pages. Each term links to the page that explains it in detail.

@@ -1,3 +1,7 @@
+---
+description: "CFT covers the laws and controls that stop money from reaching terrorists."
+---
+
 # Combating the financing of terrorism (CFT)
 
 **CFT** covers the laws and controls that stop money from reaching terrorists. It shares its rules and tools with anti-money laundering, so the two are usually written together as AML/CFT. The difficulty is different: the amounts are small and the money can be legal.

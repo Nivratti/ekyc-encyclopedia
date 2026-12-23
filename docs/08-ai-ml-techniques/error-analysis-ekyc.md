@@ -1,3 +1,7 @@
+---
+description: "An accuracy number tells you that something is wrong. Error analysis tells you what."
+---
+
 # Error analysis
 
 An accuracy number tells you that something is wrong. **Error analysis** tells you what. Looking at a hundred wrong cases for two hours is often worth more than a week of training.

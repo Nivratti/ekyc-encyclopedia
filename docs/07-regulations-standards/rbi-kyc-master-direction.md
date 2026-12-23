@@ -1,3 +1,7 @@
+---
+description: "The Reserve Bank of India (RBI) sets the KYC rules for banks, finance companies and payment firms."
+---
+
 # India: RBI KYC rules
 
 The **Reserve Bank of India (RBI)** sets the KYC rules for banks, finance companies and payment firms. On **28 November 2025** it replaced the well-known Master Direction of 2016 with **ten separate KYC Directions**, one for each type of institution. The core duties stayed largely the same, but old paragraph numbers are no longer valid.

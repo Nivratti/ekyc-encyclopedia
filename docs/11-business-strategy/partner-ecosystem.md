@@ -1,3 +1,7 @@
+---
+description: "Nobody delivers eKYC alone. Watchlists, registers, labs, cloud and access to banks come from others. Good partners open doors that a small company cannot open."
+---
+
 # Partners
 
 Nobody delivers eKYC alone. Watchlists, registers, labs, cloud and access to banks come from others. Good partners open doors that a small company cannot open. Bad ones become a dependency that you notice only when it hurts.

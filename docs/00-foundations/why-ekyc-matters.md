@@ -1,3 +1,7 @@
+---
+description: "eKYC lets a business accept customers it could not reach before, in minutes, with better evidence than a photocopy."
+---
+
 # Why eKYC matters
 
 eKYC lets a business accept customers it could not reach before, in minutes, with better evidence than a photocopy. It also moves the fraud problem from the counter to the camera, so it only pays off when it is done carefully.

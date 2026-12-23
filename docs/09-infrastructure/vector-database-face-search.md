@@ -1,3 +1,7 @@
+---
+description: "Duplicate search compares one face embedding with all stored ones. The technical question is where to keep millions of vectors and how to search them quickly."
+---
+
 # Vector search
 
 [Duplicate search](../02-biometrics-face/face-deduplication.md) compares one face embedding with all stored ones. The technical question is where to keep millions of vectors and how to search them quickly. The answer is often simpler than expected.

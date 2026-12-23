@@ -1,3 +1,7 @@
+---
+description: "A verifiable credential (VC) is a statement with a digital signature: \"The government of X confirms that this person was born on 15 January 1990.\" Anyone can check the signature without calling the issuer."
+---
+
 # Verifiable credentials
 
 A **verifiable credential (VC)** is a statement with a digital signature: "The government of X confirms that this person was born on 15 January 1990." Anyone can check the signature without calling the issuer.

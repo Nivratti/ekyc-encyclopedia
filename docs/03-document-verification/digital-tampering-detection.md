@@ -1,3 +1,7 @@
+---
+description: "Digital tampering changes the image of a document: a new photo, another birth date, a different name."
+---
+
 # Digital tampering
 
 **Digital tampering** changes the image of a document: a new photo, another birth date, a different name. Software can find traces of the change, but only while the traces are still in the file.

@@ -1,3 +1,7 @@
+---
+description: "These pages show how to build and run an eKYC system: the parts and how they fit together, how the data is protected, and what keeps the service fast and available."
+---
+
 # Engineering
 
 These pages show how to build and run an eKYC system: the parts and how they fit together, how the data is protected, and what keeps the service fast and available. Methods for training and testing models are in the [machine learning](../08-ai-ml-techniques/index.md) part.

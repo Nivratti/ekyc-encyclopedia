@@ -1,3 +1,7 @@
+---
+description: "The large clouds offer the same building blocks under different names."
+---
+
 # Cloud services
 
 The large clouds offer the same building blocks under different names. The choice of provider matters less than three questions: where is the data, who holds the keys, and how hard would it be to leave?

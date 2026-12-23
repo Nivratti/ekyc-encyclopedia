@@ -1,3 +1,7 @@
+---
+description: "Different people need different numbers: operations wants to know what is stuck, compliance what was missed, management what it costs."
+---
+
 # Analytics and reporting
 
 Different people need different numbers: operations wants to know what is stuck, compliance what was missed, management what it costs. Most confusion comes from one word with two definitions, so start with those.

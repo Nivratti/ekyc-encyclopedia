@@ -1,3 +1,7 @@
+---
+description: "A mask gives a fake face the one thing a print does not have: real depth."
+---
+
 # 3D mask attacks
 
 A mask gives a fake face the one thing a print does not have: **real depth**. Depth sensors and head-turn tests lose their value, and the system has to judge the material and the movement of the face.

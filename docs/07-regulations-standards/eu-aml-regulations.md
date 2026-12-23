@@ -1,3 +1,7 @@
+---
+description: "For thirty years the EU used directives, and every country wrote its own law."
+---
+
 # EU anti-money laundering rules
 
 For thirty years the EU used directives, and every country wrote its own law. From **10 July 2027** one regulation, the **AMLR**, applies directly in all member states, and a new authority, **AMLA**, supervises the riskiest firms.

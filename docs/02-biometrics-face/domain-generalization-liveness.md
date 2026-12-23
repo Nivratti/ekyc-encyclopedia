@@ -1,3 +1,7 @@
+---
+description: "A liveness model can be nearly perfect in the laboratory and poor in the field. The new phone, the new printer or the new room is a different domain."
+---
+
 # Domain generalization for liveness
 
 A liveness model can be nearly perfect in the laboratory and poor in the field. The new phone, the new printer or the new room is a different **domain**. Domain generalization is the work of training a model that keeps its accuracy where it has never been.

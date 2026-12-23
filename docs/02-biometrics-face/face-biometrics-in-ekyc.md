@@ -1,3 +1,7 @@
+---
+description: "A selfie check has to prove two things: a live person is in front of the camera, and it is the same person as on the ID. This page shows how the parts fit together."
+---
+
 # Face biometrics in eKYC
 
 A selfie check has to prove two things: a **live person** is in front of the camera, and it is the **same person** as on the ID. This page shows how the parts fit together.

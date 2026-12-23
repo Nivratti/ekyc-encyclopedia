@@ -1,3 +1,7 @@
+---
+description: "Many documents carry a code that holds the same data as the print. Reading it is faster and more accurate than OCR."
+---
+
 # Barcodes and QR codes
 
 Many documents carry a code that holds the same data as the print. Reading it is faster and more accurate than OCR. The key question is whether the code is **signed**: only then does it prove anything.

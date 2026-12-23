@@ -1,3 +1,7 @@
+---
+description: "Should an eKYC system be one application or many small services?"
+---
+
 # Microservices or monolith
 
 Should an eKYC system be one application or many small services? For most teams the best answer is in between: **one well-ordered application, plus separate services for the models.**

@@ -1,3 +1,7 @@
+---
+description: "Two offers can have the same price per check and still differ by half on the invoice."
+---
+
 # Pricing models
 
 Two offers can have the same price per check and still differ by half on the invoice. What matters is **what counts as a check**, what is included, and what happens at small or very large volume.
@@ -28,7 +32,7 @@ A is cheaper below about 4,500 customers per month, B above. The higher price pe
 
 ## Questions about every offer
 
-1. Does a blurred photo count? A cancelled session? An outage?
+1. Does a blurred photo count? A canceled session? An outage?
 2. Are data sources and lists included or charged in addition?
 3. What does manual review cost, and who does it?
 4. How long is evidence stored, and what does an export cost?

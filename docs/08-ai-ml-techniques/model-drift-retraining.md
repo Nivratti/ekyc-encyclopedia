@@ -1,3 +1,7 @@
+---
+description: "A model does not change after its release, but the world does: new phones, new cards, new customers, new attacks."
+---
+
 # Drift and retraining
 
 A model does not change after its release, but the world does: new phones, new cards, new customers, new attacks. **Drift** is the growing distance between the training data and reality.

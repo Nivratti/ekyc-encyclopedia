@@ -1,3 +1,7 @@
+---
+description: "A leaked password can be changed. A face cannot. That is why most laws give biometric data special protection, and why eKYC systems should hold as little of it as possible, for as short a time as possible."
+---
+
 # Protecting biometric data
 
 A leaked password can be changed. A face cannot. That is why most laws give biometric data special protection, and why eKYC systems should hold as little of it as possible, for as short a time as possible.

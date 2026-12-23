@@ -1,3 +1,7 @@
+---
+description: "Data augmentation creates new training images by changing existing ones: darker, blurred, turned, compressed."
+---
+
 # Data augmentation
 
 **Data augmentation** creates new training images by changing existing ones: darker, blurred, turned, compressed. It is the cheapest way to make a model more robust, provided that the changes are realistic and do not destroy the answer.

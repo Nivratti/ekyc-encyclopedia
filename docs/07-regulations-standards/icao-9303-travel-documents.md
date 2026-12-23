@@ -1,3 +1,7 @@
+---
+description: "ICAO Doc 9303 is the reason why a passport from any country can be read anywhere."
+---
+
 # ICAO 9303 - travel documents
 
 **ICAO Doc 9303** is the reason why a passport from any country can be read anywhere. It defines the size, the photo, the machine-readable zone and the chip of passports, ID cards and visas.

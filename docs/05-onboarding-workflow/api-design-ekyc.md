@@ -1,3 +1,7 @@
+---
+description: "A verification takes several steps and some of them are slow. A good eKYC API therefore works with sessions: create one, upload the evidence, wait for the result."
+---
+
 # API design
 
 A verification takes several steps and some of them are slow. A good eKYC API therefore works with **sessions**: create one, upload the evidence, wait for the result.

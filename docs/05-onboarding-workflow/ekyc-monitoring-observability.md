@@ -1,3 +1,7 @@
+---
+description: "An eKYC system can be online and still be broken: a new phone model produces dark photos, a watchlist stops updating, a fraud ring finds a gap."
+---
+
 # Monitoring
 
 An eKYC system can be online and still be broken: a new phone model produces dark photos, a watchlist stops updating, a fraud ring finds a gap. Monitoring has to watch the **results**, not only the servers.

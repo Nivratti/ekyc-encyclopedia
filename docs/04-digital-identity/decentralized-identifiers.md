@@ -1,3 +1,7 @@
+---
+description: "A decentralized identifier (DID) is an address for a person, company or device that does not belong to a central provider."
+---
+
 # Decentralized identifiers (DIDs)
 
 A **decentralized identifier (DID)** is an address for a person, company or device that does not belong to a central provider. It leads to a small document with public keys, so that others can check signatures.

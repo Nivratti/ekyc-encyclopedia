@@ -1,3 +1,7 @@
+---
+description: "A neobank has no branch, so the first five minutes in the app are its shop window. It wants to be quick."
+---
+
 # Fintech and neobanks
 
 A neobank has no branch, so the first five minutes in the app are its shop window. It wants to be quick. The law, however, is the same as for any bank, and criminals like new companies that grow fast.

@@ -1,3 +1,7 @@
+---
+description: "A money mule lets criminals move money through their account. The person and the ID are real, so identity checks see nothing wrong."
+---
+
 # Money mules
 
 A **money mule** lets criminals move money through their account. The person and the ID are real, so identity checks see nothing wrong. Mules connect almost every kind of online fraud with cash.

@@ -1,3 +1,7 @@
+---
+description: "An injection attack skips the camera. The attacker feeds a prepared picture or video directly into the app, the browser or the network."
+---
+
 # Injection attacks
 
 An **injection attack** skips the camera. The attacker feeds a prepared picture or video directly into the app, the browser or the network. The liveness model then receives a perfect image of a living person, and nothing in that image looks wrong.

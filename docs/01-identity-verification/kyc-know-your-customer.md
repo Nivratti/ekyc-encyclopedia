@@ -1,3 +1,7 @@
+---
+description: "KYC is a cycle, not a form. A customer is identified once, but the picture has to stay correct for as long as the relationship lasts. This page follows that cycle."
+---
+
 # KYC in depth
 
 KYC is a cycle, not a form. A customer is identified once, but the picture has to stay correct for as long as the relationship lasts. This page follows that cycle. For the basics, read [What is KYC](../00-foundations/what-is-kyc.md).

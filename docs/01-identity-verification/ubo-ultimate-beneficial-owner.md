@@ -1,3 +1,7 @@
+---
+description: "The ultimate beneficial owner (UBO) is the natural person who in the end owns or controls a company, trust or other legal structure."
+---
+
 # Beneficial owners (UBO)
 
 The **ultimate beneficial owner (UBO)** is the natural person who in the end owns or controls a company, trust or other legal structure. Shell companies hide people, so the law asks you to look through every layer until you reach a human being.

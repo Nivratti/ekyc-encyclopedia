@@ -1,3 +1,7 @@
+---
+description: "A synthetic identity is a person who does not exist. It combines real data, such as a child's Social Security number, with an invented name and address."
+---
+
 # Synthetic identities
 
 A **synthetic identity** is a person who does not exist. It combines real data, such as a child's Social Security number, with an invented name and address. Nobody complains, because there is no victim who receives a strange bill.

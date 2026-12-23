@@ -1,3 +1,7 @@
+---
+description: "These pages cover the business side of eKYC: the market, prices and costs, product decisions and selling."
+---
+
 # Business
 
 These pages cover the business side of eKYC: the market, prices and costs, product decisions and selling. They are written for people who build or buy identity checks. The [case studies](../10-case-studies/index.md) show how it looks in single industries and regions.

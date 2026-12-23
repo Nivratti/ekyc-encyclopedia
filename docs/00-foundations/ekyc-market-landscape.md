@@ -1,3 +1,7 @@
+---
+description: "The identity verification market grows because more services open accounts remotely, more industries must check identity, and fraud is getting cheaper to carry out."
+---
+
 # Market landscape
 
 The identity verification market grows because more services open accounts remotely, more industries must check identity, and fraud is getting cheaper to carry out. This page explains the drivers and the segments. Exact market sizes depend on who counts and what they include.

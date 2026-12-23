@@ -1,3 +1,7 @@
+---
+description: "The question is rarely \"everything or nothing\". eKYC consists of parts, and for each part the answer can be different."
+---
+
 # Build or buy
 
 The question is rarely "everything or nothing". eKYC consists of parts, and for each part the answer can be different. Most companies should **own the decision** and buy the specialized tools.

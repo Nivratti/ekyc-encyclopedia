@@ -1,3 +1,7 @@
+---
+description: "Know Your Business (KYB) checks a company the way KYC checks a person."
+---
+
 # Know Your Business (KYB)
 
 **Know Your Business (KYB)** checks a company the way KYC checks a person. It is harder, because you have to verify the company, the people who run it and the people who really own it.

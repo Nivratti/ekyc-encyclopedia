@@ -1,3 +1,7 @@
+---
+description: "Image generators and online services can produce a picture of an ID card within minutes, with any name and photo, lying on a wooden table. There was never a card."
+---
+
 # AI-generated documents
 
 Image generators and online services can produce a picture of an ID card within minutes, with any name and photo, lying on a wooden table. There was never a card. The picture is made to pass upload forms, not to fool a border officer.

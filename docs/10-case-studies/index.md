@@ -1,3 +1,7 @@
+---
+description: "These pages look at eKYC from the user's side: what is different in each industry and region, which path works there, and how to run the project."
+---
+
 # Case studies
 
 These pages look at eKYC from the user's side: what is different in each industry and region, which path works there, and how to run the project. They describe typical situations, not single companies.

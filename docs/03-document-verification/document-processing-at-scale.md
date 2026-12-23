@@ -1,3 +1,7 @@
+---
+description: "A system that handles a hundred documents a day can break at a hundred thousand. The models are rarely the problem."
+---
+
 # Processing at scale
 
 A system that handles a hundred documents a day can break at a hundred thousand. The models are rarely the problem. Queues, slow external services and uneven load are.

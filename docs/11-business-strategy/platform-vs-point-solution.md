@@ -1,3 +1,7 @@
+---
+description: "A platform offers everything from one hand: documents, face, screening, fraud signals, review tool."
+---
+
 # Platform or point solution
 
 A **platform** offers everything from one hand: documents, face, screening, fraud signals, review tool. A **point solution** does one thing, for example liveness, and tries to be the best at it. The question matters to buyers and to those who build products.

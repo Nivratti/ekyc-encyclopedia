@@ -1,3 +1,7 @@
+---
+description: "People do an identity check once every few years, often in a hurry and with a camera they do not trust."
+---
+
 # UX best practices
 
 People do an identity check once every few years, often in a hurry and with a camera they do not trust. Good design answers three questions at every moment: what should I do, why, and how long will it take?

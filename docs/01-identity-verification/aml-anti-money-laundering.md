@@ -1,3 +1,7 @@
+---
+description: "Anti-money laundering (AML) covers the laws and controls that stop criminals from turning illegal money into money that looks legal."
+---
+
 # Anti-money laundering (AML)
 
 **Anti-money laundering (AML)** covers the laws and controls that stop criminals from turning illegal money into money that looks legal. KYC is the first control: without a known customer, no later check has any value.

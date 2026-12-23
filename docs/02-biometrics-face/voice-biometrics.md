@@ -1,3 +1,7 @@
+---
+description: "Voice biometrics recognizes a person by the sound of the voice. It works on any phone without a camera, which made it popular in call centers."
+---
+
 # Voice biometrics
 
 **Voice biometrics** recognizes a person by the sound of the voice. It works on any phone without a camera, which made it popular in call centers. Cheap voice cloning has changed the picture: a voice alone is no longer good proof.

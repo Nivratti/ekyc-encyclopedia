@@ -1,3 +1,7 @@
+---
+description: "A digital identity lets a person prove who they are online, without showing a document to a camera."
+---
+
 # Digital identity
 
 A **digital identity** lets a person prove who they are online, without showing a document to a camera. The proof is a digital signature or an answer from a trusted service, so there is nothing to photograph and nothing to forge.

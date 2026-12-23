@@ -1,3 +1,7 @@
+---
+description: "Fraud prevention is an investment. It saves losses, and it costs money, time and honest customers."
+---
+
 # Fraud economics
 
 Fraud prevention is an investment. It saves losses, and it costs money, time and honest customers. This page shows how to calculate whether a control is worth it, with a complete example.

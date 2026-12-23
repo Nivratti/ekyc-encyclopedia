@@ -1,3 +1,7 @@
+---
+description: "In multi-task learning one network learns several related tasks at the same time."
+---
+
 # Multi-task learning
 
 In **multi-task learning** one network learns several related tasks at the same time. It has to find features that serve all of them, which makes it more robust, and at run time one network does the work of several.

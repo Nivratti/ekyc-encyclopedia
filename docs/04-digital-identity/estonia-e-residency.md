@@ -1,3 +1,7 @@
+---
+description: "Estonia gave every resident an ID card with a chip in 2002. Today people use it, or the phone versions Mobile-ID and Smart-ID, for almost every public service, for banking and for signing contracts."
+---
+
 # Estonia: e-ID and e-Residency
 
 Estonia gave every resident an ID card with a chip in 2002. Today people use it, or the phone versions **Mobile-ID** and **Smart-ID**, for almost every public service, for banking and for signing contracts. Since December 2014 people from other countries can get a digital identity as well: **e-Residency**.

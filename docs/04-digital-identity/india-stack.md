@@ -1,3 +1,7 @@
+---
+description: "India Stack is a set of public digital services that work together: identity with Aadhaar, payments with UPI, documents with DigiLocker and data sharing with Account Aggregator."
+---
+
 # India Stack
 
 **India Stack** is a set of public digital services that work together: identity with **Aadhaar**, payments with **UPI**, documents with **DigiLocker** and data sharing with **Account Aggregator**. For eKYC it means that a customer can prove identity, address and income without paper.

@@ -1,3 +1,7 @@
+---
+description: "Self-sovereign identity is the idea that people should hold their own identity data and decide who sees it, instead of leaving it with platforms or authorities."
+---
+
 # Self-sovereign identity (SSI)
 
 **Self-sovereign identity** is the idea that people should hold their own identity data and decide who sees it, instead of leaving it with platforms or authorities. The idea has shaped today's wallets, even though most of the original projects are gone.

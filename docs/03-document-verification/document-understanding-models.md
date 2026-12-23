@@ -1,3 +1,7 @@
+---
+description: "OCR returns lines of text. Document understanding answers the next question: what does each line mean?"
+---
+
 # Document understanding models
 
 OCR returns lines of text. **Document understanding** answers the next question: what does each line mean? These models look at the words, their position and the image together, the way a person does.

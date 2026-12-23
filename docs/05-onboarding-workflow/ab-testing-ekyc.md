@@ -1,3 +1,7 @@
+---
+description: "An A/B test gives two random groups of customers two versions and compares the results. It is the best way to improve texts and screens."
+---
+
 # A/B testing
 
 An **A/B test** gives two random groups of customers two versions and compares the results. It is the best way to improve texts and screens. For security settings it is the wrong tool.

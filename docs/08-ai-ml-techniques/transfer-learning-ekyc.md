@@ -1,3 +1,7 @@
+---
+description: "Transfer learning starts from a model that already knows something useful and adapts it to your task."
+---
+
 # Transfer learning
 
 **Transfer learning** starts from a model that already knows something useful and adapts it to your task. Hardly any eKYC model is trained from zero, because nobody has enough labeled IDs and attacks.

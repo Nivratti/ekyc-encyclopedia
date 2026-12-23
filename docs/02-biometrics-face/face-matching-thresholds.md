@@ -1,3 +1,7 @@
+---
+description: "Face matching turns two photos into two lists of numbers, called embeddings, and measures how similar they are."
+---
+
 # Face matching and thresholds
 
 Face matching turns two photos into two lists of numbers, called embeddings, and measures how similar they are. The **threshold** is the score above which the system says "same person". It decides how many impostors get in and how many genuine customers are turned away.

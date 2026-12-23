@@ -1,3 +1,7 @@
+---
+description: "These pages explain how software finds a face, compares it with an ID photo and decides whether a real person is present."
+---
+
 # Biometrics
 
 These pages explain how software finds a face, compares it with an ID photo and decides whether a real person is present. They cover the methods, the attacks and the numbers used to test both.

@@ -1,3 +1,7 @@
+---
+description: "How someone moves through an application says something about who they are: a person filling in their own data behaves differently from a script, a professional or a victim who follows instructions on the phone."
+---
+
 # Behavioral analytics
 
 How someone moves through an application says something about who they are: a person filling in their own data behaves differently from a script, a professional or a victim who follows instructions on the phone.

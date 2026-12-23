@@ -1,3 +1,7 @@
+---
+description: "Encryption is easy to switch on and easy to get wrong. The method is hardly ever the problem. What matters is who can use the keys."
+---
+
 # Encryption
 
 Encryption is easy to switch on and easy to get wrong. The method is hardly ever the problem. What matters is **who can use the keys**. If the application, the administrator and the backup all have the same key, encryption protects only against a stolen disk.

@@ -1,3 +1,7 @@
+---
+description: "The Digital Personal Data Protection Act 2023 is India's general privacy law. The detailed rules followed in November 2025."
+---
+
 # India's DPDP Act
 
 The **Digital Personal Data Protection Act 2023** is India's general privacy law. The detailed rules followed in November 2025. Most duties start on **13 May 2027**, so eKYC teams have limited time left to prepare.

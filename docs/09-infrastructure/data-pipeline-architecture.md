@@ -1,3 +1,7 @@
+---
+description: "Every piece of eKYC data has a life: it is captured, used, kept for a while and deleted. The data pipeline organizes this life."
+---
+
 # Data pipeline
 
 Every piece of eKYC data has a life: it is captured, used, kept for a while and deleted. The **data pipeline** organizes this life. Most teams plan the first half well and discover the second half during an audit.

@@ -1,3 +1,7 @@
+---
+description: "This page follows one customer from the first tap to the final decision. Most products use the same steps, even when the order or the vendor differs."
+---
+
 # End-to-end eKYC flow
 
 This page follows one customer from the first tap to the final decision. Most products use the same steps, even when the order or the vendor differs.

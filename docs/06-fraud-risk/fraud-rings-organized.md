@@ -1,3 +1,7 @@
+---
+description: "A fraud ring is a group that opens many accounts as a business. It shares phones, rooms, templates and people. Each account alone looks normal."
+---
+
 # Fraud rings
 
 A **fraud ring** is a group that opens many accounts as a business. It shares phones, rooms, templates and people. Each account alone looks normal. Together they leave a pattern.

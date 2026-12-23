@@ -1,3 +1,7 @@
+---
+description: "A model learns from the data it gets, including things that do not matter: this camera, that room, this printer. When they change, it fails."
+---
+
 # Domain generalization
 
 A model learns from the data it gets, including things that do not matter: this camera, that room, this printer. When they change, it fails. **Domain generalization** makes it work in places it has never seen.

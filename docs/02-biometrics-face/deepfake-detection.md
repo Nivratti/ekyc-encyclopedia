@@ -1,3 +1,7 @@
+---
+description: "A deepfake is a face, video or voice that software has created or changed."
+---
+
 # Deepfake detection
 
 A **deepfake** is a face, video or voice that software has created or changed. In eKYC the usual aim is to look like the owner of a stolen ID, or like a person who does not exist. Detection asks: was this face digitally manipulated?

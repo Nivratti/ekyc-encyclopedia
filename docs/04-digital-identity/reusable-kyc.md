@@ -1,3 +1,7 @@
+---
+description: "People prove the same identity again and again: at the bank, the broker, the insurer. Reusable KYC lets them do it once and share the result."
+---
+
 # Reusable KYC
 
 People prove the same identity again and again: at the bank, the broker, the insurer. **Reusable KYC** lets them do it once and share the result. The technology is the easy part. The difficult question is who is responsible when the shared identity was wrong.

@@ -1,3 +1,7 @@
+---
+description: "In Video KYC, a trained official verifies the customer during a live video call."
+---
+
 # Video KYC
 
 In **Video KYC**, a trained official verifies the customer during a live video call. The official looks at the ID, compares the face and asks questions, while software checks liveness, face match and document. In India it is called **V-CIP** and counts the same as a face-to-face check.

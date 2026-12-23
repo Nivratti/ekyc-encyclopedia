@@ -1,3 +1,7 @@
+---
+description: "The EU AI Act (Regulation (EU) 2024/1689) sorts AI systems by risk."
+---
+
 # EU AI Act and biometrics
 
 The **EU AI Act** (Regulation (EU) 2024/1689) sorts AI systems by risk. For eKYC the key question is simple: does the system **confirm** one claimed identity, or does it **search** for a person among many?

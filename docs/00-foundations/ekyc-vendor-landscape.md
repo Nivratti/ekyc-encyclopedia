@@ -1,3 +1,7 @@
+---
+description: "No vendor is best for every country, document and risk level. This page groups the types of vendor, names examples, and shows how to choose with your own data."
+---
+
 # Vendor landscape
 
 No vendor is best for every country, document and risk level. This page groups the types of vendor, names examples, and shows how to choose with your own data.

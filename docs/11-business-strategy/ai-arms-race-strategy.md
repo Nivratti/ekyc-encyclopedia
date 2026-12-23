@@ -1,3 +1,7 @@
+---
+description: "Attackers use the same technology as defenders, do not need permission, and share what works. No provider stays ahead forever with one good model."
+---
+
 # AI arms race
 
 Attackers use the same technology as defenders, do not need permission, and share what works. No provider stays ahead forever with one good model. What can be kept is **speed**: finding a new attack, understanding it and closing the gap faster than others.

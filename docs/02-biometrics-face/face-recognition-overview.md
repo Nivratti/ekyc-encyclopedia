@@ -1,3 +1,7 @@
+---
+description: "Face recognition turns a face into a list of numbers, an embedding, so that two photos of one person give similar numbers and photos of two people do not. eKYC uses it to compare a selfie with the photo on an ID."
+---
+
 # Face recognition
 
 **Face recognition** turns a face into a list of numbers, an **embedding**, so that two photos of one person give similar numbers and photos of two people do not. eKYC uses it to compare a selfie with the photo on an ID.

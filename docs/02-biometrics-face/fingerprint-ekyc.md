@@ -1,3 +1,7 @@
+---
+description: "Fingerprints are accurate and well understood, but they need a sensor that the checking party trusts."
+---
+
 # Fingerprint in eKYC
 
 Fingerprints are accurate and well understood, but they need a sensor that the checking party trusts. That is why they play a role in **Aadhaar**, at agents, in branches and at borders, and hardly any role in remote onboarding on the customer's own phone.

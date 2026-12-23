@@ -1,3 +1,7 @@
+---
+description: "ISO/IEC 19795 describes how to test a biometric system and how to report the result, so that two test reports can be compared. It does not say what a good result is."
+---
+
 # ISO/IEC 19795 - testing biometric accuracy
 
 **ISO/IEC 19795** describes how to test a biometric system and how to report the result, so that two test reports can be compared. It does not say what a good result is.

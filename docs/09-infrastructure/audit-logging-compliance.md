@@ -1,3 +1,7 @@
+---
+description: "An audit log answers questions that are asked a year later: why was this customer approved, which model and list were used, and who looked at the photo?"
+---
+
 # Audit logs
 
 An **audit log** answers questions that are asked a year later: why was this customer approved, which model and list were used, and who looked at the photo? It is written for people outside the team, so it needs clear events and must be hard to change.

@@ -1,3 +1,7 @@
+---
+description: "When a state gives its citizens a signed digital identity, nobody has to photograph a card and search it for forgeries."
+---
+
 # Effect of digital identity
 
 When a state gives its citizens a signed digital identity, nobody has to photograph a card and search it for forgeries. For companies that live from such checks, this is both a threat and an opportunity. The change is certain, but slow and different in each country.

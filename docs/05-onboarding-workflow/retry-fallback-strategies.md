@@ -1,3 +1,7 @@
+---
+description: "A failed step is normal: poor light, an old card, a weak network. The art is to help honest people without giving attackers unlimited practice."
+---
+
 # Retry and fallback
 
 A failed step is normal: poor light, an old card, a weak network. The art is to help honest people without giving attackers unlimited practice.

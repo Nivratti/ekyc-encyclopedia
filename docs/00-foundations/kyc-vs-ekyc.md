@@ -1,3 +1,7 @@
+---
+description: "Paper KYC and eKYC have the same legal goal. The difference is the evidence: paper KYC relies on a person looking at a document, eKYC relies on software, official data and biometrics, with people handling the difficult cases."
+---
+
 # KYC vs eKYC
 
 Paper KYC and eKYC have the same legal goal. The difference is the evidence: paper KYC relies on a person looking at a document, eKYC relies on software, official data and biometrics, with people handling the difficult cases.

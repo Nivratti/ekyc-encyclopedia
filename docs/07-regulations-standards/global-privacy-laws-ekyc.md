@@ -1,3 +1,7 @@
+---
+description: "Almost every country now has a privacy law, and most of them mention biometrics. They agree on the basics: tell people, have a reason, protect the data, delete it."
+---
+
 # Privacy laws worldwide
 
 Almost every country now has a privacy law, and most of them mention biometrics. They agree on the basics: tell people, have a reason, protect the data, delete it. They differ in how strict consent is and in who can sue.

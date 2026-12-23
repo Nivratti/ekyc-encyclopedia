@@ -1,3 +1,7 @@
+---
+description: "A bank knows its customer at the start. An insurer often learns years later that it matters who the person is, when money is paid out."
+---
+
 # Insurance
 
 A bank knows its customer at the start. An insurer often learns years later that it matters who the person is, when money is paid out. Then the policy holder may be dead, and somebody else asks for the money.

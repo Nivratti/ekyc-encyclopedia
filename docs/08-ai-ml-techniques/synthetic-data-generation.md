@@ -1,3 +1,7 @@
+---
+description: "Synthetic data is made by software instead of being collected. For eKYC it solves two problems at once: some cases are rare, and real IDs and faces are private."
+---
+
 # Synthetic data
 
 **Synthetic data** is made by software instead of being collected. For eKYC it solves two problems at once: some cases are rare, and real IDs and faces are private. It cannot replace real data completely.

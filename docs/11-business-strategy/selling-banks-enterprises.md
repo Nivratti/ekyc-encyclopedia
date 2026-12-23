@@ -1,3 +1,7 @@
+---
+description: "A bank does not buy the most exciting product. It buys the one that causes the fewest problems with fraud, customers and the regulator."
+---
+
 # Selling to banks
 
 A bank does not buy the most exciting product. It buys the one that causes the fewest problems with fraud, customers and the regulator. Several people have to say yes, and each of them can say no.

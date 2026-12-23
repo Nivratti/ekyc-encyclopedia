@@ -1,3 +1,7 @@
+---
+description: "Simplified due diligence (SDD) is a lighter version of the standard check for customers and products with a proven low risk."
+---
+
 # Simplified due diligence (SDD)
 
 **Simplified due diligence (SDD)** is a lighter version of the standard check for customers and products with a proven low risk. It is never a complete exemption: the customer is still identified and the account is still watched.

@@ -1,3 +1,7 @@
+---
+description: "Explainable AI makes the decision of a model understandable."
+---
+
 # Explainable AI
 
 **Explainable AI** makes the decision of a model understandable. In eKYC three groups ask why: the customer who was rejected, the reviewer who has to decide, and the auditor who checks the system. They need three different answers.

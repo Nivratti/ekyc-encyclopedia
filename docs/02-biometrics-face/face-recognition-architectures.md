@@ -1,3 +1,7 @@
+---
+description: "A face recognition model has two parts that matter: the backbone, which turns the image into an embedding, and the loss, which teaches it what \"the same person\" means."
+---
+
 # Face recognition: architectures and losses
 
 A face recognition model has two parts that matter: the **backbone**, which turns the image into an embedding, and the **loss**, which teaches it what "the same person" means. For most teams the data and the loss make a bigger difference than the newest backbone.

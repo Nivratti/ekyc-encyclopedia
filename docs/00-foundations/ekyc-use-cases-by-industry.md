@@ -1,3 +1,7 @@
+---
+description: "Every industry checks identity for a different reason. A bank has to by law, a taxi platform wants safe rides, a games shop must keep children out."
+---
+
 # Use cases by industry
 
 Every industry checks identity for a different reason. A bank has to by law, a taxi platform wants safe rides, a games shop must keep children out. The reason decides how deep the check has to go.

@@ -1,3 +1,7 @@
+---
+description: "An Indian voter ID, a Thai ID card and an Emirates ID each show two scripts on one card."
+---
+
 # Many languages and scripts
 
 An Indian voter ID, a Thai ID card and an Emirates ID each show two scripts on one card. Reading them is harder than reading English, but the second script also helps: it gives you the same name twice.

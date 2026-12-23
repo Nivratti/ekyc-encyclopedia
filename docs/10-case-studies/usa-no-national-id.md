@@ -1,3 +1,7 @@
+---
+description: "The USA has no national identity card and no register that a bank could ask."
+---
+
 # United States without a national ID
 
 The USA has no national identity card and no register that a bank could ask. It has 50 states with their own driving licences, a Social Security number that was never meant as proof of identity, and large private data collections. eKYC here means **putting several weak proofs together.**

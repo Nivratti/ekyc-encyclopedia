@@ -1,3 +1,7 @@
+---
+description: "In eKYC you rarely lose against the company you expected. The buyer may choose a large provider, a specialist, a state service, an own development, or do nothing for another year."
+---
+
 # Competitors
 
 In eKYC you rarely lose against the company you expected. The buyer may choose a large provider, a specialist, a state service, an own development, or do nothing for another year. This page helps to sort the field and to find your own place in it.

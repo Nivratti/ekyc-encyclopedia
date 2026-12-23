@@ -1,3 +1,7 @@
+---
+description: "Customer due diligence (CDD) is the standard set of checks a regulated business performs on every customer: who are they, who owns them, what do they want to do, and does it still make sense later?"
+---
+
 # Customer due diligence (CDD)
 
 **Customer due diligence (CDD)** is the standard set of checks a regulated business performs on every customer: who are they, who owns them, what do they want to do, and does it still make sense later? The depth depends on the risk.

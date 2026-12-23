@@ -1,3 +1,7 @@
+---
+description: "Every vendor claims more than 99%. These numbers come from different photos, countries and definitions, so they cannot be compared."
+---
+
 # Benchmarking vendors
 
 Every vendor claims more than 99%. These numbers come from different photos, countries and definitions, so they cannot be compared. A fair test uses **your** documents, **your** phones and the same cases for everybody.

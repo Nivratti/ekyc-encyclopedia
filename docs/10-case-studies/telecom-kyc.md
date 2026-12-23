@@ -1,3 +1,7 @@
+---
+description: "A phone number has become a second identity card. Banks send codes to it, and accounts are recovered with it."
+---
+
 # Telecom
 
 A phone number has become a second identity card. Banks send codes to it, and accounts are recovered with it. Whoever gets a SIM card in another person's name can often get the bank account, too. That is why most countries require identification for SIM cards.

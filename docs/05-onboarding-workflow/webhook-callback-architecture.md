@@ -1,3 +1,7 @@
+---
+description: "A webhook is a message from the eKYC service to your backend: \"session finished\". It saves you from asking every few seconds."
+---
+
 # Webhooks
 
 A **webhook** is a message from the eKYC service to your backend: "session finished". It saves you from asking every few seconds. It is also a door from the internet into your system, so it needs a lock.

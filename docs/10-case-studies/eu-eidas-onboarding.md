@@ -1,3 +1,7 @@
+---
+description: "A bank in one EU country may serve customers in all 27. The rules become more similar, but the ID cards, e-IDs and habits do not."
+---
+
 # European Union
 
 A bank in one EU country may serve customers in all 27. The rules become more similar, but the ID cards, e-IDs and habits do not. This page shows how to build one onboarding for all of them, and how the wallet will change it.

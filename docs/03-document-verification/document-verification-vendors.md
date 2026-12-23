@@ -1,3 +1,7 @@
+---
+description: "Vendors differ less in marketing than in detail: which document versions they read, whether they find fakes or only read text, and where the data is processed."
+---
+
 # Document verification vendors
 
 Vendors differ less in marketing than in detail: which document versions they read, whether they find fakes or only read text, and where the data is processed. This page sorts the types and lists the questions that show the difference.

@@ -1,3 +1,7 @@
+---
+description: "Central KYC stores one verified KYC record per customer in a shared registry, so that the next bank, insurer or fund can use it instead of starting again."
+---
+
 # Central KYC (cKYC)
 
 **Central KYC** stores one verified KYC record per customer in a shared registry, so that the next bank, insurer or fund can use it instead of starting again. India runs the best-known example: the Central KYC Records Registry (CKYCR), operated by CERSAI since 2016.

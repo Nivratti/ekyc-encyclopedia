@@ -1,3 +1,7 @@
+---
+description: "A convolutional neural network (CNN) slides small filters over an image and combines what they find into larger patterns."
+---
+
 # CNNs
 
 A **convolutional neural network (CNN)** slides small filters over an image and combines what they find into larger patterns. CNNs are fast, learn from moderate amounts of data and run well on phones. That is why they still do most of the image work in eKYC.

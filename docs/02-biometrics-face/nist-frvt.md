@@ -1,3 +1,7 @@
+---
+description: "The US standards institute NIST tests face algorithms on millions of real photos that no developer has seen. It is the best-known independent comparison."
+---
+
 # NIST FRTE (formerly FRVT)
 
 The US standards institute **NIST** tests face algorithms on millions of real photos that no developer has seen. It is the best-known independent comparison. In 2023 the program **FRVT** was split into **FRTE**, which measures recognition, and **FATE**, which analyzes images. Many documents still use the old name.

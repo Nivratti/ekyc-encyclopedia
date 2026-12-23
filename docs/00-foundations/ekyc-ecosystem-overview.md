@@ -1,3 +1,7 @@
+---
+description: "An eKYC check looks like one product, but several groups stand behind it: regulators set the rules, governments issue identities, providers supply technology, and the regulated business makes the decision and carries the responsibility."
+---
+
 # Who does what in eKYC
 
 An eKYC check looks like one product, but several groups stand behind it: regulators set the rules, governments issue identities, providers supply technology, and the regulated business makes the decision and carries the responsibility.

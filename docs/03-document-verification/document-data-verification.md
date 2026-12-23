@@ -1,3 +1,7 @@
+---
+description: "After reading a document you have text. Now you need to know whether it is true."
+---
+
 # Check the data
 
 After reading a document you have text. Now you need to know whether it is **true**. A perfect picture of an invented number is still invented, and only an independent source can tell.

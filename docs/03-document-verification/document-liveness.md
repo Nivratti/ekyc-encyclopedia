@@ -1,3 +1,7 @@
+---
+description: "Document liveness checks whether the physical original is in front of the camera, and not a picture of it. It is the counterpart of face liveness."
+---
+
 # Document liveness
 
 **Document liveness** checks whether the **physical original** is in front of the camera, and not a picture of it. It is the counterpart of [face liveness](../02-biometrics-face/face-liveness-detection-overview.md). It matters because pictures of real IDs are easy to find: in leaks, emails and social media.

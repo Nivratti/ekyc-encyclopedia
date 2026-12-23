@@ -1,3 +1,7 @@
+---
+description: "New ID designs appear every month, and nobody will send you ten thousand examples. Few-shot learning works with a handful."
+---
+
 # Few-shot and zero-shot learning
 
 New ID designs appear every month, and nobody will send you ten thousand examples. **Few-shot learning** works with a handful. **Zero-shot learning** works with a description only.

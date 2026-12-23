@@ -1,3 +1,7 @@
+---
+description: "Four kinds of rules shape an eKYC product. Anti-money laundering law says why you must check identity. Privacy law says how you may handle the data."
+---
+
 # Laws and standards
 
 Four kinds of rules shape an eKYC product. Anti-money laundering law says **why** you must check identity. Privacy law says **how** you may handle the data. AI law says what your **models** owe to people. Technical standards say how to **prove** that a check works.

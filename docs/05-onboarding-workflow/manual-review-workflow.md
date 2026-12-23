@@ -1,3 +1,7 @@
+---
+description: "Some cases need a person: a blurred stamp, an unusual name, a possible watchlist hit. Good review is quick, consistent and documented."
+---
+
 # Manual review
 
 Some cases need a person: a blurred stamp, an unusual name, a possible watchlist hit. Good review is quick, consistent and documented. Bad review simply confirms what the computer said.

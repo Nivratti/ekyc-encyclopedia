@@ -1,3 +1,7 @@
+---
+description: "Singpass is Singapore's national digital identity. Myinfo shares verified personal data from government sources when the user agrees."
+---
+
 # Singapore: Singpass and Myinfo
 
 **Singpass** is Singapore's national digital identity. **Myinfo** shares verified personal data from government sources when the user agrees. Together they let a bank open an account without a single document photo.

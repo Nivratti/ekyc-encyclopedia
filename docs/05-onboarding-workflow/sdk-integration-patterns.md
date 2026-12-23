@@ -1,3 +1,7 @@
+---
+description: "There are four common ways to add identity checks to a product. They trade control against effort and security."
+---
+
 # Integration patterns
 
 There are four common ways to add identity checks to a product. They trade control against effort and security.

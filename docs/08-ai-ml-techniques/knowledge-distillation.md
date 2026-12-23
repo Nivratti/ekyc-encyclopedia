@@ -1,3 +1,7 @@
+---
+description: "In knowledge distillation a small model (the student) learns from a large one (the teacher). It copies not only \"right\" or \"wrong\" but also how sure the teacher is."
+---
+
 # Knowledge distillation
 
 In **knowledge distillation** a small model (the student) learns from a large one (the teacher). It copies not only "right" or "wrong" but also how sure the teacher is. The result is often better than training the small model alone.

@@ -1,3 +1,7 @@
+---
+description: "Enhanced due diligence (EDD) is the deeper check for high-risk customers."
+---
+
 # Enhanced due diligence (EDD)
 
 **Enhanced due diligence (EDD)** is the deeper check for high-risk customers. It asks for more evidence, looks at where the money comes from, needs approval from senior management and keeps a closer eye on the account afterwards.

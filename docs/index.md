@@ -1,5 +1,4 @@
 ---
-title: eKYC Encyclopedia
 hide: [navigation, toc]
 ---
 

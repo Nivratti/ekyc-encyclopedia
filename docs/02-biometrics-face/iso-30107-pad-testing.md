@@ -1,3 +1,7 @@
+---
+description: "ISO/IEC 30107-3 describes how to test presentation attack detection and how to report the result. Laboratories such as iBeta work with it."
+---
+
 # ISO/IEC 30107 - how PAD is tested
 
 **ISO/IEC 30107-3** describes how to test presentation attack detection and how to report the result. Laboratories such as [iBeta](ibeta-certification.md) work with it. This page explains the method. What it means for contracts is on the [overview page](../07-regulations-standards/iso-30107-overview.md).

@@ -1,3 +1,7 @@
+---
+description: "Replacing a room full of folders with software is only partly a technical project."
+---
+
 # From manual to automated KYC
 
 Replacing a room full of folders with software is only partly a technical project. People lose old tasks and get new ones, and for a while two worlds run side by side. The safest way is to let the machine **prove itself** step by step.

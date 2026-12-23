@@ -1,3 +1,7 @@
+---
+description: "One application tells you little. The connections between applications tell you a lot."
+---
+
 # Network analysis
 
 One application tells you little. The **connections** between applications tell you a lot. Network analysis links people, phones, addresses, devices, faces and payments, and looks for groups that should not exist.

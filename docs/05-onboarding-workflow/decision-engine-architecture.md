@@ -1,3 +1,7 @@
+---
+description: "The decision engine turns many results into one outcome: approve, review or reject. Its most important property is not intelligence."
+---
+
 # Decision engine
 
 The **decision engine** turns many results into one outcome: approve, review or reject. Its most important property is not intelligence. It is that every decision can be explained a year later.

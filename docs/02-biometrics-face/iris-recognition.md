@@ -1,3 +1,7 @@
+---
+description: "The iris is the colored ring around the pupil. Its fine pattern differs even between the two eyes of one person and between identical twins, and it stays stable for decades."
+---
+
 # Iris recognition
 
 The **iris** is the colored ring around the pupil. Its fine pattern differs even between the two eyes of one person and between identical twins, and it stays stable for decades. That makes it one of the most accurate biometrics, but it needs an infrared camera.

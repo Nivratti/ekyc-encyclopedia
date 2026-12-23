@@ -1,3 +1,7 @@
+---
+description: "Two forces shape the next years of eKYC: identities become digital and signed, and attacks become cheap and automated."
+---
+
 # Future trends
 
 Two forces shape the next years of eKYC: identities become digital and signed, and attacks become cheap and automated. Dates that are already fixed in law are a better guide than predictions.

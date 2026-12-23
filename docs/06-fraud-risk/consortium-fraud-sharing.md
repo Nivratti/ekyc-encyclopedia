@@ -1,3 +1,7 @@
+---
+description: "A criminal who fails at one bank tries the next one, often on the same day. Banks that share warnings can stop the second attempt."
+---
+
 # Sharing fraud data
 
 A criminal who fails at one bank tries the next one, often on the same day. Banks that share warnings can stop the second attempt. The challenge is to share enough to help, and not so much that innocent people are blacklisted.

@@ -1,3 +1,7 @@
+---
+description: "Most liveness models are ordinary image networks trained for one question: real or fake?"
+---
+
 # Liveness model architectures
 
 Most liveness models are ordinary image networks trained for one question: real or fake? The differences lie in **what** they are asked to predict during training and **how much** data they have seen before. Both matter more than the name of the network.

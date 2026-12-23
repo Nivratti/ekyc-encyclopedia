@@ -1,3 +1,7 @@
+---
+description: "eKYC in Africa: account levels with limits, agents, mobile money, and products that work with simple phones and slow networks."
+---
+
 # Africa
 
 Africa made mobile money big. In several countries more people have a wallet on their phone than a bank account. eKYC here has to solve another problem than in Europe: not "is this passport genuine?" but **"how can we serve someone who has no passport, no address and a simple phone?"**

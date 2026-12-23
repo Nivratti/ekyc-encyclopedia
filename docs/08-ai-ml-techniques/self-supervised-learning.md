@@ -1,3 +1,7 @@
+---
+description: "Labels are expensive. Self-supervised learning lets a model learn from images without labels, by giving it a puzzle that the image itself can solve."
+---
+
 # Self-supervised learning
 
 Labels are expensive. **Self-supervised learning** lets a model learn from images without labels, by giving it a puzzle that the image itself can solve. Afterwards a small labeled set is enough for the real task.

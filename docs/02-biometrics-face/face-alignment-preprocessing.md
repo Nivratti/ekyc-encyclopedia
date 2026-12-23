@@ -1,3 +1,7 @@
+---
+description: "Alignment rotates, scales and moves a face so that eyes, nose and mouth always sit at the same place. The recognition model was trained on such images."
+---
+
 # Alignment and preprocessing
 
 **Alignment** rotates, scales and moves a face so that eyes, nose and mouth always sit at the same place. The recognition model was trained on such images. Without the same preparation it sees something unfamiliar, and scores become unreliable.

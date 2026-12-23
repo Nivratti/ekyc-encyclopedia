@@ -1,3 +1,7 @@
+---
+description: "A presentation attack shows something fake to the camera: a print, a screen, a mask. The object is called the attack instrument."
+---
+
 # Attack types
 
 A **presentation attack** shows something fake to the camera: a print, a screen, a mask. The object is called the **attack instrument**. This page sorts the types by effort, because effort decides how often you will meet them.

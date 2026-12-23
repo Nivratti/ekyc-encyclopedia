@@ -1,3 +1,7 @@
+---
+description: "Customers start on a laptop, continue on a phone and sometimes finish in a branch."
+---
+
 # Channels
 
 Customers start on a laptop, continue on a phone and sometimes finish in a branch. A good design lets them change the place without starting again, and adapts the checks to what each channel can prove.

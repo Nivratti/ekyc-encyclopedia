@@ -1,3 +1,7 @@
+---
+description: "ISO/IEC 30107 defines how to describe and test presentation attack detection (PAD), the technical name for liveness detection."
+---
+
 # ISO/IEC 30107 - testing liveness detection
 
 **ISO/IEC 30107** defines how to describe and test **presentation attack detection (PAD)**, the technical name for liveness detection. This page explains what the standard means for contracts and compliance. The [test method](../02-biometrics-face/iso-30107-pad-testing.md) has its own page.

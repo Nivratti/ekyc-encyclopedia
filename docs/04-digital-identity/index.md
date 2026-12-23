@@ -1,3 +1,7 @@
+---
+description: "A digital identity replaces the photo of a plastic card with signed data. These pages explain how it works, which countries use it and what it changes for eKYC."
+---
+
 # Digital ID
 
 A digital identity replaces the photo of a plastic card with **signed data**. These pages explain how it works, which countries use it and what it changes for eKYC.

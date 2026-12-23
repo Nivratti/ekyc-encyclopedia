@@ -1,3 +1,7 @@
+---
+description: "When customers can show a signed credential, some parts of eKYC lose their purpose and others become more important."
+---
+
 # Impact on eKYC
 
 When customers can show a signed credential, some parts of eKYC lose their purpose and others become more important. The change will take years and run at a different speed in every country.

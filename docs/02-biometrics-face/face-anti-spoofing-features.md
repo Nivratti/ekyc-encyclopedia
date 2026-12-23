@@ -1,3 +1,7 @@
+---
+description: "A liveness model searches for traces that a fake leaves behind."
+---
+
 # What liveness models look for
 
 A liveness model searches for traces that a fake leaves behind. Knowing them helps you to collect the right training data, to capture better images and to explain a rejection.

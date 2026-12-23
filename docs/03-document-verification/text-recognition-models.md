@@ -1,3 +1,7 @@
+---
+description: "Text recognition reads a small image of one line and returns characters with a confidence value. It is the second step of OCR."
+---
+
 # Text recognition models
 
 Text recognition reads a small image of one line and returns characters with a confidence value. It is the second step of [OCR](ocr-pipeline-id-documents.md).

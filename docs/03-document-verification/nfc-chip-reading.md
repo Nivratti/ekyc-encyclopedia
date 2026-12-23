@@ -1,3 +1,7 @@
+---
+description: "Passports and many ID cards contain a chip. A phone with NFC can read it in a few seconds and gets the data signed by the issuing state, together with a good photo."
+---
+
 # NFC chip reading
 
 Passports and many ID cards contain a chip. A phone with NFC can read it in a few seconds and gets the data **signed by the issuing state**, together with a good photo. It is the strongest check of a document that is possible from a distance.

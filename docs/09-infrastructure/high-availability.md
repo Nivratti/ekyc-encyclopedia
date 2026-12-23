@@ -1,3 +1,7 @@
+---
+description: "If the identity check is down, nobody can become a customer."
+---
+
 # High availability
 
 If the identity check is down, nobody can become a customer. **High availability** means that a single failure, whether a machine, a data center or a partner, does not stop the service. It does not mean that every check always answers.
