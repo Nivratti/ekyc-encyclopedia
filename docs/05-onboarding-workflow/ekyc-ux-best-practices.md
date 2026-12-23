@@ -1,64 +1,76 @@
-# eKYC UX best practices
+# UX best practices
 
-UX in eKYC directly impacts **conversion rates** — the percentage of users who start verification and successfully complete it. Poor UX causes drop-offs; great UX maximizes first-attempt success.
+People do an identity check once every few years, often in a hurry and with a camera they do not trust. Good design answers three questions at every moment: what should I do, why, and how long will it take?
 
-## The eKYC UX funnel
+## Before the camera opens
 
-```mermaid
-graph TD
-    A["Start verification<br/>100% of users"] --> B["Document capture<br/>90-95% continue"]
-    B --> C["Document back capture<br/>85-90%"]
-    C --> D["Selfie capture<br/>80-88%"]
-    D --> E["Processing<br/>78-85%"]
-    E --> F["Approved<br/>70-80% of starters"]
+- **Say what is needed:** "Your ID card and two minutes of time. You will take a photo of the card and of yourself."
+- **Give the reason:** "The law requires us to verify your identity."
+- **Say what happens to the photos,** with a link to the details.
+- **Ask for the camera when it is needed,** after an explanation. Someone who refuses once has to find the setting again.
 
-    style A fill:#6366f126,stroke:#6366f1
-    style F fill:#10b98126,stroke:#10b981
-```
+## During capture
 
-**Each step loses 5-15% of users.** UX optimization at each step compounds.
+<div class="ek-figs ek-figs--four" markdown>
+<figure class="ek-fig" markdown>
+![Face centered in an oval](../assets/images/frame-good.svg)
+<figcaption><strong><span class="ek-dot ek-dot--ok"></span>Good</strong>Green frame, picture is taken automatically.</figcaption>
+</figure>
+<figure class="ek-fig" markdown>
+![Face too small](../assets/images/frame-small.svg)
+<figcaption><strong><span class="ek-dot ek-dot--warn"></span>"Move closer"</strong>One hint at a time.</figcaption>
+</figure>
+<figure class="ek-fig" markdown>
+![Card complete and sharp](../assets/images/doc-good.svg)
+<figcaption><strong><span class="ek-dot ek-dot--ok"></span>Good</strong>Whole card, no glare.</figcaption>
+</figure>
+<figure class="ek-fig" markdown>
+![Glare on the card](../assets/images/doc-glare.svg)
+<figcaption><strong><span class="ek-dot ek-dot--warn"></span>"Tilt the card"</strong>Say what helps.</figcaption>
+</figure>
+</div>
 
-## Best practices by step
+- Take the photo automatically, and offer a button as a second way.
+- Show **one** instruction, large and close to the camera.
+- Do not rely on color alone. Add a symbol, a vibration or a voice.
+- Let people check the document photo before sending it.
 
-### Document capture
+## Words that help
 
-| Practice | Impact |
-|----------|--------|
-| **Auto-capture** (don't make user tap a button) | +10-15% first-attempt success |
-| **Real-time quality overlay** (green = good, red = fix) | +8-12% quality improvement |
-| **Specific guidance** ("Move closer" not just "Poor quality") | +5-10% success |
-| **Edge detection overlay** | Guides document positioning |
-| **Torch/flash option** for low light | Prevents dark captures |
+| Instead of | Write |
+|------------|-------|
+| "Verification failed" | "The photo is blurred. Hold the card still and try again." |
+| "Error 4012" | "We could not read the document number. Please photograph the card again without glare." |
+| "Liveness check unsuccessful" | "We could not confirm your selfie. Find better light and look at the camera." |
+| "Rejected" | "We cannot open the account online. Please visit a branch or call us at ..." |
+| "Invalid document" | "This document has expired. Do you have a passport or another valid ID?" |
 
-### Selfie capture
+Never blame the customer, and never explain which **fraud** check was triggered.
 
-| Practice | Impact |
-|----------|--------|
-| **Face oval guide** | Centers face correctly |
-| **"Look at the camera" instruction** | Ensures frontal pose |
-| **Passive liveness** (no challenge instructions) | -50% drop-off vs active |
-| **Countdown timer** (3, 2, 1) before capture | Prepares user |
-| **Immediate retry** with specific error message | "Face too dark — find better lighting" |
+## After the last photo
 
-### General
+- Show progress, and say what happens next.
+- When a person has to look at it, name an honest time: "We will write to you by tomorrow at noon."
+- Let people leave and come back without starting again.
+- Send a message with the result, without a link that asks for data. Fraudsters copy exactly this.
 
-| Practice | Impact |
-|----------|--------|
-| **Progress indicator** (Step 1 of 3) | Reduces anxiety, sets expectations |
-| **< 60 second total flow** | Optimal completion rate |
-| **Clear error messages** (not "Verification failed") | Reduces support tickets |
-| **No required app permissions beyond camera** | Reduces permission anxiety |
-| **Works in portrait mode only** | Simpler orientation handling |
+## Common mistakes
+
+- Asking for data that is on the ID anyway
+- A time limit that is too short for older people
+- Translated apps with untranslated error messages
+- Testing with colleagues and new phones only
+
+Watch five real customers doing it. It teaches more than any statistic.
 
 !!! success "Key takeaways"
-    - **Auto-capture + real-time guidance** are the two highest-impact UX features
-    - **Passive liveness** dramatically reduces drop-off vs active (blink/turn)
-    - Target: **< 60 seconds** end-to-end, **> 80% completion rate**
-    - Specific error messages ("Face too dark") outperform generic ones ("Please try again")
-    - Every 1% improvement in completion rate = significant business value at scale
+    - Explain first, then open the camera.
+    - One clear hint at a time, in everyday words.
+    - Every failure shows a next step.
 
 <div class="ek-next" markdown>
-[Conversion Optimization](conversion-optimization.md)
-[Accessibility in eKYC](accessibility-ekyc.md)
-[eKYC SDK Architecture](ekyc-sdk-architecture.md)
+[Conversion](conversion-optimization.md)
+[Accessibility](accessibility-ekyc.md)
+[Retry and fallback](retry-fallback-strategies.md)
+[Document capture](../03-document-verification/document-capture-quality.md)
 </div>

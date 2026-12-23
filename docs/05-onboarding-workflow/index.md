@@ -1,74 +1,40 @@
-# 🚀 Onboarding Workflow
+# Onboarding
 
-## Building the Complete eKYC User Journey
+These pages cover the path from the first tap to the decision: building the capture into an app, helping customers through it, deciding fairly and running it every day.
 
-This section covers the **end-to-end onboarding experience** — from SDK integration and UX design to decision engines, manual review queues, webhook architecture, and conversion optimization. Where previous sections covered individual AI components, this section covers how they're **assembled into a production system**.
+<ol class="ek-flow ek-flow--numbered ek-flow--six">
+<li><strong>Integrate</strong>SDK, API and webhooks.</li>
+<li><strong>Guide</strong>Clear steps for every customer.</li>
+<li><strong>Decide</strong>Mandatory checks first, then risk.</li>
+<li><strong>Review</strong>People handle the unclear cases.</li>
+<li><strong>Recover</strong>Retry, other method, human help.</li>
+<li><strong>Improve</strong>Measure, test, adjust.</li>
+</ol>
 
----
+## Start here
 
-## Articles in This Section
+<div class="ek-cards ek-cards--three" markdown>
+[:lucide-smartphone: **SDK architecture** <span>What belongs on the phone and what on the server.</span>](ekyc-sdk-architecture.md){ .ek-card }
+[:lucide-mouse-pointer-click: **UX best practices** <span>Messages and screens that help people finish.</span>](ekyc-ux-best-practices.md){ .ek-card }
+[:lucide-split: **Decision engine** <span>Why an average score is dangerous.</span>](decision-engine-architecture.md){ .ek-card }
+</div>
 
-### SDK & Integration
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 1 | [eKYC SDK Architecture](ekyc-sdk-architecture.md) | Mobile/web SDK design, camera management, on-device processing |
-| 2 | [SDK Integration Patterns](sdk-integration-patterns.md) | Native, WebView, hybrid, API-only — tradeoffs |
-| 3 | [API Design for eKYC](api-design-ekyc.md) | REST API design, session management, async processing |
+## All pages
 
-### User Experience
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 4 | [eKYC UX Best Practices](ekyc-ux-best-practices.md) | Camera guidance, error handling, progress indicators |
-| 5 | [Conversion Optimization](conversion-optimization.md) | Drop-off analysis, funnel optimization, A/B testing |
-| 6 | [Accessibility in eKYC](accessibility-ekyc.md) | Designing for disabilities, elderly, low-literacy users |
-| 7 | [Multi-Channel Onboarding](multi-channel-onboarding.md) | Mobile, web, branch, agent-assisted, hybrid flows |
+**Integrate**
 
-### Decision & Processing
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 8 | [Decision Engine Architecture](decision-engine-architecture.md) | Risk scoring, rules engine, auto-approve/reject/review |
-| 9 | [Manual Review Workflow](manual-review-workflow.md) | Review queues, agent tools, SLA management |
-| 10 | [Webhook & Callback Architecture](webhook-callback-architecture.md) | Async notifications, retry logic, status updates |
+- [SDK architecture](ekyc-sdk-architecture.md) and [integration patterns](sdk-integration-patterns.md)
+- [API design](api-design-ekyc.md) and [webhooks](webhook-callback-architecture.md)
 
-### Operations & Optimization
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 11 | [eKYC Monitoring & Observability](ekyc-monitoring-observability.md) | Metrics, dashboards, alerting, SLA tracking |
-| 12 | [A/B Testing for eKYC](ab-testing-ekyc.md) | Testing thresholds, flows, UI variants |
-| 13 | [Retry & Fallback Strategies](retry-fallback-strategies.md) | Handling failures gracefully |
-| 14 | [Vendor Orchestration](vendor-orchestration.md) | Multi-vendor routing, failover, cost optimization |
-| 15 | [eKYC Analytics & Reporting](ekyc-analytics-reporting.md) | Business intelligence, compliance reporting |
+**User experience**
 
----
+- [UX best practices](ekyc-ux-best-practices.md), [conversion](conversion-optimization.md), [accessibility](accessibility-ekyc.md), [channels](multi-channel-onboarding.md)
 
-## The Complete Onboarding Flow
+**Decide**
 
-```mermaid
-graph TD
-    A[User Starts Onboarding] --> B[SDK Initialization<br/>Session created, config loaded]
-    B --> C[Document Capture<br/>Auto-capture with quality guidance]
-    C --> D[Selfie Capture<br/>Liveness + face capture]
-    D --> E[Data Collection<br/>Additional fields if needed]
-    E --> F[Submission<br/>All data sent to server]
+- [Decision engine](decision-engine-architecture.md), [manual review](manual-review-workflow.md)
+- [Retry and fallback](retry-fallback-strategies.md), [several vendors](vendor-orchestration.md)
 
-    F --> G[Server Processing]
-    G --> G1[Document processing<br/>OCR + forensics + liveness]
-    G --> G2[Face processing<br/>Liveness + matching]
-    G --> G3[Screening<br/>Sanctions + PEP + adverse media]
-    G --> G4[Database verification<br/>Government API checks]
+**Operate**
 
-    G1 & G2 & G3 & G4 --> H[Decision Engine]
-    H --> I{Decision}
-    I -->|Auto-approve 70-85%| J[✅ Webhook: Approved]
-    I -->|Manual review 8-15%| K[Review Queue]
-    I -->|Auto-reject 3-8%| L[❌ Webhook: Rejected]
-
-    K --> M[Agent Reviews]
-    M --> N[✅ Approved] & O[❌ Rejected]
-
-    J & N --> P[Account Activated]
-    L & O --> Q[Rejection + Reason]
-
-    style H fill:#4051B5,color:#fff
-    style P fill:#2E7D32,color:#fff
-```
+- [Monitoring](ekyc-monitoring-observability.md), [A/B testing](ab-testing-ekyc.md), [analytics and reporting](ekyc-analytics-reporting.md)
