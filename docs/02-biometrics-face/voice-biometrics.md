@@ -1,42 +1,46 @@
-# Voice Biometrics
-
-## Definition
-
-**Voice biometrics** verifies identity based on unique vocal characteristics — pitch, tone, cadence, and vocal tract shape. In eKYC, voice can serve as an additional biometric factor during Video KYC or as a standalone verification method.
-
+---
+description: "Voice biometrics recognizes a person by the sound of the voice. It works on any phone without a camera, which made it popular in call centers."
 ---
 
-## Voice in eKYC
+# Voice biometrics
 
-| Use Case | How It Works |
-|----------|-------------|
-| **V-KYC speaker verification** | Verify the person on video call is who they claim (voice + face) |
-| **Voice-based authentication** | "My voice is my password" — voiceprint matching |
-| **Voice anti-spoofing** | Detect recorded, synthetic, or cloned voice |
-| **Accessibility** | Voice-guided eKYC for visually impaired users |
+**Voice biometrics** recognizes a person by the sound of the voice. It works on any phone without a camera, which made it popular in call centers. Cheap voice cloning has changed the picture: a voice alone is no longer good proof.
 
-## Voice Anti-Spoofing (ASVspoof)
+## Two modes
 
-| Attack | Method |
-|--------|--------|
-| **Replay** | Play recorded voice of victim |
-| **TTS (Text-to-Speech)** | Generate victim's voice synthetically |
-| **Voice cloning** | Clone voice using AI (ElevenLabs, VALL-E) |
-| **Voice conversion** | Transform attacker's voice to sound like victim |
+| Mode | How it works | Example |
+|------|--------------|---------|
+| **Fixed text** | The customer says a set phrase | "My voice is my password" |
+| **Free speech** | Software listens during a normal conversation | Background check in a call center |
 
----
+## Attacks
 
-## Key Takeaways
+| Attack | How | Defense |
+|--------|-----|---------|
+| **Recording** | Play a recorded phrase | Random phrases, replay detection |
+| **Synthetic speech** | Software reads any text in the victim's voice | Detection of synthetic speech, second factor |
+| **Voice conversion** | The attacker speaks, software changes the voice live | The same, plus conversation checks |
 
-!!! success "Summary"
-    - Voice biometrics adds a **second modality** to face-based eKYC
-    - **Voice cloning** (AI-generated voice) is a growing threat — parallels deepfake for face
-    - Most practical in **Video KYC** where audio is already captured
-    - Key providers: Nuance (Microsoft), ID R&D, Pindrop
+A few seconds of public audio are enough for a convincing clone. The research series **ASVspoof** measures how well software finds such fakes. As with [deepfakes](deepfake-detection.md), detectors lose accuracy with tools they have not seen, and telephone quality removes many traces.
 
----
+## Sensible use today
 
-## Related Articles
+- **As one signal among several,** never as the only key to an account
+- **As a warning sign:** a known fraudster's voice, or one voice in many accounts
+- **In Video KYC,** to notice that sound and lips do not fit
+- **For accessibility:** voice guidance through the selfie step helps blind users, without any recognition
 
-- [Video KYC](../01-identity-verification/vkyc-video-kyc.md)
-- [Face Liveness Detection Overview](face-liveness-detection-overview.md)
+Never let a voice match alone reset a password, change a phone number or release a payment. Call back on a known number or ask for confirmation in the app.
+
+Voice data used for recognition is biometric data. Tell callers, and get consent where the law asks for it.
+
+!!! success "Key takeaways"
+    - Voice cloning has made voice-only login unsafe.
+    - Still useful as an extra signal and for finding repeated fraudsters.
+    - Confirm sensitive changes through a second channel.
+
+<div class="ek-next" markdown>
+[Deepfake detection](deepfake-detection.md)
+[Account takeover](../06-fraud-risk/account-takeover.md)
+[Video KYC](../01-identity-verification/vkyc-video-kyc.md)
+</div>

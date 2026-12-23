@@ -1,57 +1,68 @@
-# Build vs Buy eKYC
-
-## Definition
-
-The strategic decision of whether to build eKYC capabilities in-house or purchase from a vendor — weighing cost, time-to-market, accuracy, control, and ongoing maintenance.
-
+---
+description: "The question is rarely \"everything or nothing\". eKYC consists of parts, and for each part the answer can be different."
 ---
 
-## Decision Framework
+# Build or buy
 
-| Factor | Build In-House | Buy from Vendor |
-|--------|---------------|----------------|
-| **Time to market** | 6-18 months | 2-8 weeks |
-| **Upfront cost** | $500K-$5M+ (team + infra) | $0-50K setup |
-| **Ongoing cost** | $200K-$1M/year (team + compute) | $0.50-5 per verification |
-| **Accuracy** | Depends on team expertise | Proven, benchmarked |
-| **Document coverage** | Build incrementally | 2,500-14,000+ types available |
-| **Control** | Full | Limited to vendor capabilities |
-| **Regulatory updates** | Your responsibility | Vendor handles |
-| **Differentiation** | Potential competitive moat | Same as competitors using same vendor |
+The question is rarely "everything or nothing". eKYC consists of parts, and for each part the answer can be different. Most companies should **own the decision** and buy the specialized tools.
 
-## When to Build
+## Part by part
 
-| Signal | Why Build |
-|--------|----------|
-| eKYC is **core to your product** (you ARE an eKYC vendor) | It's your competitive advantage |
-| **>10M verifications/month** | Economies of scale favor in-house |
-| **Unique requirements** not met by vendors | Specialized documents, workflows |
-| **Data sovereignty** | Must not share data with third parties |
-| **Deep ML team** available | Can achieve and maintain high accuracy |
+| Part | Usual choice | Why |
+|------|--------------|-----|
+| **Rules, decision, customer record** | Own | It is your risk and your responsibility |
+| **Connection of several vendors** | Own, small | Keeps you independent |
+| **Screens and texts** | Own | Part of your brand |
+| **Camera guidance in the app** | Buy | Thousands of phone models |
+| **Liveness and injection detection** | Buy, with a lab report | Attackers change every month |
+| **Face match** | Buy or license | Good models exist, data and rights are the problem |
+| **Reading documents** | Buy. Build for one or two documents with high volume | Coverage is endless work |
+| **Watchlists** | Buy | Daily updates, quality checks |
 
-## When to Buy
+## What building really costs
 
-| Signal | Why Buy |
-|--------|---------|
-| eKYC is **table stakes** (bank, fintech) not core differentiator | Focus on your actual product |
-| **<1M verifications/month** | Vendor economics are better |
-| Need **fast time to market** | Weeks vs months |
-| **Limited ML expertise** | Can't match vendor accuracy |
-| **Multi-country** from day one | Need 100+ countries immediately |
+The first version is the small part. After that you need, permanently:
 
----
+- people for models, apps, security and data labeling
+- fresh examples of attacks and new documents, with permission
+- independent tests for each larger change
+- updates within days when a new attack appears
+- somebody on call at night
 
-## Key Takeaways
+**Check the licenses.** Many well-known open models may not be used commercially, for example some popular face recognition weights and document models. The code can be free while the weights are not.
 
-!!! success "Summary"
-    - **Most companies should buy** — eKYC is a means to an end, not the core product
-    - **Build only if** eKYC is your core product OR you have massive scale + deep ML team
-    - **Hybrid approach**: buy vendor SDK for document + liveness, build custom decision engine + orchestration
-    - Total cost of ownership (build) is often **3-5x higher** than expected due to ongoing maintenance
+## When building makes sense
 
----
+- eKYC **is** your product
+- Volume is so high that license fees exceed the cost of a permanent team. Calculate it with [unit economics](unit-economics.md)
+- No vendor supports your documents, language or data location
+- You already have a team with experience in production, not only in research
 
-## Related Articles
+## When buying makes sense
 
-- [Competitive Landscape](competitive-landscape.md)
-- [Vendor Orchestration](../05-onboarding-workflow/vendor-orchestration.md)
+- You want to start within weeks or months
+- You need many countries
+- The check is necessary, but no customer chooses you because of it
+
+## Stay able to change
+
+Whichever way you choose:
+
+1. Keep originals and results in your own storage and format.
+2. Hide the vendor behind [your own interface](../10-case-studies/multi-vendor-integration.md).
+3. Agree on exit, export and price limits in the contract.
+4. Test an alternative once a year.
+
+**Responsibility cannot be bought.** The regulator will ask you, not the vendor, why a customer was accepted.
+
+!!! success "Key takeaways"
+    - Decide part by part.
+    - Own rules, data and interface. Buy what attackers and phone makers change every month.
+    - Read the license of every model.
+
+<div class="ek-next" markdown>
+[Unit economics](unit-economics.md)
+[Vendor landscape](../00-foundations/ekyc-vendor-landscape.md)
+[Multi-vendor integration](../10-case-studies/multi-vendor-integration.md)
+[Platform or point solution](platform-vs-point-solution.md)
+</div>

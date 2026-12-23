@@ -1,42 +1,55 @@
-# Money Mule Detection
-
-## Definition
-
-A **money mule** is a person (witting or unwitting) who opens legitimate accounts and then allows them to be used to move illicit funds — a critical link in money laundering chains.
-
+---
+description: "A money mule lets criminals move money through their account. The person and the ID are real, so identity checks see nothing wrong."
 ---
 
-## Mule Types
+# Money mules
 
-| Type | Awareness | Recruitment | Detection Difficulty |
-|------|-----------|-------------|---------------------|
-| **Unwitting mule** | Doesn't know they're laundering | "Work from home" job scams | Hard — genuine person, genuine eKYC |
-| **Witting mule** | Knows, participates for payment | Direct recruitment, dark web | Medium — behavioral signals |
-| **Professional mule** | Experienced, manages multiple accounts | Organized crime | Hard — sophisticated behavior |
-| **Synthetic mule** | Fake identity created specifically as mule | Synthetic identity fraud | Very hard — no real person |
+A **money mule** lets criminals move money through their account. The person and the ID are real, so identity checks see nothing wrong. Mules connect almost every kind of online fraud with cash.
 
-## eKYC Relevance
+## Three kinds
 
-| Signal | What It Indicates |
-|--------|-----------------|
-| **New account + immediate large transfers** | Mule activity — account opened specifically for laundering |
-| **Multiple accounts at different banks** | Same person mule across institutions |
-| **Account opened in high-fraud demographics** | Young adults targeted for mule recruitment |
-| **Rapid transaction patterns** | Money in-and-out quickly, doesn't match profile |
+| Kind | What they know | How they were found |
+|------|----------------|---------------------|
+| **Deceived** | Believe in a job or a relationship | "Payment agent" jobs, romance scams |
+| **Paid** | Know that something is wrong, sell or rent the account | Messenger groups, friends |
+| **Professional** | Part of the group, many accounts | Organizer |
 
----
+There are also accounts opened with [stolen or invented identities](identity-fraud-overview.md) only for this purpose.
 
-## Key Takeaways
+## Signals
 
-!!! success "Summary"
-    - Money mules **pass eKYC legitimately** — the fraud happens in how the account is used
-    - Detection requires **KYT (transaction monitoring)** combined with eKYC data
-    - **Cross-institution data sharing** helps identify mules operating across banks
-    - **SAR filing** is required when mule activity is detected
+| When | What to look for |
+|------|------------------|
+| **At onboarding** | Someone gives instructions off camera, answers are read out, the phone is not the customer's, many applications from one place |
+| **Soon after** | Login from another device or city, new phone number, no normal use |
+| **In payments** | Many unknown senders, money leaves within minutes, round amounts, then cash or crypto |
+| **Dormant accounts** | Sudden activity after months of silence |
 
----
+None of these proves anything alone. Young people and new residents often have unusual patterns for good reasons. **Do not use age, origin or region as a reason for suspicion.** Use behavior.
 
-## Related Articles
+## What helps
 
-- [KYT (Know Your Transaction)](../01-identity-verification/kyt-know-your-transaction.md)
-- [AML (Anti-Money Laundering)](../01-identity-verification/aml-anti-money-laundering.md)
+1. **Ask about the purpose** and compare it with real use after 30 days.
+2. **Low limits at the start** that rise with normal activity.
+3. **A new selfie** when device, number and behavior change together. It shows whether the owner is still the user.
+4. **Speed.** Mule money stays for minutes. Checks once a day come too late.
+5. **Follow the money** to the next accounts, and work with other banks.
+6. **Clear warnings in the app:** "Never let others use your account. It is a crime."
+
+**India:** the RBI's innovation hub offers banks the tool MuleHunter.AI, and since November 2026 the RBI's KYC Directions describe how banks must handle suspected mule accounts.
+
+## Dealing with the customer
+
+Report the suspicion and do not tell the customer about the report. When someone was deceived, explain, close the hole and offer a way back. Treating every victim as a criminal keeps others from asking for help.
+
+!!! success "Key takeaways"
+    - A genuine identity is no protection against misuse.
+    - The first weeks and the change of device tell the most.
+    - Judge behavior, never a group of people.
+
+<div class="ek-next" markdown>
+[Know Your Transaction](../01-identity-verification/kyt-know-your-transaction.md)
+[Fraud rings](fraud-rings-organized.md)
+[Account takeover](account-takeover.md)
+[India - RBI KYC](../07-regulations-standards/rbi-kyc-master-direction.md)
+</div>

@@ -1,47 +1,43 @@
-# 🏗️ Infrastructure & Architecture
-
-## Building Production eKYC Systems
-
-This section covers the **infrastructure, architecture, and engineering** required to build and operate eKYC systems at scale — from cloud architecture and GPU management to security, data pipelines, and disaster recovery.
-
+---
+description: "These pages show how to build and run an eKYC system: the parts and how they fit together, how the data is protected, and what keeps the service fast and available."
 ---
 
-## Articles in This Section
+# Engineering
 
-### System Architecture
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 1 | [eKYC System Architecture](ekyc-system-architecture.md) | End-to-end architecture, microservices, data flow |
-| 2 | [Cloud Architecture for eKYC](cloud-architecture-ekyc.md) | AWS/GCP/Azure reference architectures |
-| 3 | [GPU Infrastructure](gpu-infrastructure.md) | GPU selection, multi-GPU, cost optimization |
-| 4 | [Microservices vs Monolith](microservices-vs-monolith.md) | Architecture tradeoffs for eKYC |
+These pages show how to build and run an eKYC system: the parts and how they fit together, how the data is protected, and what keeps the service fast and available. Methods for training and testing models are in the [machine learning](../08-ai-ml-techniques/index.md) part.
 
-### Data & Storage
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 5 | [Data Pipeline Architecture](data-pipeline-architecture.md) | Ingestion, processing, storage, retention |
-| 6 | [Image & Video Storage](image-video-storage.md) | Object storage, encryption, retention policies |
-| 7 | [Vector Database for Face Search](vector-database-face-search.md) | FAISS, Milvus — 1:N face deduplication at scale |
+<ol class="ek-flow ek-flow--numbered">
+<li><strong>Build</strong>A simple structure with clear borders.</li>
+<li><strong>Protect</strong>Keys, access, audit logs, deletion.</li>
+<li><strong>Run</strong>Speed, capacity, failures, releases, cost.</li>
+</ol>
 
-### Security & Compliance
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 8 | [Security Architecture](security-architecture.md) | Encryption, access control, threat modeling |
-| 9 | [Data Encryption Strategy](data-encryption-strategy.md) | At-rest, in-transit, key management |
-| 10 | [Audit Logging & Compliance](audit-logging-compliance.md) | Immutable logs, regulatory audit trails |
+## Start here
 
-### Reliability & Performance
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 11 | [High Availability Architecture](high-availability.md) | Redundancy, failover, multi-region |
-| 12 | [Disaster Recovery](disaster-recovery.md) | RPO, RTO, backup strategies |
-| 13 | [Performance Optimization](performance-optimization.md) | Latency reduction, throughput, caching |
-| 14 | [Load Testing eKYC](load-testing-ekyc.md) | Simulating peak traffic, GPU saturation testing |
+<div class="ek-cards ek-cards--three" markdown>
+[:lucide-network: **System architecture** <span>The parts of an eKYC system and what each one does.</span>](ekyc-system-architecture.md){ .ek-card }
+[:lucide-shield-check: **Security architecture** <span>What attackers want, and how to protect it.</span>](security-architecture.md){ .ek-card }
+[:lucide-gauge: **Performance** <span>Which step decides how long the customer waits?</span>](performance-optimization.md){ .ek-card }
+</div>
 
-### Deployment & Operations
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 15 | [CI/CD for eKYC](cicd-ekyc.md) | Deployment pipelines, canary, blue-green |
-| 16 | [On-Premise vs Cloud Deployment](on-premise-vs-cloud.md) | When to deploy on-premise (regulation, data sovereignty) |
-| 17 | [Multi-Tenant Architecture](multi-tenant-architecture.md) | Serving multiple clients from shared infrastructure |
-| 18 | [Cost Optimization](cost-optimization.md) | GPU costs, storage costs, API costs |
+## All pages
+
+**Architecture**
+
+- [System architecture](ekyc-system-architecture.md), [microservices or monolith](microservices-vs-monolith.md), [multi-tenancy](multi-tenant-architecture.md)
+- [Cloud services](cloud-architecture-ekyc.md), [on-premise or cloud](on-premise-vs-cloud.md)
+
+**Data and security**
+
+- [Security architecture](security-architecture.md), [encryption](data-encryption-strategy.md), [audit logs](audit-logging-compliance.md)
+- [Data pipeline](data-pipeline-architecture.md), [image and video storage](image-video-storage.md), [vector search](vector-database-face-search.md)
+
+**Run in production**
+
+- [Performance](performance-optimization.md), [GPU sizing](gpu-infrastructure.md), [load testing](load-testing-ekyc.md)
+- [High availability](high-availability.md), [disaster recovery](disaster-recovery.md)
+- [CI/CD](cicd-ekyc.md), [cost](cost-optimization.md)
+
+**Machine learning**
+
+- [All pages about models, training, evaluation and deployment](../08-ai-ml-techniques/index.md)

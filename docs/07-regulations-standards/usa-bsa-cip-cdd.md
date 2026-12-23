@@ -1,45 +1,54 @@
-# USA BSA/CIP/CDD Rule
-
-## Definition
-
-The US AML framework is built on the **Bank Secrecy Act (BSA)**, the **Customer Identification Program (CIP)** rule, and the **Customer Due Diligence (CDD) Rule** — administered by FinCEN.
-
+---
+description: "US banks follow the Bank Secrecy Act (BSA) and two rules built on it: the Customer Identification Program (CIP) for identity and the Customer Due Diligence (CDD) Rule for companies and ongoing monitoring."
 ---
 
-## Framework Components
+# USA: BSA, CIP and CDD
 
-| Component | What It Requires |
-|-----------|-----------------|
-| **BSA (1970)** | Record-keeping for transactions >$10,000, CTR filing |
-| **USA PATRIOT Act (2001)** | CIP requirement, enhanced due diligence for correspondent banking |
-| **CIP Rule (2003)** | Verify identity of each customer: name, DOB, address, ID number |
-| **CDD Rule (2016)** | Identify and verify beneficial owners (25%+), risk-based ongoing monitoring |
-| **FinCEN BOI (2024)** | Beneficial Ownership Information reporting to FinCEN |
+US banks follow the **Bank Secrecy Act (BSA)** and two rules built on it: the **Customer Identification Program (CIP)** for identity and the **Customer Due Diligence (CDD) Rule** for companies and ongoing monitoring. None of them prescribes a technology.
 
-## CIP Minimum Requirements
+## The building blocks
 
-| Requirement | Details |
-|-------------|---------|
-| **Name** | Full legal name |
-| **Date of birth** | For individuals |
-| **Address** | Residential or business |
-| **Identification number** | SSN (US persons) or passport/national ID (non-US) |
-| **Verification** | Documentary (ID document) OR non-documentary (credit bureau, public records) |
+| Rule | Year | What it asks for |
+|------|------|------------------|
+| **Bank Secrecy Act** | 1970 | Records, and reports for cash above $10,000. Suspicious activity reports came in the 1990s |
+| **USA PATRIOT Act** | 2001 | Anti-money laundering programs, extra care for foreign correspondent banks |
+| **CIP Rule** | 2003 | Collect and verify the identity of every new customer |
+| **CDD Rule** | 2016, in force 2018 | Find the owners of companies, understand the relationship, monitor |
 
----
+## CIP: four data points
 
-## Key Takeaways
+Name, date of birth, address and an identification number, for US persons the taxpayer number. The bank then has to form a **reasonable belief** that it knows the true identity.
 
-!!! success "Summary"
-    - USA has **no national digital ID** — CIP relies on document verification or database checks
-    - **Method-agnostic**: regulations don't prescribe specific eKYC technology — "reasonable belief" standard
-    - **CDD Rule** added beneficial ownership requirements in 2016
-    - **FinCEN BOI** (2024) creates federal beneficial ownership registry
-    - **50+ state-level driving license formats** make document verification more complex than countries with national ID
+| Way to verify | Examples |
+|---------------|----------|
+| **With documents** | Driving licence, passport, with or without a selfie check |
+| **Without documents** | Credit bureau, public databases, Social Security number check with the holder's consent (eCBSV) |
+| **Both** | Common for remote customers and higher risk |
 
----
+Since June 2025 banks may get the taxpayer number from a trusted third party instead of asking the customer for it.
 
-## Related Articles
+## Beneficial owners: what changed
 
-- [EU AML Regulations](eu-aml-regulations.md)
-- [RBI KYC Master Direction](rbi-kyc-master-direction.md)
+| Duty | Status in December 2026 |
+|------|-------------------------|
+| **Companies report owners to FinCEN** | Ended for companies formed in the USA. A final rule from August 2026 made the exemption permanent |
+| **Banks check owners of business customers** | Still required: 25% or more, plus one person with control |
+| **Repeat at every new account** | No longer needed since February 2026. Check at the first account, when facts raise doubts, and as the risk requires |
+
+## Why identity is harder in the USA
+
+There is no national ID card. Each state issues its own driving licences in several designs, and data breaches have made Social Security numbers widely available to criminals. Knowing a number proves nothing. Mobile driving licences and the state licence check through AAMVA help. See [USA without a national ID](../10-case-studies/usa-no-national-id.md).
+
+!!! success "Key takeaways"
+    - "Reasonable belief" gives freedom, and with it the burden to justify the method.
+    - Banks still check the owners of business customers, although companies no longer report them to FinCEN.
+    - Combine documents and data sources. A Social Security number alone is not proof.
+
+<p class="ek-sources" markdown="span">**Source:** [FinCEN](https://www.fincen.gov/), final rule on beneficial ownership reporting (2026) and order FIN-2026-R001.</p>
+
+<div class="ek-next" markdown>
+[USA without a national ID](../10-case-studies/usa-no-national-id.md)
+[Beneficial owners](../01-identity-verification/ubo-ultimate-beneficial-owner.md)
+[NIST SP 800-63](nist-sp-800-63.md)
+[Synthetic identities](../06-fraud-risk/synthetic-identity-fraud.md)
+</div>

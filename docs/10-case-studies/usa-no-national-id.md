@@ -1,43 +1,56 @@
-# USA: No National ID Challenge
-
-## Overview
-
-The USA's lack of a national ID creates unique eKYC challenges — 50+ state driving license formats, no central identity database, and reliance on database verification.
-
+---
+description: "The USA has no national identity card and no register that a bank could ask."
 ---
 
-## The US Identity Landscape
+# United States without a national ID
 
-| Challenge | Impact |
-|-----------|--------|
-| **No national ID** | No single authoritative identity document |
-| **50+ DL formats** | Each state has different design, security features |
-| **SSN is not an ID** | SSN was never designed for identification |
-| **No biometric database** | No Aadhaar-equivalent for population-level verification |
-| **REAL ID** | Standardizing DL requirements but not a digital ID |
+The USA has no national identity card and no register that a bank could ask. It has 50 states with their own driving licences, a Social Security number that was never meant as proof of identity, and large private data collections. eKYC here means **putting several weak proofs together.**
 
-## US eKYC Approaches
+## The pieces
 
-| Approach | How It Works |
-|----------|-------------|
-| **DL + selfie + database** | Verify DL document + face match + check against credit bureau/DMV |
-| **Passport + selfie** | Passport is most standardized but not universally held |
-| **Knowledge-based verification** | Ask personal questions from credit bureau data (declining) |
-| **Non-documentary** | Credit bureau, public records, phone/email intelligence |
+| Piece | What it shows | Weak point |
+|-------|---------------|-----------|
+| **Credit bureau data** | Name, address, birth date and number belong together | Young people and newcomers have no file. Stolen data matches, too |
+| **Social Security check (eCBSV)** | Number, name and birth date match the official record | Only yes or no, needs the customer's consent |
+| **Driving licence with selfie** | The person holds a licence with this photo | Good fakes, barcode is easy to copy |
+| **State licence check (AAMVA)** | The data exists at the issuing state | Not every state takes part, no photo |
+| **Mobile driving licence** | Signed data directly from the state | Not in every state yet |
+| **Passport with chip** | Signed data and photo | Many citizens have none |
+| **Phone and device data** | The number has belonged to this person for years | Family contracts, recent changes |
 
----
+Questions about old addresses or loans ("Which street did you live on?") are **no longer proof.** The answers are for sale. The federal guideline NIST SP 800-63-4 does not allow them for identity proofing.
 
-## Key Takeaways
+## Combining them
 
-!!! success "Summary"
-    - **No national ID** means US eKYC relies heavily on **database verification** (credit bureaus, DMV records)
-    - **50+ DL formats** makes document verification technically harder than single-format countries
-    - **CIP rule** is method-agnostic — allows documentary OR non-documentary verification
-    - US would benefit enormously from digital identity infrastructure like India Stack or EUDI Wallet
+<ol class="ek-flow ek-flow--numbered">
+<li><strong>Quiet checks</strong>Phone, device, data match. Enough for some low-risk products.</li>
+<li><strong>Official match</strong>Social Security check or state licence check.</li>
+<li><strong>Strong proof</strong>Mobile licence, passport chip, or licence with selfie and liveness.</li>
+<li><strong>Person</strong>Review or branch for unclear cases.</li>
+</ol>
 
----
+The law asks for a **reasonable belief** about the identity and leaves the method open. That gives freedom, but you have to write down why your combination is reliable.
 
-## Related Articles
+## People without a file
 
-- [USA BSA/CIP/CDD Rule](../07-regulations-standards/usa-bsa-cip-cdd.md)
-- [Document Classification](../03-document-verification/document-classification.md)
+Roughly one in ten adults has no credit file or only a very thin one: students, immigrants, people who never borrowed. A system that relies only on data matching rejects them. Offer document and selfie as an equal path, accept foreign passports, and explain the reason in plain words.
+
+## Synthetic identities
+
+The combination "number plus history" is the ideal ground for [synthetic identities](../06-fraud-risk/synthetic-identity-fraud.md). The most effective steps are the official Social Security check, a live selfie for new credit customers, and a search for repeated phones, addresses and faces.
+
+## Where it is heading
+
+More and more states offer a **mobile driving licence** in a phone wallet, based on the standard ISO/IEC 18013-5. For a bank this is the first widely available proof with a digital signature of a state. Plan the reader function now, even if only a part of your customers can use it.
+
+!!! success "Key takeaways"
+    - Knowing data proves nothing. Combine official match, possession and face.
+    - Give people without a credit file an equal way.
+    - Mobile licences bring signed state data for the first time.
+
+<div class="ek-next" markdown>
+[USA: BSA, CIP and CDD](../07-regulations-standards/usa-bsa-cip-cdd.md)
+[Synthetic identities](../06-fraud-risk/synthetic-identity-fraud.md)
+[Barcodes and QR codes](../03-document-verification/barcode-qr-reading.md)
+[NIST SP 800-63](../07-regulations-standards/nist-sp-800-63.md)
+</div>

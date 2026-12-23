@@ -1,87 +1,66 @@
-# Adverse Media Screening
-
-## Definition
-
-**Adverse media screening** (also called negative news screening) is the process of searching news sources, public records, and other media for negative information about customers that may indicate involvement in financial crime, fraud, corruption, or other activities that increase risk.
-
+---
+description: "Adverse media screening, also called negative news screening, searches news, court records and official notices for signs that a customer is involved in financial crime."
 ---
 
-## What Adverse Media Includes
+# Adverse media screening
 
-| Category | Examples |
-|----------|---------|
-| **Financial crime** | Money laundering charges, fraud convictions, embezzlement |
-| **Corruption** | Bribery allegations, government corruption involvement |
-| **Terrorism** | Links to terrorist organizations or financing |
-| **Organized crime** | Association with criminal organizations |
-| **Sanctions evasion** | Attempts to circumvent sanctions |
-| **Tax evasion** | Tax fraud charges or investigations |
-| **Regulatory action** | Fines, license revocations, enforcement actions |
-| **Cybercrime** | Hacking, data theft, ransomware |
-| **Environmental crime** | Illegal dumping, pollution violations |
-| **Human rights** | Trafficking, forced labor associations |
+**Adverse media screening**, also called negative news screening, searches news, court records and official notices for signs that a customer is involved in financial crime. It finds risks that sanctions and PEP lists do not show, often years earlier.
 
----
+## What counts as adverse media
 
-## How Adverse Media Screening Works
+| Group | Examples |
+|-------|----------|
+| **Financial crime** | Money laundering, fraud, embezzlement, tax evasion |
+| **Corruption** | Bribery, misuse of public office |
+| **Terrorism and organized crime** | Links to violent groups, trafficking, drugs |
+| **Cybercrime** | Hacking, ransomware, data theft |
+| **Regulatory action** | Fines, withdrawn licenses, bans from office |
+| **Environment and human rights** | Illegal dumping, forced labor |
 
-```mermaid
-graph TD
-    A[Customer Name + Details] --> B[Search Engine]
+## How it works
 
-    B --> C[News databases<br/>LexisNexis, Factiva]
-    B --> D[Web search<br/>Google News, Bing]
-    B --> E[Court records<br/>Legal databases]
-    B --> F[Regulatory filings<br/>SEC, FCA, SEBI]
-    B --> G[Social media<br/>where applicable]
+<ol class="ek-flow ek-flow--numbered">
+<li><strong>Search</strong>News, courts and official notices, by name, date of birth and country.</li>
+<li><strong>Group</strong>Many articles about one event count once.</li>
+<li><strong>Match</strong>Is it really our customer?</li>
+<li><strong>Judge</strong>An analyst looks at what was found.</li>
+</ol>
 
-    C & D & E & F & G --> H[NLP Processing]
-    H --> H1[Entity resolution - is this about our customer?]
-    H --> H2[Sentiment analysis - is this negative?]
-    H --> H3[Category classification - what type of adverse info?]
-    H --> H4[Severity scoring - how serious?]
+<div class="ek-outcomes ek-outcomes--two">
+<div class="ek-outcome ek-outcome--ok"><span class="ek-outcome__title">Not our customer</span><p>Clear the hit and note the reason.</p></div>
+<div class="ek-outcome ek-outcome--warn"><span class="ek-outcome__title">Yes, or maybe</span><p>Keep the rating, raise the risk level or end the relationship.</p></div>
+</div>
 
-    H1 & H2 & H3 & H4 --> I{Adverse Hit?}
-    I -->|No relevant adverse media| J[Clear]
-    I -->|Adverse media found| K[Risk escalation]
+The hard part is not finding articles. It is deciding whether "Rahul Sharma" in the article is the Rahul Sharma who opened the account. Date of birth, city, employer and photo help.
 
-    K --> L[Analyst review]
-    L --> M[Risk reassessment]
-    M --> N[Apply EDD if warranted]
+## How to judge a finding
 
-    style K fill:#F57F17,color:#000
-    style J fill:#2E7D32,color:#fff
-```
+| Question | Raises the concern | Lowers the concern |
+|----------|--------------------|--------------------|
+| Same person? | Several details match | Only the name matches |
+| How serious? | Money laundering, corruption | A parking dispute |
+| How reliable? | Court ruling, regulator notice | Anonymous blog |
+| How recent? | Last few years, still open | Long ago, resolved |
+| What was the outcome? | Convicted, fined | Acquitted, retracted |
 
----
+Write down the answer, not only the result. An auditor will ask why a hit was closed.
 
-## Adverse Media Providers
+## Where the data comes from
 
-| Provider | Approach | Key Feature |
-|----------|----------|-------------|
-| **Dow Jones** | Curated by journalists | Highest quality, structured data |
-| **Refinitiv World-Check** | Curated + automated | Broad coverage |
-| **ComplyAdvantage** | AI-powered, real-time | Lowest false positive rate |
-| **LexisNexis** | Extensive news archives | Deep historical coverage |
-| **ACAMS / Kharon** | Specialized compliance data | Targeted for compliance teams |
+Commercial databases (Dow Jones, LexisNexis, LSEG World-Check, Moody's), software that reads news continuously (for example ComplyAdvantage), court and regulator websites, and general web search for difficult cases. A web search alone is hard to repeat and hard to prove later.
 
----
+## Privacy
 
-## Key Takeaways
+News about crime is sensitive personal data. Use reliable sources, keep only what the decision needs, correct mistakes, and do not collect gossip. In the EU, data about criminal offences has its own rule in Article 10 of the GDPR.
 
-!!! success "Summary"
-    - Adverse media screening detects **negative news** that PEP and sanctions lists may not capture
-    - **NLP and AI** are essential — processing millions of news articles to find relevant hits
-    - **Entity resolution** is the biggest challenge — confirming the news article is about YOUR customer
-    - **FATF recommends** adverse media as part of CDD and risk assessment
-    - Screening should happen at **onboarding and on an ongoing basis**
-    - Adverse media findings may trigger **risk reassessment and upgrade to EDD**
+!!! success "Key takeaways"
+    - Adverse media fills the gap between official lists.
+    - The main challenge is matching the article to the right person.
+    - Judge seriousness, reliability, age and outcome, and record the reason.
+    - Screen at onboarding and continue afterwards.
 
----
-
-## Related Articles
-
-- **Previous**: [← Sanctions Screening](sanctions-screening.md)
-- **Next**: [Ultimate Beneficial Owner (UBO) →](ubo-ultimate-beneficial-owner.md)
-- [Politically Exposed Persons (PEP)](pep-politically-exposed-persons.md)
-- [Enhanced Due Diligence (EDD)](edd-enhanced-due-diligence.md)
+<div class="ek-next" markdown>
+[Politically exposed persons](pep-politically-exposed-persons.md)
+[Sanctions screening](sanctions-screening.md)
+[Enhanced due diligence](edd-enhanced-due-diligence.md)
+</div>

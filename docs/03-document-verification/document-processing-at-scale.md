@@ -1,62 +1,71 @@
-# Document Processing at Scale
-
-## Definition
-
-Processing millions of document verifications per day requires optimized infrastructure — GPU batching, async pipelines, caching, and load balancing.
-
+---
+description: "A system that handles a hundred documents a day can break at a hundred thousand. The models are rarely the problem."
 ---
 
-## Architecture for Scale
+# Processing at scale
+
+A system that handles a hundred documents a day can break at a hundred thousand. The models are rarely the problem. Queues, slow external services and uneven load are.
+
+## A typical setup
 
 ```mermaid
-graph TD
-    A[API Gateway<br/>Rate limiting, auth] --> B[Queue<br/>Kafka / SQS]
-    B --> C[Worker Pool<br/>Auto-scaling]
-
-    C --> D[GPU Workers<br/>OCR + Classification + Forensics]
-    C --> E[CPU Workers<br/>MRZ parsing, barcode, validation]
-    C --> F[API Workers<br/>Database verification calls]
-
-    D & E & F --> G[Result Aggregation]
-    G --> H[Decision Engine]
-    H --> I[Response + Webhook]
-
-    style D fill:#4051B5,color:#fff
+graph LR
+    A["API"] --> B["Queue"]
+    B --> C["GPU workers<br/>find, read, forensics"]
+    B --> D["CPU workers<br/>MRZ, barcode, rules"]
+    B --> E["Connector workers<br/>registers, watchlists"]
+    C --> F["Collect results"]
+    D --> F
+    E --> F
+    F --> G["Decision and<br/>notification"]
 ```
 
-## Optimization Techniques
+A queue separates the steps. When a register is slow, only the connector workers wait, and the GPUs continue.
 
-| Technique | Impact |
-|-----------|--------|
-| **GPU batching** | Process 8-32 documents simultaneously — 5-10x throughput |
-| **Model optimization** | TensorRT, ONNX Runtime — 2-4x faster inference |
-| **Pipeline parallelism** | Run OCR, forensics, classification concurrently |
-| **Caching** | Cache document templates, model artifacts |
-| **Auto-scaling** | Scale GPU workers based on queue depth |
-| **Regional deployment** | Process close to user for lower latency |
+## How many machines do you need?
 
-## Performance Targets
+```
+workers = peak requests per second × seconds per document / target load
+```
 
-| Scale | Infrastructure | Processing Time |
-|-------|---------------|----------------|
-| **1K/day** | Single GPU server | < 3 seconds |
-| **100K/day** | 4-8 GPU servers | < 3 seconds |
-| **1M/day** | 20-50 GPU servers, auto-scaling | < 5 seconds |
-| **10M/day** | Distributed GPU cluster | < 5 seconds |
+**Example with assumed values:** 1 million documents a day, a peak three times the average, 0.25 seconds of GPU time per document, 60% target load.
 
----
+| Step | Calculation | Result |
+|------|-------------|--------|
+| Average | 1,000,000 / 86,400 seconds | 11.6 per second |
+| Peak | 11.6 × 3 | 34.7 per second |
+| Busy GPUs | 34.7 × 0.25 | 8.7 |
+| **GPUs to provide** | 8.7 / 0.6 | **15** |
 
-## Key Takeaways
+Measure the 0.25 seconds with your own models, image sizes and batch size. It is the number that decides everything. Add spare machines for failures and updates.
 
-!!! success "Summary"
-    - **GPU batching** is the single biggest optimization for document processing throughput
-    - **Pipeline parallelism** (concurrent OCR + forensics + classification) reduces end-to-end time
-    - **TensorRT / ONNX Runtime** provide 2-4x inference speedup over raw PyTorch
-    - Auto-scaling based on queue depth handles traffic spikes (typical in eKYC: morning/evening peaks)
+## What brings the most
 
----
+| Action | Why it helps |
+|--------|--------------|
+| **Reject bad photos on the phone** | The cheapest document is the one you never process |
+| **Run steps in parallel** | Reading, forensics and lookups do not depend on each other |
+| **Small batches** (4 to 16 images) | GPUs work better, waiting time grows only slightly |
+| **Faster runtime and 16-bit numbers** | See [optimization](../08-ai-ml-techniques/model-optimization-quantization.md) |
+| **Stop early** | An expired or unknown document needs no forensics |
+| **Scale by queue length** | Better than by processor load, because GPUs look busy too early |
 
-## Related Articles
+## When something fails
 
-- [OCR Pipeline](ocr-pipeline-id-documents.md)
-- [On-Device Biometric Processing](../02-biometrics-face/on-device-biometric-processing.md)
+- **Time limits** for every external call, with a few retries and growing pauses
+- **A unique request number,** so that a repeated request does not create a second case or a second bill
+- **A separate queue for failed cases,** with an alarm
+- **Clear states:** "waiting for the register" is not "rejected"
+- **Limits per client,** so that one customer's campaign does not slow down everyone
+
+!!! success "Key takeaways"
+    - Calculate from the peak, not from the daily average.
+    - Better photos save more than faster GPUs.
+    - Slow external services need their own workers and time limits.
+
+<div class="ek-next" markdown>
+[GPU sizing](../09-infrastructure/gpu-infrastructure.md)
+[Performance](../09-infrastructure/performance-optimization.md)
+[Load testing](../09-infrastructure/load-testing-ekyc.md)
+[Model serving](../08-ai-ml-techniques/model-serving-architecture.md)
+</div>

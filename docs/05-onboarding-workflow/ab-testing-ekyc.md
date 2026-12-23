@@ -1,44 +1,48 @@
-# A/B Testing for eKYC
-
-## Definition
-
-**A/B testing** in eKYC compares two variants of a flow, threshold, or UI element to determine which performs better on key metrics (completion rate, accuracy, user satisfaction).
-
+---
+description: "An A/B test gives two random groups of customers two versions and compares the results. It is the best way to improve texts and screens."
 ---
 
-## What to A/B Test
+# A/B testing
 
-| Element | Variant A | Variant B | Metric |
-|---------|-----------|-----------|--------|
-| **Liveness type** | Passive only | Passive + active fallback | Completion rate, spoof catch rate |
-| **Face match threshold** | 0.60 | 0.65 | FAR, FRR, manual review rate |
-| **Document capture UI** | Manual button | Auto-capture | First-attempt success |
-| **Error messages** | Generic "Try again" | Specific "Face too dark" | Retry success rate |
-| **Flow order** | Document first | Selfie first | Drop-off rate |
-| **Quality threshold** | Strict (blur < 50) | Relaxed (blur < 100) | Completion vs OCR accuracy |
+An **A/B test** gives two random groups of customers two versions and compares the results. It is the best way to improve texts and screens. For security settings it is the wrong tool.
 
-## Important Considerations
+## What to test live and what not
 
-| Consideration | Details |
-|--------------|---------|
-| **Statistical significance** | Need sufficient volume per variant (thousands) |
-| **Regulatory consistency** | Both variants must meet minimum compliance requirements |
-| **Equal distribution** | Random assignment, no selection bias |
-| **Monitor for harm** | Stop test if one variant has significantly worse fraud rate |
+<div class="ek-outcomes ek-outcomes--two">
+<div class="ek-outcome ek-outcome--ok"><span class="ek-outcome__title">Good for a live test</span><p>Wording, order of steps, help pictures, button or automatic capture, time of the camera request, waiting screen.</p></div>
+<div class="ek-outcome ek-outcome--bad"><span class="ek-outcome__title">Not in a live test</span><p>Match and liveness thresholds, skipping checks, weaker document rules. Nobody may be the group with less protection.</p></div>
+</div>
 
----
+Test thresholds with **recorded and labeled data** instead: genuine customers and known attacks. You see both error rates at once, and nobody gets hurt. Afterwards run the new setting silently next to the old one before you switch.
 
-## Key Takeaways
+## How many customers do you need?
 
-!!! success "Summary"
-    - A/B testing is **essential** for optimizing eKYC — small changes have large impact
-    - **Threshold A/B tests** directly impact the FAR/FRR/STP balance
-    - Both variants must meet **minimum regulatory requirements** — can't A/B test compliance away
-    - Need **thousands of sessions** per variant for statistical significance
+The number depends on how small the difference is that you want to see:
 
----
+| Question | Customers per group |
+|----------|---------------------|
+| Completion rises from 80% to 85% | about 900 |
+| Completion rises from 80% to 82% | about 6,000 |
+| Fraud rises from 0.10% to 0.15% | about 78,000 |
 
-## Related Articles
+(80% power, 5% significance.) The last row shows the problem: a normal test is far too small to notice that a change lets more fraud in. Watch fraud separately and for months.
 
-- [Conversion Optimization](conversion-optimization.md)
-- [Face Matching & Thresholds](../02-biometrics-face/face-matching-thresholds.md)
+## Doing it right
+
+1. Write down the question, the main number and the length **before** you start.
+2. Divide by customer, not by session. Nobody should see both versions.
+3. Run whole weeks. Weekends are different.
+4. Do not stop at the first good day. Early peeks produce false winners.
+5. Check groups: a version can be better on average and worse for older people.
+6. Look at the whole path. More finished photos are useless if more cases go to review.
+
+!!! success "Key takeaways"
+    - Test words and screens live, thresholds offline.
+    - Small improvements need thousands of customers.
+    - Fraud is too rare for a short test.
+
+<div class="ek-next" markdown>
+[Conversion](conversion-optimization.md)
+[Evaluation method](../08-ai-ml-techniques/evaluation-methodology.md)
+[Matching and thresholds](../02-biometrics-face/face-matching-thresholds.md)
+</div>

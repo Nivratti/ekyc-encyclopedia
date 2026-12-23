@@ -1,124 +1,63 @@
-# Enhanced Due Diligence (EDD)
-
-## Definition
-
-**EDD (Enhanced Due Diligence)** is the highest level of customer due diligence, applied to customers assessed as **high-risk**. It involves deeper investigation, more extensive documentation, senior management approval, and enhanced ongoing monitoring beyond standard CDD.
-
+---
+description: "Enhanced due diligence (EDD) is the deeper check for high-risk customers."
 ---
 
-## When EDD is Required
+# Enhanced due diligence (EDD)
 
-```mermaid
-graph TD
-    A[EDD Triggers] --> B[PEP - Politically Exposed Person]
-    A --> C[High-risk country - FATF grey/blacklist]
-    A --> D[Complex ownership structures]
-    A --> E[High-value / unusual transactions]
-    A --> F[Correspondent banking]
-    A --> G[Private banking clients]
-    A --> H[Cash-intensive businesses]
-    A --> I[Adverse media hits]
-    A --> J[Anonymous or nominee structures]
+**Enhanced due diligence (EDD)** is the deeper check for high-risk customers. It asks for more evidence, looks at where the money comes from, needs approval from senior management and keeps a closer eye on the account afterwards.
 
-    style A fill:#e53935,color:#fff
-```
+## When it applies
 
----
+| Situation | Required by law? |
+|-----------|------------------|
+| Foreign politically exposed person, family member or close associate | Yes |
+| Customer or transaction linked to a country on the FATF black list | Yes |
+| Correspondent banking across borders | Yes |
+| Domestic politically exposed person | When the relationship is higher risk. In the EU always |
+| Complex ownership, nominees, cash-heavy business, serious adverse media | When your risk assessment says so |
+| Country on the FATF grey list | Not automatically. Take it into account in the risk assessment |
 
-## EDD vs Standard CDD
+## Compared with a standard check
 
-| Aspect | Standard CDD | Enhanced Due Diligence (EDD) |
-|--------|-------------|------|
-| **Identity verification** | Standard document + selfie | Additional documents, multiple sources |
-| **Source of funds** | Self-declaration | Documentary evidence required |
-| **Source of wealth** | Not typically required | Full investigation of wealth origin |
-| **Beneficial ownership** | Standard UBO identification | Deep ownership chain investigation |
-| **Approval authority** | Branch manager / auto-approve | Senior management / MLRO / Compliance committee |
-| **Ongoing monitoring** | Standard transaction monitoring | Enhanced monitoring with tighter thresholds |
-| **Re-KYC frequency** | 8-10 years | 1-2 years |
-| **Documentation** | Standard record | Extensive file with justification for acceptance |
-| **Relationship review** | Periodic | Continuous |
+| | Standard CDD | EDD |
+|---|--------------|-----|
+| **Identity** | One reliable document or e-ID | A second independent source or document |
+| **Money for this account** | Customer's statement | Documents that prove the [source of funds](sof-sow-source-of-funds-wealth.md) |
+| **Total wealth** | Usually not asked | Plausible story with evidence |
+| **Ownership** | Identify the beneficial owners | Follow every layer of the chain |
+| **Approval** | Normal process | Senior management |
+| **Monitoring** | Standard rules | Lower alert limits and more frequent review |
+| **Next review (India)** | 8 or 10 years | 2 years |
 
----
+## The process
 
-## EDD Process
+<ol class="ek-flow ek-flow--numbered">
+<li><strong>Flag</strong>A rule or a person marks the case as high risk.</li>
+<li><strong>Collect</strong>More identity evidence, source of funds and wealth, business purpose.</li>
+<li><strong>Challenge</strong>Does the story fit the documents, the job and the public record?</li>
+<li><strong>Approve</strong>Senior management accepts, sets conditions or declines.</li>
+<li><strong>Watch</strong>Closer monitoring and a fixed review date.</li>
+</ol>
 
-```mermaid
-graph TD
-    A[Customer Flagged as High-Risk] --> B[Collect Enhanced Documentation]
-    B --> B1[Additional identity documents]
-    B --> B2[Source of funds evidence]
-    B --> B3[Source of wealth investigation]
-    B --> B4[Business purpose justification]
+## Good evidence and weak evidence
 
-    B1 & B2 & B3 & B4 --> C[Enhanced Screening]
-    C --> C1[In-depth sanctions check]
-    C --> C2[Comprehensive PEP check + family/associates]
-    C --> C3[Adverse media deep search]
-    C --> C4[Country risk assessment]
+| Claim | Weak | Good |
+|-------|------|------|
+| "I sold a flat" | A verbal explanation | Sale deed and matching bank credit |
+| "I inherited it" | A family photo | Probate document or gift deed |
+| "Business profit" | A company website | Audited accounts and tax returns |
 
-    C1 & C2 & C3 & C4 --> D[Senior Management Review]
-    D --> E{Approval Decision}
-    E -->|Approved with conditions| F[Account opened + enhanced monitoring]
-    E -->|Rejected| G[Relationship declined]
-    E -->|More information needed| B
+EDD is not a reason to refuse everyone with a high risk. It is a way to understand the risk well enough to accept it, limit it or decline it, and to explain that decision later.
 
-    F --> H[Ongoing Enhanced Monitoring]
-    H --> H1[Lower alert thresholds]
-    H --> H2[More frequent reviews]
-    H --> H3[Senior management periodic sign-off]
+!!! success "Key takeaways"
+    - EDD follows the risk, and some cases are fixed by law.
+    - It adds evidence about money, not only about identity.
+    - A senior person approves, and the reason is written down.
+    - Grey-listed countries call for judgment, not automatic EDD.
 
-    style A fill:#e53935,color:#fff
-    style D fill:#F57F17,color:#000
-```
-
----
-
-## EDD for PEPs
-
-PEPs require EDD regardless of other risk factors:
-
-| PEP Type | Definition | EDD Level |
-|----------|-----------|-----------|
-| **Foreign PEP** | Political figure in another country | Always EDD |
-| **Domestic PEP** | Political figure in own country | EDD (risk-based in some jurisdictions) |
-| **International org PEP** | Senior role in UN, World Bank, etc. | Always EDD |
-| **Family member** | Close family of any PEP | EDD |
-| **Close associate** | Known business/personal associate of PEP | EDD |
-
-**PEP-specific EDD measures:**
-
-- Senior management approval to establish/continue relationship
-- Establish source of wealth and source of funds
-- Enhanced ongoing monitoring throughout the relationship
-- Annual relationship review with documented rationale
-
----
-
-## Source of Funds vs Source of Wealth
-
-| Concept | What It Means | Evidence Required |
-|---------|--------------|-------------------|
-| **Source of Funds (SOF)** | Where the money for this specific transaction comes from | Bank statements, salary slips, sale proceeds |
-| **Source of Wealth (SOW)** | How the customer accumulated their total wealth over their lifetime | Inheritance records, business profits, investment history, property ownership |
-
----
-
-## Key Takeaways
-
-!!! success "Summary"
-    - EDD is the **highest level of due diligence** — applied to high-risk customers, PEPs, and complex structures
-    - Requires **senior management approval**, extensive documentation, and enhanced ongoing monitoring
-    - **Source of funds AND source of wealth** must both be established and documented
-    - **PEPs always require EDD** — including family members and close associates
-    - EDD customers are re-verified **every 1-2 years** (vs 8-10 years for standard CDD)
-    - Failure to apply EDD when required is a **major compliance violation** leading to significant fines
-
----
-
-## Related Articles
-
-- **Previous**: [← Customer Due Diligence (CDD)](cdd-customer-due-diligence.md)
-- **Next**: [Simplified Due Diligence (SDD) →](sdd-simplified-due-diligence.md)
-- [Politically Exposed Persons (PEP)](pep-politically-exposed-persons.md)
-- [Source of Funds / Wealth](sof-sow-source-of-funds-wealth.md)
+<div class="ek-next" markdown>
+[Politically exposed persons](pep-politically-exposed-persons.md)
+[Source of funds and wealth](sof-sow-source-of-funds-wealth.md)
+[Customer due diligence](cdd-customer-due-diligence.md)
+[FATF lists](../07-regulations-standards/fatf-mutual-evaluations.md)
+</div>

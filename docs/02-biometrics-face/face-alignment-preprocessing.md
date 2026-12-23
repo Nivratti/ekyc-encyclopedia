@@ -1,161 +1,101 @@
-# Face Alignment & Preprocessing
-
-## Definition
-
-**Face alignment** is the process of transforming a detected face into a standardized, normalized representation — correcting for rotation, scale, and position — so that downstream models (recognition, liveness) receive consistent inputs regardless of how the face appeared in the original image.
-
+---
+description: "Alignment rotates, scales and moves a face so that eyes, nose and mouth always sit at the same place. The recognition model was trained on such images."
 ---
 
-## Why Alignment Matters
+# Alignment and preprocessing
 
-```mermaid
-graph LR
-    A["Raw Detection<br/>(tilted, off-center, varied size)"] --> B["Alignment<br/>(affine transform)"]
-    B --> C["Normalized Face<br/>(upright, centered, 112×112)"]
-    C --> D["Recognition / Liveness<br/>(consistent input = better accuracy)"]
+**Alignment** rotates, scales and moves a face so that eyes, nose and mouth always sit at the same place. The recognition model was trained on such images. Without the same preparation it sees something unfamiliar, and scores become unreliable.
 
-    style C fill:#2E7D32,color:#fff
-```
+## Before and after
 
-**Without alignment:** Recognition accuracy drops 5-15% because the model sees different geometric transformations of the same face.
+<div class="ek-figs ek-figs--wide" markdown>
+<figure class="ek-fig" markdown>
+![A tilted head with a detection box](../assets/images/stage-detect.svg)
+<figcaption><strong>Detected</strong>Tilted and off center.</figcaption>
+</figure>
+<figure class="ek-fig" markdown>
+![Five landmarks on the tilted face](../assets/images/stage-landmarks.svg)
+<figcaption><strong>Five landmarks</strong>The reference points.</figcaption>
+</figure>
+<figure class="ek-fig" markdown>
+![The upright face in a 112 by 112 pixel square](../assets/images/stage-align.svg)
+<figcaption><strong>Aligned</strong>Upright, 112 × 112 pixels.</figcaption>
+</figure>
+</div>
 
-**With alignment:** The model receives a standardized input every time, maximizing feature extraction quality.
+## The standard template
 
----
+Most ArcFace-style models use these positions in a 112 × 112 image. "Left" means the left side of the image, not the person's left.
 
-## The Alignment Pipeline
+| Landmark | x | y |
+|----------|---|---|
+| Left eye | 38.29 | 51.70 |
+| Right eye | 73.53 | 51.50 |
+| Nose tip | 56.03 | 71.74 |
+| Left mouth corner | 41.55 | 92.37 |
+| Right mouth corner | 70.73 | 92.20 |
 
-### Step 1: Landmark-Based Affine Transform
-
-Using the 5 facial landmarks from detection:
-
-| Landmark | Standard Position (112×112) | Purpose |
-|----------|---------------------------|---------|
-| Left eye center | (38.29, 51.69) | Horizontal alignment reference |
-| Right eye center | (73.53, 51.69) | Horizontal alignment reference |
-| Nose tip | (56.02, 71.73) | Vertical centering |
-| Left mouth corner | (41.54, 92.37) | Scale reference |
-| Right mouth corner | (70.73, 92.37) | Scale reference |
-
-**The affine transform:**
-
-1. Compute similarity transform matrix from detected landmarks → standard landmarks
-2. Apply transform to entire image
-3. Crop to 112×112 (or model's expected input size)
+Use a **similarity transform**: rotation, one scale and a shift. A full affine transform with five points can stretch the face, and the shape of the face is what the model reads.
 
 ```python
 import cv2
 import numpy as np
-from skimage.transform import SimilarityTransform
 
-# Standard reference landmarks for 112x112
-ref_landmarks = np.array([
-    [38.2946, 51.6963],  # left eye
-    [73.5318, 51.5014],  # right eye
-    [56.0252, 71.7366],  # nose
-    [41.5493, 92.3655],  # left mouth
-    [70.7299, 92.2041],  # right mouth
-], dtype=np.float32)
+TEMPLATE = np.array([[38.2946, 51.6963], [73.5318, 51.5014], [56.0252, 71.7366],
+                     [41.5493, 92.3655], [70.7299, 92.2041]], dtype=np.float64)
 
-def align_face(image, landmarks, output_size=112):
-    tform = SimilarityTransform()
-    tform.estimate(landmarks, ref_landmarks)
-    M = tform.params[0:2, :]
-    aligned = cv2.warpAffine(image, M, (output_size, output_size))
-    return aligned
+def similarity_transform(src, dst):
+    """Least-squares rotation, scale and shift from src to dst (Umeyama)."""
+    src_mean, dst_mean = src.mean(axis=0), dst.mean(axis=0)
+    s, d = src - src_mean, dst - dst_mean
+    u, sigma, vt = np.linalg.svd(d.T @ s / len(src))
+    flip = np.array([1.0, np.sign(np.linalg.det(u @ vt))])
+    rotation = u @ np.diag(flip) @ vt
+    scale = (sigma * flip).sum() / s.var(axis=0).sum()
+    shift = dst_mean - scale * rotation @ src_mean
+    return np.column_stack([scale * rotation, shift])
+
+def align_face(image, landmarks, size=112):
+    landmarks = np.asarray(landmarks, dtype=np.float64)
+    matrix = similarity_transform(landmarks, TEMPLATE * size / 112)
+    return cv2.warpAffine(image, matrix, (size, size), flags=cv2.INTER_LINEAR)
 ```
 
-### Step 2: Color Normalization
+## Pixel values
 
-| Method | Formula | Used By |
-|--------|---------|---------|
-| **[0, 1] scaling** | pixel / 255.0 | Many models |
-| **[-1, 1] scaling** | (pixel - 127.5) / 128.0 | ArcFace, InsightFace |
-| **ImageNet normalization** | (pixel/255 - mean) / std | ViT-based models |
-| **Per-image standardization** | (pixel - μ) / σ per image | Some liveness models |
+The right numbers depend on the model. Read its documentation or training code.
 
-### Step 3: Input Sizing
+| Model family | Usual input |
+|--------------|-------------|
+| InsightFace recognition (ArcFace) | RGB, `(pixel - 127.5) / 127.5` |
+| InsightFace detection (SCRFD) | `(pixel - 127.5) / 128` |
+| Models trained on ImageNet | RGB, `(pixel / 255 - mean) / std` |
 
-| Model Type | Typical Input Size |
-|-----------|-------------------|
-| **Face recognition (ArcFace)** | 112 × 112 |
-| **Face liveness (CNN)** | 224 × 224 or 256 × 256 |
-| **Face liveness (ViT)** | 224 × 224 |
-| **Face quality** | 112 × 112 or 224 × 224 |
+Three mistakes cause most "bad model" reports:
 
----
+- **RGB and BGR mixed up.** OpenCV reads BGR.
+- **Wrong scaling,** such as 0–1 instead of −1 to 1.
+- **A different crop** from the one used in training.
 
-## Face Quality Assessment (Pre-Filter)
+A quick test: run the reference images of the model through your code and compare the embedding with the published one. The cosine similarity should be above 0.999.
 
-Before passing to recognition/liveness, assess face quality:
+## Liveness needs a different crop
 
-| Quality Check | Metric | Threshold | Detection Method |
-|--------------|--------|-----------|-----------------|
-| **Blur** | Laplacian variance | > 50-100 | `cv2.Laplacian(gray, cv2.CV_64F).var()` |
-| **Brightness** | Mean pixel value | 40-220 | Histogram analysis |
-| **Face size** | Pixel area | > 80×80 | Bounding box dimensions |
-| **Pose (yaw)** | Degrees from frontal | < 30° | Landmark-based or head pose estimator |
-| **Pose (pitch)** | Degrees from frontal | < 20° | Landmark-based |
-| **Occlusion** | Landmark visibility | All 5 visible | Landmark confidence scores |
-| **Eye openness** | Eye aspect ratio | Eyes open | EAR (Eye Aspect Ratio) |
+Recognition wants the face alone. Liveness also needs the area around it, because the edge of a phone, a finger or a paper border gives the attack away. Use the crop that the liveness model was trained with, and never feed it the aligned 112 × 112 image by default.
 
-```mermaid
-graph TD
-    A[Aligned Face] --> B[Quality Checks]
-    B --> C{All checks pass?}
-    C -->|Yes| D[✅ Send to recognition + liveness]
-    C -->|No| E[⚠️ Reject with guidance]
+## Repair or reject?
 
-    E --> F["Too blurry → 'Hold steady'"]
-    E --> G["Too dark → 'Improve lighting'"]
-    E --> H["Face turned → 'Look directly at camera'"]
-    E --> I["Eyes closed → 'Keep eyes open'"]
+Small corrections are fine: rotation from the EXIF data, moderate resizing. Do not "improve" the face with sharpening, beauty filters or generative upscaling before matching. They invent details that were never there. Ask for a better photo instead.
 
-    style D fill:#2E7D32,color:#fff
-```
+!!! success "Key takeaways"
+    - Same landmarks, same template, same pixel values as in training.
+    - Use a similarity transform, not a full affine one.
+    - Recognition and liveness need different crops.
+    - Test your preprocessing against reference embeddings.
 
----
-
-## Special Cases in eKYC
-
-### Document Face Alignment
-
-Faces extracted from ID documents have unique challenges:
-
-| Challenge | Impact | Mitigation |
-|-----------|--------|------------|
-| **Low resolution** | 50-150px face on ID | Super-resolution or quality-aware matching |
-| **Print artifacts** | Halftone dots, moiré patterns | Preprocessing filters |
-| **Color distortion** | Faded, yellowed photos | Color correction, histogram equalization |
-| **Partial occlusion** | Hologram/lamination overlap | Multiple capture attempts, angle guidance |
-
-### Cross-Domain Alignment (ID Photo ↔ Selfie)
-
-The aligned face from an ID document and a selfie will differ in:
-- **Resolution**: ID face ~100px vs selfie ~300px
-- **Quality**: Print artifacts vs camera noise
-- **Age**: ID photo may be years older
-- **Lighting**: Studio flash vs ambient
-
-Models like **AdaFace** are specifically designed to handle this quality mismatch by adapting feature importance based on image quality.
-
----
-
-## Key Takeaways
-
-!!! success "Summary"
-    - Face alignment via **5-point affine transform** is essential — improves recognition accuracy by 5-15%
-    - Standard target: **112×112 pixels** for recognition, **224×224** for liveness
-    - **Quality assessment** before downstream processing prevents garbage-in-garbage-out
-    - Document face alignment has unique challenges: low resolution, print artifacts, color distortion
-    - Color normalization must match the model's training preprocessing exactly
-    - **AdaFace** handles quality mismatch between ID photos and selfies
-
----
-
-## Related Articles
-
-- **Previous**: [← Face Detection](face-detection.md)
-- **Next**: [Face Quality Assessment →](face-quality-assessment.md)
-- [Face Recognition Architectures](face-recognition-architectures.md)
-- [Cross-Quality Face Matching](cross-quality-face-matching.md)
+<div class="ek-next" markdown>
+[Face detection](face-detection.md)
+[Image quality](face-quality-assessment.md)
+[Face recognition](face-recognition-overview.md)
+[Low-quality ID photos](cross-quality-face-matching.md)
+</div>

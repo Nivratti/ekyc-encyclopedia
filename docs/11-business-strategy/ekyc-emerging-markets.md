@@ -1,53 +1,62 @@
-# eKYC in Emerging Markets
-
-## Definition
-
-Unique challenges and opportunities for eKYC in emerging markets — Africa, Southeast Asia, Latin America, and South Asia — where financial inclusion, infrastructure limitations, and regulatory development create a distinct landscape.
-
+---
+description: "About 1.3 billion adults have no account at all, and most of them live in emerging markets. Many own a phone."
 ---
 
-## Market Characteristics
+# Emerging markets
 
-| Market | Population | Banked % | Digital ID | eKYC Challenge |
-|--------|-----------|---------|-----------|---------------|
-| **Sub-Saharan Africa** | 1.2B | ~45% | Developing (Nigeria NIN, Kenya Huduma) | Low smartphone penetration, diverse documents |
-| **India** | 1.4B | ~80% | Mature (Aadhaar) | Scale (100M+ verifications), rural connectivity |
-| **Southeast Asia** | 700M | ~60% | Mixed (varies by country) | 11 countries, different regulations each |
-| **Latin America** | 650M | ~55% | Developing | Document diversity, limited database APIs |
+About **1.3 billion adults** have no account at all, and most of them live in emerging markets. Many own a phone. That is a large need, but not automatically a large business: prices are low, conditions are difficult, and the state is often both partner and competitor.
 
-## Unique Challenges
+## What is different
 
-| Challenge | Impact | Solution |
-|-----------|--------|----------|
-| **Low smartphone penetration** | 40-60% in many African countries | Agent-assisted eKYC, USSD-based |
-| **Poor connectivity** | 2G/3G in rural areas | On-device processing, compressed uploads |
-| **Diverse documents** | Many informal/non-standardized IDs | Flexible OCR, manual review fallback |
-| **Limited government databases** | No central ID for verification | Alternative data (mobile money history, biometrics) |
-| **Cost sensitivity** | $5/verification is too expensive | Ultra-low-cost models, government subsidized |
+| Topic | Rich countries | Emerging markets |
+|-------|----------------|------------------|
+| **Phone** | Modern, own | Cheap, old, sometimes shared |
+| **Network** | Good | Slow, expensive, interrupted |
+| **Documents** | Similar quality | Many versions, laminated, worn, handwritten |
+| **Address** | Street and number | Often a description |
+| **Channel** | App | App, agent, shop, simple phone |
+| **Price** | High per check | Very low per check, large numbers |
 
-## Financial Inclusion Opportunity
+## What the product needs
 
-| Metric | Value |
-|--------|-------|
-| **Unbanked globally** | ~1.4 billion people |
-| **Unbanked with mobile phones** | ~1 billion |
-| **Mobile money accounts (Africa)** | 800M+ |
+1. **Small and offline-capable.** A light SDK, compressed uploads, continue after an interruption.
+2. **Local documents and scripts,** including old versions. Collect samples on site, with consent.
+3. **Fair faces.** Test with local skin tones, head coverings and simple cameras.
+4. **Agent mode** with controls against misuse. See [channels](../05-onboarding-workflow/multi-channel-onboarding.md).
+5. **State interfaces first.** A cheap official lookup beats an expensive photo analysis.
+6. **Low cost per check.** Without automation and small models the price cannot work. Do the calculation from [unit economics](unit-economics.md) before you enter.
 
----
+## Regions at a glance
 
-## Key Takeaways
+| Region | Characteristic | More |
+|--------|----------------|------|
+| **India** | Strong state services, very high volume, very low prices | [Aadhaar at scale](../10-case-studies/india-aadhaar-ekyc-scale.md) |
+| **Southeast Asia** | Every country has its own system, fast growth | [Southeast Asia](../10-case-studies/southeast-asia-ekyc.md) |
+| **Africa** | Mobile money, agents, new national IDs | [Africa](../10-case-studies/africa-financial-inclusion.md) |
+| **Latin America** | Instant payments and much identity fraud. In Brazil and Mexico selfies can be compared with state records | [Adoption by country](../00-foundations/ekyc-global-adoption.md) |
 
-!!! success "Summary"
-    - Emerging markets represent the **largest untapped eKYC opportunity** — 1.4B unbanked people
-    - **Different approach needed**: agent-assisted, offline-capable, low-cost, mobile-money integrated
-    - **India Stack** is the model — Aadhaar-based eKYC enabled 500M+ new bank accounts
-    - **Africa** is the next frontier — mobile money is the entry point for digital identity
-    - eKYC pricing must be **10-50x cheaper** than developed markets to work
+## Risks for the business
 
----
+- **Currency.** Costs in dollars, income in local money
+- **One large customer or one state contract** that decides everything
+- **Rule changes** without a long notice, for example about data storage
+- **Payment terms** of several months
+- **Corruption.** Decide your limits before the first tender
 
-## Related Articles
+## A sensible start
 
-- [India Stack](../04-digital-identity/india-stack.md)
-- [Africa Financial Inclusion](../10-case-studies/africa-financial-inclusion.md)
-- [eKYC Global Adoption](../00-foundations/ekyc-global-adoption.md)
+Pick one country and one industry. Find a local partner with a license or access to the register. Run a paid pilot with 10,000 real customers, and decide after three months with numbers on completion, cost and fraud.
+
+!!! success "Key takeaways"
+    - The need is large, the price per check is small.
+    - Local documents, cheap phones and agents shape the product.
+    - Work with the state's identity system, not against it.
+
+<p class="ek-sources" markdown="span">**Source:** World Bank, Global Findex 2025.</p>
+
+<div class="ek-next" markdown>
+[Africa](../10-case-studies/africa-financial-inclusion.md)
+[Southeast Asia](../10-case-studies/southeast-asia-ekyc.md)
+[Geographic expansion](geographic-expansion.md)
+[Channels](../05-onboarding-workflow/multi-channel-onboarding.md)
+</div>

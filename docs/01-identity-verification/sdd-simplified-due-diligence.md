@@ -1,71 +1,56 @@
-# Simplified Due Diligence (SDD)
-
-## Definition
-
-**SDD (Simplified Due Diligence)** is a reduced level of customer due diligence applied to customers assessed as **low-risk**. It allows financial institutions to apply lighter verification measures while still meeting minimum regulatory requirements.
-
+---
+description: "Simplified due diligence (SDD) is a lighter version of the standard check for customers and products with a proven low risk."
 ---
 
-## When SDD is Permitted
+# Simplified due diligence (SDD)
 
-| Low-Risk Indicator | Examples |
-|-------------------|---------|
-| **Customer type** | Government entities, listed companies, regulated financial institutions |
-| **Product type** | Low-value prepaid cards (< €150), basic savings with low limits |
-| **Geography** | Customer from low-risk, well-regulated jurisdiction |
-| **Transaction profile** | Low-value, predictable, domestic transactions |
+**Simplified due diligence (SDD)** is a lighter version of the standard check for customers and products with a proven low risk. It is never a complete exemption: the customer is still identified and the account is still watched.
 
----
+## When it can apply
 
-## SDD vs Standard CDD
+| Reason | Examples |
+|--------|----------|
+| **Low-risk customer** | Public bodies, companies listed on a regulated stock exchange, supervised banks |
+| **Low-risk product** | Accounts with small limits, e-money up to €150 in the EU under strict conditions |
+| **Financial inclusion** | Basic accounts for people without standard ID |
 
-| Aspect | SDD | Standard CDD |
-|--------|-----|-------------|
-| **Identity verification** | Reduced — may accept fewer documents | Full document + biometric verification |
-| **Source of funds** | Not required | May be required |
-| **Ongoing monitoring** | Basic | Standard |
-| **Documentation** | Minimal | Full |
-| **Risk assessment** | Pre-determined as low | Individual assessment |
+The low risk has to come from **your own risk assessment** or from the law. "The customer seems fine" is not a reason.
 
-### India-Specific: Small Accounts
+## What becomes lighter
 
-RBI allows SDD for "Small Accounts":
+| | Simplified | Standard |
+|---|-----------|----------|
+| **Identification** | Always needed | Always needed |
+| **Verification** | Fewer sources, or completed later | Full, before the account opens |
+| **Purpose** | Can follow from the product | Ask the customer |
+| **Updates** | Less often | Regular |
+| **Monitoring** | Basic, but never switched off | Standard |
 
-| Parameter | Limit |
-|-----------|-------|
-| **Balance** | ≤ ₹50,000 |
-| **Annual credits** | ≤ ₹1,00,000 |
-| **Monthly withdrawals** | ≤ ₹10,000 |
-| **KYC required** | Self-certification + one OVD (no verification needed) |
-| **Validity** | 12 months (then full KYC needed to continue) |
+## India: small accounts
 
----
+People without an officially valid document can open a small account with a **self-attested photo and a signature or thumbprint**, given in front of a bank official.
 
-## Important Limitations
+| Limit | Amount |
+|-------|--------|
+| Balance at any time | ₹50,000 |
+| Credits in a financial year | ₹1,00,000 |
+| Withdrawals and transfers in a month | ₹10,000 |
 
-!!! warning "SDD Does Not Mean No KYC"
-    SDD is a **reduced** level — not an exemption. Key rules:
-    
-    - Customer identity must still be established (though verification may be lighter)
-    - SDD is **immediately upgraded to standard CDD or EDD** if suspicion arises
-    - SDD cannot be applied if there's any indication of money laundering or terrorist financing
-    - The institution must be able to justify why SDD was applied
+The account runs for 12 months. It can continue for another 12 months when the holder shows that they have applied for an official ID. Money from abroad cannot be credited until the identity is fully verified.
 
----
+## When to stop
 
-## Key Takeaways
+!!! warning "Suspicion ends the simplification"
+    As soon as something looks suspicious, or the customer passes a limit, move to a standard or enhanced check. The low-risk label does not survive a contradiction.
 
-!!! success "Summary"
-    - SDD is the **lightest level** of due diligence for demonstrably low-risk customers
-    - **Not an exemption** — basic identity must still be established
-    - **Immediately escalated** if any suspicious activity is detected
-    - In India, SDD enables **Small Accounts** for financial inclusion (₹50K limit)
-    - Must be **documented and justified** — regulators will ask why SDD was applied
+!!! success "Key takeaways"
+    - SDD reduces the effort, not the duty.
+    - The reason for the low risk must be documented.
+    - Limits protect the product. Build them into the system, not into a manual.
 
----
-
-## Related Articles
-
-- **Previous**: [← Enhanced Due Diligence (EDD)](edd-enhanced-due-diligence.md)
-- **Next**: [Anti-Money Laundering (AML) →](aml-anti-money-laundering.md)
-- [Customer Due Diligence (CDD)](cdd-customer-due-diligence.md)
+<div class="ek-next" markdown>
+[Customer due diligence](cdd-customer-due-diligence.md)
+[Enhanced due diligence](edd-enhanced-due-diligence.md)
+[India - RBI KYC](../07-regulations-standards/rbi-kyc-master-direction.md)
+[Emerging markets](../11-business-strategy/ekyc-emerging-markets.md)
+</div>

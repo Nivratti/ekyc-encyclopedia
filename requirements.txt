@@ -1,0 +1,4 @@
+# Same Zensical version as the face liveness, face match and deepfake detection docs.
+# Update after testing a strict build.
+zensical==0.1.6
+PyYAML>=6,<7        # tools/check_docs.py

@@ -1,66 +1,63 @@
-# Identity Wallets
-
-## Definition
-
-An **identity wallet** is a software application (typically mobile) where individuals store, manage, and present their digital identity credentials — like a physical wallet but for verified digital claims.
-
+---
+description: "An identity wallet is an app that keeps signed credentials: an ID, a driving licence, a diploma. The owner decides what to show."
 ---
 
-## Wallet Architecture
+# Identity wallets
 
-```mermaid
-graph TD
-    A[Identity Wallet App] --> B[Credential Store<br/>Encrypted local storage]
-    A --> C[Key Management<br/>Private keys in secure enclave]
-    A --> D[Presentation Engine<br/>Select + share credentials]
-    A --> E[Communication Layer<br/>DIDComm, OpenID4VP]
+An **identity wallet** is an app that keeps signed credentials: an ID, a driving licence, a diploma. The owner decides what to show. The receiver checks the issuer's signature instead of looking at a picture.
 
-    B --> F[Identity Credential<br/>from Government]
-    B --> G[Driving License<br/>from Transport Authority]
-    B --> H[Bank Account Proof<br/>from Bank]
-    B --> I[Diploma<br/>from University]
+## How a presentation works
 
-    style A fill:#4051B5,color:#fff
-```
+<ol class="ek-flow ek-flow--numbered ek-flow--six">
+<li><strong>Request</strong>The bank asks for name, birth date and nationality.</li>
+<li><strong>Consent</strong>The wallet shows who asks and for what.</li>
+<li><strong>Unlock</strong>The owner confirms with PIN, finger or face.</li>
+<li><strong>Prove</strong>The wallet signs a fresh challenge with a key that never leaves the phone.</li>
+<li><strong>Check</strong>The bank verifies issuer, validity, revocation and challenge.</li>
+<li><strong>Record</strong>The signed proof goes into the KYC file.</li>
+</ol>
 
-## Major Wallet Implementations
+Step 4 is called **holder binding**. Without it a copied credential could be used by anyone.
 
-| Wallet | Region | Status | Key Feature |
-|--------|--------|--------|-------------|
-| **EUDI Wallet** | EU (27 states) | Pilots 2024-2025, mandatory 2026-2027 | Cross-border, selective disclosure |
-| **India DigiLocker** | India | Live (200M+ users) | Government document storage (not full SSI) |
-| **BC Wallet** | British Columbia, Canada | Pilot | Hyperledger Aries-based |
-| **ID Wallet** | Germany | Pilot | German eID integration |
-| **NSW Digital ID** | Australia (NSW) | Live | State government credentials |
+## Wallets in use
 
----
+| Wallet | Region | Status in December 2026 |
+|--------|--------|--------------------------|
+| **EUDI Wallet** | EU | Every member state has to offer one by the end of 2026. Several start a little later |
+| **DigiLocker** | India | Hundreds of millions of users. Stores signed documents from issuers |
+| **Aadhaar app** | India | Shares a verifiable credential and supports offline checks |
+| **Singpass** | Singapore | Digital identity card and data sharing |
+| **Mobile driving licence** | Many US states, others | In state apps and in Apple, Google and Samsung wallets |
+| **UAE PASS** | UAE | National ID, signatures, documents |
 
-## Wallet Security Requirements
+DigiLocker and similar services store **documents**. A credential wallet stores **single facts** that can be shown one by one. The line between them is getting thinner.
 
-| Requirement | Implementation |
-|-------------|---------------|
-| **Key protection** | Private keys in hardware secure enclave (TEE/SE) |
-| **Biometric binding** | Wallet unlocked only with owner's biometric |
-| **Credential encryption** | AES-256 at rest |
-| **Backup/recovery** | Secure cloud backup with user-controlled encryption |
-| **Tamper detection** | App integrity checks, root/jailbreak detection |
-| **Selective disclosure** | ZKP or SD-JWT for minimal data sharing |
+## Formats and protocols
 
----
+| Name | What it is for |
+|------|----------------|
+| **ISO/IEC 18013-5 (mdoc)** | Mobile driving licence and ID, made for face-to-face use, also usable online |
+| **SD-JWT VC** | Compact credential for the web, with selective disclosure |
+| **W3C Verifiable Credentials** | [General data model](w3c-verifiable-credentials.md) |
+| **OpenID4VCI** | How a credential gets into the wallet |
+| **OpenID4VP** | How it is presented to a website or app |
 
-## Key Takeaways
+## Questions before you accept a wallet
 
-!!! success "Summary"
-    - Identity wallets are the **user-facing component** of digital identity — store and present credentials
-    - **EUDI Wallet** is the most important for eKYC — 450M potential users, banks must accept
-    - **DigiLocker** (India) is the largest existing implementation — but stores documents, not verifiable credentials
-    - Wallet security relies on **hardware secure enclaves** for key protection + biometric binding
-    - For eKYC providers: must add **wallet credential acceptance** alongside document verification
+- Is the issuer on the official trust list?
+- Is the credential valid and not revoked?
+- Is it bound to the phone, and was the challenge fresh?
+- Do you ask only for data you are allowed to request?
+- What do you do when the customer has no wallet?
 
----
+!!! success "Key takeaways"
+    - A wallet shows signed facts, and the owner chooses which.
+    - Holder binding stops copied credentials.
+    - Expect several formats at the same time, and hide them behind one interface.
 
-## Related Articles
-
-- [eIDAS & EU Digital Identity](eidas-eu-digital-identity.md)
-- [Self-Sovereign Identity](self-sovereign-identity.md)
-- [India Stack](india-stack.md)
+<div class="ek-next" markdown>
+[EU - eIDAS and EUDI Wallet](eidas-eu-digital-identity.md)
+[Verifiable credentials](w3c-verifiable-credentials.md)
+[India Stack](india-stack.md)
+[NFC chips](../03-document-verification/nfc-chip-reading.md)
+</div>

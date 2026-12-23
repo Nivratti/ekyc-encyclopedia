@@ -1,109 +1,75 @@
-# iBeta Certification (ISO 30107-3)
-
-## Definition
-
-**iBeta** is an independent biometric testing laboratory that certifies Presentation Attack Detection (PAD) systems against the **ISO/IEC 30107-3** standard. iBeta certification has become a de facto industry requirement for eKYC providers selling to banks and enterprise clients.
-
+---
+description: "iBeta is an accredited laboratory in the USA that tests liveness detection against ISO/IEC 30107-3."
 ---
 
-## Certification Levels
+# iBeta PAD testing
 
-| Level | What's Tested | Pass Criteria | Attacks Used |
-|-------|-------------|---------------|-------------|
-| **Level 1** | PAI species (attack types): print attacks, screen replay | APCER ≤ 0% for each PAI species tested, BPCER ≤ per plan | High-quality printed photos, smartphone/tablet replay |
-| **Level 2** | Level 1 + advanced: 3D masks, silicone, more sophisticated PAIs | Same criteria, more PAI species | 3D masks (resin, silicone), latex overlays, high-quality print |
+**iBeta** is an accredited laboratory in the USA that tests liveness detection against **ISO/IEC 30107-3**. A confirmation letter from iBeta has become the most common proof that banks ask for. This page explains what the three levels mean and what they do not prove.
 
-### Key Terms
+## The three levels
 
-| Term | Meaning |
-|------|---------|
-| **APCER** | Attack Presentation Classification Error Rate — % of attacks that fool the system |
-| **BPCER** | Bona Fide Presentation Classification Error Rate — % of real users incorrectly rejected |
-| **PAI** | Presentation Attack Instrument — the physical spoof artifact |
-| **PAI Species** | Category of attack (e.g., "printed photo on A4 paper") |
+The levels belong to iBeta, not to ISO.
 
----
+| | Level 1 | Level 2 | Level 3 |
+|---|---------|---------|---------|
+| **Attacker** | No special knowledge | Has tested such systems before | Expert with research time |
+| **Time per attack type** | 8 hours | 2 to 4 days | 7 days |
+| **Cost of an instrument** | Up to $30 | Up to $300 | Not limited in the same way |
+| **Typical fakes** | Prints, photos and videos on screens, paper masks | 3D-printed, resin and latex masks | Hyper-realistic masks |
+| **Attacks that may succeed** | 0% | Up to 1% | Up to 5% |
+| **Genuine users rejected** | Up to 15% | Up to 15% | Up to 10% |
 
-## Testing Process
+A level 1 test uses about 150 attacks and 50 genuine tries for each type of attack.
 
-```mermaid
-graph TD
-    A[Vendor Submits System for Testing] --> B[iBeta Prepares PAI Species]
-    B --> C[Test with Real Subjects<br/>Bona fide presentations]
-    C --> D[Test with Attacks<br/>Various PAI species]
-    D --> E[Calculate APCER per PAI species]
-    E --> F[Calculate BPCER]
-    F --> G{All PAI species pass?}
-    G -->|Yes| H[✅ Certification Issued]
-    G -->|No| I[❌ Fail — vendor can resubmit]
+## How it runs
 
-    style H fill:#2E7D32,color:#fff
-```
+<ol class="ek-flow ek-flow--numbered">
+<li><strong>Agree</strong>Product, version, phones, one-time or repeated tries.</li>
+<li><strong>Prepare</strong>iBeta produces the fakes. The vendor delivers the final app.</li>
+<li><strong>Test</strong>Attacks and genuine use on real devices.</li>
+<li><strong>Letter</strong>A letter confirms the result. The full report goes to the vendor.</li>
+</ol>
 
-### Testing Parameters
+## "Certified" or "conformant"?
 
-| Parameter | Typical |
-|-----------|---------|
-| **Number of subjects** | 25-50 real subjects |
-| **Number of attacks per PAI** | 100+ per PAI species |
-| **PAI quality** | Professional-grade (high-res printing, latest devices) |
-| **Environment** | Controlled and varied lighting |
-| **Duration** | 2-6 weeks |
-| **Cost** | $20,000-$50,000+ per test |
-| **Report** | Detailed report with APCER/BPCER per PAI species |
+People say "iBeta certified". iBeta itself speaks of **conformance** with the standard and points out that its letter is not a certification of the product. In a contract or a tender, write: *tested by iBeta in conformance with ISO/IEC 30107-3, level 2, on [date], for version [x]*.
 
----
+## What the letter does not cover
 
-## Who Has iBeta Certification
+| Not covered | What to use instead |
+|-------------|---------------------|
+| Video injected through a virtual camera or a modified app | A test against **CEN/TS 18099**, which iBeta has offered since June 2026 |
+| Deepfakes sent as injected video | The same |
+| Face matching accuracy | [NIST FRTE](nist-frvt.md) or your own test |
+| Fairness between groups | [Your own test by group](biometric-fairness-bias.md) |
+| A newer version of the product | A new test, or an explanation of the changes |
+| Your customers' phones and light | A pilot |
 
-Most major eKYC/liveness providers claim iBeta certification:
+## Checking a claim
 
-| Provider | Level 1 | Level 2 |
-|----------|---------|---------|
-| **iProov** | ✅ | ✅ |
-| **Jumio** | ✅ | ✅ |
-| **Onfido** | ✅ | ✅ |
-| **HyperVerge** | ✅ | ✅ |
-| **FacePhi** | ✅ | — |
-| **Veriff** | ✅ | ✅ |
+1. Ask for the letter itself, not for a logo.
+2. Compare product name, version, platform (iOS, Android, web) and date.
+3. A vendor may use a tested engine from another company. Then ask how it is integrated.
+4. Zero successful attacks in 150 tries means "below about 2%", not "impossible".
 
----
+## Preparing for a test
 
-## Why iBeta Certification Matters
+- Attack your product yourself first, with everything on the list of the level.
+- Freeze the version. A last-minute change invalidates your own results.
+- Check the rejection of genuine users as well, on every phone in the test.
+- Record scores and images during your own tests, so that you can see why a fake passed.
 
-| Reason | Details |
-|--------|---------|
-| **Enterprise sales** | Banks and large FIs increasingly require iBeta certification as a procurement condition |
-| **Regulatory alignment** | Demonstrates compliance with ISO 30107 testing methodology |
-| **Competitive advantage** | Differentiator in vendor evaluation |
-| **Independent validation** | Third-party proof that PAD actually works |
+!!! success "Key takeaways"
+    - Level 1 covers cheap fakes, level 2 good masks, level 3 expert work.
+    - The levels are iBeta's. ISO defines the method only.
+    - A letter covers one version, one platform and presentation attacks only.
+    - Ask for an additional injection test.
 
----
+<p class="ek-sources" markdown="span">**Source:** [iBeta](https://www.ibeta.com/), description of the PAD test levels, read in December 2026.</p>
 
-## Limitations
-
-!!! warning "What iBeta Doesn't Test"
-    - **Deepfakes / injection attacks** — iBeta tests presentation attacks (physical artifacts), not digital manipulation
-    - **Real-world diversity** — Lab conditions don't fully represent production environments
-    - **Adversarial attacks** — Sophisticated, targeted attacks are not in scope
-    - **Continuous updates** — Certification is a snapshot — attacks evolve
-
----
-
-## Key Takeaways
-
-!!! success "Summary"
-    - iBeta certification against **ISO 30107-3** is the industry standard for PAD validation
-    - **Level 1** tests prints and screens; **Level 2** adds 3D masks and advanced attacks
-    - Certification costs **$20K-$50K+** and takes 2-6 weeks
-    - **Increasingly required** for enterprise eKYC sales, especially to banks
-    - **Does not cover deepfakes or injection attacks** — separate testing needed for these
-
----
-
-## Related Articles
-
-- **Previous**: [← Domain Generalization for Liveness](domain-generalization-liveness.md)
-- **Next**: [Deepfake Detection →](deepfake-detection.md)
-- [ISO 30107 — PAD Testing](iso-30107-pad-testing.md)
-- [Biometric Performance Metrics](biometric-performance-metrics.md)
+<div class="ek-next" markdown>
+[PAD testing in detail](iso-30107-pad-testing.md)
+[Injection attacks](injection-attack.md)
+[Attack types](presentation-attack-types.md)
+[Vendor landscape](../00-foundations/ekyc-vendor-landscape.md)
+</div>

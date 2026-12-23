@@ -1,74 +1,79 @@
-# Biometric Performance Metrics
-
-## Definition
-
-Standardized metrics for measuring the accuracy of biometric systems. These metrics are essential for comparing models, setting thresholds, and meeting certification requirements.
-
+---
+description: "Every biometric system makes two kinds of mistakes: it accepts the wrong person, or it rejects the right one."
 ---
 
-## Face Recognition Metrics
+# Error rates explained
 
-| Metric | Full Name | What It Measures | Ideal |
-|--------|-----------|-----------------|-------|
-| **FAR / FMR** | False Accept / Match Rate | % of impostors incorrectly accepted | Lower is better |
-| **FRR / FNMR** | False Reject / Non-Match Rate | % of genuine users incorrectly rejected | Lower is better |
-| **EER** | Equal Error Rate | Point where FAR = FRR | Lower is better |
-| **TAR@FAR** | True Accept Rate at fixed FAR | Acceptance rate at security operating point | Higher is better |
-| **d'** | Decidability | Separation between genuine and impostor score distributions | Higher is better |
+Every biometric system makes two kinds of mistakes: it accepts the wrong person, or it rejects the right one. The terms differ for face matching, for liveness and for database search, but the idea is always the same.
 
-### ROC and DET Curves
+## All terms on one page
 
-- **ROC (Receiver Operating Characteristic)**: Plots TAR vs FAR — area under curve (AUC) measures overall performance
-- **DET (Detection Error Tradeoff)**: Plots FRR vs FAR on normal deviate scale — standard in biometrics (ISO 19795)
+| Task | Lets the wrong one in | Keeps the right one out |
+|------|-----------------------|-------------------------|
+| **Comparing two faces** | False match rate (**FMR**) | False non-match rate (**FNMR**) |
+| **A whole attempt by a user** | False accept rate (**FAR**) | False reject rate (**FRR**) |
+| **Liveness detection** | Attack error rate (**APCER**) | Genuine error rate (**BPCER**) |
+| **Search in a database** | False alarm rate (**FPIR**) | Miss rate (**FNIR**) |
 
----
+Lower is better for all of them, and lowering one raises the other.
 
-## Liveness / PAD Metrics (ISO 30107-3)
+<figure class="ek-chart" markdown>
+![Two overlapping score curves cut by a threshold. The overlap on each side is one kind of error](../assets/images/score-threshold-light.svg#only-light)
+![Two overlapping score curves cut by a threshold. The overlap on each side is one kind of error](../assets/images/score-threshold-dark.svg#only-dark)
+<figcaption>Illustration. Moving the threshold to the right accepts fewer impostors and rejects more genuine users.</figcaption>
+</figure>
 
-| Metric | Full Name | What It Measures | Ideal |
-|--------|-----------|-----------------|-------|
-| **APCER** | Attack Presentation Classification Error Rate | % of attacks that fool the system | Lower is better |
-| **BPCER** | Bona Fide Presentation Classification Error Rate | % of real users incorrectly rejected as spoof | Lower is better |
-| **ACER** | Average Classification Error Rate | (APCER + BPCER) / 2 | Lower is better |
+## FMR or FAR?
 
-### APCER Calculation
-
-APCER is calculated **per PAI species** (per attack type):
+FMR looks at one comparison of two usable photos. FAR looks at the whole attempt, including photos that could not be used at all. With a failure-to-acquire rate (**FTA**) and one try per person:
 
 ```
-APCER_PAI = (Number of attack presentations classified as bona fide) / (Total attack presentations of that PAI species)
+FAR = FMR × (1 - FTA)
+FRR = FTA + FNMR × (1 - FTA)
 ```
 
-The overall APCER is typically the **maximum APCER** across all PAI species (worst-case attack type).
+**Example:** FMR 0.01%, FNMR 2%, and 3% of selfies are unusable. Then FRR = 3% + 2% × 97% = **4.9%**. Vendors who report only the 2% leave out more than half of the rejected customers.
 
----
+## Liveness: always the worst attack
 
-## End-to-End eKYC Metrics
+**APCER** is calculated **for each type of attack** separately. The reported value is the worst one, not the average.
 
-| Metric | What It Measures | Typical Target |
-|--------|-----------------|----------------|
-| **STP Rate** | Straight-Through Processing — % auto-approved | > 80% |
-| **First-attempt success** | Users passing on first try | > 75% |
-| **Completion rate** | Users who finish the full flow | > 85% |
-| **Average verification time** | End-to-end duration | < 60 seconds |
-| **Manual review rate** | % requiring human review | < 15% |
+| Attack | Attempts | Accepted | APCER |
+|--------|----------|----------|-------|
+| Printed photo | 200 | 0 | 0% |
+| Phone screen | 200 | 2 | 1% |
+| Paper mask | 200 | 14 | **7%** |
+| **Reported APCER** | | | **7%** |
 
----
+The average would be 2.7% and hide the problem. The number **ACER**, the mean of APCER and BPCER, has the same weakness. It is common in research papers but not part of ISO/IEC 30107-3.
 
-## Key Takeaways
+**IAPAR** measures the full system: how often does an attack pass liveness **and** face match? NIST uses this one.
 
-!!! success "Summary"
-    - **FAR and FRR** are the fundamental recognition metrics — always in tension (threshold tradeoff)
-    - **EER** is the single-number model quality summary — lower is better
-    - **APCER, BPCER, ACER** are the ISO 30107-3 standard for liveness/PAD evaluation
-    - APCER should be reported **per PAI species** — overall APCER uses the worst-case species
-    - **End-to-end metrics** (STP rate, completion rate) matter as much as model accuracy in production
+## Always read rates in pairs
 
----
+"FRR 1%" says nothing without the FAR at the same threshold. Good reports write: *FNMR 1.2% at FMR 1 in 100,000*. The **equal error rate (EER)** is one number for the point where both are equal. It helps to compare models, but no product runs there.
 
-## Related Articles
+## How many tests are enough?
 
-- [Face Matching & Thresholds](face-matching-thresholds.md)
-- [NIST FRVT](nist-frvt.md)
-- [ISO 30107 — PAD Testing](iso-30107-pad-testing.md)
-- [Biometric Fairness & Bias](biometric-fairness-bias.md)
+Zero errors do not mean a zero error rate:
+
+<figure class="ek-chart" markdown>
+![Bars show the highest true error rate that still fits with zero observed errors: 5.8% for 50 tests, 2% for 150, 1% for 300, 0.3% for 1,000, 0.1% for 3,000](../assets/images/zero-errors-light.svg#only-light)
+![Bars show the highest true error rate that still fits with zero observed errors: 5.8% for 50 tests, 2% for 150, 1% for 300, 0.3% for 1,000, 0.1% for 3,000](../assets/images/zero-errors-dark.svg#only-dark)
+<figcaption>The "rule of three": with 0 errors in n independent tests, the true rate can still be up to about 3 / n.</figcaption>
+</figure>
+
+A report with 0 of 150 attacks accepted proves an APCER below about 2%, not 0%. The tests also have to be independent: 100 photos of one person are not 100 people.
+
+!!! success "Key takeaways"
+    - Two errors, always reported together at one threshold.
+    - For liveness, look at the worst attack type, not at an average.
+    - Count unusable photos, because customers experience them as a rejection.
+    - Small tests can only support modest claims.
+
+<div class="ek-next" markdown>
+[Matching and thresholds](face-matching-thresholds.md)
+[PAD testing](iso-30107-pad-testing.md)
+[NIST FRTE](nist-frvt.md)
+[Evaluation method](../08-ai-ml-techniques/evaluation-methodology.md)
+</div>

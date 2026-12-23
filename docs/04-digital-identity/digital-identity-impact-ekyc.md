@@ -1,78 +1,64 @@
-# How Digital Identity Changes eKYC
-
-## Definition
-
-This article analyzes how the transition to digital identity — verifiable credentials, wallets, and government APIs — will reshape the eKYC industry, what technology becomes obsolete, and what new opportunities emerge.
-
+---
+description: "When customers can show a signed credential, some parts of eKYC lose their purpose and others become more important."
 ---
 
-## What Disappears vs What Remains
+# Impact on eKYC
 
-| eKYC Component | Impact of Digital Identity |
-|---------------|--------------------------|
-| **Document capture** | ⬇️ Reduced — credentials presented digitally |
-| **OCR / text extraction** | ⬇️ Eliminated — structured data from credential |
-| **Document classification** | ⬇️ Eliminated — credential type is metadata |
-| **Document forensics** | ⬇️ Reduced — cryptographic verification replaces forensic analysis |
-| **Face matching (doc vs selfie)** | ⬇️ Reduced — biometric bound to credential |
-| **Face liveness** | ➡️ Remains — still needed to prove holder is present |
-| **Sanctions/PEP screening** | ➡️ Remains — still required by regulation |
-| **Risk assessment** | ➡️ Remains — risk-based approach still mandatory |
-| **Ongoing monitoring** | ➡️ Remains — AML/KYT obligations unchanged |
-| **Credential verification** | ⬆️ New — verify issuer signatures, check revocation |
-| **Wallet integration** | ⬆️ New — accept credentials from EUDI/other wallets |
-| **Credential issuance** | ⬆️ New — issue verified credentials after KYC |
+When customers can show a signed credential, some parts of eKYC lose their purpose and others become more important. The change will take years and run at a different speed in every country.
 
----
+## What shrinks, stays and grows
 
-## Transition Timeline
+<div class="ek-outcomes">
+<div class="ek-outcome ek-outcome--warn"><span class="ek-outcome__title">Shrinks</span><p>Document photos, OCR, document classification and image forensics, wherever a credential exists.</p></div>
+<div class="ek-outcome ek-outcome--info"><span class="ek-outcome__title">Stays</span><p>Sanctions and PEP screening, risk assessment, monitoring, records. Liveness, whenever the person has to be confirmed again.</p></div>
+<div class="ek-outcome ek-outcome--ok"><span class="ek-outcome__title">Grows</span><p>Checking signatures and revocation, wallet connections, rules that choose the best method, fraud checks around the device.</p></div>
+</div>
+
+## One flow, several entrances
 
 ```mermaid
-graph LR
-    A["2024-2025<br/>Pilots + early adoption"] --> B["2026-2027<br/>EUDI Wallet mandated<br/>Dual mode: document + credential"]
-    B --> C["2028-2030<br/>Credential-first<br/>Documents as fallback"]
-    C --> D["2030+<br/>Credential-only<br/>for digital-native populations"]
-
-    style A fill:#F57F17,color:#000
-    style B fill:#1565C0,color:#fff
-    style C fill:#6A1B9A,color:#fff
-    style D fill:#2E7D32,color:#fff
+graph TD
+    A["Customer"] --> B{"What do you have?"}
+    B -->|"Wallet or e-ID"| C["Check signature<br/>and validity"]
+    B -->|"Document with chip"| D["Read the chip,<br/>selfie with liveness"]
+    B -->|"Document without chip"| E["Photo, forensics, register,<br/>selfie with liveness"]
+    B -->|"Nothing suitable"| F["Person helps"]
+    C --> G["Screening, risk,<br/>decision, monitoring"]
+    D --> G
+    E --> G
+    F --> G
+    style C fill:#10b98126,stroke:#10b981
+    style G fill:#6366f126,stroke:#6366f1
 ```
 
----
+Everything after the entrance stays the same. If your system stores a **result with its evidence** instead of "an ID photo", a new entrance is easy to add.
 
-## Strategic Implications for eKYC Providers
+## New attacks
 
-| Opportunity | Details |
-|-------------|---------|
-| **Credential verification** | New service: verify EUDI/VC credentials for clients |
-| **Credential issuance** | After completing KYC, issue reusable credential to customer |
-| **Wallet infrastructure** | Build/operate wallet systems for governments or enterprises |
-| **Orchestration** | Route between document eKYC and credential eKYC based on availability |
-| **Compliance layer** | Screening (sanctions, PEP, adverse media) remains regardless of identity method |
+A signature cannot be forged, so attackers move to the edges:
 
-| Risk | Details |
-|------|---------|
-| **Disintermediation** | If government provides identity directly, middleware value decreases |
-| **Revenue compression** | Credential verification is cheaper than document processing |
-| **Skill shift** | Cryptography + protocol expertise vs computer vision + OCR |
+- **Getting a credential with a false identity,** where the first check was weak
+- **Taking over the wallet** through a stolen phone, a stolen PIN or a tricked owner
+- **Asking for too much data** as a fake shop
+- **Paying people** to share their real credential, as with [mules](../06-fraud-risk/money-mule-detection.md)
 
----
+## What providers and banks can do now
 
-## Key Takeaways
+| Role | Next steps |
+|------|------------|
+| **Bank in the EU** | Prepare to accept the wallet by the end of 2027, register as a relying party, adjust records and audits |
+| **Bank in India** | Offline Aadhaar and Aadhaar credentials, DigiLocker, CKYC as normal entrances |
+| **eKYC vendor** | Offer wallets, chips and documents behind one API. Move effort from OCR to device and fraud signals |
+| **Everyone** | Keep the document route. Visitors, migrants and people without phones will need it for a long time |
 
-!!! success "Summary"
-    - Digital identity will **gradually replace** document-centric eKYC — but the transition takes 5-10+ years
-    - **Face liveness remains essential** — proving the credential holder is present
-    - **Screening (sanctions, PEP, AML)** is unaffected — still required by law
-    - New opportunities: **credential issuance, wallet infrastructure, orchestration**
-    - New risk: **disintermediation** if governments provide identity directly to institutions
-    - Smart eKYC providers will **offer both** document and credential verification paths
+!!! success "Key takeaways"
+    - Identification gets simpler, compliance does not.
+    - Build one flow with several entrances.
+    - Fraud moves to issuing and to the device.
 
----
-
-## Related Articles
-
-- [Digital Identity Overview](digital-identity-overview.md)
-- [eIDAS & EU Digital Identity](eidas-eu-digital-identity.md)
-- [eKYC Future Trends](../00-foundations/ekyc-future-trends.md)
+<div class="ek-next" markdown>
+[EU - eIDAS and EUDI Wallet](eidas-eu-digital-identity.md)
+[Identity wallets](identity-wallets.md)
+[Effect on the business](../11-business-strategy/digital-identity-business-impact.md)
+[Future trends](../00-foundations/ekyc-future-trends.md)
+</div>

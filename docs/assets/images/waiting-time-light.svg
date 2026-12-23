@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 324" role="img">
+<path d="M150 30L150 270" stroke="#e2e8f0" stroke-width="1" fill="none" stroke-linecap="round" />
+<text x="150" y="22" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">0 s</text>
+<path d="M260 30L260 270" stroke="#e2e8f0" stroke-width="1" fill="none" stroke-linecap="round" />
+<text x="260" y="22" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">1 s</text>
+<path d="M370 30L370 270" stroke="#e2e8f0" stroke-width="1" fill="none" stroke-linecap="round" />
+<text x="370" y="22" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">2 s</text>
+<path d="M480 30L480 270" stroke="#e2e8f0" stroke-width="1" fill="none" stroke-linecap="round" />
+<text x="480" y="22" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">3 s</text>
+<path d="M590 30L590 270" stroke="#e2e8f0" stroke-width="1" fill="none" stroke-linecap="round" />
+<text x="590" y="22" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">4 s</text>
+<text x="136" y="57" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#1e293b" text-anchor="end">Upload</text>
+<path d="M150 44h128.0a4 4 0 0 1 4 4v9a4 4 0 0 1 -4 4h-128.0z" fill="#4f46e5"/>
+<text x="290" y="57" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="600" fill="#1e293b" text-anchor="start">1.2</text>
+<text x="136" y="86" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#1e293b" text-anchor="end">Read the document</text>
+<path d="M282 73h84.0a4 4 0 0 1 4 4v9a4 4 0 0 1 -4 4h-84.0z" fill="#4f46e5"/>
+<text x="378" y="86" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="600" fill="#1e293b" text-anchor="start">0.8</text>
+<text x="136" y="115" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#1e293b" text-anchor="end">Forgery checks</text>
+<path d="M282 102h117.0a4 4 0 0 1 4 4v9a4 4 0 0 1 -4 4h-117.0z" fill="#cbd5e1"/>
+<text x="411" y="115" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="start">1.1</text>
+<text x="136" y="144" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#1e293b" text-anchor="end">Liveness</text>
+<path d="M282 131h62.0a4 4 0 0 1 4 4v9a4 4 0 0 1 -4 4h-62.0z" fill="#cbd5e1"/>
+<text x="356" y="144" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="start">0.6</text>
+<text x="136" y="173" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#1e293b" text-anchor="end">Face match</text>
+<path d="M370 160h29.0a4 4 0 0 1 4 4v9a4 4 0 0 1 -4 4h-29.0z" fill="#cbd5e1"/>
+<text x="411" y="173" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="start">0.3</text>
+<text x="136" y="202" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#1e293b" text-anchor="end">Watchlists</text>
+<path d="M370 189h51.0a4 4 0 0 1 4 4v9a4 4 0 0 1 -4 4h-51.0z" fill="#cbd5e1"/>
+<text x="433" y="202" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="start">0.5</text>
+<text x="136" y="231" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#1e293b" text-anchor="end">Official register</text>
+<path d="M370 218h194.0a4 4 0 0 1 4 4v9a4 4 0 0 1 -4 4h-194.0z" fill="#4f46e5"/>
+<text x="576" y="231" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="600" fill="#1e293b" text-anchor="start">1.8</text>
+<text x="136" y="260" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#1e293b" text-anchor="end">Decision</text>
+<path d="M568 247h7.0a4 4 0 0 1 4 4v9a4 4 0 0 1 -4 4h-7.0z" fill="#4f46e5"/>
+<text x="587" y="260" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="600" fill="#1e293b" text-anchor="start">0.1</text>
+<rect x="150" y="282" width="12" height="12" rx="3" fill="#4f46e5"/>
+<text x="169" y="292" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#1e293b" text-anchor="start">decides the waiting time: 3.9 seconds</text>
+<rect x="150" y="304" width="12" height="12" rx="3" fill="#cbd5e1"/>
+<text x="169" y="314" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#1e293b" text-anchor="start">runs at the same time (one after another: 6.4 seconds)</text>
+</svg>

@@ -1,102 +1,70 @@
-# Sanctions Screening
-
-## Definition
-
-**Sanctions screening** is the process of checking customers, transactions, and counterparties against lists of individuals, entities, and countries that are subject to economic sanctions imposed by governments and international bodies. It is a **legal obligation** — transacting with sanctioned parties can result in criminal prosecution.
-
+---
+description: "Sanctions screening compares customers and payments with official lists of people, companies, ships and countries that you may not do business with."
 ---
 
-## Major Sanctions Lists
+# Sanctions screening
 
-| List | Maintained By | Scope | Update Frequency |
-|------|-------------|-------|-----------------|
-| **OFAC SDN** | US Treasury | Blocked persons/entities — US sanctions | Multiple times per week |
-| **UN Consolidated** | UN Security Council | Global — binding on all UN members | As resolutions are passed |
-| **EU Sanctions** | European Commission | EU-wide sanctions | As regulations are adopted |
-| **UK HMT** | HM Treasury | UK financial sanctions | Regularly updated |
-| **OFAC Sectoral** | US Treasury | Sector-specific restrictions (Russia, Iran) | As policies change |
-| **BIS Entity List** | US Commerce Dept | Export control restrictions | Periodically |
+**Sanctions screening** compares customers and payments with official lists of people, companies, ships and countries that you may not do business with. Unlike most KYC rules, this one is not risk-based. Serving a listed person is illegal, whatever the amount.
 
----
+## The main lists
 
-## How Sanctions Screening Works in eKYC
+| List | Published by | Applies to |
+|------|--------------|------------|
+| **UN Security Council list** | United Nations | All UN members, through national law |
+| **SDN and other OFAC lists** | US Treasury | US persons, and anyone using US dollars or the US financial system |
+| **EU consolidated list** | European Union | People and companies in the EU |
+| **UK Sanctions List** | UK government | People and companies in the UK |
+| **India** | Ministry of Home Affairs and the UN lists | Regulated entities in India |
+
+Banks with international payments usually screen against all of them.
+
+**Look at owners too.** Under US rules a company is blocked when listed persons own 50% or more of it together, even if the company itself is on no list. The EU and the UK have similar rules and also look at control.
+
+## How screening works
 
 ```mermaid
 graph TD
-    A[Customer Data<br/>Name, DOB, Nationality, Address] --> B[Screening Engine]
-
-    B --> C[Exact Match Search]
-    B --> D[Fuzzy Match Search<br/>Jaro-Winkler, Soundex, Levenshtein]
-    B --> E[Alias Search]
-    B --> F[Phonetic Search]
-
-    C & D & E & F --> G{Results}
-    G -->|No match| H[✅ Clear]
-    G -->|Potential match| I[Match score + details]
-
-    I --> J[Analyst Review]
-    J -->|False positive| H
-    J -->|True positive| K[🚨 BLOCK]
-
-    K --> L[Reject/freeze account]
-    K --> M[File SAR/report to authority]
-    K --> N[Preserve all records]
-
-    style K fill:#e53935,color:#fff
-    style H fill:#2E7D32,color:#fff
+    A["Name, date of birth,<br/>country, ID number"] --> B["Clean and compare<br/>names, aliases, spellings"]
+    B -->|"no match"| C["Continue"]
+    B -->|"possible match"| D["Trained analyst<br/>compares the details"]
+    D -->|"different person"| E["Clear and record why"]
+    D -->|"same person"| F["Freeze, do not proceed,<br/>report to the authority"]
+    style C fill:#10b98126,stroke:#10b981
+    style E fill:#10b98126,stroke:#10b981
+    style D fill:#f59e0b26,stroke:#f59e0b
+    style F fill:#f43f5e26,stroke:#f43f5e
 ```
 
-### Screening Triggers
+A possible match is a question, not an answer. Hold the account, but do not tell the customer "you are on a sanctions list".
 
-| When to Screen | Details |
-|---------------|---------|
-| **Onboarding** | Every new customer, every new account |
-| **Transactions** | Real-time screening of payment beneficiaries |
-| **List updates** | Re-screen entire customer base when lists are updated |
-| **Periodic batch** | Regular re-screening (daily/weekly) of all customers |
-| **Trigger events** | Name changes, new adverse media, geographic changes |
+## When to screen
 
-### Fuzzy Matching Algorithms
+- Before the account opens
+- Before a payment leaves or is credited, including the other party
+- **When a list changes:** screen the whole customer base again, at least daily
+- When a customer's name, owner or country changes
 
-| Algorithm | How It Works | Best For |
-|-----------|-------------|----------|
-| **Jaro-Winkler** | Character-level similarity, weighted toward prefix | Typos, minor spelling variations |
-| **Soundex** | Phonetic encoding of names | Names that sound alike but spelled differently |
-| **Levenshtein** | Edit distance (insertions, deletions, substitutions) | General name similarity |
-| **Double Metaphone** | Advanced phonetic algorithm | Cross-language phonetic matching |
-| **Token-based** | Compare name tokens regardless of order | Different name orderings (family name first vs last) |
+## Matching names
 
----
+| Method | Good for |
+|--------|----------|
+| **Edit distance** (Levenshtein, Jaro-Winkler) | Typing errors and small differences |
+| **Sound-based** (Double Metaphone and similar) | Names that sound alike |
+| **Word order** | "Kumar Anil" and "Anil Kumar" |
+| **Transliteration tables** | Names from Arabic, Cyrillic, Chinese or Indian scripts |
+| **Known aliases** | Other names on the list itself |
 
-## Sanctions Compliance Requirements
+The match threshold decides the workload. A strict one misses spelling variants, a loose one floods the analysts. Test it with names you know should match, and keep the test set.
 
-| Requirement | Details |
-|-------------|---------|
-| **Real-time screening** | Payment screening must happen before transaction executes |
-| **100% coverage** | Every customer, every transaction — no exceptions |
-| **List currency** | Must use most current version of all applicable lists |
-| **Record keeping** | All screening results and decisions must be retained |
-| **Escalation** | True hits must be escalated immediately to compliance |
-| **Blocking** | Confirmed sanctioned party's assets must be frozen immediately |
-| **Reporting** | Report to relevant authority (OFAC, HMT, etc.) within required timeframe |
+!!! success "Key takeaways"
+    - Sanctions rules are strict. There is no low-risk exception.
+    - Screen again whenever the lists change, not only at onboarding.
+    - Check the owners, because a clean company name can hide a listed owner.
+    - A hit goes to a trained person, and the reason for every decision is stored.
 
----
-
-## Key Takeaways
-
-!!! success "Summary"
-    - Sanctions screening is a **legal obligation** — transacting with sanctioned parties is a criminal offense
-    - Must screen against **multiple lists** (OFAC, UN, EU, UK HMT) simultaneously
-    - **Fuzzy matching** is essential — names are transliterated, misspelled, and aliased
-    - Screening happens at **onboarding, every transaction, and on list updates**
-    - **True hits require immediate action** — freeze assets, file reports, block transactions
-    - **False positive management** is a major operational challenge — good algorithms reduce this burden
-
----
-
-## Related Articles
-
-- **Previous**: [← Politically Exposed Persons (PEP)](pep-politically-exposed-persons.md)
-- **Next**: [Adverse Media Screening →](adverse-media-screening.md)
-- [Anti-Money Laundering (AML)](aml-anti-money-laundering.md)
-- [FATF](fatf-financial-action-task-force.md)
+<div class="ek-next" markdown>
+[Politically exposed persons](pep-politically-exposed-persons.md)
+[Adverse media](adverse-media-screening.md)
+[Terrorism financing](cft-combating-financing-of-terrorism.md)
+[Beneficial owners](ubo-ultimate-beneficial-owner.md)
+</div>

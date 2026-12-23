@@ -1,59 +1,59 @@
-# 3D Mask Attacks
-
-## Definition
-
-**3D mask attacks** use physical three-dimensional replicas of a victim's face to defeat liveness detection. These are the most sophisticated presentation attacks, ranging from cheap paper-craft to expensive custom silicone.
-
+---
+description: "A mask gives a fake face the one thing a print does not have: real depth."
 ---
 
-## Mask Types
+# 3D mask attacks
 
-| Type | Material | Cost | Realism | Detection Difficulty |
-|------|----------|------|---------|---------------------|
-| **Paper-craft** | Folded/curved paper | $5-20 | Low | Easy-Medium |
-| **3D-printed (rigid)** | PLA/resin | $50-200 | Medium | Medium |
-| **Resin cast** | Polyurethane resin | $100-500 | Medium-High | Hard |
-| **Silicone (custom)** | Medical-grade silicone | $300-3,000 | Very High | Very Hard |
-| **Transparent overlay** | Thin silicone over real face | $200-1,000 | High | Very Hard |
+A mask gives a fake face the one thing a print does not have: **real depth**. Depth sensors and head-turn tests lose their value, and the system has to judge the material and the movement of the face.
 
----
+## Types of masks
 
-## Detection Approaches
+| Type | Made from | Effort | Looks like skin? |
+|------|-----------|--------|------------------|
+| **Paper mask** | Printed and folded paper | Low | No |
+| **3D print, painted** | Plastic or resin | Medium | From a distance |
+| **Resin mask** | Cast from a model of the face | Medium | Fairly |
+| **Latex or silicone mask** | Flexible, covers head or face | High | Yes, in still photos very much |
+| **Partial silicone pieces** | Nose, chin, eyebrows | High | Yes |
 
-| Method | What It Detects | Hardware Needed |
-|--------|----------------|-----------------|
-| **Material analysis** | Skin vs silicone/resin reflectance | RGB camera |
-| **Thermal imaging** | Masks don't emit body heat | Thermal camera |
-| **NIR sub-surface scattering** | Light passes through skin differently than synthetic materials | NIR sensor |
-| **Micro-expression analysis** | Masks limit expression range and speed | RGB camera + temporal analysis |
-| **Eye movement tracking** | Rigid masks restrict natural eye movement | High-fps camera |
-| **Depth sensing** | Detect mask edges, seams, unnatural depth | Structured light / ToF sensor |
+A good mask of a specific person needs photos from several sides or a 3D scan, plus time and money. That is why masks are rare in mass fraud and relevant for valuable targets.
 
----
+## What gives a mask away
 
-## Datasets for 3D Mask Research
+| Clue | Works with a normal camera? |
+|------|------------------------------|
+| **Movement:** stiff cheeks, eyes and mouth that do not move together | Yes, in video |
+| **Edges:** gaps around eyes, lips and neck | Yes, at good resolution |
+| **Surface:** too even, no pores, unusual shine | Yes, with training data |
+| **Pulse:** tiny color changes from blood flow | Only with a steady, well-lit video |
+| **Infrared:** skin and silicone reflect it differently | Needs an infrared camera |
+| **Heat:** a mask is colder, or warms up unevenly | Needs a thermal camera |
 
-| Dataset | Mask Types | Key Feature |
-|---------|-----------|-------------|
-| **HiFiMask** | Resin, plaster, transparent | Most realistic, 54K videos |
-| **WMCA** | Rigid, flexible, paper-craft | Multi-spectral (RGB+Depth+NIR+Thermal) |
-| **3DMAD** | Paper-craft 3D masks | Early 3D mask dataset |
-| **SiW-M** | Various mask categories | Part of larger multi-attack dataset |
+On customers' own phones you only have the normal camera. Movement and surface, learned from many mask videos, are the realistic defense. Higher risk cases can move to a supervised place with [special sensors](multi-spectral-liveness.md).
 
----
+## Datasets with masks
 
-## Key Takeaways
+| Dataset | Content |
+|---------|---------|
+| **HiFiMask** (2021) | 54,600 videos, 75 people, 225 masks from plaster, resin and transparent material |
+| **WMCA** (2019) | Masks and other attacks, recorded in color, depth, infrared and heat |
+| **SiW-M** (2019) | 13 attack types, including several kinds of masks |
+| **3DMAD** (2013) | 17 people with hard resin masks, color and depth |
 
-!!! success "Summary"
-    - 3D masks are **rare but dangerous** — silicone masks can defeat many RGB-only liveness systems
-    - **Multi-spectral sensors** (NIR, thermal, depth) significantly improve mask detection
-    - **iBeta Level 2** specifically tests against 3D mask attacks
-    - **HiFiMask** dataset provides the most realistic mask attack data for research
+They are for research. A commercial model needs its own masks or a license.
 
----
+## How laboratories test it
 
-## Related Articles
+iBeta includes 3D-printed, resin and latex masks at **level 2**, and hyper-realistic masks at **level 3**. See [iBeta PAD testing](ibeta-certification.md).
 
-- [Presentation Attack Types](presentation-attack-types.md)
-- [Multi-Spectral Liveness](multi-spectral-liveness.md)
-- [iBeta Certification](ibeta-certification.md)
+!!! success "Key takeaways"
+    - Depth alone does not stop masks.
+    - Video beats a single photo, because masks move badly.
+    - Rare, but aimed at valuable accounts. Plan a step-up for them.
+
+<div class="ek-next" markdown>
+[Attack types](presentation-attack-types.md)
+[Infrared, depth and thermal](multi-spectral-liveness.md)
+[iBeta PAD testing](ibeta-certification.md)
+[Datasets](liveness-datasets.md)
+</div>

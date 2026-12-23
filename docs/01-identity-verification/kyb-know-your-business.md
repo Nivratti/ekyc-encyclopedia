@@ -1,129 +1,85 @@
-# KYB — Know Your Business
-
-## Definition
-
-**KYB (Know Your Business)** is the process of verifying the identity and legitimacy of a business entity before establishing a financial relationship. While KYC focuses on individuals, KYB addresses the more complex task of verifying companies, their ownership structures, directors, and beneficial owners.
-
+---
+description: "Know Your Business (KYB) checks a company the way KYC checks a person."
 ---
 
-## Why KYB is More Complex Than KYC
+# Know Your Business (KYB)
+
+**Know Your Business (KYB)** checks a company the way KYC checks a person. It is harder, because you have to verify the company, the people who run it and the people who really own it.
+
+## What has to be checked
 
 ```mermaid
 graph TD
-    A[Individual KYC] --> B[Verify 1 person<br/>1 ID document + 1 selfie]
-
-    C[Business KYB] --> D[Verify the entity<br/>Registration, licenses]
-    C --> E[Verify directors<br/>Individual KYC on each]
-    C --> F[Identify UBOs<br/>Ownership chain investigation]
-    C --> G[Verify authorized signatories]
-    C --> H[Understand business activity]
-    C --> I[Assess source of funds]
-
-    style A fill:#2E7D32,color:#fff
-    style C fill:#e53935,color:#fff
+    A["Company applies"] --> B["The company<br/>registered, active, licensed"]
+    A --> C["The people in charge<br/>directors, signatories"]
+    A --> D["The real owners<br/>beneficial owners"]
+    A --> E["The business<br/>activity, countries, money flow"]
+    B --> F["Screen the company<br/>and every person"]
+    C --> F
+    D --> F
+    E --> F
+    F --> G{"Risk decision"}
+    style G fill:#6366f126,stroke:#6366f1
 ```
 
----
+## Typical evidence
 
-## KYB Verification Process
+| Document or source | What it proves |
+|--------------------|----------------|
+| Extract from the company register | The company exists and is active |
+| Articles or memorandum of association | Purpose and rules |
+| Shareholder register, ownership chart | Who holds the shares |
+| Declaration of beneficial owners | Who owns or controls it in the end |
+| Board resolution or power of attorney | Who may act for the company |
+| Tax registration, licences | It may do this business |
+| Accounts | The business is real and has this size |
+| KYC of directors, owners and signatories | The people are who they claim to be |
+
+Take register data directly from the register where possible. An uploaded PDF can be edited.
+
+## Follow the ownership chain
+
+Multiply the shares along the chain to find the real holding:
 
 ```mermaid
 graph TD
-    A[Business Account Application] --> B[Entity Verification]
-    B --> B1[Company registration check<br/>MCA, Companies House, SEC]
-    B --> B2[Legal status verification<br/>Active, dormant, struck off]
-    B --> B3[License verification<br/>Industry-specific permits]
-
-    B1 & B2 & B3 --> C[Ownership Structure]
-    C --> C1[Identify all shareholders]
-    C --> C2[Trace to UBOs - 25%+ ownership]
-    C --> C3[Identify controlling persons]
-
-    C1 & C2 & C3 --> D[Individual KYC on Key Persons]
-    D --> D1[KYC on all directors]
-    D --> D2[KYC on all UBOs]
-    D --> D3[KYC on authorized signatories]
-
-    D1 & D2 & D3 --> E[Screening]
-    E --> E1[Sanctions check - entity + individuals]
-    E --> E2[PEP check on all individuals]
-    E --> E3[Adverse media on entity + individuals]
-
-    E1 & E2 & E3 --> F[Risk Assessment]
-    F --> G{Decision}
-
-    style A fill:#4051B5,color:#fff
+    T["Target company"]
+    B["Company B<br/>holds 60% of Target"] --> T
+    X["Person X<br/>holds 25% of Target"] --> T
+    R["Trust T<br/>holds 15% of Target"] --> T
+    C["Company C<br/>holds 80% of B"] --> B
+    Y["Person Y<br/>holds 20% of B"] --> B
+    Z["Person Z<br/>holds 100% of C"] --> C
+    style Z fill:#6366f126,stroke:#6366f1
+    style X fill:#6366f126,stroke:#6366f1
 ```
 
-### Documents Required
+| Person | Calculation | Real holding | Beneficial owner? |
+|--------|-------------|--------------|-------------------|
+| **Z** | 100% × 80% × 60% | 48% | Yes, everywhere |
+| **X** | direct | 25% | Yes where the limit is "25% or more" or lower |
+| **Y** | 20% × 60% | 12% | Only with a 10% limit, as in India |
+| **Trust T** | direct | 15% | Look behind the trust when it passes the limit |
 
-| Document | Purpose |
-|----------|---------|
-| **Certificate of Incorporation** | Proves entity legally exists |
-| **Memorandum & Articles of Association** | Business purpose, shareholder rights |
-| **Board resolution** | Authorization to open account |
-| **Shareholder register** | Identify all owners |
-| **UBO declaration** | Declare beneficial owners (25%+ threshold) |
-| **Financial statements** | Assess business activity and SOF |
-| **Trade licenses** | Industry-specific authorization |
-| **GST/VAT certificate** | Tax registration proof |
-| **Directors' KYC** | Individual identity verification for each director |
+Ownership is only half of the test. A person who controls the company by other means, for example through voting rights or a contract, is also a beneficial owner. See [beneficial owners](ubo-ultimate-beneficial-owner.md) for the limits in each country.
 
----
+## Warning signs
 
-## Complex Ownership Structures
+- A chain of companies without a business reason
+- Nominee directors or an address shared by hundreds of companies
+- A new company with very large expected volume
+- Owners who change shortly before the application
+- A business activity that does not fit the website, the staff or the accounts
 
-The main challenge of KYB — tracing who really owns and controls the entity:
+!!! success "Key takeaways"
+    - KYB covers the company, the people in charge, the owners and the business itself.
+    - Follow the chain until you reach a natural person.
+    - Use register data directly and compare it with what the customer says.
+    - Repeat the check when ownership changes, not only at fixed dates.
 
-```mermaid
-graph TD
-    A[Target Company] --> B[Shareholder: Company B - 60%]
-    A --> C[Shareholder: Individual X - 25%]
-    A --> D[Shareholder: Trust T - 15%]
-
-    B --> E[Shareholder: Company C - 80%]
-    B --> F[Shareholder: Individual Y - 20%]
-
-    E --> G["UBO: Individual Z - 80% of C<br/>= 80% × 60% = 48% of Target<br/>✅ UBO (> 25%)"]
-
-    C --> H["UBO: Individual X - 25%<br/>✅ UBO (= 25%)"]
-
-    D --> I[Trustee: Individual W]
-    I --> J["Controlling Person<br/>⚠️ May be UBO depending on trust terms"]
-
-    style G fill:#e53935,color:#fff
-    style H fill:#e53935,color:#fff
-```
-
----
-
-## KYB by Jurisdiction
-
-| Jurisdiction | UBO Threshold | Key Registry | Special Requirements |
-|-------------|--------------|-------------|---------------------|
-| **India (RBI)** | 25% or controlling interest | MCA (Ministry of Corporate Affairs) | UBO declaration mandatory |
-| **EU (AMLD)** | 25% + 1 share | National UBO registers (public) | Public UBO register access |
-| **USA** | 25% equity + 1 control person | FinCEN BOI (from 2024) | Corporate Transparency Act |
-| **UK** | 25% + significant control | Companies House PSC Register | Public PSC register |
-| **Singapore** | 25% or significant interest | ACRA | Registrable Controllers register |
-
----
-
-## Key Takeaways
-
-!!! success "Summary"
-    - KYB is **significantly more complex** than individual KYC — entities, ownership chains, multiple individuals
-    - **UBO identification** (tracing to 25%+ natural person owners) is the hardest and most important part
-    - **Individual KYC must be performed** on all directors, UBOs, and authorized signatories
-    - **Complex structures** (holding companies, trusts, nominees) are used to obscure ownership — KYB must penetrate these
-    - **Corporate Transparency Act** (US) and **public UBO registers** (EU) are making ownership data more accessible
-
----
-
-## Related Articles
-
-- **Previous**: [← Re-KYC](re-kyc-periodic-reverification.md)
-- **Next**: [KYT — Know Your Transaction →](kyt-know-your-transaction.md)
-- [Ultimate Beneficial Owner (UBO)](ubo-ultimate-beneficial-owner.md)
-- [Customer Due Diligence (CDD)](cdd-customer-due-diligence.md)
-- [Enhanced Due Diligence (EDD)](edd-enhanced-due-diligence.md)
+<div class="ek-next" markdown>
+[Beneficial owners](ubo-ultimate-beneficial-owner.md)
+[Enhanced due diligence](edd-enhanced-due-diligence.md)
+[Sanctions screening](sanctions-screening.md)
+[Source of funds and wealth](sof-sow-source-of-funds-wealth.md)
+</div>

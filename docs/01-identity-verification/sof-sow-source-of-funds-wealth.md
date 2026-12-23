@@ -1,111 +1,67 @@
-# Source of Funds / Source of Wealth (SOF/SOW)
-
-## Definition
-
-**Source of Funds (SOF)** and **Source of Wealth (SOW)** are two related but distinct concepts in KYC/AML compliance that help financial institutions understand where a customer's money comes from.
-
-- **SOF**: Where the money for a specific transaction or account originates
-- **SOW**: How the customer accumulated their total wealth over their lifetime
-
+---
+description: "Source of funds asks where the money for this account or payment comes from. Source of wealth asks how the customer became as wealthy as they are."
 ---
 
-## SOF vs SOW
+# Source of funds and source of wealth
 
-| Aspect | Source of Funds (SOF) | Source of Wealth (SOW) |
-|--------|---------------------|----------------------|
-| **Question answered** | Where did THIS money come from? | How did you become wealthy? |
-| **Scope** | Specific transaction or deposit | Lifetime wealth accumulation |
-| **When required** | All CDD (basic level) | Primarily during EDD |
-| **Evidence** | Bank statement, salary slip, sale deed | Career history, business profits, inheritance |
-| **Example** | "This ₹10L deposit came from property sale" | "I built wealth through 20 years in IT industry + property investments" |
+**Source of funds** asks where the money for this account or payment comes from. **Source of wealth** asks how the customer became as wealthy as they are. Both questions exist for the same reason: a plausible answer with evidence is hard to give for criminal money.
 
----
+## Two different questions
 
-## SOF/SOW Verification
+| | Source of funds | Source of wealth |
+|---|-----------------|------------------|
+| **Question** | Where did this money come from? | How did you build your total wealth? |
+| **Scope** | One account or transaction | A whole life |
+| **Needed for** | Higher risk, unusual or large transactions | Mainly foreign PEPs and private banking |
+| **Example** | "₹10 lakh from the sale of a car and savings" | "20 years as a surgeon, two flats, an inheritance" |
 
-### Common Sources of Funds
+Knowing the funds does not explain the wealth. A clean bank transfer from another bank only shows the last step.
 
-| Source | Acceptable Evidence |
-|--------|-------------------|
-| **Employment income** | Salary slips, employment contract, bank statements showing regular credits |
-| **Business income** | Financial statements, tax returns, business bank statements |
-| **Property sale** | Sale deed, settlement statement, property records |
-| **Investment returns** | Brokerage statements, dividend records, capital gains statements |
-| **Inheritance** | Will, probate documents, estate settlement records |
-| **Gift** | Gift deed, donor's SOF (may require donor KYC) |
-| **Loan proceeds** | Loan agreement, disbursement records |
-| **Government benefits** | Benefit award letters, payment records |
+## Evidence that works
 
-### SOW Investigation (for EDD)
+| Origin | Good evidence |
+|--------|---------------|
+| **Salary** | Payslips, employment contract, regular bank credits |
+| **Business** | Accounts, tax returns, dividend records |
+| **Property** | Sale deed and matching payment |
+| **Investments** | Broker statements, sale confirmations |
+| **Inheritance** | Probate document or will, estate statement |
+| **Gift** | Gift deed, and the origin of the giver's money |
+| **Loan** | Loan contract and payout record |
+| **Crypto** | Exchange statements, wallet history, purchase records |
+
+## Check whether it fits
 
 ```mermaid
-graph TD
-    A[SOW Investigation] --> B[Career History]
-    A --> C[Business Ownership]
-    A --> D[Investment Portfolio]
-    A --> E[Real Estate Holdings]
-    A --> F[Inheritance / Family Wealth]
-
-    B --> B1[Job history, senior positions,<br/>estimated lifetime earnings]
-    C --> C1[Business financial statements,<br/>ownership history, exits/sales]
-    D --> D1[Investment account statements,<br/>capital gains history]
-    E --> E1[Property records,<br/>purchase history, valuations]
-    F --> F1[Inheritance documentation,<br/>family business background]
-
-    B1 & C1 & D1 & E1 & F1 --> G[Wealth Profile]
-    G --> H{Consistent with account activity?}
-    H -->|Yes| I[SOW verified]
-    H -->|No| J[Further investigation needed]
-
-    style G fill:#4051B5,color:#fff
-    style J fill:#e53935,color:#fff
+graph LR
+    A["Customer explains"] --> B["Collect evidence"]
+    B --> C{"Do story, documents<br/>and amounts fit?"}
+    C -->|"yes"| D["Record the reasoning"]
+    C -->|"partly"| E["Ask again,<br/>be specific"]
+    E --> B
+    C -->|"no"| F["Escalate, consider<br/>a report"]
+    style D fill:#10b98126,stroke:#10b981
+    style E fill:#f59e0b26,stroke:#f59e0b
+    style F fill:#f43f5e26,stroke:#f43f5e
 ```
 
----
+You do not have to rebuild a person's life to the last rupee. The goal is a picture that a neutral reader finds plausible.
 
-## When SOF/SOW is Required
+## Warning signs
 
-| Scenario | SOF Required | SOW Required |
-|----------|-------------|-------------|
-| **Standard CDD** | Yes (basic) | No |
-| **EDD — PEP** | Yes (detailed) | Yes |
-| **EDD — High-risk country** | Yes (detailed) | Yes |
-| **Large/unusual transaction** | Yes | Possibly |
-| **Private banking** | Yes (detailed) | Yes |
-| **Cash-intensive business** | Yes (detailed) | Yes |
-| **Complex structures** | Yes (detailed) | Yes |
+- The answer changes, or stays vague after a second question
+- Income and deposits do not match
+- Money arrives from people with no clear relation to the customer
+- Documents look edited, or come from an issuer nobody can reach
+- A sudden jump in wealth without an event that explains it
 
----
+!!! success "Key takeaways"
+    - Funds explain one payment, wealth explains the person.
+    - Ask for both when the customer is a foreign PEP or otherwise high risk.
+    - Judge whether story, documents and amounts fit together, and write down why.
 
-## Red Flags
-
-| Red Flag | Concern |
-|----------|---------|
-| **Unable to explain SOF** | Customer cannot articulate where funds came from |
-| **SOF inconsistent with profile** | Low-income person making large deposits |
-| **Funds from high-risk jurisdiction** | Without clear business purpose |
-| **Third-party funding** | Someone else deposits into customer's account |
-| **Reluctance to provide documentation** | Customer avoids providing evidence |
-| **SOW doesn't match lifestyle** | Declared wealth doesn't match observed spending patterns |
-| **Sudden wealth** | Cannot explain rapid wealth accumulation |
-
----
-
-## Key Takeaways
-
-!!! success "Summary"
-    - **SOF** (where THIS money came from) is required for all CDD; **SOW** (lifetime wealth) is required for EDD
-    - Both must be **documented with evidence** — self-declaration alone is insufficient for high-risk
-    - **Red flags** include inability to explain funds, inconsistency with profile, and third-party funding
-    - SOF/SOW verification is one of the **most labor-intensive** parts of EDD — hard to automate
-    - Getting SOF/SOW right is critical — it's one of the most common AML compliance failures
-
----
-
-## Related Articles
-
-- **Previous**: [← Ultimate Beneficial Owner (UBO)](ubo-ultimate-beneficial-owner.md)
-- **Back to section**: [Identity Verification & Compliance](index.md)
-- [Enhanced Due Diligence (EDD)](edd-enhanced-due-diligence.md)
-- [Customer Due Diligence (CDD)](cdd-customer-due-diligence.md)
-- [Anti-Money Laundering (AML)](aml-anti-money-laundering.md)
+<div class="ek-next" markdown>
+[Enhanced due diligence](edd-enhanced-due-diligence.md)
+[Politically exposed persons](pep-politically-exposed-persons.md)
+[Know Your Transaction](kyt-know-your-transaction.md)
+</div>

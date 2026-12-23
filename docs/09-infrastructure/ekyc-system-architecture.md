@@ -1,85 +1,66 @@
-# eKYC System Architecture
-
-## Definition
-
-The end-to-end system architecture for a production eKYC platform — from client SDK through API gateway, processing pipeline, decision engine, and storage.
-
+---
+description: "An eKYC system has few parts, but they handle very sensitive data and depend on services you do not control."
 ---
 
-## Reference Architecture
+# System architecture
+
+An eKYC system has few parts, but they handle very sensitive data and depend on services you do not control. A good structure keeps the parts separate, runs independent checks at the same time and survives the failure of any one of them.
+
+## The parts
 
 ```mermaid
 graph TD
-    subgraph Client
-        A[Mobile SDK / Web SDK]
-    end
-
-    subgraph "API Layer"
-        B[API Gateway<br/>Rate limiting, auth, routing]
-        C[Session Service<br/>State management]
-    end
-
-    subgraph "Processing Pipeline"
-        D[Message Queue<br/>Kafka / SQS]
-        E[Orchestrator<br/>Workflow engine]
-
-        F[Face Service<br/>Detection, liveness, recognition]
-        G[Document Service<br/>OCR, forensics, classification]
-        H[Screening Service<br/>Sanctions, PEP, adverse media]
-        I[Database Verification<br/>Government API calls]
-    end
-
-    subgraph "Decision & Storage"
-        J[Decision Engine<br/>Rules + ML scoring]
-        K[Review Queue<br/>Manual review cases]
-        L[Data Store<br/>Encrypted images, results]
-        M[Vector DB<br/>Face deduplication]
-    end
-
-    subgraph "Notifications"
-        N[Webhook Service<br/>Async result delivery]
-    end
-
-    A --> B --> C
-    C --> D --> E
-    E --> F & G & H & I
-    F & G & H & I --> J
-    J --> K & L & N
-    F --> M
-
-    style E fill:#4051B5,color:#fff
-    style J fill:#2E7D32,color:#fff
+    A["App or browser<br/>with SDK"] --> B["API and sessions"]
+    B --> C["Orchestrator"]
+    C --> D["Document service"]
+    C --> E["Face service"]
+    C --> F["Registers and<br/>watchlists"]
+    D --> G["Decision engine"]
+    E --> G
+    F --> G
+    G --> H["Result and<br/>notification"]
+    G --> I["Review queue"]
+    style C fill:#6366f126,stroke:#6366f1
 ```
 
-## Service Responsibilities
+| Part | Job | Grows with |
+|------|-----|------------|
+| **API and sessions** | Checks who is calling, creates sessions, accepts uploads | Requests |
+| **Orchestrator** | Knows which step is next, repeats failed steps, watches time limits | Open sessions |
+| **Document and face services** | Run the models | Photos, needs graphics or strong processors |
+| **Registers and watchlists** | One adapter per outside service | Speed of the outside service |
+| **Decision engine** | [Rules and thresholds](../05-onboarding-workflow/decision-engine-architecture.md) | Hardly ever a bottleneck |
+| **Storage** | Encrypted photos, results and [audit logs](audit-logging-compliance.md), kept apart | Time |
 
-| Service | Technology | Scaling |
-|---------|-----------|---------|
-| **API Gateway** | Kong, AWS API Gateway, Nginx | Horizontal (stateless) |
-| **Session Service** | Redis + PostgreSQL | Horizontal + replicated cache |
-| **Message Queue** | Kafka (high-volume), SQS (simpler) | Partitioned |
-| **Face Service** | Python + Triton on GPU | GPU auto-scaling |
-| **Document Service** | Python + Triton on GPU | GPU auto-scaling |
-| **Screening Service** | REST client to external APIs | Horizontal |
-| **Decision Engine** | Rules engine + ML model | Horizontal (CPU) |
-| **Vector DB** | Milvus / FAISS | Sharded by volume |
-| **Data Store** | S3 (images) + PostgreSQL (metadata) | Standard cloud scaling |
+## Principles
 
----
+1. **The server decides.** The app sends evidence and shows the result.
+2. **Services without memory.** The state of a session lives in the database, so any instance can continue.
+3. **Independent steps run in parallel.** See [performance](performance-optimization.md).
+4. **Every step can be repeated** without damage. Networks fail, and messages arrive twice.
+5. **Photos travel once.** Services exchange a reference, not the image.
+6. **Unavailable is not passed.** If a mandatory check cannot run, the case waits.
+7. **Versions everywhere:** model, threshold, rule set and watchlist belong to each result.
 
-## Key Takeaways
+## Answer at once or later?
 
-!!! success "Summary"
-    - **Microservices architecture** with message queue enables independent scaling of GPU-heavy services
-    - **Orchestrator** manages the verification workflow — parallel execution of face + document + screening
-    - **Face and Document services** are GPU-bound — scale independently based on queue depth
-    - **Decision Engine** aggregates all signals — configurable rules per client
-    - All data **encrypted at rest and in transit** — compliance requirement
+<div class="ek-outcomes ek-outcomes--two">
+<div class="ek-outcome ek-outcome--info"><span class="ek-outcome__title">At once</span><p>The caller waits a few seconds. Good for single checks such as a face match.</p></div>
+<div class="ek-outcome ek-outcome--info"><span class="ek-outcome__title">Later</span><p>The caller gets a session ID and a <a href="../../05-onboarding-workflow/webhook-callback-architecture/">notification</a>. Necessary for complete onboarding with registers and review.</p></div>
+</div>
 
----
+## A small start
 
-## Related Articles
+One application, one PostgreSQL database, one object store and one queue can handle thousands of checks a day. Keep the parts separate **inside the code**. Then you can [split them later](microservices-vs-monolith.md) when there is a reason.
 
-- [Cloud Architecture for eKYC](cloud-architecture-ekyc.md)
-- [GPU Infrastructure](gpu-infrastructure.md)
-- [Microservices vs Monolith](microservices-vs-monolith.md)
+!!! success "Key takeaways"
+    - An orchestrator, independent services and one decision engine.
+    - Pass references instead of images, and make every step repeatable.
+    - Start small, with clear borders in the code.
+
+<div class="ek-next" markdown>
+[Vendor orchestration](../05-onboarding-workflow/vendor-orchestration.md)
+[API design](../05-onboarding-workflow/api-design-ekyc.md)
+[Security architecture](security-architecture.md)
+[Microservices or monolith](microservices-vs-monolith.md)
+</div>

@@ -1,45 +1,47 @@
-# Foundation Models for eKYC
-
-## Definition
-
-**Foundation models** are large-scale pre-trained models (CLIP, DINOv2, SAM, GPT-4V) that provide general-purpose representations applicable across eKYC tasks — sometimes with zero or few-shot capability.
-
+---
+description: "A foundation model has learned from enormous amounts of images or text and can be used for many tasks."
 ---
 
-## Relevant Foundation Models
+# Foundation models
 
-| Model | Type | eKYC Application |
-|-------|------|-----------------|
-| **CLIP** | Vision-language | Zero-shot document classification, text-image matching |
-| **DINOv2** | Self-supervised vision | General feature backbone for liveness, recognition, forensics |
-| **SAM** | Segmentation | Document segmentation, face segmentation |
-| **GPT-4V / Claude Vision** | Multimodal LLM | Document understanding, quality assessment, anomaly description |
-| **FLIP-MCL** | Face anti-spoofing specific | Domain-generalized liveness using CLIP features |
+A **foundation model** has learned from enormous amounts of images or text and can be used for many tasks. For a team without millions of labeled IDs this is a great shortcut, as long as you know what it can and cannot do.
 
-## Foundation Model Approaches
+## Types and use
 
-| Approach | How It Works |
-|----------|-------------|
-| **Feature extraction** | Use frozen foundation model as feature backbone + train task-specific head |
-| **Fine-tuning** | Adapt foundation model to eKYC task with LoRA/adapter layers |
-| **Zero-shot** | Use foundation model directly without task-specific training |
-| **Prompt engineering** | For LLMs: describe the task in natural language |
+| Type | Examples | Use in eKYC |
+|------|----------|-------------|
+| **Image features** | DINOv2, DINOv3 | Base for liveness, forensics, document search |
+| **Image and text** | CLIP, SigLIP 2 | Sorting images by description, base for liveness |
+| **Segmentation** | SAM 2 | Cutting out cards, faces and tampered areas, faster labeling |
+| **Vision-language models** | Large open and commercial models | Reading unknown documents, helping reviewers |
 
----
+## Three ways to use one
 
-## Key Takeaways
+<ol class="ek-flow ek-flow--numbered">
+<li><strong>Frozen</strong>Use the features as they are and train a small classifier. A few hundred examples can be enough.</li>
+<li><strong>Adapted</strong>Train small extra parts (adapters, LoRA). Good balance.</li>
+<li><strong>Fine-tuned</strong>Train everything with a small learning rate. Best result, most data and care.</li>
+</ol>
 
-!!! success "Summary"
-    - Foundation models are **changing eKYC ML** — pre-trained representations reduce task-specific data needs
-    - **DINOv2 features + task-specific head** is a strong baseline for any eKYC vision task
-    - **CLIP-based liveness (FLIP-MCL)** achieves state-of-the-art cross-dataset generalization
-    - **Multimodal LLMs** can understand documents holistically — emerging application for complex document analysis
-    - Foundation models are too large for mobile — use for **server-side** processing or **distill to mobile models**
+Start with the first way. It shows within a day whether the features contain what you need.
 
----
+## Limits
 
-## Related Articles
+- **They do not know your attacks.** General features help, but liveness still needs real examples of fakes.
+- **Size.** Too large for phones. [Distill](knowledge-distillation.md) them into a smaller model.
+- **License.** "Open" weights can exclude commercial use or certain purposes. Read the terms and keep a copy.
+- **Origin of the data.** Training images were collected from the web. Clarify whether your lawyers accept that.
+- **Generated answers.** Vision-language models [invent text](../03-document-verification/document-understanding-models.md) and must not decide alone.
+- **Sending IDs to an outside service** is a transfer of personal data. Often a model on your own servers is the only option.
 
-- [Self-Supervised Learning](self-supervised-learning.md)
-- [Domain Generalization](domain-generalization.md)
-- [Vision Transformers](vision-transformers-ekyc.md)
+!!! success "Key takeaways"
+    - Frozen features and a small classifier are a strong first baseline.
+    - They reduce the need for labels. They do not replace attack data.
+    - Clarify license, origin and location before you build on them.
+
+<div class="ek-next" markdown>
+[Vision transformers](vision-transformers-ekyc.md)
+[Knowledge distillation](knowledge-distillation.md)
+[Document understanding](../03-document-verification/document-understanding-models.md)
+[Few-shot and zero-shot](few-shot-zero-shot.md)
+</div>

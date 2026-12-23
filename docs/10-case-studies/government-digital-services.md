@@ -1,34 +1,57 @@
-# Government Digital Services
-
-## Overview
-
-Government-scale digital identity and eKYC — serving entire populations with inclusive, multi-channel, high-assurance verification for public services.
-
+---
+description: "A company can lose a customer who fails the identity check. A state cannot lose a citizen."
 ---
 
-## Government eKYC Scale
+# Government services
 
-| Country | System | Scale |
-|---------|--------|-------|
-| **India** | Aadhaar | 1.4B identities, 100M+ eKYC/month |
-| **Estonia** | eID | 1.3M citizens, 99% digital government |
-| **Singapore** | Singpass | 4.5M users, 40M+ annual transactions |
-| **UAE** | UAE Pass | 5M+ users |
-| **UK** | GOV.UK Verify → One Login | 60M+ population target |
+A company can lose a customer who fails the identity check. A state cannot lose a citizen. Pensions, health care and taxes must be reachable for **everyone**, also for people without a smartphone, without a fixed address or with worn fingerprints.
 
----
+## Small percentages, many people
 
-## Key Takeaways
+If 0.5% of the people fail a check and 100 million use it, **500,000 people** stand in front of a closed door. Many of them need help more than others. Therefore every digital path needs a second one with a person at the end, and staff who may decide.
 
-!!! success "Summary"
-    - Government eKYC must be **universal** — serve everyone including elderly, disabled, low-literacy
-    - **Multi-channel** (app, web, agent, branch) is mandatory for inclusion
-    - **India's Aadhaar** is the world's largest — a reference architecture for population-scale eKYC
-    - Government systems become **platform infrastructure** — private sector builds on top
+## How states organize it
 
----
+| Country | System | Idea |
+|---------|--------|------|
+| **India** | Aadhaar, DigiLocker | One number, checked by fingerprint, iris, face or code |
+| **Estonia** | ID card, Mobile-ID, Smart-ID | Sign in and sign everything digitally |
+| **Singapore** | Singpass | One app, data shared with consent |
+| **United Kingdom** | GOV.UK One Login | One login for all departments. Replaced GOV.UK Verify, which closed in 2023 |
+| **USA** | Login.gov | One login for many federal services |
+| **Ukraine** | Diia | Documents and services in one app |
 
-## Related Articles
+## Match the level to the service
 
-- [India Stack](../04-digital-identity/india-stack.md)
-- [Estonia e-Residency](../04-digital-identity/estonia-e-residency.md)
+<div class="ek-outcomes">
+<div class="ek-outcome ek-outcome--ok"><span class="ek-outcome__title">Low</span><p>Read information, book an appointment. Email or phone is enough.</p></div>
+<div class="ek-outcome ek-outcome--info"><span class="ek-outcome__title">Medium</span><p>Apply for a benefit, see own data. ID and selfie or e-ID.</p></div>
+<div class="ek-outcome ek-outcome--warn"><span class="ek-outcome__title">High</span><p>Change a bank account for payments, sign a contract. Chip or e-ID with PIN.</p></div>
+</div>
+
+Asking for the highest level everywhere shuts people out. See [assurance levels](../04-digital-identity/identity-assurance-levels.md).
+
+## Example: proof of life for pensions
+
+Pensioners in India had to visit an office every year to prove that they are alive. With the digital life certificate *Jeevan Pramaan* they can do it at home, by a face check on a phone. It is a very good use of [liveness](../02-biometrics-face/face-liveness-detection-overview.md): the question is really whether a living person is present. Doorstep visits and service centers remain for those who cannot use it.
+
+## Rules for the design
+
+1. At least two paths, one of them with a person
+2. Tests with older people, people with [disabilities](../05-onboarding-workflow/accessibility-ekyc.md) and people who do not read well
+3. Help on the phone and in person, in all languages of the country
+4. A clear way to complain, with a person who can correct errors
+5. A legal basis, public documentation and independent tests
+6. Ask once: do not request what another office already knows, if the law allows sharing
+
+!!! success "Key takeaways"
+    - A failure rate that suits a shop can be unacceptable for a state.
+    - Choose the level per service, not one for all.
+    - Technology opens the door for most. People open it for the rest.
+
+<div class="ek-next" markdown>
+[Assurance levels](../04-digital-identity/identity-assurance-levels.md)
+[Accessibility](../05-onboarding-workflow/accessibility-ekyc.md)
+[Digital identity overview](../04-digital-identity/digital-identity-overview.md)
+[India - Aadhaar at scale](india-aadhaar-ekyc-scale.md)
+</div>

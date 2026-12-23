@@ -1,45 +1,54 @@
-# Selling to Fintechs & Startups
-
-## Definition
-
-Selling eKYC to fintechs and startups — developer-first, self-serve, quick integration, and API-driven go-to-market.
-
+---
+description: "At a bank you convince a committee. At a fintech you convince a developer on Tuesday and a founder on Friday."
 ---
 
-## What Fintechs Want
+# Selling to fintechs
 
-| Priority | Details |
-|----------|---------|
-| **Fast integration** | < 1 week from signup to production |
-| **Self-serve** | Signup, test, and deploy without talking to sales |
-| **Developer experience** | Clean API docs, SDKs, sandbox environment |
-| **Transparent pricing** | Published pricing, no "contact sales" for basic plans |
-| **Pay-as-you-go** | No upfront commitment, scale with usage |
-| **Modern stack** | REST APIs, webhooks, React/Flutter SDKs |
+At a bank you convince a committee. At a fintech you convince a developer on Tuesday and a founder on Friday. They want to try it now, without a meeting, and they compare you with three others the same evening.
 
-## Go-to-Market
+## What they look for
 
-| Channel | Approach |
-|---------|----------|
-| **Product-led growth** | Free tier/sandbox → self-serve upgrade → enterprise |
-| **Developer community** | GitHub samples, API docs, developer blog |
-| **Startup programs** | Free credits for Y Combinator, Techstars, etc. |
-| **Integration marketplaces** | Listed in Stripe, Plaid, fintech ecosystem directories |
-| **Content marketing** | eKYC guides, compliance explainers, technical blog |
+| Wish | What it means |
+|------|---------------|
+| **Try immediately** | Sandbox with own key after registration by email |
+| **Good documentation** | First result within 15 minutes, examples that can be copied, honest list of limits |
+| **Clear price** | On the website, small entry, no yearly contract |
+| **High completion** | Guidance for customers, few rejections of genuine people |
+| **Help with rules** | "Which check do I need for this license?" |
+| **Room to grow** | Same interface for the tenth country |
 
----
+## The way to the first check
 
-## Key Takeaways
+<ol class="ek-flow ek-flow--numbered">
+<li><strong>Find</strong>Search, GitHub, a recommendation.</li>
+<li><strong>Try</strong>Demo in the browser, test key, sample data.</li>
+<li><strong>Build</strong>SDK in the app within a day or two.</li>
+<li><strong>Go live</strong>Contract and data protection agreement online.</li>
+</ol>
 
-!!! success "Summary"
-    - Fintechs buy **bottom-up** — developers evaluate, then bring to decision-makers
-    - **Self-serve with transparent pricing** is essential — "contact sales" loses fintech buyers
-    - **Free tier/sandbox** drives adoption — convert to paid at scale
-    - **Integration speed** is the #1 differentiator — fintechs won't wait months
+Do it yourself once a quarter, with a stopwatch and a new email address. Every place where you hesitate loses customers.
 
----
+## Do not forget your own risk
 
-## Related Articles
+- **Check your customers.** A fraudulent "fintech" can use your service to collect IDs. Verify the company and its owners before you give it access to real checks. See [Know Your Business](../01-identity-verification/kyb-know-your-business.md).
+- **Limit the sandbox,** and make sure nobody uses it with real documents.
+- **Payment.** Young companies fail. Use prepaid packages or short payment terms.
+- **Law.** Explain who is responsible for what. Many founders believe that buying a tool fulfills the duty.
 
-- [Selling to Banks & Enterprises](selling-banks-enterprises.md)
-- [SDK Integration Patterns](../05-onboarding-workflow/sdk-integration-patterns.md)
+## Staying together
+
+A fintech that grows gets a compliance officer, a second country and an auditor. Be ready with better reports, roles for users, a [second environment](../09-infrastructure/on-premise-vs-cloud.md) and a price that falls with volume. Otherwise it leaves for a larger provider just when it becomes interesting.
+
+Tell them about changes early. One surprise in the interface on a Friday destroys the trust of a year.
+
+!!! success "Key takeaways"
+    - The documentation is the salesperson.
+    - From registration to the first result in 15 minutes.
+    - Verify your own customers before they verify others.
+
+<div class="ek-next" markdown>
+[Fintech and neobanks](../10-case-studies/fintech-neobank.md)
+[API design](../05-onboarding-workflow/api-design-ekyc.md)
+[Pricing models](ekyc-pricing-models.md)
+[Know Your Business](../01-identity-verification/kyb-know-your-business.md)
+</div>

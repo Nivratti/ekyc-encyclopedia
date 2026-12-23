@@ -1,44 +1,52 @@
-# Multi-Task Learning
-
-## Definition
-
-**Multi-task learning (MTL)** trains a single model on multiple related tasks simultaneously — sharing representations across tasks for better generalization and efficiency.
-
+---
+description: "In multi-task learning one network learns several related tasks at the same time."
 ---
 
-## MTL in eKYC
+# Multi-task learning
+
+In **multi-task learning** one network learns several related tasks at the same time. It has to find features that serve all of them, which makes it more robust, and at run time one network does the work of several.
+
+## An example
 
 ```mermaid
-graph TD
-    A[Shared Backbone<br/>ResNet-18 / ViT-S] --> B[Liveness Head<br/>Real vs Spoof]
-    A --> C[Depth Head<br/>Face depth map]
-    A --> D[Domain Head<br/>Which dataset/domain]
-    A --> E[Quality Head<br/>Face quality score]
-
-    style A fill:#4051B5,color:#fff
+graph LR
+    A["Selfie"] --> B["Shared network"]
+    B --> C["Live or fake"]
+    B --> D["Depth map"]
+    B --> E["Type of attack"]
+    B --> F["Image quality"]
 ```
 
-| Task Combination | Benefit |
-|-----------------|---------|
-| **Liveness + depth estimation** | Depth provides geometric reasoning about 3D vs 2D |
-| **Liveness + domain classification** | Adversarial domain head forces domain-invariant features |
-| **Recognition + quality estimation** | Quality awareness improves matching on low-quality inputs |
-| **OCR detection + recognition** | Shared features improve both stages |
-| **Document classification + field extraction** | Document type informs field locations |
+| Combination | Why it helps |
+|-------------|--------------|
+| **Liveness and depth** | Forces the network to understand shape |
+| **Liveness and attack type** | "Print" and "screen" leave different traces |
+| **Face detection and landmarks** | Both need the same features |
+| **Document type and side** | One pass instead of two |
+| **Forged or not, and where** | A map of the suspicious area also helps reviewers |
 
----
+## When tasks disturb each other
 
-## Key Takeaways
+Not every pair fits. Recognition wants to **ignore** light and image quality, liveness needs exactly these clues. One shared network for both usually makes both worse. Signs of a conflict: one task improves while the other falls, whatever weights you choose.
 
-!!! success "Summary"
-    - MTL improves liveness accuracy by **2-5%** over single-task (binary) training
-    - **Liveness + depth + domain** is the standard multi-task combination for face anti-spoofing
-    - **Shared backbone** reduces total compute — one model serves multiple purposes
-    - Task weighting (relative loss importance) requires careful tuning
+## Balancing the tasks
 
----
+```
+total loss = w1 × loss of task 1 + w2 × loss of task 2 + ...
+```
 
-## Related Articles
+- Bring the losses to a similar size first.
+- Give the main task the largest weight.
+- Train each task alone once. This is your comparison.
+- Not every image needs all labels. Skip the missing part of the loss.
 
-- [Liveness Model Architectures](../02-biometrics-face/liveness-model-architectures.md)
-- [Knowledge Distillation](knowledge-distillation.md)
+!!! success "Key takeaways"
+    - Works well for tasks that need the same clues.
+    - Keep recognition and liveness apart.
+    - Always compare with single-task models.
+
+<div class="ek-next" markdown>
+[Liveness architectures](../02-biometrics-face/liveness-model-architectures.md)
+[Transfer learning](transfer-learning-ekyc.md)
+[Optimization and quantization](model-optimization-quantization.md)
+</div>

@@ -1,197 +1,108 @@
-# Face Detection
-
-## Definition
-
-**Face detection** is the task of locating and extracting human faces from an image or video frame. In eKYC, it is the **first step** in both the face recognition and liveness detection pipelines — everything downstream depends on accurate, fast face detection.
-
+---
+description: "Face detection finds faces in an image and returns a box, a confidence score and usually five landmarks for each one."
 ---
 
-## What Face Detection Outputs
+# Face detection
 
-```mermaid
-graph LR
-    A[Input Image] --> B[Face Detector]
-    B --> C[Bounding Box<br/>x, y, w, h]
-    B --> D[Confidence Score<br/>0.0 - 1.0]
-    B --> E[Facial Landmarks<br/>5 or 68+ points]
-    B --> F[Face Count]
+**Face detection** finds faces in an image and returns a box, a confidence score and usually five landmarks for each one. It is the first step for matching and for liveness, so a mistake here spoils everything after it.
 
-    style B fill:#4051B5,color:#fff
-```
+## What you get back
 
-| Output | Details | Use in eKYC |
-|--------|---------|-------------|
-| **Bounding box** | Rectangle coordinates around each face | Crop face for recognition/liveness |
-| **Confidence score** | Probability that detection is a face (0-1) | Filter false detections |
-| **Landmarks (5-point)** | Left eye, right eye, nose, left mouth, right mouth | Face alignment for recognition |
-| **Landmarks (68/106-point)** | Detailed facial structure | Quality assessment, 3D pose estimation |
-| **Face count** | Number of faces detected | Ensure exactly 1 face for selfie, detect face on document |
+| Output | Used for |
+|--------|----------|
+| **Box** | Cropping the face, checking its size and position |
+| **Confidence** | Dropping false detections |
+| **Five landmarks** | [Alignment](face-alignment-preprocessing.md): eyes, nose, mouth corners |
+| **Number of faces** | A selfie needs exactly one |
 
----
+## Rules for a selfie
 
-## Modern Face Detection Architectures
+<div class="ek-figs ek-figs--four" markdown>
+<figure class="ek-fig" markdown>
+![One face fills the oval in the frame](../assets/images/frame-good.svg)
+<figcaption><strong><span class="ek-dot ek-dot--ok"></span>Good</strong>One face, centered.</figcaption>
+</figure>
+<figure class="ek-fig" markdown>
+![The face is tiny in the frame](../assets/images/frame-small.svg)
+<figcaption><strong><span class="ek-dot ek-dot--bad"></span>Too far</strong>"Move closer."</figcaption>
+</figure>
+<figure class="ek-fig" markdown>
+![The face is larger than the frame](../assets/images/frame-large.svg)
+<figcaption><strong><span class="ek-dot ek-dot--bad"></span>Too close</strong>"Move back a little."</figcaption>
+</figure>
+<figure class="ek-fig" markdown>
+![Two people are in the frame](../assets/images/frame-multiple.svg)
+<figcaption><strong><span class="ek-dot ek-dot--bad"></span>Two faces</strong>"Only you, please."</figcaption>
+</figure>
+</div>
 
-### SCRFD (Sample and Computation Redistribution for Face Detection)
+A second, much smaller face in the background, on a poster or a T-shirt for example, should not block the customer. Compare the sizes before you reject.
 
-| Aspect | Details |
-|--------|---------|
-| **Paper** | SCRFD: Sample and Computation Redistribution for Efficient Face Detection (2021) |
-| **Architecture** | Single-stage anchor-based detector with efficient backbone |
-| **Key innovation** | Redistributes computation across scales and samples for optimal efficiency |
-| **Accuracy** | WIDER Face: 93.78% (Easy), 92.16% (Medium), 77.87% (Hard) |
-| **Speed** | ~2ms on GPU (SCRFD-10GF), ~10ms on mobile |
-| **Landmarks** | 5 keypoints |
-| **Why it's popular for eKYC** | Best accuracy-speed tradeoff, multiple model sizes |
+## Common detectors
 
-**SCRFD model variants:**
+Average precision on the WIDER FACE validation set, tested at 640 × 480 pixels:
 
-| Model | GFLOPs | WIDER Face Easy | Speed (GPU) | Use Case |
-|-------|--------|----------------|-------------|----------|
-| SCRFD-500M | 0.5 | 90.57% | ~1ms | Mobile/edge, real-time |
-| SCRFD-2.5G | 2.5 | 93.78% | ~2ms | Server, balanced |
-| SCRFD-10G | 10 | 95.16% | ~4ms | Server, highest accuracy |
-| SCRFD-34G | 34 | 96.06% | ~12ms | Offline batch processing |
+| Detector | Compute | Easy | Medium | Hard |
+|----------|---------|------|--------|------|
+| **SCRFD-0.5GF** | 0.5 GFLOPs | 90.6% | 88.1% | 68.5% |
+| **SCRFD-2.5GF** | 2.5 GFLOPs | 93.8% | 92.2% | 77.9% |
+| **SCRFD-10GF** | 10 GFLOPs | 95.2% | 93.9% | 83.1% |
+| **SCRFD-34GF** | 34 GFLOPs | 96.1% | 94.9% | 85.3% |
+| **RetinaFace (ResNet-50)** | about 38 GFLOPs | 94.9% | 91.9% | 64.2% |
+| **TinaFace** | about 173 GFLOPs | 95.6% | 94.3% | 81.4% |
 
-### RetinaFace
+The hard set is full of tiny faces in crowds. A selfie is an easy case, so a small detector is enough. For the camera preview on the phone, very light detectors such as BlazeFace (MediaPipe) or YuNet (OpenCV) work well.
 
-| Aspect | Details |
-|--------|---------|
-| **Paper** | RetinaFace: Single-shot Multi-level Face Localisation in the Wild (2020) |
-| **Architecture** | Single-stage with FPN + multi-task (box, landmarks, 3D face) |
-| **Key innovation** | Joint extra-supervised learning with mesh decoder for 3D face |
-| **Accuracy** | WIDER Face: 96.3% (Easy) with ResNet-152 backbone |
-| **Landmarks** | 5 keypoints (lightweight) or dense landmarks |
-| **Why it's popular** | Proven, widely used, excellent landmark accuracy |
+## Faces on ID documents
 
-### BlazeFace
+- Crop the document first and scale it up. The printed face is small.
+- Some IDs show a second, transparent "ghost" photo. Take the larger one in the expected place.
+- Holograms and glare may cover part of the face. Ask for another photo with less light.
+- If the ID has a chip, use the [chip photo](../03-document-verification/nfc-chip-reading.md) instead. It is larger and signed.
 
-| Aspect | Details |
-|--------|---------|
-| **Origin** | Google MediaPipe (2019) |
-| **Architecture** | Lightweight SSD-based, optimized for mobile |
-| **Speed** | ~1ms on mobile GPU |
-| **Accuracy** | Good for frontal faces, less robust for extreme angles |
-| **Use case** | Real-time mobile face tracking, camera preview guidance |
-
-### Comparison
-
-| Detector | Accuracy | Speed (GPU) | Speed (Mobile) | Landmarks | Best For |
-|----------|----------|-------------|----------------|-----------|----------|
-| **SCRFD-2.5G** | 93.8% | 2ms | 10-30ms | 5-point | eKYC server pipeline |
-| **SCRFD-500M** | 90.6% | 1ms | 5-15ms | 5-point | eKYC mobile SDK |
-| **RetinaFace-R50** | 94.9% | 5ms | 50-100ms | 5-point | High-accuracy server |
-| **BlazeFace** | ~90% | 0.5ms | 1-3ms | 6-point | Real-time camera preview |
-| **MTCNN** | ~91% | 15ms | 100-300ms | 5-point | Legacy systems |
-| **YOLO-Face** | ~92% | 3ms | 20-50ms | 5-point | General purpose |
-
----
-
-## Face Detection in the eKYC Pipeline
-
-### Selfie Face Detection
-
-```mermaid
-graph TD
-    A[Selfie Image] --> B[Face Detection]
-    B --> C{How many faces?}
-    C -->|0 faces| D[❌ Reject: No face detected]
-    C -->|1 face| E[✅ Continue pipeline]
-    C -->|2+ faces| F[❌ Reject: Multiple faces]
-
-    E --> G{Face size check}
-    G -->|Too small < 80px| H[❌ Reject: Face too far]
-    G -->|Too large > 90% frame| I[❌ Reject: Face too close]
-    G -->|Appropriate size| J[✅ Proceed to alignment]
-
-    J --> K{Landmark quality}
-    K -->|All 5 landmarks detected| L[✅ Face alignment]
-    K -->|Landmarks missing/poor| M[⚠️ Quality warning]
-
-    style E fill:#2E7D32,color:#fff
-    style D fill:#e53935,color:#fff
-```
-
-### Document Face Detection
-
-| Challenge | Details | Solution |
-|-----------|---------|----------|
-| **Small face** | Face on ID card is often only 100-200px | Use high-res capture, specialized detector |
-| **Print artifacts** | Printed photo has halftone dots, moiré | Preprocessing to reduce print noise |
-| **Occlusion** | Hologram, lamination reflection overlaps face | Quality check + multiple capture angles |
-| **Old/damaged photo** | Faded, scratched, low contrast | Image enhancement before detection |
-| **Multiple faces** | Group photo on some documents | Select face matching the document's face region |
-
----
-
-## Implementation Details
-
-### Preprocessing for Detection
-
-| Step | Purpose | Implementation |
-|------|---------|---------------|
-| **Resize** | Normalize input to expected resolution | Longest side to 640px (maintaining aspect ratio) |
-| **Color normalization** | Handle different lighting | Convert to RGB, normalize to [0,1] or [-1,1] |
-| **Padding** | Handle non-square images | Pad to square with border value |
-
-### Post-Processing
-
-| Step | Purpose | Details |
-|------|---------|---------|
-| **NMS (Non-Maximum Suppression)** | Remove duplicate detections | IoU threshold 0.4-0.5 |
-| **Confidence filtering** | Remove low-confidence detections | Threshold 0.5-0.7 |
-| **Size filtering** | Remove too-small/too-large detections | Min face size 20-80px |
-| **Landmark validation** | Ensure landmarks are within bounding box | Sanity check on keypoint positions |
-
-### Common Integration (Python)
+## Example
 
 ```python
-# Using InsightFace's SCRFD
+import cv2
 from insightface.app import FaceAnalysis
 
-app = FaceAnalysis(name='buffalo_l', providers=['CUDAExecutionProvider'])
-app.prepare(ctx_id=0, det_size=(640, 640))
+app = FaceAnalysis(name="buffalo_l", allowed_modules=["detection"])
+app.prepare(ctx_id=-1, det_size=(640, 640))     # -1 = CPU
 
-faces = app.get(image)
+image = cv2.imread("selfie.jpg")                # InsightFace expects BGR, as OpenCV reads it
+faces = [f for f in app.get(image) if f.det_score >= 0.6]
 
-for face in faces:
-    bbox = face.bbox           # [x1, y1, x2, y2]
-    score = face.det_score     # confidence
-    kps = face.kps             # 5 landmarks [[x,y], ...]
-    embedding = face.embedding  # 512-d vector (if recognition model loaded)
+if len(faces) != 1:
+    print("Please make sure that exactly one face is visible")
+else:
+    x1, y1, x2, y2 = faces[0].bbox
+    print("width:", x2 - x1, "landmarks:", faces[0].kps.shape)   # (5, 2)
 ```
 
----
+!!! warning "Check the license of the model, not only of the code"
+    InsightFace code is MIT licensed, but its ready-made models, including `buffalo_l`, are for non-commercial research only. A commercial product needs a separate license or other weights.
 
-## Benchmarks
+## Practical settings
 
-### WIDER Face Dataset
+| Setting | Good starting point | Why |
+|---------|--------------------|-----|
+| Input size | Long side 640 pixels | Faces of a selfie stay large enough |
+| Confidence | 0.5 to 0.7 | Lower finds more faces and more mistakes |
+| Overlap limit (NMS) | 0.4 | Merges double boxes |
+| Smallest face for matching | About 112 pixels wide | The recognition model works with 112 × 112 |
 
-The standard benchmark for face detection in the wild:
+If no face is found in a photo that fills the whole image, add a border around it and try again. Detectors expect some space.
 
-| Difficulty | Description | Top Performers |
-|-----------|-------------|----------------|
-| **Easy** | Large, clear faces | SCRFD-34G (96.06%), RetinaFace-R152 (96.3%) |
-| **Medium** | Medium faces, some occlusion | SCRFD-10G (92.16%), RetinaFace-R50 (94.0%) |
-| **Hard** | Tiny faces, heavy occlusion, extreme pose | SCRFD-34G (78.68%), TinaFace (92.4%) |
+!!! success "Key takeaways"
+    - One face, large enough, with five landmarks: that is all matching needs.
+    - A small detector is enough for selfies.
+    - Prefer the chip photo to the printed photo on an ID.
+    - Read the license of pretrained models before you ship them.
 
----
+<p class="ek-sources" markdown="span">**Source:** Guo and others, *Sample and Computation Redistribution for Efficient Face Detection*, [arXiv 2105.04714](https://arxiv.org/abs/2105.04714).</p>
 
-## Key Takeaways
-
-!!! success "Summary"
-    - Face detection is the **critical first step** — all downstream processing depends on it
-    - **SCRFD** offers the best accuracy-speed tradeoff for eKYC (2ms server, 10-30ms mobile)
-    - **RetinaFace** provides highest accuracy when speed is less critical
-    - **BlazeFace** is ideal for real-time mobile camera preview/guidance
-    - Must detect **exactly 1 face** for selfie verification, and extract face from document
-    - **5-point landmarks** (eyes, nose, mouth corners) are essential for face alignment
-    - Post-processing (NMS, confidence filtering, size filtering) is critical for clean results
-
----
-
-## Related Articles
-
-- **Next**: [Face Alignment & Preprocessing →](face-alignment-preprocessing.md)
-- [Face Recognition Overview](face-recognition-overview.md)
-- [Face Liveness Detection Overview](face-liveness-detection-overview.md)
-- [On-Device Biometric Processing](on-device-biometric-processing.md)
+<div class="ek-next" markdown>
+[Alignment and preprocessing](face-alignment-preprocessing.md)
+[Image quality](face-quality-assessment.md)
+[Face biometrics in eKYC](face-biometrics-in-ekyc.md)
+</div>

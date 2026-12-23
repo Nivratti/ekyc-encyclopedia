@@ -1,68 +1,54 @@
-# Reusable KYC / Portable Identity
-
-## Definition
-
-**Reusable KYC** enables a customer to complete identity verification once at a trusted provider and then reuse that verified identity at other institutions — eliminating repeated document capture, selfie verification, and database checks.
-
+---
+description: "People prove the same identity again and again: at the bank, the broker, the insurer. Reusable KYC lets them do it once and share the result."
 ---
 
-## Models
+# Reusable KYC
 
-```mermaid
-graph TD
-    A[Reusable KYC Models] --> B[Central Registry<br/>India cKYC]
-    A --> C[Federated<br/>UK Trust Framework]
-    A --> D[Decentralized<br/>EUDI Wallet, SSI]
-    A --> E[Utility Model<br/>Nordic KYC Utility]
-    A --> F[Government API<br/>Singapore MyInfo]
+People prove the same identity again and again: at the bank, the broker, the insurer. **Reusable KYC** lets them do it once and share the result. The technology is the easy part. The difficult question is who is responsible when the shared identity was wrong.
 
-    style D fill:#2E7D32,color:#fff
-```
+## Five ways to share
 
-| Model | How It Works | Example |
-|-------|-------------|---------|
-| **Central registry** | KYC data stored centrally, institutions download | India cKYC (CERSAI) |
-| **Federated** | Trusted IdPs issue verified identity, accepted by relying parties | UK Digital Identity Trust Framework |
-| **Decentralized** | User holds verifiable credentials in wallet, presents to anyone | EUDI Wallet, Hyperledger Aries |
-| **Utility** | Consortium of banks shares KYC data | Nordic KYC Utility |
-| **Government API** | Government provides verified data on demand | Singapore MyInfo |
+| Model | How it works | Example |
+|-------|--------------|---------|
+| **Central register** | Institutions upload and download records | [CKYC](../01-identity-verification/ckyc-central-kyc.md) in India |
+| **Government data service** | The state shares verified data with consent | Myinfo in Singapore, Aadhaar e-KYC |
+| **Bank identity** | Other services accept the login of a bank | BankID in Sweden and Norway, itsme in Belgium |
+| **Certified providers** | Private companies verify, others rely on them | UK trust framework |
+| **Wallet** | The person carries signed credentials | EUDI Wallet |
 
----
+Groups of banks also tried to build shared KYC companies. Several gave up, because costs, liability and different policies were hard to agree on.
 
-## Benefits
+## Who is responsible?
 
-| Stakeholder | Benefit |
-|-------------|---------|
-| **Customer** | Verify once, no repeated document submission |
-| **Institution** | Lower onboarding cost, higher conversion |
-| **Regulator** | Consistent KYC quality, centralized oversight |
-| **eKYC provider** | New revenue: credential issuance, wallet infrastructure |
+Anti-money laundering law allows a bank to **rely** on checks made by another regulated company, but with conditions:
 
-## Challenges
+- The bank that relies on it **stays responsible**.
+- It must get the identity data immediately and copies of the evidence on request.
+- The other company must be regulated and supervised.
+- Monitoring can never be handed over.
 
-| Challenge | Details |
-|-----------|---------|
-| **Data freshness** | How current is the reused KYC? |
-| **Liability** | Who's liable if reused KYC misses something? |
-| **Interoperability** | Different standards, formats, trust frameworks |
-| **Privacy** | Centralized models create privacy risks |
-| **Adoption** | Requires critical mass of issuers and verifiers |
+A signed credential from the state is different. Here you do not rely on another company's opinion, you verify evidence yourself.
 
----
+## What can go wrong
 
-## Key Takeaways
+| Problem | Question to ask |
+|---------|-----------------|
+| **Old data** | When was the person last verified, and what has changed since? |
+| **Wrong at the start** | Which method was used the first time? |
+| **Stolen account** | How do I know that the person sharing the data is the owner? |
+| **Different needs** | Does the record contain what *my* rules require? |
+| **Privacy** | Can the provider see where the person opens accounts? |
 
-!!! success "Summary"
-    - Reusable KYC is the **end goal** of digital identity for eKYC — verify once, prove everywhere
-    - **Multiple models exist**: centralized (India cKYC), federated (UK), decentralized (EU), government API (Singapore)
-    - **EUDI Wallet** (decentralized) is the most ambitious — user-controlled, cross-border, selective disclosure
-    - **Liability and data freshness** are the biggest unresolved challenges
-    - For eKYC providers: the shift from document processing to **credential issuance and verification**
+Add your own quick check: a fresh selfie with liveness against the stored photo, or a strong login. It closes the biggest gap, a stolen session.
 
----
+!!! success "Key takeaways"
+    - Reuse saves repetition, not responsibility.
+    - Ask for age, method and strength of the original check.
+    - Confirm that the right person is sharing the data.
 
-## Related Articles
-
-- [Digital Identity Overview](digital-identity-overview.md)
-- [Central KYC (cKYC)](../01-identity-verification/ckyc-central-kyc.md)
-- [W3C Verifiable Credentials](w3c-verifiable-credentials.md)
+<div class="ek-next" markdown>
+[Central KYC](../01-identity-verification/ckyc-central-kyc.md)
+[Identity wallets](identity-wallets.md)
+[Singapore - Singpass](singapore-singpass-myinfo.md)
+[Impact on eKYC](digital-identity-impact-ekyc.md)
+</div>

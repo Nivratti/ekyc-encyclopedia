@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 316" role="img">
+<path d="M74 262L470 262" stroke="#e2e8f0" stroke-width="1" fill="none" stroke-linecap="round" />
+<text x="64" y="266" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="end">0.01</text>
+<path d="M74 222.333L470 222.333" stroke="#e2e8f0" stroke-width="1" fill="none" stroke-linecap="round" />
+<text x="64" y="226.333" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="end">0.1</text>
+<path d="M74 182.667L470 182.667" stroke="#e2e8f0" stroke-width="1" fill="none" stroke-linecap="round" />
+<text x="64" y="186.667" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="end">1</text>
+<path d="M74 143L470 143" stroke="#e2e8f0" stroke-width="1" fill="none" stroke-linecap="round" />
+<text x="64" y="147" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="end">10</text>
+<path d="M74 103.333L470 103.333" stroke="#e2e8f0" stroke-width="1" fill="none" stroke-linecap="round" />
+<text x="64" y="107.333" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="end">100</text>
+<path d="M74 63.6667L470 63.6667" stroke="#e2e8f0" stroke-width="1" fill="none" stroke-linecap="round" />
+<text x="64" y="67.6667" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="end">1,000</text>
+<path d="M74 24L470 24" stroke="#e2e8f0" stroke-width="1" fill="none" stroke-linecap="round" />
+<text x="64" y="28" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="end">10,000</text>
+<text x="74" y="284" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">10K</text>
+<text x="173" y="284" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">100K</text>
+<text x="272" y="284" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">1M</text>
+<text x="371" y="284" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">10M</text>
+<text x="470" y="284" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">100M</text>
+<path d="M74 262L470 262" stroke="#cbd5e1" stroke-width="1" fill="none" stroke-linecap="round" />
+<path d="M74 182.667L470 182.667" stroke="#475569" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-dasharray="6 4"/>
+<path d="M74 182.667L470 24" stroke="#4f46e5" stroke-width="2" fill="none" stroke-linecap="round" />
+<circle cx="470" cy="24" r="5" fill="#4f46e5" stroke="#f8fafc" stroke-width="2"/>
+<text x="484" y="29" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#1e293b" text-anchor="start">FMR 1 in 10,000</text>
+<path d="M74 222.333L470 63.6667" stroke="#4f46e5" stroke-width="2" fill="none" stroke-linecap="round" />
+<circle cx="470" cy="63.6667" r="5" fill="#4f46e5" stroke="#f8fafc" stroke-width="2"/>
+<text x="484" y="68.6667" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#1e293b" text-anchor="start">FMR 1 in 100,000</text>
+<path d="M74 262L470 103.333" stroke="#4f46e5" stroke-width="2" fill="none" stroke-linecap="round" />
+<circle cx="470" cy="103.333" r="5" fill="#4f46e5" stroke="#f8fafc" stroke-width="2"/>
+<text x="484" y="108.333" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#1e293b" text-anchor="start">FMR 1 in 1,000,000</text>
+<text x="484" y="187.667" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="start">1 false match per search</text>
+<text x="272" y="308" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="middle">Faces in the gallery</text>
+<text x="12" y="12" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="start">False matches per search</text>
+</svg>

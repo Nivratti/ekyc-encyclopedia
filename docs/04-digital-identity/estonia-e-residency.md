@@ -1,46 +1,44 @@
-# Estonia e-Residency
-
-## Definition
-
-**Estonia e-Residency** is the world's first government-issued digital identity for non-residents, enabling anyone globally to establish an EU-based business and access Estonian digital services using a secure digital ID.
-
+---
+description: "Estonia gave every resident an ID card with a chip in 2002. Today people use it, or the phone versions Mobile-ID and Smart-ID, for almost every public service, for banking and for signing contracts."
 ---
 
-## Key Features
+# Estonia: e-ID and e-Residency
 
-| Feature | Details |
-|---------|---------|
-| **Launched** | 2014 — first country to offer digital identity to non-residents |
-| **e-Residents** | 100,000+ from 170+ countries |
-| **Digital ID card** | Smart card with PKI certificates for authentication + digital signatures |
-| **X-Road** | Secure data exchange layer connecting government databases |
-| **99% digital** | Nearly all government services available online |
-| **Digital signatures** | Legally binding, EU-recognized under eIDAS |
+Estonia gave every resident an ID card with a chip in 2002. Today people use it, or the phone versions **Mobile-ID** and **Smart-ID**, for almost every public service, for banking and for signing contracts. Since December 2014 people from other countries can get a digital identity as well: **e-Residency**.
 
-## Estonia's Digital Infrastructure
+## The parts
 
-| Component | What It Does |
-|-----------|-------------|
-| **eID / Mobile-ID / Smart-ID** | Authentication + digital signatures for citizens |
-| **X-Road** | Secure inter-institutional data exchange (no central database) |
-| **KSI Blockchain** | Integrity verification for government records |
-| **e-Business Register** | Company registration in 15 minutes online |
-| **e-Tax** | Tax filing in 3 minutes |
+| Part | What it does |
+|------|--------------|
+| **ID card, Mobile-ID, Smart-ID** | Log in and sign. The signature has the same legal value as one on paper |
+| **X-Road** | Connects separate databases securely. There is no single large database |
+| **Personal log** | People can see which authority looked at their data |
+| **e-Residency card** | The same login and signature for people who live elsewhere |
 
----
+## What e-Residency is and is not
 
-## Key Takeaways
+| It is | It is not |
+|-------|-----------|
+| A digital identity issued by the state after a background check | A residence permit or a visa |
+| A way to run an EU company online | A citizenship or a tax residence |
+| A signature accepted in the EU | A guarantee of a bank account |
 
-!!! success "Summary"
-    - Estonia is the **world's most advanced digital government** — 99% of services online
-    - **No central database** — X-Road connects distributed databases with end-to-end encryption
-    - **e-Residency** proves digital identity can transcend physical borders
-    - The model demonstrates what **fully digital eKYC** looks like in a mature ecosystem
-    - Estonia's approach influenced **eIDAS 2.0** and EUDI Wallet design
+More than 100,000 people from over 170 countries have become e-residents. Applicants hand in fingerprints and show their passport in person when they collect the card.
 
----
+## Lessons for eKYC
 
-## Related Articles
+- **The identity check happens once, in person, and then works online.** The strength of the first check carries everything after it.
+- **Banks still decide themselves.** An e-Residency card proves who somebody is, not that the business is clean. Many e-residents use payment institutions instead of local banks.
+- **Even the best systems need maintenance.** In 2017 a weakness in the chips of 750,000 cards forced Estonia to replace the certificates within weeks. Plan for such an exchange.
+- **Transparency creates trust.** The personal log of data access is as important as the encryption.
 
-- [Singapore Singpass / MyInfo](singapore-singpass-myinfo.md)
-- [eIDAS & EU Digital Identity](eidas-eu-digital-identity.md)
+!!! success "Key takeaways"
+    - Two decades of daily use make e-ID normal.
+    - e-Residency is an identity, not a right to live there or to get an account.
+    - A strong first check and a plan for replacing keys are essential.
+
+<div class="ek-next" markdown>
+[Digital identity](digital-identity-overview.md)
+[EU - eIDAS and EUDI Wallet](eidas-eu-digital-identity.md)
+[Adoption by country](../00-foundations/ekyc-global-adoption.md)
+</div>

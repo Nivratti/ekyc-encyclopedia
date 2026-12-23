@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 234" role="img">
+<rect x="8" y="104" width="112" height="62" rx="12" fill="#1c1e2b" stroke="#43475f" stroke-width="1.5"/>
+<text x="64" y="132" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e7e9f3" text-anchor="middle">Face or</text>
+<text x="64" y="151" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e7e9f3" text-anchor="middle">document</text>
+<rect x="182" y="104" width="112" height="62" rx="12" fill="#1c1e2b" stroke="#43475f" stroke-width="1.5"/>
+<text x="238" y="141" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e7e9f3" text-anchor="middle">Camera</text>
+<rect x="330" y="104" width="112" height="62" rx="12" fill="#1c1e2b" stroke="#43475f" stroke-width="1.5"/>
+<text x="386" y="132" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e7e9f3" text-anchor="middle">App or</text>
+<text x="386" y="151" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e7e9f3" text-anchor="middle">browser</text>
+<rect x="478" y="104" width="112" height="62" rx="12" fill="#1c1e2b" stroke="#43475f" stroke-width="1.5"/>
+<text x="534" y="141" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e7e9f3" text-anchor="middle">Server</text>
+<path d="M124 135L176 135" stroke="#a8adc4" stroke-width="2" fill="none" stroke-linecap="round" /><path d="M170.2 139.0L176 135L170.2 131.0" stroke="#a8adc4" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M298 135L324 135" stroke="#a8adc4" stroke-width="2" fill="none" stroke-linecap="round" /><path d="M318.2 139.0L324 135L318.2 131.0" stroke="#a8adc4" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M446 135L472 135" stroke="#a8adc4" stroke-width="2" fill="none" stroke-linecap="round" /><path d="M466.2 139.0L472 135L466.2 131.0" stroke="#a8adc4" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150 62L150 124" stroke="#d97706" stroke-width="2.5" fill="none" stroke-linecap="round" /><path d="M145.5 117.4L150 124L154.5 117.4" stroke="#d97706" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="150" y="26" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e7e9f3" text-anchor="middle">Presentation attack</text>
+<text x="150" y="46" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#a8adc4" text-anchor="middle">print, screen or mask</text>
+<path d="M311 62L311 124" stroke="#f43f5e" stroke-width="2.5" fill="none" stroke-linecap="round" /><path d="M306.5 117.4L311 124L315.5 117.4" stroke="#f43f5e" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M459 62L459 124" stroke="#f43f5e" stroke-width="2.5" fill="none" stroke-linecap="round" /><path d="M454.5 117.4L459 124L463.5 117.4" stroke="#f43f5e" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M311 62L459 62" stroke="#f43f5e" stroke-width="2.5" fill="none" stroke-linecap="round" />
+<text x="385" y="26" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14.5" font-weight="600" fill="#e7e9f3" text-anchor="middle">Injection attack</text>
+<text x="385" y="46" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#a8adc4" text-anchor="middle">fake video replaces the camera feed</text>
+<path d="M8 200L294 200" stroke="#d97706" stroke-width="3" fill="none" stroke-linecap="round" />
+<text x="8" y="222" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#e7e9f3" text-anchor="start">Found by liveness detection (PAD)</text>
+<path d="M311 200L590 200" stroke="#f43f5e" stroke-width="3" fill="none" stroke-linecap="round" />
+<text x="311" y="222" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#e7e9f3" text-anchor="start">Found by capture integrity checks (IAD)</text>
+</svg>

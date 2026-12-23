@@ -1,94 +1,78 @@
-# NFC Chip Reading
-
-## Definition
-
-**NFC (Near Field Communication) chip reading** extracts cryptographically signed data from the electronic chips embedded in ePassports, eIDs, and some driving licenses. This is the **highest assurance** document verification method — the chip data is digitally signed by the issuing government and cannot be altered without detection.
-
+---
+description: "Passports and many ID cards contain a chip. A phone with NFC can read it in a few seconds and gets the data signed by the issuing state, together with a good photo."
 ---
 
-## How It Works
+# NFC chip reading
+
+Passports and many ID cards contain a chip. A phone with NFC can read it in a few seconds and gets the data **signed by the issuing state**, together with a good photo. It is the strongest check of a document that is possible from a distance.
+
+## How it works
 
 ```mermaid
 sequenceDiagram
-    participant Phone as NFC Phone
-    participant Chip as Document Chip
-    participant PKI as CSCA/PKI
-
-    Phone->>Chip: Establish connection
-    Phone->>Chip: BAC/PACE authentication<br/>(using MRZ data as key)
-    Chip-->>Phone: Chip authenticated
-
-    Phone->>Chip: Read data groups
-    Chip-->>Phone: DG1: MRZ data
-    Chip-->>Phone: DG2: Face photo
-    Chip-->>Phone: DG3: Fingerprints (if authorized)
-    Chip-->>Phone: DG11-16: Additional data
-
-    Phone->>Chip: Active Authentication challenge
-    Chip-->>Phone: Signed response (proves chip is genuine)
-
-    Phone->>PKI: Verify Document Signer Certificate
-    PKI-->>Phone: Valid chain to CSCA
-    Phone->>Phone: Passive Authentication<br/>(verify data group hashes + signature)
+    participant C as Customer
+    participant P as Phone
+    participant H as Chip
+    participant S as Server
+    C->>P: Photographs the MRZ<br/>or types the card number
+    P->>H: Opens the chip<br/>(PACE or BAC)
+    H-->>P: Protected connection
+    P->>H: Challenge
+    H-->>P: Answer only the<br/>real chip can give
+    P->>H: Reads data and photo
+    H-->>P: DG1, DG2, signature
+    P->>S: Sends the raw data
+    S->>S: Checks signature,<br/>certificates, expiry
+    S->>S: Compares chip photo<br/>with the selfie
 ```
 
----
+## Each step proves something different
 
-## Data Groups on Chip
+| Step | Question it answers | What it does not prove |
+|------|---------------------|------------------------|
+| **BAC or PACE** | May this phone talk to the chip? | Nothing about authenticity. It only opens a protected channel |
+| **Passive authentication** | Was the data signed by the state and never changed? | That the chip is the original. A copy has the same signature |
+| **Active or chip authentication** | Is this the original chip and not a copy? | Who is holding it |
+| **Face match with liveness** | Does the document belong to this person? | |
 
-| Data Group | Content | Access |
-|-----------|---------|--------|
-| **DG1** | MRZ data (same as printed) | Basic access |
-| **DG2** | Face photograph (high quality) | Basic access |
-| **DG3** | Fingerprint templates | Extended access (government only) |
-| **DG7** | Signature/handwriting image | Basic access |
-| **DG11** | Additional personal details | Basic access |
-| **DG14** | Security info for chip authentication | Basic access |
-| **SOD** | Document Security Object — digital signature | Basic access |
+You need passive **and** active (or chip) authentication, plus the face match. Not every document supports the third step, so record what was possible.
 
-## Authentication Types
+## What is on the chip
 
-| Type | What It Proves | Method |
-|------|---------------|--------|
-| **Passive Authentication** | Data hasn't been altered | Verify digital signature on SOD against PKI |
-| **Active Authentication** | Chip is genuine (not cloned) | Challenge-response with chip's private key |
-| **BAC** | Reader is authorized (basic) | Derive key from MRZ data |
-| **PACE** | Reader is authorized (modern) | Password-based key agreement |
-| **Chip Authentication** | Chip is genuine (alternative to AA) | Diffie-Hellman key agreement |
+| Part | Content | Readable for you? |
+|------|---------|-------------------|
+| **DG1** | The MRZ | Yes |
+| **DG2** | Face photo | Yes |
+| **DG3** | Fingerprint images | No, only for authorities |
+| **DG7, DG11, DG12** | Signature, more personal and document details | Yes, if present |
+| **DG14, DG15** | Keys for chip and active authentication | Yes |
+| **SOD** | Signature over all data groups | Yes |
 
----
+## Which documents have a chip?
 
-## NFC in eKYC
+- **Passports** of most countries, including India's new e-passports
+- **EU ID cards** issued since August 2021 and EU residence permits
+- **Some national cards** such as the Emirates ID, partly with their own rules
+- **Not** Aadhaar cards, US driving licences or most older ID cards
 
-| Advantage | Details |
-|-----------|---------|
-| **Highest assurance** | Government-signed data — cryptographically tamper-proof |
-| **High-quality photo** | DG2 face photo is better than camera capture of printed photo |
-| **No OCR errors** | Data comes digitally — no recognition errors |
-| **Anti-counterfeit** | Active authentication proves chip is genuine |
+## Building it
 
-| Challenge | Details |
-|-----------|---------|
-| **Not all documents have chips** | Only ePassports and newer eIDs |
-| **NFC reader required** | Most modern phones have NFC, but not all |
-| **User experience** | Must hold phone against document — positioning can be tricky |
-| **BAC key derivation** | Need MRZ data first to access chip — requires OCR step |
+1. **Check on the server.** The phone sends raw data, the server verifies it. A modified app could otherwise report "all fine".
+2. **Keep the certificates current.** You need the list of country certificates (from the ICAO directory or the German master list) and the revocation lists.
+3. **Support PACE.** Some new documents no longer offer the older BAC.
+4. **Support both photo formats,** ISO/IEC 19794-5 and the newer 39794-5.
+5. **Explain the movement.** Show where the chip is, and ask to remove the phone case. On iPhones the antenna is at the top edge, on Android it is usually in the middle of the back.
+6. **Offer a way back.** Without NFC or after a few failed tries, continue with photos and treat the case as less certain.
 
----
+!!! success "Key takeaways"
+    - Signed data and a good photo beat any analysis of an image.
+    - PACE opens the chip, it does not prove that the chip is genuine.
+    - Verify signatures and certificates on the server.
+    - Still match the face, because a real passport can be stolen.
 
-## Key Takeaways
-
-!!! success "Summary"
-    - NFC chip reading provides the **highest assurance** document verification — cryptographically signed by government
-    - **Passive authentication** verifies data integrity; **Active authentication** proves chip is genuine
-    - DG2 provides a **high-quality face photo** — better for face matching than camera-captured ID photo
-    - **Not universal** — only ePassports and newer eIDs have chips
-    - NFC is becoming the **gold standard** for eKYC document verification where available
-
----
-
-## Related Articles
-
-- [MRZ Parsing](mrz-parsing.md)
-- [Security Feature Validation](security-feature-validation.md)
-- [Document Data Verification](document-data-verification.md)
+<div class="ek-next" markdown>
+[MRZ](mrz-parsing.md)
+[ICAO 9303](../07-regulations-standards/icao-9303-travel-documents.md)
+[Matching and thresholds](../02-biometrics-face/face-matching-thresholds.md)
+[Identity wallets](../04-digital-identity/identity-wallets.md)
+</div>

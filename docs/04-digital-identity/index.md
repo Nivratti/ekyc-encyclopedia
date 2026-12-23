@@ -1,68 +1,46 @@
-# 🌐 Digital Identity
-
-## The Future of Identity — Beyond Documents
-
-This section covers the **emerging paradigm of digital identity** — where identity moves from physical documents to cryptographic credentials, from centralized databases to decentralized wallets, and from "verify every time" to "verify once, prove everywhere."
-
+---
+description: "A digital identity replaces the photo of a plastic card with signed data. These pages explain how it works, which countries use it and what it changes for eKYC."
 ---
 
-## Articles in This Section
+# Digital ID
 
-### Foundations of Digital Identity
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 1 | [Digital Identity Overview](digital-identity-overview.md) | What digital identity means, models, evolution |
-| 2 | [Identity Assurance Levels](identity-assurance-levels.md) | NIST SP 800-63, eIDAS LoA, assurance frameworks |
-| 3 | [Reusable KYC / Portable Identity](reusable-kyc.md) | Verify once, use everywhere — models and implementations |
-
-### Standards & Frameworks
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 4 | [eIDAS & EU Digital Identity](eidas-eu-digital-identity.md) | eIDAS 1.0, eIDAS 2.0, EUDI Wallet |
-| 5 | [W3C Verifiable Credentials](w3c-verifiable-credentials.md) | VC data model, issuance, verification, selective disclosure |
-| 6 | [Decentralized Identifiers (DIDs)](decentralized-identifiers.md) | DID methods, resolution, relationship to VCs |
-
-### Self-Sovereign Identity
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 7 | [Self-Sovereign Identity (SSI)](self-sovereign-identity.md) | Principles, architecture, user-controlled identity |
-| 8 | [Identity Wallets](identity-wallets.md) | EUDI Wallet, mobile wallets, credential storage |
-
-### National Digital Identity Systems
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 9 | [India Stack (Aadhaar + UPI + DigiLocker)](india-stack.md) | The world's largest digital identity infrastructure |
-| 10 | [Singapore Singpass / MyInfo](singapore-singpass-myinfo.md) | Government-verified data auto-fill |
-| 11 | [Estonia e-Residency](estonia-e-residency.md) | The world's most advanced digital government |
-
-### Impact on eKYC
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 12 | [How Digital Identity Changes eKYC](digital-identity-impact-ekyc.md) | What disappears, what emerges, transition path |
-
----
-
-## The Paradigm Shift
+A digital identity replaces the photo of a plastic card with **signed data**. These pages explain how it works, which countries use it and what it changes for eKYC.
 
 ```mermaid
 graph LR
-    subgraph "Current: Document-Centric eKYC"
-        A[Physical Document] --> B[Capture + OCR]
-        B --> C[Face Match]
-        C --> D[Database Check]
-        D --> E[Verified ✅]
-    end
-
-    subgraph "Future: Credential-Based eKYC"
-        F[Digital Wallet] --> G[Present Credential]
-        G --> H[Verify Signature]
-        H --> I[Verified ✅]
-    end
-
-    style E fill:#F57F17,color:#000
-    style I fill:#2E7D32,color:#fff
+    A["Issuer<br/>state, bank, university"] -->|"signs a credential"| B["Holder<br/>keeps it in a wallet"]
+    B -->|"shows what is needed"| C["Verifier<br/>bank, shop, office"]
+    C -.->|"checks the signature"| A
+    style B fill:#6366f126,stroke:#6366f1
 ```
 
-**Today**: Capture document → OCR → Face match → Database verify (30-60 seconds, error-prone)
+## Start here
 
-**Tomorrow**: Present verifiable credential → Cryptographic verification (2-5 seconds, mathematically certain)
+<div class="ek-cards ek-cards--three" markdown>
+[:lucide-id-card: **Digital identity** <span>Three models and what they mean for a bank.</span>](digital-identity-overview.md){ .ek-card }
+[:lucide-wallet: **EU - eIDAS and EUDI Wallet** <span>Dates, formats and duties.</span>](eidas-eu-digital-identity.md){ .ek-card }
+[:lucide-landmark: **India Stack** <span>Aadhaar, DigiLocker and UPI for eKYC.</span>](india-stack.md){ .ek-card }
+</div>
+
+## All pages
+
+**Concepts**
+
+- [Digital identity](digital-identity-overview.md): models, parts and limits
+- [Assurance levels](identity-assurance-levels.md): how sure is sure enough?
+- [Reusable KYC](reusable-kyc.md): verify once, use again, and who is liable
+- [Impact on eKYC](digital-identity-impact-ekyc.md): what changes and what stays
+
+**Wallets and credentials**
+
+- [Identity wallets](identity-wallets.md)
+- [Verifiable credentials](w3c-verifiable-credentials.md)
+- [Decentralized identifiers](decentralized-identifiers.md)
+- [Self-sovereign identity](self-sovereign-identity.md)
+
+**National systems**
+
+- [EU - eIDAS and EUDI Wallet](eidas-eu-digital-identity.md)
+- [India Stack](india-stack.md)
+- [Singapore - Singpass](singapore-singpass-myinfo.md)
+- [Estonia - e-Residency](estonia-e-residency.md)

@@ -1,60 +1,56 @@
-# Model Serving Architecture
-
-## Definition
-
-Infrastructure for serving ML models in production at scale — handling concurrent requests, GPU management, batching, and auto-scaling.
-
+---
+description: "Model serving turns a file with weights into a service that answers requests reliably. For many eKYC systems a simple setup is enough."
 ---
 
-## Serving Stack
+# Model serving
 
-```mermaid
-graph TD
-    A[API Gateway<br/>Rate limiting, auth] --> B[Load Balancer]
-    B --> C[Model Server Pool]
+**Model serving** turns a file with weights into a service that answers requests reliably. For many eKYC systems a simple setup is enough. Special servers pay off when several models share graphics cards.
 
-    C --> C1["Triton Inference Server<br/>(GPU, multi-model)"]
-    C --> C2["TorchServe<br/>(PyTorch models)"]
-    C --> C3["ONNX Runtime Server<br/>(Cross-framework)"]
+## Three sizes
 
-    C1 --> D[GPU Pool<br/>Auto-scaling based on queue]
+| Setup | Fits | Example |
+|-------|------|---------|
+| **Inside the application** | Small models, moderate load | A FastAPI service that loads ONNX Runtime |
+| **Own model service** | Several applications use the same model | One container per model, simple HTTP or gRPC interface |
+| **Inference server** | Many models, graphics cards, high load | NVIDIA Triton, Ray Serve, BentoML, KServe |
 
-    style C1 fill:#4051B5,color:#fff
-```
+TorchServe, once a common choice, is no longer maintained. Plan a move if you still use it.
 
-## Serving Frameworks
+## A typical pipeline
 
-| Framework | Key Feature | Best For |
-|-----------|-------------|----------|
-| **Triton** (NVIDIA) | Multi-model, multi-framework, dynamic batching | Production GPU serving |
-| **TorchServe** | PyTorch-native, easy deployment | PyTorch models |
-| **TF Serving** | TensorFlow-native, high performance | TensorFlow models |
-| **Ray Serve** | Python-native, easy scaling | Complex pipelines |
-| **BentoML** | Model packaging + serving | Rapid deployment |
+<ol class="ek-flow ek-flow--numbered ek-flow--six">
+<li><strong>Decode</strong>Open the file and check its size.</li>
+<li><strong>Prepare</strong>Resize, crop, scale the values.</li>
+<li><strong>Batch</strong>Collect a few requests.</li>
+<li><strong>Run</strong>The model itself.</li>
+<li><strong>Interpret</strong>Threshold and reason codes.</li>
+<li><strong>Answer</strong>With the model version.</li>
+</ol>
 
-## Key Optimizations
+Decoding and resizing often take longer than the model. Measure each step.
 
-| Optimization | Impact |
-|-------------|--------|
-| **Dynamic batching** | Batch multiple requests → 2-8x throughput |
-| **Model concurrency** | Run multiple models on same GPU | 
-| **Model caching** | Keep hot models in GPU memory |
-| **Auto-scaling** | Scale GPU instances based on request queue depth |
-| **A/B model routing** | Route traffic between model versions |
+## Batching
 
----
+A graphics card handles eight images almost as fast as one. **Dynamic batching** waits a few milliseconds and puts requests together. Set two limits: the largest batch and the longest wait, for example 8 images or 10 milliseconds. At night, when only single requests arrive, the wait only costs time, so keep it short.
 
-## Key Takeaways
+## Details that prevent trouble
 
-!!! success "Summary"
-    - **Triton Inference Server** is the industry standard for GPU model serving
-    - **Dynamic batching** is the biggest throughput optimization — batches individual requests automatically
-    - **Auto-scaling** based on queue depth handles traffic spikes
-    - Multiple eKYC models (liveness, recognition, OCR) can share GPU resources via Triton
+- **Warm up** before the service reports "ready". The first run is always slow.
+- **Fixed number of workers.** Too many parallel runs on one card slow each other down and exhaust memory.
+- **Refuse early.** When the queue is full, answer "try later" at once, instead of letting everybody wait.
+- **Check inputs:** file type, number of pixels, corrupted files. A tiny file can unpack to a huge image.
+- **Return the model version** with every result.
+- **Two versions side by side** for silent tests and quick returns.
+- **Health check with a real image,** not only "process is running".
 
----
+!!! success "Key takeaways"
+    - Start simple, and grow when load demands it.
+    - Look at the whole pipeline, not only at the model.
+    - Limits for batch, wait and queue keep the service stable.
 
-## Related Articles
-
-- [Model Optimization & Quantization](model-optimization-quantization.md)
-- [Document Processing at Scale](../03-document-verification/document-processing-at-scale.md)
+<div class="ek-next" markdown>
+[Optimization and quantization](model-optimization-quantization.md)
+[GPU sizing](../09-infrastructure/gpu-infrastructure.md)
+[MLOps](mlops-ekyc.md)
+[Load testing](../09-infrastructure/load-testing-ekyc.md)
+</div>

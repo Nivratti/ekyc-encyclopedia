@@ -1,69 +1,50 @@
-# Cross-Quality Face Matching
-
-## Definition
-
-**Cross-quality face matching** addresses the challenge of comparing a **high-resolution selfie** with a **low-quality ID photo**. ID document photos are often small (100-200px), printed, faded, and captured years ago — creating a significant quality gap with the live selfie.
-
+---
+description: "A selfie shows a face with several hundred pixels. The photo on an ID card is the size of a thumbnail, printed with dots, covered by plastic and photographed with a phone."
 ---
 
-## The Quality Gap
+# Low-quality ID photos
 
-| Attribute | ID Document Photo | Live Selfie |
-|-----------|------------------|-------------|
-| **Resolution** | 100-200px face | 300-800px face |
-| **Source** | Printed on card, scanned | Direct camera capture |
-| **Artifacts** | Print dots, moiré, hologram reflections | Camera noise, compression |
-| **Color** | Faded, color-shifted | True color |
-| **Lighting** | Studio flash (original), ambient (scan) | Variable ambient |
-| **Compression** | Multiple generations of compression | Single JPEG |
+A selfie shows a face with several hundred pixels. The photo on an ID card is the size of a thumbnail, printed with dots, covered by plastic and photographed with a phone. Matching the two is the everyday problem of eKYC.
 
----
+## The gap
 
-## AdaFace — Quality-Adaptive Recognition
+| | ID photo | Selfie |
+|---|----------|--------|
+| **Face size** | Often 80 to 200 pixels wide | 300 pixels and more |
+| **Way to the file** | Studio, print, plastic, phone camera | Phone camera |
+| **Typical damage** | Print dots, glare, hologram, scratches, faded colors | Motion blur, uneven light |
+| **Color** | Shifted, sometimes gray | Natural |
 
-| Aspect | Details |
-|--------|---------|
-| **Key insight** | Image quality affects embedding reliability — hard samples from low quality should have less gradient impact |
-| **Quality proxy** | Feature norm (‖f‖) correlates with image quality |
-| **Adaptive margin** | High-quality images get harder margin (more discriminative), low-quality get softer margin (more forgiving) |
-| **Result** | Significantly better cross-quality matching than ArcFace |
+## Four ways to close it, best first
 
-### AdaFace vs ArcFace on Quality-Degraded Benchmarks
+1. **Use a better source.** The [chip photo](../03-document-verification/nfc-chip-reading.md) or a photo from a government register is digital and larger. Nothing in software beats this.
+2. **Capture better.** Ask for a close, sharp photo without glare. The page on [document capture](../03-document-verification/document-capture-quality.md) shows how. A card that fills the frame at 1,000 pixels or more leaves a face of about 200 pixels.
+3. **Use a model trained for mixed quality.** Quality-aware losses such as [AdaFace](face-recognition-architectures.md) and training with blurred, small and printed faces help.
+4. **Measure quality and react.** When the ID photo is too poor, ask for another photo or document. Do not guess.
 
-| Benchmark | ArcFace-R100 | AdaFace-R100 | Improvement |
-|-----------|-------------|-------------|-------------|
-| **IJB-C (TAR@FAR=1e-4)** | 96.02% | 97.39% | +1.37% |
-| **IJB-S (Surveillance)** | 58.29% | 63.41% | +5.12% |
-| **TinyFace** | 63.89% | 72.02% | +8.13% |
+## Do not repair faces with AI
 
-The improvement is most dramatic on **low-quality benchmarks** (TinyFace, IJB-S).
+Tools such as GFPGAN or CodeFormer produce beautiful sharp faces from blurred ones. They fill missing details with what a typical face looks like. The result can look like someone else, or make two different people look more alike.
 
----
+!!! danger "Generated detail is not evidence"
+    Never use restored or upscaled faces for the match decision. Showing them to a reviewer as if they were the original is equally misleading.
 
-## Other Quality-Aware Approaches
+Simple steps are fine: straighten the card, correct the color, resize with a normal method, reduce print dots slightly. Test whether they help. With modern models they often change little.
 
-| Method | Approach |
-|--------|----------|
-| **SER-FIQ** | Estimate quality from embedding robustness (self-supervised) |
-| **MagFace** | Embedding magnitude indicates quality — penalize low-quality equally |
-| **FaceQnet** | Dedicated quality estimation network trained on verification performance |
-| **Super-resolution** | Enhance ID photo resolution before embedding (GFPGAN, CodeFormer) |
+## Test it properly
 
----
+- Build a test set of **real** selfie and ID pairs, by document type.
+- Report the false non-match rate at your threshold for each document. One card design is often much worse than the rest.
+- Check impostor pairs as well. A model that gives every blurred face a high score looks good only until you do.
 
-## Key Takeaways
+!!! success "Key takeaways"
+    - Better input beats clever processing.
+    - Use a model that has seen poor photos during training.
+    - AI restoration invents details and must not influence the decision.
 
-!!! success "Summary"
-    - Cross-quality matching is a **core eKYC challenge** — ID photos are 3-10x lower quality than selfies
-    - **AdaFace** specifically solves this with quality-adaptive margin — best choice for eKYC
-    - **Super-resolution** (GFPGAN) can enhance ID photos but adds computation and may introduce artifacts
-    - Quality-aware threshold adjustment provides additional robustness
-
----
-
-## Related Articles
-
-- **Previous**: [← Cross-Age Face Matching](cross-age-face-matching.md)
-- **Next**: [Presentation Attack Types →](presentation-attack-types.md)
-- [Face Quality Assessment](face-quality-assessment.md)
-- [Face Recognition Architectures](face-recognition-architectures.md)
+<div class="ek-next" markdown>
+[Old ID photos](cross-age-face-matching.md)
+[Image quality](face-quality-assessment.md)
+[Architectures and losses](face-recognition-architectures.md)
+[Document capture](../03-document-verification/document-capture-quality.md)
+</div>

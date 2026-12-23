@@ -1,44 +1,57 @@
-# eKYC Product Roadmap
-
-## Definition
-
-How eKYC platforms evolve over time — from MVP to enterprise-grade, and from single-function to comprehensive compliance platform.
-
+---
+description: "A roadmap for an eKYC product has two sources: what customers need next, and dates that are fixed by law."
 ---
 
-## Typical Product Evolution
+# Product roadmap
 
-| Stage | Capabilities | Timeline |
-|-------|-------------|----------|
-| **MVP** | Document OCR + face match + basic liveness | Month 1-6 |
-| **V1** | + document forensics, sanctions screening, manual review | Month 6-12 |
-| **V2** | + advanced liveness, NFC, multi-country support | Year 1-2 |
-| **V3** | + orchestration, analytics, risk scoring | Year 2-3 |
-| **Platform** | + credential verification, continuous monitoring, fraud graph | Year 3+ |
+A roadmap for an eKYC product has two sources: what customers need next, and **dates that are fixed by law**. The second group is easy to plan and surprisingly often forgotten.
 
-## Current Priority Features (2025-2026)
+## Fixed dates
 
-| Feature | Priority | Driver |
-|---------|----------|--------|
-| **Deepfake/injection prevention** | Critical | AI fraud increasing exponentially |
-| **EUDI Wallet credential acceptance** | High | EU mandate 2026-2027 |
-| **NFC document reading** | High | Highest assurance verification |
-| **Fairness/bias testing** | High | EU AI Act requirement |
-| **Orchestration** | Medium | Multi-vendor market trend |
+<ol class="ek-timeline">
+<li class="ek-timeline__next"><b>Dec 2026</b><span><strong>EU:</strong> states must offer the digital identity wallet. Some will be late.</span></li>
+<li class="ek-timeline__next"><b>1 Apr 2027</b><span><strong>Japan:</strong> photos of IDs are no longer accepted for remote customers. Chips are needed.</span></li>
+<li class="ek-timeline__next"><b>13 May 2027</b><span><strong>India:</strong> main duties of the DPDP Act, such as notice, consent and breach reports.</span></li>
+<li class="ek-timeline__next"><b>10 Jul 2027</b><span><strong>EU:</strong> common anti-money laundering rules for all states.</span></li>
+<li class="ek-timeline__next"><b>2 Dec 2027</b><span><strong>EU:</strong> duties for high-risk AI. A 1:1 face check of a customer is not in this group.</span></li>
+<li class="ek-timeline__next"><b>Dec 2027</b><span><strong>EU:</strong> banks and others must accept the wallet.</span></li>
+</ol>
 
----
+Dates can still move. Check them every quarter.
 
-## Key Takeaways
+## What to work on now
 
-!!! success "Summary"
-    - eKYC products evolve from **point solution** (document + face) to **platform** (full compliance)
-    - **Deepfake/injection defense** is the most urgent current feature priority
-    - **EUDI Wallet** acceptance is a must-have by 2026-2027 for EU-serving providers
-    - Platform play (KYC + fraud + compliance) is the strategic direction for market leaders
+| Topic | Why now | Page |
+|-------|---------|------|
+| **Injection detection** with a test report | Deepfakes come through the data stream, not in front of the camera | [Injection attacks](../02-biometrics-face/injection-attack.md) |
+| **Chip reading** | Strongest proof without a state service. Required in more countries | [NFC chips](../03-document-verification/nfc-chip-reading.md) |
+| **Wallets and signed data** | Dates above | [Identity wallets](../04-digital-identity/identity-wallets.md) |
+| **New selfie for risky actions** | Accounts are taken over after onboarding | [Account takeover](../06-fraud-risk/account-takeover.md) |
+| **Results by group** | Buyers and guidelines ask for error rates by age, sex and skin tone | [Fairness and bias](../02-biometrics-face/biometric-fairness-bias.md) |
 
----
+## Stages of a product
 
-## Related Articles
+<ol class="ek-flow ek-flow--numbered">
+<li><strong>One thing that works</strong>One country, one document or liveness only. Two paying customers.</li>
+<li><strong>Complete check</strong>Document, face, screening, simple review tool. Lab report.</li>
+<li><strong>Reliable service</strong>Monitoring, second region, updates within days.</li>
+<li><strong>Platform</strong>Rules, partners, several countries, life after onboarding.</li>
+</ol>
 
-- [Platform vs Point Solution](platform-vs-point-solution.md)
-- [Digital Identity Impact on eKYC](digital-identity-business-impact.md)
+Go to the next stage when customers push, not when the calendar says so.
+
+## How to choose
+
+For each idea write down: how many customers ask for it, what they would pay, which risk it removes and how long it takes. Keep about a fifth of the time free for new attacks, because they never appear in the plan. And remove something for every large thing you add.
+
+!!! success "Key takeaways"
+    - Put legal dates into the plan first.
+    - Injection detection, chips and signed data are the topics for 2027.
+    - Reserve time for attacks that nobody expects.
+
+<div class="ek-next" markdown>
+[Future trends](../00-foundations/ekyc-future-trends.md)
+[EU AML rules](../07-regulations-standards/eu-aml-regulations.md)
+[AI arms race](ai-arms-race-strategy.md)
+[Platform or point solution](platform-vs-point-solution.md)
+</div>

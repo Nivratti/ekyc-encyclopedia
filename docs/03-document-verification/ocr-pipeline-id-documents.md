@@ -1,148 +1,78 @@
-# OCR Pipeline for ID Documents
-
-## Definition
-
-The **OCR (Optical Character Recognition) pipeline** for identity documents transforms a captured document image into structured data — extracting fields like name, date of birth, document number, address, and expiry date with high accuracy.
-
+---
+description: "OCR turns the photo of a document into text. For eKYC that is only half of the job: you need to know which text is the name, the birth date or the number, and whether it can be right."
 ---
 
-## The Three-Stage Pipeline
+# OCR pipeline for ID documents
 
-```mermaid
-graph LR
-    A[Document Image] --> B["Stage 1: Text Detection<br/>Where is text?"]
-    B --> C["Stage 2: Text Recognition<br/>What does it say?"]
-    C --> D["Stage 3: Field Mapping<br/>Which field is which?"]
-    D --> E[Structured Output<br/>JSON with fields]
+**OCR** turns the photo of a document into text. For eKYC that is only half of the job: you need to know **which** text is the name, the birth date or the number, and whether it can be right.
 
-    style B fill:#1565C0,color:#fff
-    style C fill:#6A1B9A,color:#fff
-    style D fill:#2E7D32,color:#fff
-```
+## The steps
 
----
+<ol class="ek-flow ek-flow--numbered ek-flow--six">
+<li><strong>Prepare</strong>Straighten the card and identify the document.</li>
+<li><strong>Find text</strong>Mark every line of text.</li>
+<li><strong>Read</strong>Turn each line into characters.</li>
+<li><strong>Assign</strong>Name, birth date, number, expiry.</li>
+<li><strong>Validate</strong>Check digits, formats, agreement between fields.</li>
+<li><strong>Confirm</strong>Show uncertain fields to the customer or a reviewer.</li>
+</ol>
 
-## Stage 1: Text Detection
+Before you start with printed text, look for something better: an [MRZ](mrz-parsing.md), a [barcode](barcode-qr-reading.md) or a [chip](nfc-chip-reading.md). They are made for machines.
 
-Locating text regions in the document image:
+## Finding and reading text
 
-| Model | Architecture | Key Feature | Speed |
-|-------|-------------|-------------|-------|
-| **CRAFT** | VGG-16 + affinity | Character-level detection, handles curved text | 30-50ms |
-| **EAST** | PVANet + geometry | Fast, compact — good for real-time | 10-20ms |
-| **DBNet** | ResNet + differentiable binarization | Adaptive thresholding, state-of-the-art | 20-40ms |
-| **DBNet++** | DBNet + adaptive scale fusion | Improved multi-scale detection | 25-45ms |
-| **PSENet** | Progressive scale expansion | Handles closely spaced text well | 30-50ms |
+| Step | Common models | Page |
+|------|---------------|------|
+| **Find text** | DBNet, CRAFT, the detector inside PaddleOCR | [Text detection](text-detection-models.md) |
+| **Read text** | CRNN, SVTR, PARSeq, TrOCR | [Text recognition](text-recognition-models.md) |
+| **Both, ready to use** | PaddleOCR, Tesseract, cloud services | [Many languages](multi-language-ocr.md) |
 
-### Detection Output
+## Assigning fields
 
-For each text region: polygon coordinates (4+ points) enclosing the text.
+| Method | How it works | Good for | Weak point |
+|--------|--------------|----------|------------|
+| **Template** | Fixed positions for each document version | The documents you see most | New design, new template |
+| **Labels nearby** | Look for "Date of birth" and take the text beside it | Many documents | Labels in other languages |
+| **Layout model** | Learns from examples (LiLT, LayoutLMv3) | Changing layouts | Needs labeled data |
+| **Vision-language model** | Asks a large model for the fields | Rare documents | Can invent plausible text |
 
----
+A practical mix: templates for the ten most common documents, a model for the rest.
 
-## Stage 2: Text Recognition
+!!! danger "Never trust a language model without a check"
+    Large models fill gaps with something plausible. An unreadable digit becomes a readable one. Compare every value with a second source: check digits, a classic OCR reading, the barcode or the register.
 
-Reading the detected text regions:
+## Validation catches most errors
 
-| Model | Architecture | Key Feature | Accuracy |
-|-------|-------------|-------------|----------|
-| **CRNN** | CNN + BiLSTM + CTC | Classic, fast, reliable | 95-98% (printed) |
-| **TrOCR** | ViT encoder + GPT decoder | Transformer-based, high accuracy | 98-99% (printed) |
-| **PaddleOCR PP-OCRv4** | Lightweight CNN + SVTR | Fast, multilingual, mobile-ready | 97-99% |
-| **SVTR** | Scene text ViT | Single visual model, no RNN | 97-99% |
-| **ABINet** | Autonomous, Bidirectional, Iterative | Language model correction built-in | 98-99% |
+| Rule | Example |
+|------|---------|
+| **Check digit** | MRZ, Aadhaar (Verhoeff), many national numbers |
+| **Pattern** | PAN has five letters, four digits, one letter |
+| **Agreement** | Birth date in print, MRZ and barcode are the same |
+| **Logic** | Issue date before expiry, holder born before issue |
+| **Known list** | Issuing state, country code |
+| **Letter or digit** | O and 0, I and 1, B and 8, depending on the field |
 
-### Recognition Accuracy by Content Type
+**Dates need care.** 04/05/1990 has two meanings. The document type tells you which one applies. Store dates as `1990-05-04`.
 
-| Content Type | Typical Accuracy | Challenge |
-|-------------|-----------------|-----------|
-| **Printed Latin text** | 98-99.5% | Standard, well-solved |
-| **Printed non-Latin** | 95-99% | Script-dependent (Arabic harder than Chinese) |
-| **Handwritten text** | 70-90% | Highly variable, personal style |
-| **Numbers/dates** | 99%+ | Constrained vocabulary helps |
-| **MRZ (OCR-B font)** | 99.5%+ | Fixed font designed for OCR |
-| **Damaged/faded text** | 60-85% | Enhancement helps but limits exist |
+## Measuring it
 
----
+Count **whole fields**, not characters. A birth date with one wrong digit is a wrong birth date. Report for each document type:
 
-## Stage 3: Field Mapping
+- share of correct fields, per field
+- share of documents with **all** required fields correct
+- share of errors the system noticed itself. Silent errors are the expensive ones
 
-Assigning recognized text to semantic fields:
+Use photos from real customers' phones. Scans are far too easy.
 
-### Approach 1: Template-Based
+!!! success "Key takeaways"
+    - Codes and chips first, printed text second.
+    - Validation rules are cheaper than a better model.
+    - Measure complete fields and silent errors.
+    - Let customers confirm uncertain data, but log what they changed.
 
-```mermaid
-graph TD
-    A[Classified document type<br/>e.g., India Aadhaar PVC] --> B[Load template<br/>Known field positions]
-    B --> C[Map detected text regions<br/>to template fields based on position]
-    C --> D[Structured output<br/>name, DOB, Aadhaar number, address]
-```
-
-- **Pros**: Fast, reliable for known templates
-- **Cons**: Breaks if document layout varies, requires template per document variant
-
-### Approach 2: Document Understanding Models
-
-| Model | Architecture | Key Innovation |
-|-------|-------------|----------------|
-| **LayoutLMv3** | Multimodal Transformer (text + layout + image) | Pre-trained on document understanding |
-| **LiLT** | Language-Independent Layout Transformer | Layout knowledge transfers across languages |
-| **Donut** | End-to-end (no separate OCR needed) | Image → JSON directly |
-| **DocFormer** | Multi-modal transformer | Combines text, visual, and spatial features |
-| **UDOP** | Unified Document Processing | Single model for all document tasks |
-
-**LayoutLMv3** is the most widely used:
-
-```
-Input: Document image + OCR text + bounding box positions
-→ Multimodal transformer processes all modalities jointly
-→ Output: Field labels for each text region (name, DOB, id_number, etc.)
-```
-
-### Approach 3: Hybrid
-
-Template-based for known high-volume documents (Aadhaar, passport) + ML model for long-tail/unknown documents.
-
----
-
-## Post-Processing & Validation
-
-| Step | What It Does | Example |
-|------|-------------|---------|
-| **Date normalization** | Convert various date formats to ISO 8601 | "12/03/1990" → "1990-03-12" |
-| **Name cleaning** | Remove artifacts, fix spacing | "J O H N DOE" → "JOHN DOE" |
-| **Number validation** | Check digit validation for ID numbers | Aadhaar: Verhoeff checksum |
-| **Cross-field validation** | DOB on front matches MRZ DOB | Catch OCR errors |
-| **MRZ validation** | Check digits in MRZ (ICAO 9303) | Mathematically verify MRZ integrity |
-| **Confidence scoring** | Per-field confidence based on recognition score | Flag low-confidence fields for review |
-
----
-
-## End-to-End Performance
-
-| Metric | Target | Typical Achievement |
-|--------|--------|-------------------|
-| **Field-level accuracy** | > 95% | 96-99% (printed modern docs) |
-| **Document-level accuracy** | > 90% (all fields correct) | 90-95% |
-| **Processing time** | < 3 seconds | 1-3 sec (GPU server) |
-| **First-attempt success** | > 85% | 80-90% |
-
----
-
-## Key Takeaways
-
-!!! success "Summary"
-    - OCR pipeline has **3 stages**: text detection (CRAFT/DBNet) → recognition (CRNN/TrOCR) → field mapping (LayoutLMv3/template)
-    - **LayoutLMv3** is the state-of-the-art for field extraction — combines text, layout, and image understanding
-    - **Printed text**: 98-99% accuracy; **handwritten**: 70-90%; **damaged**: 60-85%
-    - **Post-processing validation** (checksums, cross-field checks) catches remaining OCR errors
-    - **Hybrid approach** works best: templates for known documents + ML for unknown/edge cases
-
----
-
-## Related Articles
-
-- **Previous**: [← ID Document Types Worldwide](id-document-types-worldwide.md)
-- **Next**: [Text Detection Models →](text-detection-models.md)
-- [Document Understanding Models](document-understanding-models.md)
-- [MRZ Parsing](mrz-parsing.md)
+<div class="ek-next" markdown>
+[Document understanding](document-understanding-models.md)
+[MRZ](mrz-parsing.md)
+[Check the data](document-data-verification.md)
+[Capture and quality](document-capture-quality.md)
+</div>

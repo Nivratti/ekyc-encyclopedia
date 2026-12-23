@@ -1,47 +1,65 @@
-# Digital Tampering Detection
-
-## Definition
-
-Specific techniques for detecting digital manipulation of identity document images — photo editing, text replacement, splicing, and AI-generated alterations.
-
+---
+description: "Digital tampering changes the image of a document: a new photo, another birth date, a different name."
 ---
 
-## Detection Techniques
+# Digital tampering
 
-| Technique | What It Detects | How It Works |
-|-----------|----------------|-------------|
-| **Error Level Analysis (ELA)** | Edited regions | Re-compress JPEG, compare error levels — edits show higher residuals |
-| **Noise inconsistency** | Spliced regions from different sources | Different camera sensors produce different noise patterns |
-| **JPEG ghost detection** | Double compression | Edited and re-saved JPEGs show compression ghosts at certain quality levels |
-| **Copy-move forgery** | Cloned regions | SIFT/deep features find duplicate patches within same image |
-| **Font anomaly detection** | Text replacement | Classify font at character level — replaced text uses different font |
-| **Edge inconsistency** | Splicing boundaries | Analyze edge sharpness and artifacts at region boundaries |
-| **Metadata analysis** | Editing software traces | EXIF data reveals if edited with Photoshop, GIMP, etc. |
+**Digital tampering** changes the image of a document: a new photo, another birth date, a different name. Software can find traces of the change, but only while the traces are still in the file.
 
----
+## Which file do you have?
 
-## Deep Learning Approaches
+This question decides what is possible:
 
-| Model | Approach |
-|-------|----------|
-| **ManTraNet** | Pixel-level manipulation detection — no prior knowledge of manipulation type needed |
-| **MVSS-Net** | Multi-view multi-scale — detects both boundary and noise artifacts |
-| **CAT-Net** | Compression artifact tracing — traces JPEG compression history |
-| **ObjectFormer** | Transformer for object-level forgery detection |
+| Situation | Digital traces |
+|-----------|----------------|
+| **Original file or PDF, uploaded** | Often present |
+| **Edited image, sent through a messenger** | Weak, because it was compressed again |
+| **Edited image, printed or shown on a screen, then photographed** | **Gone.** The new photo is untouched as a file |
 
----
+In a live camera flow most fakes belong to the last row. Look for the [screen or the print](document-liveness.md) and for contradictions in the content there. The methods below matter most for **uploads**, for example proof of address.
 
-## Key Takeaways
+## What to look for
 
-!!! success "Summary"
-    - Multiple complementary techniques needed — no single method catches all tampering
-    - **ELA + noise analysis** are fast baselines; **deep learning** adds learned pattern detection
-    - **Font analysis** is critical for ID documents — most fraud involves text editing
-    - **Cross-validation** between OCR text, MRZ, and barcode data catches many edits
+| Method | Finds | Limits |
+|--------|-------|--------|
+| **File data** | Name of an editing program, impossible dates | Easy to remove. Missing data proves nothing |
+| **PDF structure** | Several saved versions, replaced fonts, text over text | Only for real PDFs |
+| **Compression traces** | Areas that were compressed differently from the rest | Lost after resizing or strong compression |
+| **Noise** | Parts from another camera or without natural noise | Needs good quality |
+| **Copied areas** | Background cloned over old text | Repeating security patterns cause false alarms |
+| **Font and alignment** | One field with other letters, height or spacing | Personalized fields can differ for good reasons |
+| **Learned models** | Combination of all of these, with a map of suspicious pixels | Only reliable for edits similar to the training data |
 
----
+!!! note "About error level analysis (ELA)"
+    ELA saves the image again and shows the differences. It produces impressive pictures, but text and edges light up in genuine images too. Use it as a hint for a person at most, never as an automatic decision.
 
-## Related Articles
+## Models from research
 
-- [Document Forensics Overview](document-forensics-overview.md)
-- [Synthetic Document Detection](synthetic-document-detection.md)
+| Model | Year | Idea |
+|-------|------|------|
+| **ManTra-Net** | 2019 | Learns traces of many different edits |
+| **MVSS-Net** | 2021 | Looks at noise and edges together |
+| **CAT-Net** | 2021 | Reads the compression history of JPEG files |
+| **TruFor** | 2023 | Combines image and noise fingerprint, and reports how sure it is |
+
+They were trained on general photos. For IDs you need your own examples. Good training data can be made from genuine documents: replace a digit, swap a photo, clone the background, then print, photograph and compress.
+
+## Evaluating a detector
+
+- Separate the result by **type of edit** and by **size** of the changed area. One digit is the hard case.
+- Test after the compression that your product applies.
+- Keep document types in the test that were not in the training.
+- Report false alarms on genuine documents of poor quality. They decide whether the tool is usable.
+
+!!! success "Key takeaways"
+    - A photographed fake has no digital traces left.
+    - Agreement between print, code and register beats pixel analysis.
+    - ELA is a hint, not evidence.
+    - Train and test with IDs, not with holiday photos.
+
+<div class="ek-next" markdown>
+[Document forensics](document-forensics-overview.md)
+[Document liveness](document-liveness.md)
+[Proof of address](address-verification.md)
+[AI-generated documents](synthetic-document-detection.md)
+</div>

@@ -1,39 +1,47 @@
-# Iris Recognition
-
-## Definition
-
-**Iris recognition** identifies individuals based on the unique patterns in the colored ring around the pupil. It offers extremely high accuracy (FAR < 1 in 1.2 million) and is used in Aadhaar and border control systems.
-
+---
+description: "The iris is the colored ring around the pupil. Its fine pattern differs even between the two eyes of one person and between identical twins, and it stays stable for decades."
 ---
 
-## Iris in eKYC
+# Iris recognition
 
-| Context | Usage |
-|---------|-------|
-| **Aadhaar** | Iris scan as biometric authentication option (alternative to fingerprint) |
-| **Border control** | UAE, Singapore use iris for automated immigration |
-| **High-security** | Military, nuclear facilities |
+The **iris** is the colored ring around the pupil. Its fine pattern differs even between the two eyes of one person and between identical twins, and it stays stable for decades. That makes it one of the most accurate biometrics, but it needs an infrared camera.
 
-| Advantage | Disadvantage |
-|-----------|-------------|
-| Highest accuracy of all biometrics | Requires specialized camera or very close phone capture |
-| Works even when fingerprints are worn | Affected by eye conditions (cataracts, pupil dilation) |
-| Non-contact | User must be very close and still |
-| Stable over lifetime | Glasses and contact lenses can interfere |
+## How it works
 
----
+<ol class="ek-flow ek-flow--numbered">
+<li><strong>Capture</strong>Near-infrared light shows the pattern even in dark eyes.</li>
+<li><strong>Find</strong>Software marks the ring between pupil and white of the eye.</li>
+<li><strong>Encode</strong>The pattern becomes a short binary code.</li>
+<li><strong>Compare</strong>Count the bits that differ. Few differences mean the same eye.</li>
+</ol>
 
-## Key Takeaways
+## Where it is used
 
-!!! success "Summary"
-    - Iris offers the **highest biometric accuracy** but requires specialized hardware
-    - Primarily used in **Aadhaar** (as fingerprint alternative) and **border control**
-    - Not practical for mainstream eKYC via phone — **face has won** as the primary modality
-    - Mobile iris capture is improving but still niche
+| Place | Why |
+|-------|-----|
+| **Aadhaar** | Keeps more than a billion people unique, and helps when fingerprints are worn |
+| **Border control and airports** | Fast and contactless |
+| **High-security areas** | Very low false match rate |
+| **Refugee aid** | Works without documents |
 
----
+## Strengths and weak points
 
-## Related Articles
+| Strength | Weak point |
+|----------|------------|
+| Very few false matches, also in large databases | Special camera, short distance |
+| Separates identical twins | Reflections on glasses, patterned contact lenses |
+| Works with gloves or worn fingers | Eye diseases and some surgeries |
+| Hard to collect without notice | Can be copied with high-resolution infrared photos and prints |
 
-- [Fingerprint in eKYC](fingerprint-ekyc.md)
-- [Face Recognition Overview](face-recognition-overview.md)
+Normal phone cameras do not capture a usable iris, above all with dark eyes in visible light. For remote eKYC the face remains the practical choice.
+
+!!! success "Key takeaways"
+    - Excellent accuracy, special hardware.
+    - Useful for national registers and borders, not for remote onboarding.
+    - Needs its own liveness check, like every biometric.
+
+<div class="ek-next" markdown>
+[Biometrics overview](biometrics-overview.md)
+[Fingerprint](fingerprint-ekyc.md)
+[Infrared, depth and thermal](multi-spectral-liveness.md)
+</div>

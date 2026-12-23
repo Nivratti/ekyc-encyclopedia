@@ -1,50 +1,39 @@
-# 🏗️ Foundations
-
-## Understanding eKYC from the Ground Up
-
-This section covers everything you need to understand the **what, why, and how** of KYC and its digital transformation into eKYC. Whether you're new to the space or a seasoned professional, start here for a solid foundation.
-
+---
+description: "Start here if eKYC is new to you. These pages explain what an identity check has to prove, how it works from the first tap to the decision, and who is involved."
 ---
 
-## Articles in This Section
+# Basics
 
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 1 | [What is KYC](what-is-kyc.md) | The origin, history, and regulatory foundation of Know Your Customer |
-| 2 | [What is eKYC](what-is-ekyc.md) | How KYC went digital — the complete evolution |
-| 3 | [KYC vs eKYC](kyc-vs-ekyc.md) | Side-by-side comparison of traditional vs electronic KYC |
-| 4 | [Why eKYC Matters](why-ekyc-matters.md) | Business case, cost savings, conversion rates, and impact |
-| 5 | [eKYC Ecosystem Overview](ekyc-ecosystem-overview.md) | All players: regulators, providers, banks, fintechs |
-| 6 | [eKYC End-to-End Flow](ekyc-end-to-end-flow.md) | Complete user journey with detailed flowcharts |
-| 7 | [Market Landscape](ekyc-market-landscape.md) | Market size, growth projections, and trends |
-| 8 | [Use Cases by Industry](ekyc-use-cases-by-industry.md) | Banking, fintech, telecom, insurance, crypto, gaming |
-| 9 | [Global Adoption](ekyc-global-adoption.md) | Country-by-country adoption and maturity |
-| 10 | [Challenges & Limitations](ekyc-challenges-and-limitations.md) | Edge cases, failures, and inclusivity issues |
-| 11 | [Future Trends](ekyc-future-trends.md) | Decentralized identity, AI advances, reusable KYC |
-| 12 | [Vendor Landscape](ekyc-vendor-landscape.md) | Major vendors compared |
+Start here if eKYC is new to you. These pages explain what an identity check has to prove, how it works from the first tap to the decision, and who is involved.
 
----
+## Start here
 
-## Reading Order
+<div class="ek-cards ek-cards--three" markdown>
+[:lucide-book-open: **What is KYC** <span>Why businesses must know their customers, in three steps.</span>](what-is-kyc.md){ .ek-card }
+[:lucide-smartphone: **What is eKYC** <span>Four questions a digital check has to answer.</span>](what-is-ekyc.md){ .ek-card }
+[:lucide-workflow: **End-to-end flow** <span>One customer, from opening the app to the decision.</span>](ekyc-end-to-end-flow.md){ .ek-card }
+</div>
 
-```mermaid
-graph TD
-    A[What is KYC] --> B[What is eKYC]
-    B --> C[KYC vs eKYC]
-    C --> D[Why eKYC Matters]
-    D --> E[eKYC Ecosystem]
-    E --> F[End-to-End Flow]
-    F --> G[Market Landscape]
-    F --> H[Use Cases by Industry]
-    G --> I[Global Adoption]
-    H --> I
-    I --> J[Challenges & Limitations]
-    J --> K[Future Trends]
-    K --> L[Vendor Landscape]
+## All pages
 
-    style A fill:#4051B5,color:#fff
-    style F fill:#4051B5,color:#fff
-```
+**Concepts**
 
-!!! success "Section Complete ✅"
-    All 12 articles in the Foundations section are complete. Start with **[What is KYC](what-is-kyc.md)** and follow the reading order above, or jump directly to **[eKYC End-to-End Flow](ekyc-end-to-end-flow.md)** for the complete technical picture.
+- [What is KYC](what-is-kyc.md): purpose, three parts, rules by country
+- [What is eKYC](what-is-ekyc.md): types of eKYC and the technology behind them
+- [KYC vs eKYC](kyc-vs-ekyc.md): side-by-side comparison and a simple cost formula
+- [Why eKYC matters](why-ekyc-matters.md): benefits, and what it does not solve
+- [Glossary](glossary.md): abbreviations and terms in one line each
+
+**How it works**
+
+- [End-to-end flow](ekyc-end-to-end-flow.md): every step, check and decision
+- [Who does what](ekyc-ecosystem-overview.md): regulators, identity sources, vendors, businesses
+- [Use cases by industry](ekyc-use-cases-by-industry.md): why each industry checks identity
+- [Challenges and limits](ekyc-challenges-and-limitations.md): attacks, errors, fairness and operations
+
+**Market**
+
+- [Adoption by country](ekyc-global-adoption.md): four national models and 19 countries
+- [Market landscape](ekyc-market-landscape.md): size, drivers and segments
+- [Vendor landscape](ekyc-vendor-landscape.md): types of vendor and how to choose
+- [Future trends](ekyc-future-trends.md): fixed dates and likely changes

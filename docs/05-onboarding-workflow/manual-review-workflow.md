@@ -1,76 +1,64 @@
-# Manual Review Workflow
-
-## Definition
-
-When the decision engine routes a verification to **manual review**, a human agent examines the case and makes a final approve/reject decision. Efficient manual review is critical for operations at scale.
-
+---
+description: "Some cases need a person: a blurred stamp, an unusual name, a possible watchlist hit. Good review is quick, consistent and documented."
 ---
 
-## Review Queue Architecture
+# Manual review
+
+Some cases need a person: a blurred stamp, an unusual name, a possible watchlist hit. Good review is quick, consistent and documented. Bad review simply confirms what the computer said.
+
+## The path of a case
 
 ```mermaid
-graph TD
-    A[Cases Needing Review] --> B[Priority Queue]
-    B --> C{Assignment}
-    C -->|Round-robin| D[Agent Pool]
-    C -->|Skill-based| E[Specialized Agents]
-    C -->|Priority-based| F[Senior Agents for high-risk]
-
-    D & E & F --> G[Agent Review Interface]
-    G --> H[View document images]
-    G --> I[View AI scores + flags]
-    G --> J[Compare face match]
-    G --> K[Check screening results]
-
-    H & I & J & K --> L{Agent Decision}
-    L -->|Approve| M[✅ Approved + reason]
-    L -->|Reject| N[❌ Rejected + reason]
-    L -->|Escalate| O[Senior reviewer]
+graph LR
+    A["Unclear case"] --> B["Queue by topic<br/>and urgency"]
+    B --> D{"Reviewer<br/>decides"}
+    D -->|"approve or reject"| E["Reason and code"]
+    D -->|"need more"| F["Ask customer<br/>for one thing"]
+    D -->|"not sure"| G["Second reviewer<br/>or specialist"]
+    style E fill:#6366f126,stroke:#6366f1
 ```
 
-## Agent Interface Requirements
+## What the screen should show
 
-| Component | What It Shows |
-|-----------|-------------|
-| **Document viewer** | Original images with zoom, rotate, enhance |
-| **AI overlay** | Highlighted issues — low-confidence OCR fields, forensic flags |
-| **Face comparison** | Side-by-side selfie vs document photo with match score |
-| **Screening results** | PEP/sanctions hits with source details |
-| **Customer data** | Extracted OCR data, editable for corrections |
-| **Decision buttons** | Approve / Reject / Escalate with mandatory reason selection |
-| **Timer** | SLA countdown for the case |
+1. **The question:** "Is the person on the selfie the holder of the ID?" and not just "please check".
+2. **The evidence:** original images, zoom, both faces side by side, marked areas.
+3. **The context:** device, earlier attempts, similar cases.
+4. **Clear choices** with a reason from a short list and a free note.
 
-## SLA Targets
+Let the reviewer form an opinion **before** showing the score. People tend to follow a number, even when it is wrong.
 
-| Priority | Target Resolution | Case Type |
-|----------|------------------|-----------|
-| **P1 - Critical** | < 5 minutes | Sanctions escalation |
-| **P2 - High** | < 30 minutes | Borderline matches, PEP hits |
-| **P3 - Normal** | < 4 hours | Standard review cases |
-| **P4 - Low** | < 24 hours | Bulk re-review, quality audit |
+## Comparing faces is harder than it looks
 
-## Agent Productivity
+Tests show that untrained people make many mistakes when they compare the faces of strangers, often in one out of five pairs or more. Training, enough time and a second opinion help. Reviewers also cannot reliably recognize good deepfakes. Use tools for that and let people judge the context.
 
-| Metric | Target |
-|--------|--------|
-| **Cases per hour** | 10-15 (standard), 5-8 (complex/EDD) |
-| **Accuracy** | > 98% agreement with quality audit |
-| **SLA compliance** | > 95% within SLA |
+## How many people do you need?
 
----
+```
+reviewers = cases per day × minutes per case / productive minutes per person
+```
 
-## Key Takeaways
+**Example with assumed values:** 2,000 cases a day, 6 minutes each, 6.5 productive hours: 2,000 × 6 / 390 = **31 people**. Halving the number of unclear cases saves more than working faster.
 
-!!! success "Summary"
-    - Manual review handles **8-15%** of verifications — must be efficient and scalable
-    - **AI-assisted review** (pre-highlighted issues, scores) dramatically improves agent speed
-    - **SLA management** with priority queuing prevents backlogs
-    - **Audit trail** for every manual decision is required for compliance
-    - At scale (1M+ verifications/month), this means **100K-150K manual reviews** — operational challenge
+## Keeping quality high
 
----
+| Measure | How |
+|---------|-----|
+| **Hidden test cases** | Mix in cases with a known answer, including fakes |
+| **Second look** | A colleague checks a small random share again |
+| **Agreement** | Two people decide the same case. Discuss differences |
+| **Time per case** | Very fast decisions deserve a look |
+| **Learning loop** | Reasons go back to rules, models and texts |
 
-## Related Articles
+Protect the people as well: breaks, changing tasks, no private phones in the room, only the data needed for the task.
 
-- [Decision Engine Architecture](decision-engine-architecture.md)
-- [eKYC Monitoring & Observability](ekyc-monitoring-observability.md)
+!!! success "Key takeaways"
+    - Show the question and the evidence first, the score later.
+    - Measure quality with hidden test cases.
+    - Every decision has a reason that someone else can follow.
+
+<div class="ek-next" markdown>
+[Decision engine](decision-engine-architecture.md)
+[Error analysis](../08-ai-ml-techniques/error-analysis-ekyc.md)
+[Explaining decisions](../07-regulations-standards/algorithmic-accountability.md)
+[Manual to automated KYC](../10-case-studies/manual-to-automated.md)
+</div>

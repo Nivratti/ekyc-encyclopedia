@@ -1,87 +1,66 @@
-# Face Quality Assessment
-
-## Definition
-
-**Face Quality Assessment (FQA)** evaluates whether a captured face image meets the minimum quality requirements for reliable biometric processing. Poor quality inputs lead to false rejections, failed matches, and unreliable liveness decisions.
-
+---
+description: "A quality check decides whether a photo is good enough to use. A blurred or dark selfie makes genuine customers fail and gives attackers cover."
 ---
 
-## Quality Factors
+# Face image quality
 
-| Factor | Metric | Good | Marginal | Poor |
-|--------|--------|------|----------|------|
-| **Sharpness** | Laplacian variance | > 200 | 50-200 | < 50 |
-| **Brightness** | Mean luminance | 80-200 | 40-80 or 200-240 | < 40 or > 240 |
-| **Contrast** | Standard deviation | > 40 | 20-40 | < 20 |
-| **Face size** | Inter-ocular distance | > 90px | 60-90px | < 60px |
-| **Yaw angle** | Degrees | < 15° | 15-30° | > 30° |
-| **Pitch angle** | Degrees | < 15° | 15-25° | > 25° |
-| **Eye visibility** | EAR score | Both open | One partially closed | Closed/occluded |
-| **Occlusion** | Coverage % | < 5% occluded | 5-15% | > 15% |
-| **Expression** | Neutral score | Neutral | Mild expression | Extreme expression |
+A quality check decides whether a photo is good enough to use. A blurred or dark selfie makes genuine customers fail and gives attackers cover. The best moment to fix it is while the customer still holds the phone.
 
----
+## What to check
 
-## ICAO Compliance (Passport/Travel Document Photos)
+| Factor | How to measure | Starting point | Tell the customer |
+|--------|----------------|----------------|-------------------|
+| **Size** | Pixels between the eyes | At least 60, better 90 | "Move closer" |
+| **Sharpness** | Variance of the Laplacian, on a face crop of fixed size | Calibrate with your own photos | "Hold still" |
+| **Light** | Mean brightness of the face | 80 to 200 of 255 | "Find better light" |
+| **Even light** | Difference between left and right half | Small | "Turn towards the light" |
+| **Turn** (yaw, pitch) | Head pose from landmarks | Up to 15° | "Look straight ahead" |
+| **Eyes** | Open, not hidden by reflections | Both visible | "Open your eyes" |
+| **Covered face** | Mask, hand, hair, sunglasses | Eyes, nose and mouth free | "Remove the mask" |
 
-ICAO (International Civil Aviation Organization) defines strict quality standards:
+These numbers are starting points, not standards. A limit such as "Laplacian above 100" means nothing until you fix the crop size, because the value changes with resolution.
 
-| Requirement | ICAO Standard |
-|-------------|--------------|
-| **Head position** | Frontal, neutral expression |
-| **Eyes** | Open, clearly visible, no red-eye |
-| **Mouth** | Closed |
-| **Glasses** | Preferably none; if worn, no reflections, eyes fully visible |
-| **Head covering** | Only for religious reasons; face fully visible |
-| **Background** | Plain, light, uniform |
-| **Lighting** | Even, no shadows on face |
-| **Resolution** | Minimum 300 DPI |
-| **Color** | Full color (not B&W) |
+## One score or several?
 
----
+Use both:
 
-## Quality-Aware Processing
+- **Single factors** produce helpful messages: "too dark" is useful, "quality 42" is not.
+- **One overall score** predicts whether the photo will work for matching. The standard **ISO/IEC 29794-5:2025** defines such a score from 0 to 100, and the open-source tool **OFIQ** calculates it.
+
+Other well-known methods are SER-FIQ, MagFace and CR-FIQA. They learn from the recognition model which images it can handle.
+
+## What to do with a poor photo
 
 ```mermaid
 graph TD
-    A[Face Image] --> B[Quality Assessment]
-    B --> C{Quality Score}
-    C -->|High quality > 0.8| D[Standard processing<br/>Normal thresholds]
-    C -->|Medium quality 0.5-0.8| E[Adaptive processing<br/>Adjusted thresholds]
-    C -->|Low quality < 0.5| F[Reject + retry<br/>Guide user to improve]
-
-    E --> G[Lower match threshold<br/>Compensate with stronger liveness]
-
-    style D fill:#2E7D32,color:#fff
-    style F fill:#e53935,color:#fff
-    style E fill:#F57F17,color:#000
+    A["Quality check"] -->|good| B["Continue"]
+    A -->|poor| C["Say what is wrong<br/>and try again"]
+    C --> A
+    C -->|"still poor after a few tries"| D["Offer another way:<br/>help, video call, branch"]
+    style B fill:#10b98126,stroke:#10b981
+    style D fill:#f59e0b26,stroke:#f59e0b
 ```
 
-### Quality-Aware Models
+!!! danger "Never lower the match threshold for a poor photo"
+    A blurred face matches more people, not fewer. If you relax the threshold for poor photos, attackers will send poor photos. Liveness cannot make up for it, because a live impostor passes liveness.
 
-| Model | Approach |
-|-------|----------|
-| **AdaFace** | Adapts loss function based on image quality during training |
-| **SER-FIQ** | Self-supervised quality estimation from face embeddings |
-| **MagFace** | Uses embedding magnitude as quality indicator |
-| **FaceQnet** | Dedicated quality estimation network |
+## Rules for passport photos
 
----
+ICAO asks for a frontal view, a neutral expression, open eyes, a plain light background and even light, without reflections on glasses. At least 90 pixels between the eyes are expected in the digital photo. Selfies cannot meet all of this, and they do not need to.
 
-## Key Takeaways
+## Fair limits
 
-!!! success "Summary"
-    - Quality assessment is a **critical gate** — prevents poor images from entering the pipeline
-    - Key factors: sharpness, brightness, face size, pose angle, eye visibility, occlusion
-    - **ICAO standards** define the gold standard for face image quality
-    - **Quality-aware models** (AdaFace, MagFace) adapt their processing based on input quality
-    - Real-time quality feedback in the SDK dramatically improves **first-attempt success rate**
+Brightness limits that work for light skin can reject darker skin. Measure the light on the face relative to the skin tone, or judge visible detail instead of brightness. Test the rejection rate for each group.
 
----
+!!! success "Key takeaways"
+    - Check quality live and give one clear instruction at a time.
+    - Calibrate limits on your own photos with a fixed crop size.
+    - A poor photo means retry or another route, never a lower threshold.
+    - ISO/IEC 29794-5 and OFIQ provide a common score.
 
-## Related Articles
-
-- **Previous**: [← Face Alignment & Preprocessing](face-alignment-preprocessing.md)
-- **Next**: [Face Recognition Overview →](face-recognition-overview.md)
-- [Cross-Quality Face Matching](cross-quality-face-matching.md)
-- [ICAO Standards](../07-regulations-standards/icao-9303-travel-documents.md)
+<div class="ek-next" markdown>
+[Face detection](face-detection.md)
+[Matching and thresholds](face-matching-thresholds.md)
+[UX best practices](../05-onboarding-workflow/ekyc-ux-best-practices.md)
+[Accessibility](../05-onboarding-workflow/accessibility-ekyc.md)
+</div>

@@ -1,136 +1,72 @@
-# KYT — Know Your Transaction
-
-## Definition
-
-**KYT (Know Your Transaction)** is the process of monitoring and analyzing customer transactions to detect suspicious patterns that may indicate money laundering, terrorist financing, fraud, or other financial crimes. While KYC verifies **who** the customer is, KYT monitors **what** they're doing with their account.
-
+---
+description: "Know Your Transaction (KYT) watches what customers do after the account is open. KYC tells you who someone is. KYT tells you whether their activity still fits."
 ---
 
-## KYC vs KYT
+# Know Your Transaction (KYT)
+
+**Know Your Transaction (KYT)** watches what customers do after the account is open. KYC tells you who someone is. KYT tells you whether their activity still fits.
+
+## KYC and KYT together
+
+| | KYC | KYT |
+|---|-----|-----|
+| **Question** | Who is this? | Does this activity make sense? |
+| **When** | At the start and at reviews | All the time |
+| **Data** | ID, face, address, purpose | Payments, partners, places, devices |
+| **Finds** | False identities | Mules, laundering, account takeover |
+
+A money mule passes KYC with a real ID. Only monitoring finds the account later.
+
+## What to look for
+
+| Pattern | Example |
+|---------|---------|
+| **Structuring** | Many deposits just below the reporting limit |
+| **Rapid movement** | Money arrives and leaves within minutes |
+| **Out of character** | A student account suddenly receives a company's turnover |
+| **Round trips** | Money returns to its sender through other accounts |
+| **Funnel account** | Many senders, one receiver, then cash or crypto |
+| **Risky places** | Payments with no clear link to a high-risk country |
+| **Dormant account** | Quiet for a year, then very active |
+
+## From event to report
 
 ```mermaid
 graph LR
-    subgraph "KYC — Point in Time"
-        A[Who is this person?]
-        B[Are they who they claim?]
-        C[What's their risk level?]
-    end
-
-    subgraph "KYT — Continuous"
-        D[What transactions are they making?]
-        E[Are patterns consistent with profile?]
-        F[Is anything suspicious?]
-    end
-
-    A & B & C -->|Onboarding complete| D & E & F
-
-    style D fill:#4051B5,color:#fff
+    A["Transaction"] --> B["Rules and<br/>models"]
+    B -->|"normal"| C["Processed"]
+    B -->|"alert"| D["Analyst checks<br/>profile and history"]
+    D -->|"explained"| E["Close with reason,<br/>improve the rule"]
+    D -->|"suspicious"| F["Report to the<br/>intelligence unit"]
+    style C fill:#10b98126,stroke:#10b981
+    style D fill:#f59e0b26,stroke:#f59e0b
+    style F fill:#f43f5e26,stroke:#f43f5e
 ```
 
----
+Rules are easy to explain and catch known patterns. Models find unusual combinations but need explanations for the analyst. Most teams use both. [Network analysis](../06-fraud-risk/network-analysis-fraud.md) adds the links between accounts.
 
-## What KYT Monitors
+## The Travel Rule
 
-### Transaction Red Flags
+FATF Recommendation 16 says that information about the sender and the receiver has to travel with a payment.
 
-| Red Flag Category | Examples |
-|-------------------|---------|
-| **Structuring (Smurfing)** | Multiple deposits just below $10,000 to avoid CTR reporting |
-| **Unusual volume** | Account with $2K/month suddenly transacts $200K |
-| **Geographic risk** | Transfers to/from FATF grey/blacklist countries |
-| **Round-tripping** | Money sent out and returned through different channels |
-| **Rapid movement** | Funds deposited and immediately transferred elsewhere |
-| **Cash-intensive** | High cash deposits inconsistent with business type |
-| **Third-party payments** | Payments from unrelated third parties |
-| **Shell company patterns** | High throughput, no employees, minimal business activity |
-| **Layering** | Complex series of transactions designed to obscure origin |
+| Region | Bank transfers | Crypto transfers |
+|--------|----------------|------------------|
+| **FATF standard** | Full data from USD/EUR 1,000 | Full data from USD/EUR 1,000 |
+| **EU** | Reduced data for some transfers up to €1,000 | All transfers, no minimum, since December 2024 |
+| **USA** | From $3,000 | From $3,000 |
 
-### Transaction Monitoring Rules
+## Crypto
 
-```mermaid
-graph TD
-    A[Transaction Event] --> B[Rules Engine]
+On a public blockchain every transfer is visible, but the owner of an address is not. Analytics companies such as Chainalysis, Elliptic and TRM Labs link addresses to exchanges, scams and sanctioned groups and give each one a risk rating. Exchanges check the address before they accept a deposit or send a withdrawal.
 
-    B --> C[Threshold rules<br/>Amount > $10K]
-    B --> D[Pattern rules<br/>Structuring detection]
-    B --> E[Geographic rules<br/>High-risk country]
-    B --> F[Behavioral rules<br/>Deviation from profile]
-    B --> G[Network rules<br/>Connected entity analysis]
+!!! success "Key takeaways"
+    - KYT begins where KYC ends, and it needs a good customer profile to compare with.
+    - Combine simple rules, models and links between accounts.
+    - Close every alert with a reason, and use it to improve the rules.
 
-    C & D & E & F & G --> H{Alert Generated?}
-    H -->|Yes| I[Investigation Queue]
-    H -->|No| J[Normal Processing]
-
-    I --> K[Analyst Investigation]
-    K --> L{Suspicious?}
-    L -->|Yes| M[File SAR/STR]
-    L -->|No| N[Close Alert]
-
-    style M fill:#e53935,color:#fff
-```
-
----
-
-## KYT in Crypto (Blockchain Analytics)
-
-KYT has special importance in cryptocurrency:
-
-| Challenge | Traditional Finance | Crypto |
-|-----------|-------------------|--------|
-| **Identity** | Account holder known (KYC'd) | Wallet address is pseudonymous |
-| **Transaction tracing** | Bank records | Public blockchain ledger |
-| **Cross-border** | Correspondent banking, SWIFT | Instant, borderless, 24/7 |
-| **Speed** | Hours/days for settlement | Seconds/minutes |
-
-**Crypto KYT providers:**
-
-| Provider | What They Do |
-|----------|-------------|
-| **Chainalysis** | Blockchain analytics, wallet risk scoring, transaction tracing |
-| **Elliptic** | Cross-chain analytics, sanctions screening for crypto |
-| **TRM Labs** | Blockchain intelligence for financial crime |
-| **Crystal Blockchain** | Crypto transaction monitoring and compliance |
-
-### FATF Travel Rule
-
-The **Travel Rule** requires VASPs (Virtual Asset Service Providers) to share originator and beneficiary information for crypto transfers above $1,000:
-
-| Data Shared | Details |
-|-------------|---------|
-| **Originator** | Name, account number, address/DOB/ID number |
-| **Beneficiary** | Name, account number |
-| **Transaction** | Amount, date, virtual asset type |
-
----
-
-## KYT Technology Stack
-
-| Component | Technology | Purpose |
-|-----------|-----------|---------|
-| **Rules engine** | Custom rules, Drools, FICO | Threshold and pattern-based detection |
-| **ML models** | Anomaly detection, graph neural networks | Detect sophisticated patterns |
-| **Graph analytics** | Neo4j, TigerGraph | Network analysis — connected entities |
-| **Real-time streaming** | Kafka, Flink | Process transactions as they happen |
-| **Case management** | NICE Actimize, Featurespace, custom | Manage investigation workflow |
-
----
-
-## Key Takeaways
-
-!!! success "Summary"
-    - KYT is the **ongoing monitoring** complement to KYC's onboarding verification
-    - Monitors transactions for **suspicious patterns**: structuring, unusual volume, geographic risk
-    - **Suspicious Activity Reports (SARs)** must be filed when suspicious activity is confirmed
-    - **Crypto KYT** uses blockchain analytics to trace pseudonymous transactions
-    - The **FATF Travel Rule** mandates information sharing for crypto transfers
-    - Modern KYT uses a **combination of rules and ML** for detection
-
----
-
-## Related Articles
-
-- **Previous**: [← KYB — Know Your Business](kyb-know-your-business.md)
-- **Next**: [Customer Due Diligence (CDD) →](cdd-customer-due-diligence.md)
-- [Anti-Money Laundering (AML)](aml-anti-money-laundering.md)
-- [FATF](fatf-financial-action-task-force.md)
-- [Fraud Detection ML Models](../06-fraud-risk/risk-scoring-engines.md)
+<div class="ek-next" markdown>
+[Anti-money laundering](aml-anti-money-laundering.md)
+[Money mules](../06-fraud-risk/money-mule-detection.md)
+[Crypto exchanges](../10-case-studies/crypto-exchange-kyc.md)
+[Network analysis](../06-fraud-risk/network-analysis-fraud.md)
+</div>

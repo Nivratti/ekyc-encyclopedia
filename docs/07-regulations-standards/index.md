@@ -1,80 +1,51 @@
-# ⚖️ Regulations & Standards
-
-## The Legal Framework Governing eKYC
-
-Every eKYC system operates within a web of regulations — AML laws that mandate identity verification, data protection laws that restrict how biometric data is handled, and technical standards that define interoperability. This section maps the complete regulatory landscape.
-
+---
+description: "Four kinds of rules shape an eKYC product. Anti-money laundering law says why you must check identity. Privacy law says how you may handle the data."
 ---
 
-## Articles in This Section
+# Laws and standards
 
-### Data Protection & Privacy
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 1 | [GDPR & eKYC](gdpr-ekyc.md) | EU data protection — biometrics as special category, consent, DPIA |
-| 2 | [India DPDP Act](india-dpdp-act.md) | Digital Personal Data Protection Act 2023 — impact on eKYC |
-| 3 | [Global Privacy Laws for eKYC](global-privacy-laws-ekyc.md) | CCPA, LGPD, PDPA, BIPA — worldwide privacy landscape |
-| 4 | [Biometric Data Protection](biometric-data-protection.md) | BIPA, GDPR Article 9, consent requirements, template security |
+Four kinds of rules shape an eKYC product. Anti-money laundering law says **why** you must check identity. Privacy law says **how** you may handle the data. AI law says what your **models** owe to people. Technical standards say how to **prove** that a check works.
 
-### AML/KYC Regulations
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 5 | [RBI KYC Master Direction](rbi-kyc-master-direction.md) | India's definitive eKYC regulation — all methods, requirements |
-| 6 | [EU AML Regulations (AMLD/AMLR)](eu-aml-regulations.md) | 4AMLD → 6AMLD → AMLR 2024 — EU's evolving AML framework |
-| 7 | [USA BSA/CIP/CDD Rule](usa-bsa-cip-cdd.md) | Bank Secrecy Act, Customer Identification Program |
-| 8 | [FATF Mutual Evaluations](fatf-mutual-evaluations.md) | How countries are assessed, grey/black list impact |
-| 9 | [Regional KYC Regulations](regional-kyc-regulations.md) | Singapore MAS, UAE CBUAE, UK FCA, Hong Kong HKMA |
+<div class="ek-outcomes ek-outcomes--two">
+<div class="ek-outcome ek-outcome--info"><span class="ek-outcome__title">Financial crime law</span><p>FATF, RBI KYC Directions, EU anti-money laundering rules, US Bank Secrecy Act</p></div>
+<div class="ek-outcome ek-outcome--info"><span class="ek-outcome__title">Privacy law</span><p>GDPR, India DPDP Act, Illinois BIPA and others</p></div>
+<div class="ek-outcome ek-outcome--info"><span class="ek-outcome__title">AI law</span><p>EU AI Act, rules on automated decisions</p></div>
+<div class="ek-outcome ek-outcome--info"><span class="ek-outcome__title">Technical standards</span><p>ISO/IEC 30107 and 19795, ICAO 9303, NIST SP 800-63, ETSI TS 119 461</p></div>
+</div>
 
-### AI & Technology Regulations
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 10 | [EU AI Act & Biometrics](eu-ai-act-biometrics.md) | High-risk classification, conformity assessment, fairness |
-| 11 | [Algorithmic Accountability](algorithmic-accountability.md) | Explainability, bias testing, audit requirements |
+## Important dates
 
-### Technical Standards
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 12 | [ISO 30107 (PAD Testing)](iso-30107-overview.md) | Presentation attack detection testing standard |
-| 13 | [ISO 19795 (Biometric Performance)](iso-19795-biometric-performance.md) | Biometric testing methodology standard |
-| 14 | [ICAO 9303 (Travel Documents)](icao-9303-travel-documents.md) | MRZ, ePassport chip, biometric specifications |
-| 15 | [NIST SP 800-63 (Digital Identity)](nist-sp-800-63.md) | Identity assurance levels, authentication guidelines |
-| 16 | [eIDAS Technical Standards](eidas-technical-standards.md) | Trust services, qualified signatures, LoA framework |
+<ol class="ek-timeline">
+<li><b>28 Nov 2025</b><span><strong>India:</strong> the RBI replaces the KYC Master Direction of 2016 with separate directions for ten types of institution.</span></li>
+<li><b>2 Aug 2026</b><span><strong>EU:</strong> transparency duties of the AI Act apply.</span></li>
+<li class="ek-timeline__next"><b>End of 2026</b><span><strong>EU:</strong> member states offer a digital identity wallet.</span></li>
+<li class="ek-timeline__next"><b>1 Apr 2027</b><span><strong>Japan:</strong> remote checks based on document photos end.</span></li>
+<li class="ek-timeline__next"><b>13 May 2027</b><span><strong>India:</strong> main duties of the data protection rules apply.</span></li>
+<li class="ek-timeline__next"><b>10 Jul 2027</b><span><strong>EU:</strong> one anti-money laundering regulation for all member states.</span></li>
+<li class="ek-timeline__next"><b>2 Dec 2027</b><span><strong>EU:</strong> AI Act duties for listed high-risk systems.</span></li>
+</ol>
 
-### Compliance Operations
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 17 | [Building a Compliance Program](building-compliance-program.md) | MLRO role, policies, training, audit |
-| 18 | [Regulatory Sandboxes for eKYC](regulatory-sandboxes.md) | Innovation frameworks, testing new eKYC approaches |
+## All pages
 
----
+**Financial crime law**
 
-## Regulatory Map
+- [India - RBI KYC](rbi-kyc-master-direction.md), [EU - AML rules](eu-aml-regulations.md), [USA - BSA, CIP, CDD](usa-bsa-cip-cdd.md), [other regions](regional-kyc-regulations.md)
+- [FATF evaluations and lists](fatf-mutual-evaluations.md): grey list and black list
+- [Compliance program](building-compliance-program.md) and [regulatory sandboxes](regulatory-sandboxes.md)
 
-```mermaid
-graph TD
-    A[eKYC System] --> B[Must Comply With]
+**Privacy and AI**
 
-    B --> C[AML/KYC Laws<br/>WHY you must verify]
-    B --> D[Privacy Laws<br/>HOW you handle data]
-    B --> E[AI Regulations<br/>HOW your models work]
-    B --> F[Technical Standards<br/>HOW you test quality]
+- [GDPR](gdpr-ekyc.md), [India DPDP Act](india-dpdp-act.md), [privacy laws worldwide](global-privacy-laws-ekyc.md)
+- [Protecting biometric data](biometric-data-protection.md)
+- [EU AI Act](eu-ai-act-biometrics.md) and [explaining decisions](algorithmic-accountability.md)
 
-    C --> C1[FATF Recommendations]
-    C --> C2[National AML laws<br/>PMLA, BSA, AMLD]
-    C --> C3[Regulator directions<br/>RBI, FCA, FinCEN, MAS]
+**Technical standards**
 
-    D --> D1[GDPR - EU]
-    D --> D2[DPDP - India]
-    D --> D3[CCPA - California]
-    D --> D4[BIPA - Illinois]
+- [ISO/IEC 30107](iso-30107-overview.md): testing liveness detection
+- [ISO/IEC 19795](iso-19795-biometric-performance.md): testing biometric accuracy
+- [ICAO 9303](icao-9303-travel-documents.md): passports and their chips
+- [NIST SP 800-63](nist-sp-800-63.md): identity assurance in the USA
+- [eIDAS standards](eidas-technical-standards.md): identity proofing in the EU
 
-    E --> E1[EU AI Act]
-    E --> E2[Algorithmic accountability]
-
-    F --> F1[ISO 30107 - PAD]
-    F --> F2[ISO 19795 - Biometric testing]
-    F --> F3[ICAO 9303 - Documents]
-    F --> F4[NIST 800-63 - Identity]
-
-    style A fill:#4051B5,color:#fff
-```
+!!! note "This is an overview, not legal advice"
+    Rules change often. The pages were checked in December 2026. Read the original text and ask a lawyer before you rely on them.

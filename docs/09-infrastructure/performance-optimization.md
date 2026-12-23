@@ -1,48 +1,54 @@
-# Performance Optimization
-
-## Definition
-
-Reducing end-to-end verification latency and maximizing throughput — from SDK capture to final decision.
-
+---
+description: "Customers feel the total time, from the first screen to the answer. In most systems the models are not the slowest part."
 ---
 
-## Latency Budget
+# Performance
 
-| Stage | Target | Optimization |
-|-------|--------|-------------|
-| **SDK capture + upload** | < 5s | Image compression, quality pre-check on-device |
-| **Image ingestion** | < 200ms | Direct S3 upload, pre-signed URLs |
-| **Face processing** | < 500ms | GPU batching, TensorRT, INT8 |
-| **Document processing** | < 1s | Parallel OCR + forensics, TensorRT |
-| **Screening** | < 500ms | Cached lists, parallel API calls |
-| **Decision** | < 100ms | In-memory rules engine |
-| **Webhook delivery** | < 200ms | Async, non-blocking |
-| **Total server** | < 3s | Pipeline parallelism |
+Customers feel the **total** time, from the first screen to the answer. In most systems the models are not the slowest part. Taking the photo, uploading it and waiting for outside registers take longer.
 
-## Optimization Techniques
+## Which step decides the waiting time?
 
-| Technique | Impact |
-|-----------|--------|
-| **Pipeline parallelism** | Run face + document + screening concurrently | 
-| **GPU batching** | Process multiple images in single GPU call |
-| **Pre-signed upload** | Skip API server for image upload → direct to S3 |
-| **Connection pooling** | Reuse DB/API connections |
-| **Result caching** | Cache screening results for same-day re-checks |
-| **CDN for SDK** | Fast SDK delivery globally |
+<figure class="ek-chart" markdown>
+![Timeline of one check. Upload, reading the document, the official register and the decision follow each other and take 3.9 seconds. Forgery checks, liveness, face match and watchlists run at the same time](../assets/images/waiting-time-light.svg#only-light)
+![Timeline of one check. Upload, reading the document, the official register and the decision follow each other and take 3.9 seconds. Forgery checks, liveness, face match and watchlists run at the same time](../assets/images/waiting-time-dark.svg#only-dark)
+<figcaption>Example with invented times. Each step starts as soon as the steps it depends on are finished.</figcaption>
+</figure>
 
----
+In this example a liveness model that is twice as fast changes **nothing**. A faster register or a smaller upload does. Draw this picture with your own times before you optimize.
 
-## Key Takeaways
+## Where time gets lost
 
-!!! success "Summary"
-    - Target: **< 3 seconds** server-side processing (< 5 seconds total including upload)
-    - **Pipeline parallelism** is the biggest win — face, document, and screening run concurrently
-    - **GPU optimization** (TensorRT, INT8, batching) directly reduces the processing bottleneck
-    - Pre-signed uploads bypass API server — reduces latency and API server load
+| Step | Typical cause | Remedy |
+|------|---------------|--------|
+| **Capture** | Several tries | [Better guidance](../03-document-verification/document-capture-quality.md). Saves the most time of all |
+| **Upload** | Photos larger than necessary, one after another | Send while the next step is being taken, suitable size |
+| **Waiting in line** | Too few workers at peak | [Capacity](gpu-infrastructure.md), limits per customer |
+| **Preparation** | Decoding and resizing on one processor core | Faster libraries, decode once and reuse |
+| **Models** | Loaded too late, single requests | Warm up, [batches, 16 or 8 bit](../08-ai-ml-techniques/model-optimization-quantization.md) |
+| **Registers** | Slow or down | Time limit, second source, continue later |
+| **Between services** | Photo is copied again and again | Pass a reference, keep services close together |
 
----
+## Rules
 
-## Related Articles
+1. **Measure from the customer's side,** by phone type and network, not only on the server.
+2. **Look at the slowest 5%.** The average hides them.
+3. **Start early.** While the customer takes the selfie, the ID can already be read.
+4. **Parallel where possible.** Only wait for what you really need.
+5. **Time limit for everything outside,** and a decision about what happens afterwards.
+6. **Never save time by skipping a check.**
 
-- [Model Optimization & Quantization](../08-ai-ml-techniques/model-optimization-quantization.md)
-- [GPU Infrastructure](gpu-infrastructure.md)
+## When it takes longer
+
+People accept waiting when they know why. Show progress. If a result needs more than about ten seconds, let the customer go and send a message.
+
+!!! success "Key takeaways"
+    - Find the chain of steps that decides the waiting time.
+    - Fewer tries and faster uploads beat faster models.
+    - Measure the slowest customers.
+
+<div class="ek-next" markdown>
+[Optimization and quantization](../08-ai-ml-techniques/model-optimization-quantization.md)
+[GPU sizing](gpu-infrastructure.md)
+[Load testing](load-testing-ekyc.md)
+[Conversion](../05-onboarding-workflow/conversion-optimization.md)
+</div>

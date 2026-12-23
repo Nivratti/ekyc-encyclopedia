@@ -1,159 +1,71 @@
-# Central KYC (cKYC)
-
-## Definition
-
-**cKYC (Central KYC)** is a centralized repository system where KYC records of customers are stored once and can be accessed by any financial institution, eliminating the need to repeat KYC verification every time a customer opens an account at a new institution. In India, this is managed by **CERSAI (Central Registry of Securitisation Asset Reconstruction and Security Interest)**.
-
+---
+description: "Central KYC stores one verified KYC record per customer in a shared registry, so that the next bank, insurer or fund can use it instead of starting again."
 ---
 
-## The Problem cKYC Solves
+# Central KYC (cKYC)
+
+**Central KYC** stores one verified KYC record per customer in a shared registry, so that the next bank, insurer or fund can use it instead of starting again. India runs the best-known example: the Central KYC Records Registry (CKYCR), operated by CERSAI since 2016.
+
+## With and without a central record
 
 ```mermaid
 graph LR
-    subgraph "Without cKYC"
-        A[Customer] -->|Full KYC| B[Bank A]
-        A -->|Full KYC again| C[Bank B]
-        A -->|Full KYC again| D[Mutual Fund]
-        A -->|Full KYC again| E[Insurance]
-    end
-
-    subgraph "With cKYC"
-        F[Customer] -->|Full KYC once| G[Bank A]
-        G -->|Upload to cKYC| H[CERSAI Registry]
-        H -->|Download KYC| I[Bank B]
-        H -->|Download KYC| J[Mutual Fund]
-        H -->|Download KYC| K[Insurance]
-    end
-
-    style H fill:#4051B5,color:#fff
+    A["First bank does<br/>the full KYC"] -->|"upload"| R["Central registry<br/>14-digit identifier"]
+    R -->|"with consent"| B["Second bank"]
+    R -->|"with consent"| D["Mutual fund"]
+    R -->|"with consent"| E["Insurer"]
+    style R fill:#6366f126,stroke:#6366f1
 ```
 
-**Before cKYC:** A customer opening accounts at 5 institutions would undergo KYC 5 separate times.
-**With cKYC:** Verify once, registered institutions download the existing verified KYC.
+## How it works in India
 
----
+1. **First KYC.** A bank or other regulated entity verifies the customer.
+2. **Upload.** It files the record with the registry within 10 days after the account relationship starts.
+3. **Identifier.** The registry gives the customer a 14-digit **KYC Identifier (KIN)**.
+4. **Reuse.** The next institution asks for the KIN and for explicit consent, and downloads the record.
+5. **Check.** If the record is current and complete, identity and address do not have to be verified again. The institution still does its own risk assessment, screening and monitoring.
+6. **Update.** When a customer's data changes, the institution updates the registry within 7 days, and others who use the record are told.
 
-## How cKYC Works in India
+## What a record contains
 
-### Registration Flow
+Name, date of birth, gender, photo, address, contact details, PAN, masked ID numbers, copies of the documents, and the type of KYC that was done.
 
-```mermaid
-sequenceDiagram
-    participant C as Customer
-    participant FI as Financial Institution
-    participant CERSAI as CERSAI (cKYC Registry)
+It does not contain a decision that you may simply copy. The risk level set by another bank reflects its product, not yours.
 
-    C->>FI: Opens new account, completes KYC
-    FI->>FI: Performs full KYC verification
-    FI->>CERSAI: Upload KYC data + documents
-    CERSAI->>CERSAI: Assigns 14-digit KIN (KYC Identification Number)
-    CERSAI-->>FI: Returns KIN
-    FI-->>C: Provides KIN for future use
-```
+## Central KYC and the securities market
 
-### Download Flow (Subsequent Institutions)
+Mutual funds and brokers have used **KYC Registration Agencies (KRAs)** since 2011, for example CAMS, CVL, KFin and NDML. The KRAs exchange records with the central registry, so an investor does not have to repeat KYC for each fund house.
 
-```mermaid
-sequenceDiagram
-    participant C as Customer
-    participant FI2 as New Financial Institution
-    participant CERSAI as CERSAI Registry
+## Strengths and weak points
 
-    C->>FI2: Opens account, provides KIN or ID details
-    FI2->>CERSAI: Request KYC download (using KIN/PAN/Aadhaar)
-    CERSAI-->>FI2: Return verified KYC data + documents
-    FI2->>FI2: Verify data is current, perform risk assessment
-    FI2->>C: Account opened — no document re-submission needed
-```
+| Strength | Weak point |
+|----------|------------|
+| Less repetition for the customer | A wrong or old record spreads to everyone |
+| Faster opening of a second account | Quality depends on the first institution |
+| Same format across the industry | A central store is an attractive target |
+| Regulators see one picture | Similar names create duplicates |
 
-### Key Data in cKYC Record
+A download does not prove that the person in front of you is the customer in the record. Combine it with a selfie and liveness check when the customer is remote.
 
-| Field | Details |
-|-------|---------|
-| **KIN** | 14-digit KYC Identification Number (unique per customer) |
-| **Identity details** | Name, DOB, gender, PAN, Aadhaar (last 4 digits) |
-| **Address** | Current + permanent address |
-| **Contact** | Phone, email |
-| **Photo** | Recent photograph |
-| **Documents** | Scanned copies of OVDs submitted |
-| **Account type** | Individual, HUF, company, trust, etc. |
-| **Risk category** | Low / Medium / High (as assessed by uploading institution) |
+## Other countries
 
----
+| Approach | Example |
+|----------|---------|
+| Central register filled by institutions | India's CKYCR |
+| Government shares its own data with consent | Singapore's Myinfo |
+| Bank e-ID that others accept | BankID in Sweden and Norway |
+| Utility owned by a group of banks | Several were tried, and some were closed again, such as Invidem in the Nordic countries |
 
-## Regulatory Mandate
+!!! success "Key takeaways"
+    - cKYC avoids repeated collection, not the duty to assess the customer.
+    - In India the KIN has 14 digits, and records are filed within 10 days.
+    - Check freshness and confirm the person before you rely on a record.
 
-| Regulation | Details |
-|-----------|---------|
-| **RBI Master Direction** | All Regulated Entities (REs) must upload KYC data to cKYC registry |
-| **Mandatory since** | February 2017 (phased rollout), fully mandatory by 2023 |
-| **Applies to** | Banks, NBFCs, mutual funds (SEBI), insurance (IRDAI), pension funds |
-| **Penalty for non-compliance** | Regulatory action from respective supervisor (RBI, SEBI, IRDAI) |
+<p class="ek-sources" markdown="span">**Source:** [KYC requirements in India, December 2026](https://complead.ai/blog/kyc-requirements-in-india), a summary of the RBI Directions and the PML Rules.</p>
 
-### SEBI cKYC Integration
-
-For securities market participants (mutual funds, demat accounts, broking):
-- **KRA (KYC Registration Agency)** systems (CAMS, Karvy, CVL, NDML, DotEx) integrated with CERSAI
-- Single KYC sufficient for all capital market activities
-- Interoperability between KRAs and cKYC registry
-
----
-
-## Benefits
-
-| Benefit | For Customers | For Institutions | For Regulators |
-|---------|--------------|-----------------|----------------|
-| **Convenience** | KYC once, use everywhere | Reduced onboarding friction | Standardized KYC data |
-| **Speed** | Instant account opening | Skip verification for existing cKYC records | Faster compliance checks |
-| **Cost** | No repeated document submission | Lower KYC processing cost | Centralized oversight |
-| **Consistency** | Same data across all accounts | Reduced data quality issues | Single view of customer |
-| **Portability** | KYC travels with customer | Access to pre-verified data | Cross-institutional risk view |
-
----
-
-## Challenges
-
-| Challenge | Details |
-|-----------|---------|
-| **Data freshness** | cKYC record may be outdated if customer changed address/name |
-| **Upload compliance** | Not all institutions upload promptly or with high quality data |
-| **Privacy concerns** | Centralized repository = centralized privacy risk |
-| **Interoperability** | Different institutions use different systems and formats |
-| **Deduplication** | Same customer with slightly different data across institutions |
-| **Cost of integration** | Smaller institutions face technology integration challenges |
-
----
-
-## cKYC Globally
-
-India's cKYC model is being studied internationally:
-
-| Country | Equivalent System |
-|---------|------------------|
-| **India** | CERSAI cKYC Registry |
-| **Singapore** | MyInfo (government-managed, not institution-uploaded) |
-| **Nordic countries** | Nordic KYC Utility (consortium model) |
-| **EU** | Proposed under AMLR — interconnected beneficial ownership registers |
-| **UAE** | Emirates ID serves as de facto central KYC |
-
----
-
-## Key Takeaways
-
-!!! success "Summary"
-    - cKYC is a **centralized registry** that stores KYC data once and makes it available to all authorized institutions
-    - In India, managed by **CERSAI** with a unique **14-digit KIN** per customer
-    - **Mandatory for all Indian financial institutions** since 2023
-    - **Eliminates repeated KYC** — verify once, open accounts anywhere
-    - **Challenges include** data freshness, upload compliance, and privacy
-    - The model is being studied globally as a way to reduce KYC duplication
-
----
-
-## Related Articles
-
-- **Previous**: [← Video KYC](vkyc-video-kyc.md)
-- **Next**: [Re-KYC →](re-kyc-periodic-reverification.md)
-- [KYC Deep Dive](kyc-know-your-customer.md)
-- [eKYC Deep Dive](ekyc-electronic-kyc-deep-dive.md)
-- [Reusable KYC](../04-digital-identity/reusable-kyc.md)
+<div class="ek-next" markdown>
+[Reusable KYC](../04-digital-identity/reusable-kyc.md)
+[India - RBI KYC](../07-regulations-standards/rbi-kyc-master-direction.md)
+[Re-KYC](re-kyc-periodic-reverification.md)
+[India Stack](../04-digital-identity/india-stack.md)
+</div>

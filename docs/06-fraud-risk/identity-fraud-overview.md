@@ -1,89 +1,47 @@
-# Identity Fraud Overview
-
-## Definition
-
-**Identity fraud** occurs when someone uses another person's identity information — or a fabricated identity — to gain unauthorized access to financial services, benefits, or other resources. eKYC systems are the primary defense against identity fraud at the point of account opening.
-
+---
+description: "Identity fraud means using a false or stolen identity to get money, services or access."
 ---
 
-## Fraud Types
+# Identity fraud
 
-```mermaid
-graph TD
-    A[Identity Fraud] --> B[First-Party Fraud<br/>Real person, false info]
-    A --> C[Third-Party Fraud<br/>Using someone else's identity]
-    A --> D[Synthetic Fraud<br/>Fabricated identity]
+**Identity fraud** means using a false or stolen identity to get money, services or access. For an eKYC system the first question is not "is this document fake?" but "what kind of attacker is this?", because each kind needs another defense.
 
-    B --> B1[Exaggerated income for loans]
-    B --> B2[False address for benefits]
-    B --> B3[Bust-out fraud - max credit then vanish]
+## Four kinds
 
-    C --> C1[Stolen ID documents]
-    C --> C2[Account takeover]
-    C --> C3[Deceased identity use]
+| Kind | Who is it? | Example | What stops it |
+|------|-----------|---------|----------------|
+| **Stolen identity** | A stranger with someone else's data or ID | A lost ID card and a photo from social media | [Liveness](../02-biometrics-face/face-liveness-detection-overview.md), face match, chip |
+| **Invented identity** | Nobody. A mix of real and made-up data | [Synthetic identity](synthetic-identity-fraud.md) with a clean credit history | Registers, duplicate search, links |
+| **Lies about oneself** | A real person | False income, hidden debts, no plan to pay back | Income data, credit checks |
+| **Rented or sold identity** | A real person who lets others use the account | [Money mule](money-mule-detection.md) | Monitoring after opening |
 
-    D --> D1[Real SSN + fake name]
-    D --> D2[Entirely fabricated person]
-    D --> D3[AI-generated documents + face]
+The last two pass **every** identity check, because the identity is genuine.
 
-    style D fill:#e53935,color:#fff
-```
+## How an attack meets the eKYC flow
 
----
+| Step | Attack | Control |
+|------|--------|---------|
+| **Data** | Bought from a leak | Compare all fields with a register, not only the number |
+| **Document** | Edited, printed, generated | [Forensics](../03-document-verification/document-forensics-overview.md), chip, signed code |
+| **Selfie** | Photo, screen, mask | Liveness |
+| **Camera** | Virtual camera, deepfake | [Injection detection](../02-biometrics-face/injection-attack.md) |
+| **Many accounts** | Same person, many names | [Duplicate search](../02-biometrics-face/face-deduplication.md), device links |
+| **After opening** | Account sold or taken over | [Monitoring](../01-identity-verification/kyt-know-your-transaction.md), new selfie before risky actions |
 
-## Scale of Identity Fraud
+## About the big numbers
 
-| Metric | Value | Source |
-|--------|-------|-------|
-| **Global identity fraud losses** | $50B+ annually | Various industry reports |
-| **US identity fraud (2023)** | $23B losses, 15M victims | Javelin Strategy |
-| **UK identity fraud** | £1.8B losses | UK Finance |
-| **India digital fraud** | ₹10,000+ crore annually | RBI estimates |
-| **Fraud attempt rate at onboarding** | 3-8% of all verifications | Industry average |
-| **Synthetic identity fraud** | Fastest-growing type, $6B+ US losses | Federal Reserve |
+Reports name losses in the billions, and they rarely agree. Some count attempts, others losses. Some include card fraud, others scams in which the customer pays. Before you use a number, ask who counted what, in which country and in which year.
 
----
+Your **own** numbers are more useful: attempts per 1,000 applications, confirmed fraud after 90 days, loss per case. Start collecting them on the first day.
 
-## How Fraud Happens at eKYC
+!!! success "Key takeaways"
+    - Name the attacker first, then choose the control.
+    - Genuine people can be part of the fraud.
+    - The moment after onboarding matters as much as the check itself.
 
-| Attack Vector | Method | eKYC Defense |
-|--------------|--------|-------------|
-| **Stolen document + printed photo** | Present stolen ID + print victim's photo | Face liveness detection |
-| **Stolen document + deepfake** | Use stolen ID + real-time face swap | Deepfake detection + injection prevention |
-| **Forged document** | Edit document digitally, change photo/name | Document forensics |
-| **Synthetic identity** | Create new identity from mix of real/fake data | Database verification, deduplication |
-| **Account takeover** | Compromise existing verified account | Re-authentication, behavioral monitoring |
-| **Fraud ring** | Multiple fake accounts from same group | Network analysis, device fingerprinting |
-
----
-
-## Fraud Trends
-
-| Trend | Direction | Impact on eKYC |
-|-------|-----------|---------------|
-| **AI-generated content** | ↑ Rapidly increasing | Deepfake faces, synthetic documents harder to detect |
-| **Fraud-as-a-Service** | ↑ Growing ecosystem | Lowers barrier — non-technical criminals can attack |
-| **Synthetic identity** | ↑ Fastest growing | Hardest to detect — no real victim to alert |
-| **Cross-border fraud** | ↑ Increasing | Jurisdictional gaps exploited |
-| **Real-time fraud** | ↑ Growing | Attacks during live verification sessions |
-| **Biometric spoofing sophistication** | ↑ Advancing | Better masks, better deepfakes |
-
----
-
-## Key Takeaways
-
-!!! success "Summary"
-    - Identity fraud costs **$50B+ globally** — eKYC is the primary defense at account opening
-    - **3-8% of verification attempts** are fraudulent — every eKYC system faces active attack
-    - **Synthetic identity fraud** is the fastest growing and hardest to detect type
-    - **AI is accelerating both attack and defense** — deepfakes vs deepfake detection
-    - Effective defense requires **layered approach**: liveness + forensics + screening + device intelligence + network analysis
-
----
-
-## Related Articles
-
-- **Next**: [Synthetic Identity Fraud →](synthetic-identity-fraud.md)
-- [Face Liveness Detection Overview](../02-biometrics-face/face-liveness-detection-overview.md)
-- [Document Forensics Overview](../03-document-verification/document-forensics-overview.md)
-- [Fraud Prevention Framework](fraud-prevention-framework.md)
+<div class="ek-next" markdown>
+[Prevention framework](fraud-prevention-framework.md)
+[Synthetic identities](synthetic-identity-fraud.md)
+[Money mules](money-mule-detection.md)
+[Account takeover](account-takeover.md)
+</div>

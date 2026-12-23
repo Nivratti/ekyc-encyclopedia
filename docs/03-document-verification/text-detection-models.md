@@ -1,47 +1,49 @@
-# Text Detection Models
-
-## Definition
-
-Text detection locates regions of text within a document image, outputting bounding polygons for each text instance. This is Stage 1 of the OCR pipeline.
-
+---
+description: "Text detection finds where text is, before another model reads it. The result is a box or polygon around every line or word."
 ---
 
-## Key Models
+# Text detection models
 
-| Model | Year | Architecture | Key Innovation | Speed (GPU) |
-|-------|------|-------------|----------------|-------------|
-| **CRAFT** | 2019 | VGG-16 + U-Net | Character-level affinity scoring | 30-50ms |
-| **EAST** | 2017 | PVANet | Direct geometry regression, very fast | 10-20ms |
-| **DBNet** | 2020 | ResNet + FPN | Differentiable binarization — adaptive thresholding | 20-40ms |
-| **DBNet++** | 2022 | DBNet + ASF | Adaptive scale fusion for multi-scale text | 25-45ms |
-| **PSENet** | 2019 | ResNet + FPN | Progressive scale expansion for touching text | 30-50ms |
-| **FAST** | 2021 | Lightweight | Fastest text detector, mobile-friendly | 5-15ms |
+Text detection finds **where** text is, before another model reads it. The result is a box or polygon around every line or word.
 
----
+## Well-known models
 
-## For ID Documents Specifically
+| Model | Year | Idea |
+|-------|------|------|
+| **EAST** | 2017 | Predicts boxes directly in one step. Fast, older |
+| **CRAFT** | 2019 | Finds single characters and the links between them. Good with curved or irregular text |
+| **PSENet** | 2019 | Grows text areas from small kernels, so that close lines stay separate |
+| **DBNet** and **DBNet++** | 2020, 2022 | Learns a soft threshold together with the text map. Fast and accurate, the base of many products |
+| **PP-OCRv5 detector** | 2025 | Current detector in PaddleOCR, in a small and a large version |
 
-| Consideration | Details |
-|--------------|---------|
-| **Fixed layouts** | Most text is in known positions — detection can be template-assisted |
-| **Small text** | Microprint, fine text on IDs needs high-resolution input |
-| **Multi-orientation** | Some fields are vertical or rotated |
-| **MRZ** | Fixed-pitch OCR-B font — specialized detection |
-| **Embedded in graphics** | Text over holograms, patterns, watermarks |
+For a straight ID card the choice hardly matters. All of them find printed lines on a good photo.
 
----
+## What matters on ID documents
 
-## Key Takeaways
+| Topic | Advice |
+|-------|--------|
+| **Resolution** | Small print disappears when the photo is scaled down. Use at least 1,000 pixels across the card |
+| **Background** | Fine patterns and holograms look like text. Train with real IDs |
+| **Known layout** | After classification you know where fields are. Search there first |
+| **Overlapping stamps** | Common on paper documents. Test them separately |
+| **Vertical text** | Some documents print numbers along the edge |
+| **MRZ** | Find it with its own detector or by its fixed position |
 
-!!! success "Summary"
-    - **DBNet** is the current standard — differentiable binarization handles diverse text well
-    - **CRAFT** excels at character-level detection (useful for damaged/irregular text)
-    - For ID documents, **template-assisted detection** (knowing where text should be) improves accuracy
-    - Speed is typically not the bottleneck — recognition (Stage 2) is slower
+## Tuning without training
 
----
+- **Lower the box threshold** when faint text is missed.
+- **Enlarge the boxes slightly.** Cut-off edges are a frequent reason for reading errors.
+- **Merge** words that belong to one line, and split a line at large gaps.
 
-## Related Articles
+Measure the effect on the **final fields**, not on the box score. A perfect box around the wrong text helps nobody.
 
-- [OCR Pipeline for ID Documents](ocr-pipeline-id-documents.md)
-- [Text Recognition Models](text-recognition-models.md)
+!!! success "Key takeaways"
+    - DBNet-type detectors are a solid default.
+    - Resolution and box margins matter more than the model.
+    - Use the known layout after you have classified the document.
+
+<div class="ek-next" markdown>
+[Text recognition](text-recognition-models.md)
+[OCR pipeline](ocr-pipeline-id-documents.md)
+[Many languages](multi-language-ocr.md)
+</div>

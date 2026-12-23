@@ -1,79 +1,64 @@
-# 📄 Document Verification
-
-## Extracting Identity from Physical Documents
-
-This section covers every aspect of **identity document processing** in eKYC — from capturing and classifying documents, to OCR extraction, forensic analysis, liveness detection, and security feature validation. Document verification is the complement to face biometrics: while face verification answers "is this the right person?", document verification answers "is this a real, unaltered document?"
-
+---
+description: "These pages follow an ID document through the system: taking a good photo, reading the data, finding fakes and comparing the result with an official source."
 ---
 
-## Articles in This Section
+# Documents
 
-### Document Capture & Classification
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 1 | [Document Capture & Quality](document-capture-quality.md) | Auto-capture, quality checks, camera guidance |
-| 2 | [Document Classification](document-classification.md) | CNN/ViT models to identify document type from 6000+ classes |
-| 3 | [ID Document Types Worldwide](id-document-types-worldwide.md) | Passports, national IDs, driving licenses — global diversity |
+These pages follow an ID document through the system: taking a good photo, reading the data, finding fakes and comparing the result with an official source.
 
-### OCR & Data Extraction
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 4 | [OCR Pipeline for ID Documents](ocr-pipeline-id-documents.md) | End-to-end: detection → recognition → field mapping |
-| 5 | [Text Detection Models](text-detection-models.md) | CRAFT, EAST, DBNet — locating text regions |
-| 6 | [Text Recognition Models](text-recognition-models.md) | CRNN, TrOCR, PaddleOCR — reading detected text |
-| 7 | [Document Understanding Models](document-understanding-models.md) | LayoutLMv3, LiLT, Donut — structured extraction |
-| 8 | [MRZ Parsing](mrz-parsing.md) | Machine Readable Zone on passports and travel documents |
-| 9 | [Barcode & QR Code Reading](barcode-qr-reading.md) | PDF417, QR codes on IDs — parsing encoded data |
+<div class="ek-figs ek-figs--four" markdown>
+<figure class="ek-fig" markdown>
+![The whole card, sharp and complete](../assets/images/doc-good.svg)
+<figcaption><strong>Capture</strong>A sharp, complete photo.</figcaption>
+</figure>
+<figure class="ek-fig" markdown>
+![One line of text is marked](../assets/images/doc-text-edit.svg)
+<figcaption><strong>Read and compare</strong>Do print and codes agree?</figcaption>
+</figure>
+<figure class="ek-fig" markdown>
+![A card on a computer screen](../assets/images/doc-screen.svg)
+<figcaption><strong>Original?</strong>No screen, no copy.</figcaption>
+</figure>
+<figure class="ek-fig" markdown>
+![The photo on the card is marked](../assets/images/doc-photo-swap.svg)
+<figcaption><strong>Unchanged?</strong>Photo and text are real.</figcaption>
+</figure>
+</div>
 
-### Document Security & Forensics
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 10 | [Document Forensics Overview](document-forensics-overview.md) | Detecting tampering, forgery, and alteration |
-| 11 | [Digital Tampering Detection](digital-tampering-detection.md) | ELA, noise analysis, copy-move, splicing detection |
-| 12 | [Document Liveness](document-liveness.md) | Detecting screen display, photocopies, printed photos of documents |
-| 13 | [Security Feature Validation](security-feature-validation.md) | Holograms, UV features, microprint, watermarks |
-| 14 | [NFC Chip Reading](nfc-chip-reading.md) | Reading ePassport/eID chips — BAC, PACE, Active Authentication |
+!!! tip "If you remember only one thing"
+    Data with a digital signature, from a chip or a signed code, beats every analysis of a photo. Use it whenever the document offers it.
 
-### Advanced Topics
-| # | Article | What You'll Learn |
-|---|---------|-------------------|
-| 15 | [Document Data Verification](document-data-verification.md) | Cross-checking extracted data against government databases |
-| 16 | [Address Verification](address-verification.md) | Utility bills, bank statements — proof of address processing |
-| 17 | [Multi-Language OCR](multi-language-ocr.md) | Arabic, Chinese, Devanagari, Cyrillic — script-specific challenges |
-| 18 | [Synthetic Document Detection](synthetic-document-detection.md) | Detecting AI-generated fake IDs |
-| 19 | [Document Processing at Scale](document-processing-at-scale.md) | GPU batching, async pipelines, handling millions/day |
-| 20 | [Document Verification Vendors](document-verification-vendors.md) | Microblink, Regula, ABBYY, cloud AI services |
+## Start here
 
----
+<div class="ek-cards ek-cards--three" markdown>
+[:lucide-camera: **Capture and quality** <span>What a usable photo looks like, with code.</span>](document-capture-quality.md){ .ek-card }
+[:lucide-nfc: **NFC chips** <span>The strongest check, step by step.</span>](nfc-chip-reading.md){ .ek-card }
+[:lucide-search-check: **Document forensics** <span>Kinds of fraud and the best evidence against each.</span>](document-forensics-overview.md){ .ek-card }
+</div>
 
-## Document Verification Pipeline
+## All pages
 
-```mermaid
-graph TD
-    A[Camera/Upload] --> B[Auto-Capture<br/>Quality checks]
-    B --> C[Classification<br/>What type of document?]
-    C --> D[Parallel Processing]
+**Capture**
 
-    D --> E[OCR Pipeline<br/>Text detection → recognition → field mapping]
-    D --> F[Forensic Analysis<br/>Tampering, copy-move, splicing]
-    D --> G[Document Liveness<br/>Screen/photocopy detection]
-    D --> H[Security Features<br/>Hologram, MRZ, barcode, NFC]
-    D --> I[Face Extraction<br/>Photo on document]
+- [Capture and quality](document-capture-quality.md), [classification](document-classification.md), [ID documents worldwide](id-document-types-worldwide.md)
 
-    E --> J[Structured Data<br/>Name, DOB, ID number, address]
-    F --> K[Authenticity Score]
-    G --> L[Liveness Score]
-    H --> M[Security Feature Score]
-    I --> N[Face for matching]
+**Read the text**
 
-    J & K & L & M --> O[Document Decision<br/>Accept / Review / Reject]
-    N --> P[Face Matching Pipeline]
+- [OCR pipeline](ocr-pipeline-id-documents.md): from photo to validated fields
+- [Text detection](text-detection-models.md) and [text recognition](text-recognition-models.md) models
+- [Document understanding](document-understanding-models.md): layout and vision-language models
+- [Many languages](multi-language-ocr.md): scripts, digits, calendars, names
 
-    style D fill:#4051B5,color:#fff
-    style O fill:#2E7D32,color:#fff
-```
+**Read the codes**
 
----
+- [MRZ](mrz-parsing.md), [barcodes and QR codes](barcode-qr-reading.md), [NFC chips](nfc-chip-reading.md)
 
-!!! tip "For Document AI Engineers"
-    Start with **OCR Pipeline** for the core extraction flow, then **Document Understanding Models** for the latest approaches. **Document Forensics** and **Document Liveness** are the security-critical components.
+**Spot fakes**
+
+- [Document forensics](document-forensics-overview.md): overview
+- [Digital tampering](digital-tampering-detection.md), [document liveness](document-liveness.md), [security features](security-feature-validation.md), [AI-generated documents](synthetic-document-detection.md)
+
+**Verify and run**
+
+- [Check the data](document-data-verification.md) and [proof of address](address-verification.md)
+- [Processing at scale](document-processing-at-scale.md) and [vendors](document-verification-vendors.md)
