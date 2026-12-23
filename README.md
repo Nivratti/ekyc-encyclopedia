@@ -55,7 +55,7 @@ python tools/make_figures.py
 
 ## Publishing
 
-A pull request builds and checks the site. A push to `main` also publishes it to the `gh-pages` branch, which GitHub Pages serves.
+A pull request builds and checks the site. A push to `main` also publishes it. In the repository settings, *Pages → Source* must be set to *GitHub Actions*.
 
 ## Note
 
