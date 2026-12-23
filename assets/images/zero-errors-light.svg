@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 222" role="img">
+<text x="134" y="16" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="end">Tests with 0 errors</text>
+<text x="150" y="16" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="start">The true error rate can still be as high as (95% confidence)</text>
+<text x="134" y="51" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#1e293b" text-anchor="end">50</text>
+<path d="M150 37H514.3a4.0 4.0 0 0 1 4.0 4.0V51.0a4.0 4.0 0 0 1 -4.0 4.0H150Z" fill="#4f46e5"/>
+<text x="528.316" y="51" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#1e293b" text-anchor="start">5.8%</text>
+<text x="134" y="87" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#1e293b" text-anchor="end">150</text>
+<path d="M150 73H271.2a4.0 4.0 0 0 1 4.0 4.0V87.0a4.0 4.0 0 0 1 -4.0 4.0H150Z" fill="#4f46e5"/>
+<text x="285.232" y="87" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#1e293b" text-anchor="start">2.0%</text>
+<text x="134" y="123" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#1e293b" text-anchor="end">300</text>
+<path d="M150 109H208.9a4.0 4.0 0 0 1 4.0 4.0V123.0a4.0 4.0 0 0 1 -4.0 4.0H150Z" fill="#4f46e5"/>
+<text x="222.929" y="123" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#1e293b" text-anchor="start">1.0%</text>
+<text x="134" y="159" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#1e293b" text-anchor="end">1,000</text>
+<path d="M150 145H164.9a4.0 4.0 0 0 1 4.0 4.0V159.0a4.0 4.0 0 0 1 -4.0 4.0H150Z" fill="#4f46e5"/>
+<text x="178.945" y="159" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#1e293b" text-anchor="start">0.3%</text>
+<text x="134" y="195" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#1e293b" text-anchor="end">3,000</text>
+<path d="M150 181H153.2a3.2 3.2 0 0 1 3.2 3.2V195.8a3.2 3.2 0 0 1 -3.2 3.2H150Z" fill="#4f46e5"/>
+<text x="166.321" y="195" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#1e293b" text-anchor="start">0.1%</text>
+<path d="M150 30L150 206" stroke="#cbd5e1" stroke-width="1" fill="none" stroke-linecap="round" />
+</svg>

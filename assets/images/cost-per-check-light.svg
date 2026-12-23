@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 206" role="img">
+<path d="M150 6L150 178" stroke="#cbd5e1" stroke-width="1" fill="none" stroke-linecap="round" />
+<text x="136" y="28" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="400" fill="#1e293b" text-anchor="end">Data sources</text>
+<path d="M150 14h396.0a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-396.0z" fill="#4f46e5"/>
+<text x="560" y="28" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#1e293b" text-anchor="start">0.35</text>
+<text x="136" y="62" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="400" fill="#1e293b" text-anchor="end">Fixed costs</text>
+<path d="M150 48h224.6a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-224.6z" fill="#4f46e5"/>
+<text x="388.571" y="62" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#1e293b" text-anchor="start">0.20</text>
+<text x="136" y="96" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="400" fill="#1e293b" text-anchor="end">Manual review</text>
+<path d="M150 82h133.1a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-133.1z" fill="#4f46e5"/>
+<text x="297.143" y="96" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#1e293b" text-anchor="start">0.12</text>
+<text x="136" y="130" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="400" fill="#1e293b" text-anchor="end">Storage, messages</text>
+<path d="M150 116h30.3a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-30.3z" fill="#4f46e5"/>
+<text x="194.286" y="130" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#1e293b" text-anchor="start">0.03</text>
+<text x="136" y="164" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="400" fill="#1e293b" text-anchor="end">Computing</text>
+<path d="M150 150h18.9a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-18.9z" fill="#4f46e5"/>
+<text x="182.857" y="164" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#1e293b" text-anchor="start">0.02</text>
+<text x="150" y="198" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#1e293b" text-anchor="start">Total 0.72 per check</text>
+</svg>

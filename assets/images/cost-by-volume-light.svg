@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 234" role="img">
+<text x="120" y="67" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#1e293b" text-anchor="end">20,000</text>
+<path d="M134 52h136.8v20h-136.8z" fill="#0d9488"/>
+<path d="M272.8 52h260.0a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-260.0z" fill="#4f46e5"/>
+<text x="546.8" y="67" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#1e293b" text-anchor="start">1.52</text>
+<text x="120" y="105" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#1e293b" text-anchor="end">50,000</text>
+<path d="M134 90h136.8v20h-136.8z" fill="#0d9488"/>
+<path d="M272.8 90h101.0a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-101.0z" fill="#4f46e5"/>
+<text x="387.8" y="105" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#1e293b" text-anchor="start">0.92</text>
+<text x="120" y="143" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#1e293b" text-anchor="end">100,000</text>
+<path d="M134 128h136.8v20h-136.8z" fill="#0d9488"/>
+<path d="M272.8 128h48.0a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-48.0z" fill="#4f46e5"/>
+<text x="334.8" y="143" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#1e293b" text-anchor="start">0.72</text>
+<text x="120" y="181" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#1e293b" text-anchor="end">500,000</text>
+<path d="M134 166h136.8v20h-136.8z" fill="#0d9488"/>
+<path d="M272.8 166h5.6a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-5.6z" fill="#4f46e5"/>
+<text x="292.4" y="181" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="14" font-weight="600" fill="#1e293b" text-anchor="start">0.56</text>
+<path d="M134 44L134 196" stroke="#cbd5e1" stroke-width="1" fill="none" stroke-linecap="round" />
+<path d="M425.5 38L425.5 196" stroke="#e11d48" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="425.5" y="30" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#1e293b" text-anchor="middle">Price 1.10</text>
+<text x="120" y="30" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13" font-weight="400" fill="#475569" text-anchor="end">Checks per month</text>
+<rect x="134" y="211" width="12" height="12" rx="3" fill="#0d9488"/>
+<text x="153" y="222" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#1e293b" text-anchor="start">Cost of each check: 0.52</text>
+<rect x="324" y="211" width="12" height="12" rx="3" fill="#4f46e5"/>
+<text x="343" y="222" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#1e293b" text-anchor="start">Share of the fixed 20,000 per month</text>
+</svg>
