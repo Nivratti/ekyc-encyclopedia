@@ -42,7 +42,8 @@ def is_valid(body: bytes, timestamp: str, signature: str, secret: bytes) -> bool
     """body is the raw request body, before any JSON parsing."""
     if not timestamp.isdigit() or abs(time.time() - int(timestamp)) > MAX_AGE:
         return False                                  # old message sent again
-    expected = hmac.new(secret, timestamp.encode() + b"." + body, hashlib.sha256).hexdigest()
+    signed = timestamp.encode() + b"." + body
+    expected = hmac.new(secret, signed, hashlib.sha256).hexdigest()
     return hmac.compare_digest(expected, signature)   # constant-time comparison
 ```
 

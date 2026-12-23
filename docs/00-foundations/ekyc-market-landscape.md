@@ -23,15 +23,14 @@ Both count the wider identity verification market, not only eKYC for banks. Trea
 
 ## Segments
 
-```mermaid
-graph TD
-    M["Identity verification"] --> A["Documents<br/>reading and forgery checks"]
-    M --> B["Biometrics<br/>face match and liveness"]
-    M --> C["Data<br/>registers, bureaus, phone data"]
-    M --> D["Screening<br/>sanctions, PEP, news"]
-    M --> E["Orchestration<br/>rules and workflows"]
-    M --> F["Digital identity<br/>wallets and reusable KYC"]
-```
+<div class="ek-outcomes">
+<div class="ek-outcome ek-outcome--info"><span class="ek-outcome__title">Documents</span><p>Reading and forgery checks</p></div>
+<div class="ek-outcome ek-outcome--info"><span class="ek-outcome__title">Biometrics</span><p>Face match and liveness</p></div>
+<div class="ek-outcome ek-outcome--info"><span class="ek-outcome__title">Data</span><p>Registers, bureaus, phone data</p></div>
+<div class="ek-outcome ek-outcome--info"><span class="ek-outcome__title">Screening</span><p>Sanctions, PEP and news</p></div>
+<div class="ek-outcome ek-outcome--info"><span class="ek-outcome__title">Orchestration</span><p>Rules and workflows</p></div>
+<div class="ek-outcome ek-outcome--info"><span class="ek-outcome__title">Digital identity</span><p>Wallets and reusable KYC</p></div>
+</div>
 
 ## Trends that shape the market
 

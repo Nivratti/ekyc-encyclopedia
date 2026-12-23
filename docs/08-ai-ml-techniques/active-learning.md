@@ -1,37 +1,51 @@
 # Active learning
 
-**Active learning** selects the most informative unlabeled examples for human annotation — maximizing model improvement per labeled sample. Critical for eKYC where labeling is expensive (especially liveness and forensics).
+Labeling costs time and needs experts, above all for forgeries and liveness. **Active learning** chooses the images from which the model learns the most, instead of labeling everything.
 
-## Query strategies
-
-| Strategy | How It Works | Best For |
-|----------|-------------|----------|
-| **Uncertainty sampling** | Select samples where model is least confident | General — simplest approach |
-| **Query-by-committee** | Multiple models disagree on prediction | Ensemble models |
-| **Expected model change** | Select samples that would most change model weights | Maximum learning per sample |
-| **Diversity sampling** | Select diverse samples covering feature space | Avoiding redundant labels |
-| **Core-set** | Select samples that best represent unlabeled data distribution | Large unlabeled pools |
-
-## Active learning loop for eKYC
+## The loop
 
 ```mermaid
-graph TD
-    A[Unlabeled eKYC Data<br/>1M+ images] --> B[Model Predicts<br/>Score each sample]
-    B --> C[Query Strategy<br/>Select most informative 1000]
-    C --> D[Human Annotation<br/>Expert labels selected samples]
-    D --> E[Retrain Model<br/>Updated with new labels]
-    E --> F{Performance sufficient?}
-    F -->|No| B
-    F -->|Yes| G[Deploy Model]
+graph LR
+    A["Many images<br/>without labels"] --> B["Model scores them"]
+    B --> C["Choose the most<br/>useful ones"]
+    C --> D["Experts label"]
+    D --> E["Train and test"]
+    E --> B
+    style C fill:#6366f126,stroke:#6366f1
 ```
 
+## Which images to choose
+
+| Strategy | Takes | Watch out for |
+|----------|-------|---------------|
+| **Uncertain** | Scores near the threshold | Many are simply blurred |
+| **Disagreement** | Cases where two models differ | Needs two different models |
+| **Diverse** | Images far from those already labeled | May pick oddities |
+| **Known errors** | Cases that reviewers changed | Only shows what reviewers noticed |
+| **Random** | Anything | Always include it |
+
+A good batch mixes them, for example half uncertain, a quarter diverse, a quarter random. **The random part is your honest measurement.** Without it you never learn about errors that the model makes with full confidence, and those are the dangerous ones.
+
+## Using manual review
+
+Reviewers label difficult cases every day anyway. Collect their decisions with the reason, but:
+
+- check a sample a second time, because reviewers make mistakes, too
+- do not treat "approved" as "genuine". It means "nothing found"
+- make sure that customer data may be used for training
+- keep some cases away from training forever, as a test set
+
+## When to stop
+
+Draw the result on the **fixed** test set against the number of labels. When the curve is flat, more of the same images do not help. Then you need other images: a new country, a new phone, a new attack.
+
 !!! success "Key takeaways"
-    - Active learning reduces labeling cost by **3-10x** — label only what matters most
-    - **Uncertainty sampling** is the simplest and often most effective strategy
-    - Especially valuable for **liveness** (expert annotation needed) and **forensics** (subtle ground truth)
-    - Combine with **self-supervised pre-training** for maximum data efficiency
+    - Label the useful images, plus a random share.
+    - Reviewers are a source of labels, with errors.
+    - A fixed test set is never used for training.
 
 <div class="ek-next" markdown>
-[Self-Supervised Learning](self-supervised-learning.md)
-[Liveness Datasets](../02-biometrics-face/liveness-datasets.md)
+[Manual review](../05-onboarding-workflow/manual-review-workflow.md)
+[Error analysis](error-analysis-ekyc.md)
+[Few-shot and zero-shot](few-shot-zero-shot.md)
 </div>

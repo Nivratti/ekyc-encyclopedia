@@ -2,15 +2,14 @@
 
 These pages explain the rules behind identity checks: what a business has to find out about a customer, how deep it has to look, and which laws and standards ask for it.
 
-```mermaid
-graph LR
-    A["FATF<br/>standard"] --> B["National law"]
-    B --> C["Your policy"]
-    C --> D["Identify<br/>and verify"]
-    D --> E["Assess risk<br/>and screen"]
-    E --> F["Monitor<br/>and refresh"]
-    F --> E
-```
+<ol class="ek-flow ek-flow--numbered ek-flow--six">
+<li><strong>FATF</strong>Sets the world standard.</li>
+<li><strong>National law</strong>Turns it into duties.</li>
+<li><strong>Your policy</strong>Describes how you do it.</li>
+<li><strong>Identify and verify</strong>Who is the customer?</li>
+<li><strong>Assess and screen</strong>How risky, on any list?</li>
+<li><strong>Monitor and refresh</strong>Does it still fit?</li>
+</ol>
 
 ## Start here
 

@@ -4,17 +4,14 @@ Before you can read a document you have to know what it is: which **country**, w
 
 ## From general to specific
 
-```mermaid
-graph LR
-    A["Photo"] --> B["Type<br/>passport, ID card,<br/>licence"]
-    B --> C["Country"]
-    C --> D["Version<br/>old or new design"]
-    D --> E["Side<br/>front or back"]
-    E --> F["Right template,<br/>rules and checks"]
-    B -.->|"not sure"| G["Unknown"]
-    C -.->|"not sure"| G
-    style G fill:#f59e0b26,stroke:#f59e0b
-```
+<ol class="ek-flow ek-flow--numbered">
+<li><strong>Type</strong>Passport, ID card or licence.</li>
+<li><strong>Country</strong>Who issued it?</li>
+<li><strong>Version</strong>Old or new design.</li>
+<li><strong>Side</strong>Front or back.</li>
+</ol>
+
+Now the right template, rules and checks can be loaded. If one step is not sure, the answer is **unknown**.
 
 Going step by step keeps each decision small, and a mistake is easier to find.
 

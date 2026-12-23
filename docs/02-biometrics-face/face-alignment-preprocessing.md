@@ -41,7 +41,7 @@ TEMPLATE = np.array([[38.2946, 51.6963], [73.5318, 51.5014], [56.0252, 71.7366],
                      [41.5493, 92.3655], [70.7299, 92.2041]], dtype=np.float64)
 
 def similarity_transform(src, dst):
-    """Least-squares rotation, scale and shift that move src onto dst (Umeyama)."""
+    """Least-squares rotation, scale and shift from src to dst (Umeyama)."""
     src_mean, dst_mean = src.mean(axis=0), dst.mean(axis=0)
     s, d = src - src_mean, dst - dst_mean
     u, sigma, vt = np.linalg.svd(d.T @ s / len(src))
@@ -52,7 +52,8 @@ def similarity_transform(src, dst):
     return np.column_stack([scale * rotation, shift])
 
 def align_face(image, landmarks, size=112):
-    matrix = similarity_transform(np.asarray(landmarks, dtype=np.float64), TEMPLATE * size / 112)
+    landmarks = np.asarray(landmarks, dtype=np.float64)
+    matrix = similarity_transform(landmarks, TEMPLATE * size / 112)
     return cv2.warpAffine(image, matrix, (size, size), flags=cv2.INTER_LINEAR)
 ```
 

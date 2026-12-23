@@ -5,18 +5,17 @@ An **eKYC SDK** is the part of the product that lives inside the customer's app 
 ## The parts
 
 ```mermaid
-graph LR
+graph TD
     subgraph Phone
         A["Camera"] --> B["Live checks:<br/>face, card, blur, light"]
         B --> C["Guidance<br/>on the screen"]
         B --> D["Recording for<br/>this session"]
         E["Device and app<br/>integrity"] --> D
     end
-    subgraph Server
-        F["Verify session<br/>and signature"] --> G["Document, liveness,<br/>face match"]
-        G --> H["Decision"]
-    end
     D -->|"signed and encrypted"| F
+    subgraph Server
+        F["Verify session<br/>and signature"] --> G["Document, liveness,<br/>face match, decision"]
+    end
 ```
 
 | Part | Task |

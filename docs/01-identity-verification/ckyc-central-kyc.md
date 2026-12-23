@@ -6,11 +6,10 @@
 
 ```mermaid
 graph LR
-    C["Customer"] -->|"Full KYC once"| A["First bank"]
-    A -->|"Upload the record"| R["Central registry<br/>14-digit KYC identifier"]
-    R -->|"Download with consent"| B["Second bank"]
-    R -->|"Download with consent"| D["Mutual fund"]
-    R -->|"Download with consent"| E["Insurer"]
+    A["First bank does<br/>the full KYC"] -->|"upload"| R["Central registry<br/>14-digit identifier"]
+    R -->|"with consent"| B["Second bank"]
+    R -->|"with consent"| D["Mutual fund"]
+    R -->|"with consent"| E["Insurer"]
     style R fill:#6366f126,stroke:#6366f1
 ```
 

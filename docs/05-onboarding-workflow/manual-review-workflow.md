@@ -6,14 +6,11 @@ Some cases need a person: a blurred stamp, an unusual name, a possible watchlist
 
 ```mermaid
 graph LR
-    A["Unclear case"] --> B["Queue by<br/>topic and urgency"]
-    B --> C["Reviewer sees the<br/>open question first"]
-    C --> D{"Decision"}
-    D -->|approve| E["Reason and code"]
-    D -->|reject| E
-    D -->|"need more"| F["Ask the customer<br/>for one thing"]
+    A["Unclear case"] --> B["Queue by topic<br/>and urgency"]
+    B --> D{"Reviewer<br/>decides"}
+    D -->|"approve or reject"| E["Reason and code"]
+    D -->|"need more"| F["Ask customer<br/>for one thing"]
     D -->|"not sure"| G["Second reviewer<br/>or specialist"]
-    F --> C
     style E fill:#6366f126,stroke:#6366f1
 ```
 

@@ -27,12 +27,10 @@ Every later step depends on the first photo. A sharp, complete image without gla
 
 ```mermaid
 graph LR
-    A["Camera preview"] --> B{"Card found,<br/>four corners?"}
-    B -->|no| C["Show one<br/>clear hint"]
+    A["Camera preview"] --> B{"Complete, sharp,<br/>large, no glare?"}
+    B -->|"no"| C["Show one<br/>clear hint"]
     C --> A
-    B -->|yes| D{"Sharp, large enough,<br/>no glare?"}
-    D -->|no| C
-    D -->|"yes, for several frames"| E["Take the photo"]
+    B -->|"yes, several frames"| E["Take the photo"]
     style E fill:#10b98126,stroke:#10b981
 ```
 
@@ -63,13 +61,14 @@ def order_corners(points):
     """Return the corners as top left, top right, bottom right, bottom left."""
     points = np.asarray(points, dtype=np.float32)
     total, difference = points.sum(axis=1), points[:, 0] - points[:, 1]
-    return np.array([points[total.argmin()], points[difference.argmax()],
-                     points[total.argmax()], points[difference.argmin()]], dtype=np.float32)
+    return points[[total.argmin(), difference.argmax(),
+                   total.argmax(), difference.argmin()]]
 
 def straighten(image, corners):
-    target = np.array([[0, 0], [WIDTH - 1, 0], [WIDTH - 1, HEIGHT - 1], [0, HEIGHT - 1]], dtype=np.float32)
+    right, bottom = WIDTH - 1, HEIGHT - 1
+    target = np.array([[0, 0], [right, 0], [right, bottom], [0, bottom]], dtype=np.float32)
     matrix = cv2.getPerspectiveTransform(order_corners(corners), target)
-    return cv2.warpPerspective(image, matrix, (WIDTH, HEIGHT), flags=cv2.INTER_AREA)
+    return cv2.warpPerspective(image, matrix, (WIDTH, HEIGHT), flags=cv2.INTER_LINEAR)
 ```
 
 Use 1476 × 1039 for a passport page (125 × 88 mm). Keep the **original** photo as well. Forgery and copy detection need the untouched pixels and the area around the card.

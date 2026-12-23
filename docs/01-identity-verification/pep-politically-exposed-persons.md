@@ -32,9 +32,8 @@ Enhanced checks mean approval by senior management, evidence for the [source of 
 
 ```mermaid
 graph LR
-    A["Name, date of birth,<br/>country"] --> B["Compare with<br/>PEP data"]
-    B -->|"no match"| C["Standard check"]
-    B -->|"possible match"| D["Compare details<br/>and photo"]
+    A["Compare name,<br/>birth date, country<br/>with PEP data"] -->|"no match"| C["Standard check"]
+    A -->|"possible match"| D["Compare details<br/>and photo"]
     D -->|"other person"| C
     D -->|"confirmed"| E["Enhanced check<br/>and approval"]
     style C fill:#10b98126,stroke:#10b981

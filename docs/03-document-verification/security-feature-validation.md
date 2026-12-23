@@ -22,11 +22,9 @@ Do not promise a customer or a bank that your app "checks 50 security features".
 
 ```mermaid
 graph LR
-    A["Ask to tilt the card<br/>slowly"] --> B["Follow the card<br/>and flatten each frame"]
-    B --> C{"Does the hologram area<br/>change color and shape?"}
-    C -->|"as expected"| D["Supports a genuine card"]
-    C -->|"no change"| E["Copy, or poor light"]
-    E --> F["Try again, then review"]
+    A["Customer tilts<br/>the card slowly"] --> C{"Does the hologram<br/>change?"}
+    C -->|"as expected"| D["Supports a<br/>genuine card"]
+    C -->|"no change"| F["Copy or poor light:<br/>try again, then review"]
     style D fill:#10b98126,stroke:#10b981
     style F fill:#f59e0b26,stroke:#f59e0b
 ```

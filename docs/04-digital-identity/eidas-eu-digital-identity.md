@@ -34,13 +34,13 @@ sequenceDiagram
     participant B as Bank
     participant T as Trust list
     C->>B: Opens an account
-    B->>W: Requests name, birth date, nationality
-    W->>C: Shows who asks for what
-    C->>W: Confirms with PIN or biometrics
-    W->>B: Signed data and proof of the phone's key
-    B->>T: Is the issuer trusted? Still valid?
+    B->>W: Requests name,<br/>birth date, nationality
+    W->>C: Shows who asks<br/>for what
+    C->>W: Confirms with PIN<br/>or biometrics
+    W->>B: Signed data, proof<br/>of the phone's key
+    B->>T: Issuer trusted?<br/>Still valid?
     T-->>B: Yes
-    B->>B: Screening, risk, record keeping
+    B->>B: Screening, risk,<br/>record keeping
     B-->>C: Account open
 ```
 

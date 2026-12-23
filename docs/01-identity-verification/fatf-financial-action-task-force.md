@@ -4,14 +4,14 @@
 
 ## From a recommendation to your onboarding form
 
-```mermaid
-graph LR
-    A["FATF<br/>40 Recommendations"] --> B["National law<br/>PMLA, BSA, EU rules"]
-    B --> C["Supervisor<br/>RBI, FinCEN, FCA"]
-    C --> D["Your bank<br/>KYC policy"]
-    D --> E["eKYC flow"]
-    A -.->|"evaluates"| B
-```
+<ol class="ek-flow ek-flow--numbered">
+<li><strong>FATF</strong>40 Recommendations.</li>
+<li><strong>National law</strong>PMLA in India, BSA in the USA, the EU rules.</li>
+<li><strong>Supervisor</strong>RBI, FinCEN, FCA and others.</li>
+<li><strong>Your bank</strong>KYC policy and eKYC flow.</li>
+</ol>
+
+FATF also looks back: it evaluates how well each country puts the standards into practice.
 
 FATF has 40 members: 38 countries, the European Commission and the Gulf Cooperation Council. Nine regional bodies extend the same standards to about 200 countries and territories.
 

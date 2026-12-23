@@ -15,17 +15,17 @@
 
 ## How it works
 
-```mermaid
-graph LR
-    A["Name, date of birth,<br/>country"] --> B["Search news, courts<br/>and official notices"]
-    B --> C["Group articles<br/>about one event"]
-    C --> D{"Is it really<br/>our customer?"}
-    D -->|No| E["Clear, note the reason"]
-    D -->|Yes or maybe| F["Analyst judges<br/>the finding"]
-    F --> G["Keep, raise the risk level<br/>or end the relationship"]
-    style E fill:#10b98126,stroke:#10b981
-    style F fill:#f59e0b26,stroke:#f59e0b
-```
+<ol class="ek-flow ek-flow--numbered">
+<li><strong>Search</strong>News, courts and official notices, by name, date of birth and country.</li>
+<li><strong>Group</strong>Many articles about one event count once.</li>
+<li><strong>Match</strong>Is it really our customer?</li>
+<li><strong>Judge</strong>An analyst looks at what was found.</li>
+</ol>
+
+<div class="ek-outcomes ek-outcomes--two">
+<div class="ek-outcome ek-outcome--ok"><span class="ek-outcome__title">Not our customer</span><p>Clear the hit and note the reason.</p></div>
+<div class="ek-outcome ek-outcome--warn"><span class="ek-outcome__title">Yes, or maybe</span><p>Keep the rating, raise the risk level or end the relationship.</p></div>
+</div>
 
 The hard part is not finding articles. It is deciding whether "Rahul Sharma" in the article is the Rahul Sharma who opened the account. Date of birth, city, employer and photo help.
 

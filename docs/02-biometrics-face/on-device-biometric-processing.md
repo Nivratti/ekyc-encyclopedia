@@ -14,10 +14,9 @@ Modern phones can run face detection, quality checks and even matching themselve
 
 ```mermaid
 graph LR
-    A["Camera"] --> B["On the phone:<br/>detect, check quality,<br/>guide"]
+    A["Camera"] --> B["Phone: detect,<br/>check quality,<br/>guide"]
     B -->|"not good yet"| A
-    B -->|"good recording,<br/>signed for this session"| C["On the server:<br/>liveness, integrity,<br/>face match"]
-    C --> D["Decision"]
+    B -->|"good, signed"| C["Server: liveness,<br/>integrity, match,<br/>decision"]
     style C fill:#6366f126,stroke:#6366f1
 ```
 

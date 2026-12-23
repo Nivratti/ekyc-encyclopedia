@@ -4,17 +4,16 @@ KYC is a cycle, not a form. A customer is identified once, but the picture has t
 
 ## The KYC lifecycle
 
-```mermaid
-graph LR
-    A["Identify"] --> B["Verify"]
-    B --> C["Assess risk"]
-    C --> D["Approve<br/>or decline"]
-    D --> E["Monitor"]
-    E --> F["Review and<br/>refresh"]
-    F --> C
-    E -->|"suspicious"| G["Report"]
-    style G fill:#f43f5e26,stroke:#f43f5e
-```
+<ol class="ek-flow ek-flow--numbered ek-flow--six">
+<li><strong>Identify</strong>Ask who the customer is.</li>
+<li><strong>Verify</strong>Check the answer with evidence.</li>
+<li><strong>Assess risk</strong>Decide how deep to look.</li>
+<li><strong>Decide</strong>Approve, ask for more or decline.</li>
+<li><strong>Monitor</strong>Watch activity and watchlists.</li>
+<li><strong>Refresh</strong>Update the data, then go back to step 3.</li>
+</ol>
+
+Anything suspicious is reported, in every step.
 
 ## What to collect
 

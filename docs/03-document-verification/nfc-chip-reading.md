@@ -9,17 +9,17 @@ sequenceDiagram
     participant C as Customer
     participant P as Phone
     participant H as Chip
-    participant S as Your server
-    C->>P: Photographs the MRZ or types the number on the card
-    P->>H: Opens the chip with this key (PACE or BAC)
+    participant S as Server
+    C->>P: Photographs the MRZ<br/>or types the card number
+    P->>H: Opens the chip<br/>(PACE or BAC)
     H-->>P: Protected connection
     P->>H: Challenge
-    H-->>P: Answer that only the real chip can give
+    H-->>P: Answer only the<br/>real chip can give
     P->>H: Reads data and photo
-    H-->>P: DG1, DG2, signature object
+    H-->>P: DG1, DG2, signature
     P->>S: Sends the raw data
-    S->>S: Checks signature, certificates and expiry
-    S->>S: Compares the chip photo with the selfie
+    S->>S: Checks signature,<br/>certificates, expiry
+    S->>S: Compares chip photo<br/>with the selfie
 ```
 
 ## Each step proves something different

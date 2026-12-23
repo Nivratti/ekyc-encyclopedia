@@ -26,12 +26,12 @@ sequenceDiagram
     participant K as eKYC service
     U->>A: Start
     A->>B: Start verification
-    B->>K: Create session with your secret key
-    K-->>B: Session ID and short-lived token
+    B->>K: Create session<br/>(secret key)
+    K-->>B: Session ID and<br/>short-lived token
     B-->>A: Token
     A->>K: SDK captures and uploads
-    K-->>B: Notification: finished
-    B->>K: Fetch the result with your secret key
+    K-->>B: Notice: finished
+    B->>K: Fetch the result<br/>(secret key)
     K-->>B: Result
     B-->>A: Next step
 ```

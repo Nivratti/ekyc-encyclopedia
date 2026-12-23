@@ -1,35 +1,49 @@
 # Domain generalization
 
-**Domain Generalization (DG)** trains models to perform well on **unseen target domains** without requiring any data from those domains during training. In eKYC, this means models that work on new phones, new attack types, new lighting conditions, and new demographics they've never seen.
+A model learns from the data it gets, including things that do not matter: this camera, that room, this printer. When they change, it fails. **Domain generalization** makes it work in places it has never seen.
 
-## DG approaches
+## What changes in eKYC
 
-| Approach | How It Works | Key Methods |
-|----------|-------------|-------------|
-| **Domain alignment** | Make feature distributions similar across source domains | DANN, CORAL, MMD |
-| **Domain-adversarial** | Train domain discriminator to make features domain-invariant | SSDG, MADDG |
-| **Meta-learning** | Simulate domain shift during training (MAML-style) | MAML for FAS |
-| **Data augmentation** | Create domain variations through augmentation | RandAugment, style transfer, adversarial augmentation |
-| **Self-supervised pre-training** | Learn domain-agnostic representations without labels | MAE, contrastive + fine-tune |
-| **Ensemble** | Multiple models trained on different domains | Majority voting, model averaging |
+| Component | Typical change |
+|-----------|----------------|
+| **Liveness** | New phones, screens, printers and masks |
+| **Face matching** | Other age groups, other ID photos |
+| **Text recognition** | New card design, other font, other light |
+| **Forgery detection** | New editing tools |
+| **Document type** | New version of a card |
 
-## Why DG matters for eKYC
+## Three steps before you change the training
 
-| Component | Domain Shift Problem |
-|-----------|---------------------|
-| **Face liveness** | New phone cameras, new attack instruments, new lighting |
-| **Face recognition** | New demographics, cross-quality (ID vs selfie) |
-| **Document OCR** | New document designs, new fonts, damaged documents |
-| **Document forensics** | New editing tools, new manipulation techniques |
+1. **Prove the problem.** Split the test by device, country and time. A model with 99% overall can have 80% on one phone.
+2. **Find the shortcut.** What do the wrong cases have in common? Can a model guess the *source* of an image? Then your classifier can use it, too.
+3. **Fix the data.** Record real and fake with the same devices. Add the missing variety.
+
+## Methods
+
+| Method | Idea |
+|--------|------|
+| **More variety** | Real data first, then [augmentation](data-augmentation-ekyc.md) |
+| **Balanced sampling** | Each batch contains all sources equally |
+| **Hide the source** | A second network tries to guess the source, the first one learns to prevent it |
+| **Strong pretraining** | Features from [very large collections](foundation-models-ekyc.md) |
+| **Averaging weights** | The mean of several training states is often more stable |
+
+The first two bring the most and are often skipped.
+
+## If you know the target
+
+When you know where the model will work, a **few examples** from there help more than any general method. This is called domain adaptation. Collect 50 to 500 labeled cases from the new phone or country, fine-tune, and test again.
+
+For liveness, a separate page shows [methods and benchmark results](../02-biometrics-face/domain-generalization-liveness.md).
 
 !!! success "Key takeaways"
-    - DG is the **central research challenge** for production eKYC — lab performance ≠ field performance
-    - **Self-supervised pre-training + fine-tuning** is currently the best approach
-    - **Diverse training data** remains the most impactful practical strategy
-    - DG must be evaluated with **cross-dataset protocols** — intra-dataset results are misleading
+    - Test across devices, places and time, not on a random split.
+    - Remove shortcuts from the data before you try clever training.
+    - A few examples from the target are worth a lot.
 
 <div class="ek-next" markdown>
-[Domain Generalization for Liveness](../02-biometrics-face/domain-generalization-liveness.md)
-[Self-Supervised Learning](self-supervised-learning.md)
-[Data Augmentation](data-augmentation-ekyc.md)
+[Liveness benchmark](../02-biometrics-face/domain-generalization-liveness.md)
+[Data augmentation](data-augmentation-ekyc.md)
+[Evaluation method](evaluation-methodology.md)
+[Drift and retraining](model-drift-retraining.md)
 </div>

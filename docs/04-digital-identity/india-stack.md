@@ -37,18 +37,18 @@
 sequenceDiagram
     participant C as Customer
     participant B as Bank (KUA)
-    participant A as Service agency (ASA)
+    participant A as Agency (ASA)
     participant U as UIDAI
-    C->>B: Aadhaar number and consent
-    B->>A: Request for an OTP
+    C->>B: Aadhaar number<br/>and consent
+    B->>A: OTP request
     A->>U: Forward
     U->>C: OTP to the registered mobile
-    C->>B: Enters the OTP in the app
-    B->>A: Encrypted e-KYC request
+    C->>B: Enters the OTP
+    B->>A: Encrypted<br/>e-KYC request
     A->>U: Forward
-    U-->>A: Signed and encrypted data
+    U-->>A: Signed,<br/>encrypted data
     A-->>B: Forward
-    B->>B: Check signature, screening, risk
+    B->>B: Check signature,<br/>screening, risk
 ```
 
 ## Rules to respect

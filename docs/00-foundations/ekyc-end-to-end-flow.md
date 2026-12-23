@@ -81,10 +81,9 @@ Check the mandatory items one by one **before** calculating any combined score. 
 ```mermaid
 sequenceDiagram
     participant U as Customer
-    participant A as App with SDK
+    participant A as App
     participant B as Your backend
     participant K as eKYC service
-    participant S as Data sources
     U->>A: Start
     A->>B: Request a session
     B->>K: Create session
@@ -92,12 +91,10 @@ sequenceDiagram
     B-->>A: Session token
     U->>A: ID photo and selfie
     A->>K: Upload with session token
-    K->>K: Document, liveness, face match
-    K->>S: Register and watchlist lookups
-    S-->>K: Results
-    K-->>B: Signed result notification
+    K->>K: Document, liveness,<br/>face match, registers,<br/>watchlists
+    K-->>B: Signed notice
     B->>K: Fetch the full result
-    B-->>A: Show the next step
+    B-->>A: Next step
 ```
 
 The app never decides. It only shows what the backend has read from the eKYC service.

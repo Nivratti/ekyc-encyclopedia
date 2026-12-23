@@ -6,14 +6,11 @@ A **duplicate search** compares a new face with every face already stored. It fi
 
 ```mermaid
 graph LR
-    A["New selfie"] --> B["Embedding"]
-    B --> C["Search all<br/>stored embeddings"]
-    C --> D{"Above the<br/>strict threshold?"}
-    D -->|no| E["Continue"]
-    D -->|yes| F["Compare name, date of birth,<br/>phone, device"]
-    F --> G["Person decides"]
+    A["Selfie becomes<br/>an embedding"] --> C["Search all<br/>stored faces"]
+    C -->|"below the limit"| E["Continue"]
+    C -->|"above the limit"| F["Compare the data,<br/>a person decides"]
     style E fill:#10b98126,stroke:#10b981
-    style G fill:#f59e0b26,stroke:#f59e0b
+    style F fill:#f59e0b26,stroke:#f59e0b
 ```
 
 ## Why the threshold must be stricter
