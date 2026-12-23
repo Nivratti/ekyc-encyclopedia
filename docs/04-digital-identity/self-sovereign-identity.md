@@ -1,54 +1,42 @@
 # Self-sovereign identity (SSI)
 
-**Self-Sovereign Identity (SSI)** is an identity model where individuals fully own and control their digital identity — deciding what information to share, with whom, and for how long — without depending on any central authority.
+**Self-sovereign identity** is the idea that people should hold their own identity data and decide who sees it, instead of leaving it with platforms or authorities. The idea has shaped today's wallets, even though most of the original projects are gone.
 
-## SSI principles (Christopher Allen, 2016)
+## The idea and the reality
 
-| Principle | Meaning |
-|-----------|---------|
-| **Existence** | Users have an independent existence beyond digital |
-| **Control** | Users control their identity data |
-| **Access** | Users can access their own data |
-| **Transparency** | Systems and algorithms must be transparent |
-| **Persistence** | Identities must be long-lived |
-| **Portability** | Identity must be transportable |
-| **Interoperability** | Identities must work across systems |
-| **Consent** | Users must consent to use of their data |
-| **Minimization** | Only minimum necessary data is disclosed |
-| **Protection** | User rights must be protected |
+| Promise | What became of it |
+|---------|-------------------|
+| **I hold my data** | Yes. Wallets keep credentials on the phone |
+| **I show only what is needed** | Yes. Selective disclosure is part of the new standards |
+| **No one tracks where I use it** | Mostly. It depends on the details of format and revocation |
+| **No central authority** | No. Somebody has to issue and vouch for the credential |
+| **A blockchain is needed** | No. Certificates and trust lists do the job |
 
-## SSI architecture
+"Self-sovereign" does not mean that you confirm yourself. A bank needs a statement from a source it trusts. And the **issuer** can revoke a credential, not the holder.
 
-```mermaid
-graph TD
-    A[SSI Stack] --> B[Layer 1: DIDs<br/>Decentralized Identifiers]
-    A --> C[Layer 2: VCs<br/>Verifiable Credentials]
-    A --> D[Layer 3: Wallet<br/>Credential storage + management]
-    A --> E[Layer 4: Protocols<br/>DIDComm, OpenID4VC]
-    A --> F[Layer 5: Applications<br/>eKYC, login, age verification]
+## Compared with other models
 
-    style D fill:#6366f126,stroke:#6366f1
-```
+| | Central | Platform login | Wallet |
+|---|---------|----------------|--------|
+| **Data is kept by** | State | Platform | Person |
+| **Who learns about each use** | State | Platform | Only the receiver |
+| **Who can block it** | State | Platform | The issuer, by revocation |
+| **When the phone is lost** | Nothing changes | Nothing changes | Credentials have to be issued again |
 
-## SSI vs current identity models
+## Open problems
 
-| Aspect | Centralized (Aadhaar) | Federated (Google Login) | SSI |
-|--------|----------------------|------------------------|-----|
-| **Data stored by** | Government | Identity provider | User's device |
-| **User control** | Limited | Limited | Full |
-| **Privacy** | Government sees all usage | IdP sees all usage | Verifier sees only what's shared |
-| **Single point of failure** | Yes (central DB) | Yes (IdP outage) | No |
-| **Revocation** | By authority | By provider | By user |
+- **Recovery.** A lost phone must not mean a lost identity, and recovery must not become a way for thieves.
+- **Pressure to share.** When it is easy, everyone asks for everything. Rules on who may ask for what are needed.
+- **People without a suitable phone.**
+- **Who pays?** Issuers have costs, receivers have the benefit.
 
 !!! success "Key takeaways"
-    - SSI puts **individuals in control** of their identity — a fundamental shift from centralized models
-    - Built on **DIDs + VCs + Wallets** as the technical stack
-    - EUDI Wallet is the **largest SSI-adjacent implementation** coming to production
-    - **Challenges**: recovery (lose phone = lose identity?), adoption, user experience
-    - For eKYC: SSI means **the user presents credentials** rather than the institution verifying documents
+    - The principles live on in government wallets, without a blockchain.
+    - Control over sharing is not the same as confirming yourself.
+    - Recovery and exclusion are harder than cryptography.
 
 <div class="ek-next" markdown>
-[W3C Verifiable Credentials](w3c-verifiable-credentials.md)
-[Identity Wallets](identity-wallets.md)
-[Decentralized Identifiers](decentralized-identifiers.md)
+[Identity wallets](identity-wallets.md)
+[Verifiable credentials](w3c-verifiable-credentials.md)
+[Digital identity](digital-identity-overview.md)
 </div>

@@ -1,66 +1,74 @@
-# eIDAS & EU digital identity
+# EU: eIDAS and the EUDI Wallet
 
-**eIDAS (Electronic Identification, Authentication and Trust Services)** is the EU regulation establishing a legal framework for electronic identification and trust services. **eIDAS 2.0** (2024) introduces the **EU Digital Identity Wallet (EUDI Wallet)** — the most ambitious digital identity initiative globally.
+**eIDAS** is the EU law for electronic identification and trust services. The first version from 2014 connected national e-IDs. The revision of 2024 adds the **European Digital Identity Wallet (EUDI Wallet)**, which every member state has to offer and which banks will have to accept.
 
-## eIDAS 1.0 (2014) → eIDAS 2.0 (2024)
+## Timeline
 
-| Aspect | eIDAS 1.0 (2014) | eIDAS 2.0 (2024) |
-|--------|------------------|-------------------|
-| **Scope** | Mutual recognition of national eIDs | Universal digital identity wallet for all EU citizens |
-| **Coverage** | Government services only | Government + private sector (banks, telecom, health) |
-| **Wallet** | No wallet concept | EUDI Wallet mandatory for all member states |
-| **Users** | Limited adoption | Target: 450M EU citizens by 2026-2027 |
-| **Selective disclosure** | No | Yes — prove age without revealing DOB |
-| **Cross-border** | Limited interoperability | Full cross-border recognition |
+<ol class="ek-timeline">
+<li><b>2014</b><span>First eIDAS regulation: states recognize each other's e-IDs for public services.</span></li>
+<li><b>May 2024</b><span>The revision, Regulation (EU) 2024/1183, enters into force.</span></li>
+<li class="ek-timeline__next"><b>24 Dec 2026</b><span>Deadline for member states to offer a wallet. Some have announced a delay, among them Germany (2 January 2027), Romania (14 January 2027) and Luxembourg (March 2027).</span></li>
+<li class="ek-timeline__next"><b>10 Jul 2027</b><span>The new anti-money laundering regulation accepts e-IDs at level substantial or high as proof of identity.</span></li>
+<li class="ek-timeline__next"><b>24 Dec 2027</b><span>Private companies that must use strong authentication, such as banks, payment and telecom firms, have to accept the wallet. Very small companies are exempt.</span></li>
+</ol>
 
-## EU Digital Identity Wallet (EUDI wallet)
+## The wallet in short
+
+| Topic | Rule |
+|-------|------|
+| **For users** | Voluntary and free of charge |
+| **Level** | High |
+| **Identity data** | Name, birth date, place of birth, nationality, and more depending on the country |
+| **Other content** | Driving licence, diplomas, signatures, bank details |
+| **Sharing** | Only the selected facts, after confirmation |
+| **Formats** | ISO/IEC 18013-5 (mdoc) and SD-JWT VC |
+| **Trust** | Certificates and official trust lists, no blockchain |
+| **Companies that ask for data** | Must register and say what they request and why |
+
+## A bank account with the wallet
 
 ```mermaid
-graph TD
-    A[Government] -->|Issues| B[Identity Credential<br/>Name, DOB, nationality]
-    C[University] -->|Issues| D[Diploma Credential]
-    E[Bank] -->|Issues| F[Account Credential]
-    G[Hospital] -->|Issues| H[Health Card]
-
-    B & D & F & H --> I[EUDI Wallet<br/>On user's phone]
-
-    I -->|Presents selectively| J[Bank: Name + DOB + nationality]
-    I -->|Presents selectively| K[Bar: Age > 18 only]
-    I -->|Presents selectively| L[Employer: Diploma only]
-
-    style I fill:#6366f126,stroke:#6366f1
+sequenceDiagram
+    participant C as Customer
+    participant W as Wallet
+    participant B as Bank
+    participant T as Trust list
+    C->>B: Opens an account
+    B->>W: Requests name, birth date, nationality
+    W->>C: Shows who asks for what
+    C->>W: Confirms with PIN or biometrics
+    W->>B: Signed data and proof of the phone's key
+    B->>T: Is the issuer trusted? Still valid?
+    T-->>B: Yes
+    B->>B: Screening, risk, record keeping
+    B-->>C: Account open
 ```
 
-### Key features
+## What does not change
 
-| Feature | Details |
-|---------|---------|
-| **Mandatory** | All EU member states must offer EUDI Wallet by 2026-2027 |
-| **Acceptance required** | Large platforms, banks, telecom must accept wallet for identity |
-| **Selective disclosure** | Share only what's needed (e.g., "over 18" without revealing exact DOB) |
-| **Cross-border** | French wallet works in German bank, Spanish university, etc. |
-| **User control** | User decides what to share, with whom, and can revoke |
-| **Free for citizens** | Wallet app provided free by member states |
-| **Standards** | Based on W3C Verifiable Credentials, ISO 18013-5 (mDL) |
+- **The bank keeps its duties:** sanctions, PEPs, purpose, monitoring.
+- **Records.** Identity data and the proof must be kept for five years after the relationship ends. The wallet does not remove personal data from your files.
+- **Other customers.** People from outside the EU and people without a wallet need another route.
+- **Missing details.** An address or a tax number may not be part of the data.
 
-## Impact on eKYC
+## Getting ready
 
-| Current eKYC in EU | With EUDI Wallet |
-|-------------------|------------------|
-| Capture passport/ID → OCR → face match → DB check | User presents identity credential from wallet |
-| 30-60 seconds, error-prone | 2-5 seconds, cryptographically verified |
-| Store document copies (GDPR headache) | Store verification proof only (no PII) |
-| Different process per country | Standardized across all 27 EU states |
+1. Choose a component that speaks OpenID4VP and both formats.
+2. Prepare the registration as a relying party in your country.
+3. Decide which facts you really need for each product.
+4. Store the original signed response, so that an auditor can check it later.
+5. Test with the pilot wallets of several countries. They are similar, not identical.
 
 !!! success "Key takeaways"
-    - **eIDAS 2.0** mandates EU Digital Identity Wallet for **450M citizens by 2026-2027**
-    - Banks, telecom, and large platforms **must accept** the wallet for identity verification
-    - **Selective disclosure** (prove age without DOB) is a game-changer for privacy
-    - For eKYC: document capture + OCR + face matching **partially replaced** by wallet credential verification
-    - eKYC providers must **add wallet credential verification** to their capabilities
+    - States offer it from the end of 2026, banks accept it by the end of 2027.
+    - Identity at the highest level without a document photo.
+    - All other KYC duties stay.
+
+<p class="ek-sources" markdown="span">**Source:** [Regulation (EU) 2024/1183](https://eur-lex.europa.eu/eli/reg/2024/1183/oj). National start dates checked in December 2026.</p>
 
 <div class="ek-next" markdown>
-[W3C Verifiable Credentials](w3c-verifiable-credentials.md)
-[Identity Wallets](identity-wallets.md)
-[How Digital Identity Changes eKYC](digital-identity-impact-ekyc.md)
+[Identity wallets](identity-wallets.md)
+[eIDAS standards](../07-regulations-standards/eidas-technical-standards.md)
+[EU - AML rules](../07-regulations-standards/eu-aml-regulations.md)
+[EU case study](../10-case-studies/eu-eidas-onboarding.md)
 </div>

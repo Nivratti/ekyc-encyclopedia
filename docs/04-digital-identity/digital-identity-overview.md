@@ -1,66 +1,57 @@
-# Digital identity overview
+# Digital identity
 
-**Digital identity** is a set of electronically captured and stored attributes that uniquely describe a person within a given context. Unlike physical identity documents, digital identity can be verified cryptographically, shared selectively, and updated in real-time.
+A **digital identity** lets a person prove who they are online, without showing a document to a camera. The proof is a digital signature or an answer from a trusted service, so there is nothing to photograph and nothing to forge.
 
-## Identity models
+## Three models
 
-```mermaid
-graph TD
-    A[Identity Models] --> B[Centralized<br/>Single authority controls identity]
-    A --> C[Federated<br/>Multiple authorities, interoperable]
-    A --> D[Self-Sovereign<br/>Individual controls own identity]
+<div class="ek-outcomes">
+<div class="ek-outcome ek-outcome--info"><span class="ek-outcome__title">Central</span><p>One authority runs the identity service. Every check goes through it.<br><strong>Aadhaar, Singpass</strong></p></div>
+<div class="ek-outcome ek-outcome--info"><span class="ek-outcome__title">Federated</span><p>Several approved providers vouch for the person. Services accept all of them.<br><strong>BankID, eIDAS e-IDs</strong></p></div>
+<div class="ek-outcome ek-outcome--info"><span class="ek-outcome__title">Wallet</span><p>The person holds signed credentials on the phone and shows them directly.<br><strong>EUDI Wallet, mobile driving licence</strong></p></div>
+</div>
 
-    B --> B1["Examples: Aadhaar, national ID databases<br/>Pros: Comprehensive, authoritative<br/>Cons: Single point of failure, privacy risk"]
-    C --> C1["Examples: eIDAS, Login with Google<br/>Pros: Interoperability, distributed trust<br/>Cons: Reliance on identity providers"]
-    D --> D1["Examples: EUDI Wallet, blockchain DID<br/>Pros: User control, privacy, portability<br/>Cons: Recovery challenges, adoption barriers"]
+| | Central | Federated | Wallet |
+|---|---------|-----------|--------|
+| **Who sees where I log in?** | The authority | The provider | Nobody but the two sides |
+| **Works offline?** | No | No | Often yes |
+| **When the service is down** | Everything stops | Other providers still work | Credentials still work |
+| **Lost phone** | New login | New login | Credentials must be issued again |
+| **Main worry** | Surveillance, one large target | Dependence on providers | Recovery, spread, device security |
 
-    style B fill:#f43f5e26,stroke:#f43f5e
-    style C fill:#f59e0b26,stroke:#f59e0b
-    style D fill:#10b98126,stroke:#10b981
-```
+Real systems mix the models. India's Aadhaar is central, but its signed QR code and the new Aadhaar credential work like a wallet.
 
-## Evolution of digital identity
+## The building blocks
 
-| Era | Model | Example | User Control |
-|-----|-------|---------|-------------|
-| **1990s** | Username + password | Email accounts | Minimal |
-| **2000s** | Federated login | SAML, OpenID | Limited |
-| **2010s** | Social login + mobile | Login with Google/Facebook | Low (platform controls) |
-| **2015+** | Government digital ID | Aadhaar, Singpass, eID | Medium (government controls) |
-| **2020+** | Verifiable credentials | W3C VCs, EUDI Wallet | High (user holds credentials) |
-| **2025+** | Self-sovereign identity | DID + VC + wallet | Full (user controls everything) |
+| Part | Question | Example |
+|------|----------|---------|
+| **Identifier** | Which person? | Aadhaar number, personal code |
+| **Attributes** | What do we know? | Name, birth date, "over 18" |
+| **Authentication** | Is it the same person now? | PIN, fingerprint on the phone, face |
+| **Credential** | Who confirms it? | A signed driving licence |
+| **Rules** | Who may issue and accept, and who pays for mistakes? | eIDAS, Aadhaar Act |
 
-## Digital identity components
+The last row is the hardest. Technology is ready in most countries. Rules and trust take years.
 
-| Component | What It Is | Example |
-|-----------|-----------|---------|
-| **Identifier** | Unique reference for the person | Aadhaar number, DID, email |
-| **Credentials** | Verified claims about the person | Age > 18, name = "John", citizen of India |
-| **Authentication** | Proof that the person is who they claim | Biometric, OTP, cryptographic signature |
-| **Wallet** | Where credentials are stored and managed | EUDI Wallet, phone app |
-| **Trust framework** | Rules governing who can issue, verify, and accept credentials | eIDAS, FATF guidance |
+## What it changes for a bank
 
-## Digital identity for eKYC
+| Document photo | Digital identity |
+|----------------|------------------|
+| Read by OCR, with errors | Data arrives exactly |
+| Forgery checks on an image | Signature check |
+| Compare the face with a printed photo | Often done when the identity was issued, sometimes repeated |
+| Store copies of the ID | Store the signed proof |
 
-| Current eKYC | Digital Identity eKYC |
-|-------------|----------------------|
-| Capture physical document | Receive digital credential |
-| OCR to extract text | Structured data already available |
-| Face match with ID photo | Biometric bound to credential |
-| Database verification API | Cryptographic signature verification |
-| Store document copies | Store verification proof (no PII needed) |
-| Re-verify periodically | Credential auto-refreshes or re-issues |
+**It does not remove the other duties.** Sanctions screening, risk assessment, monitoring and record keeping stay. The bank must still be able to show an auditor what was checked and when.
 
 !!! success "Key takeaways"
-    - Digital identity is evolving from **centralized** (governments control) to **self-sovereign** (individuals control)
-    - **Verifiable credentials** are the technical foundation — cryptographically signed claims
-    - For eKYC, digital identity means: **no document capture, no OCR, no face matching** — just credential verification
-    - **EUDI Wallet** (EU, 2026-2027) and **India Stack** are the two largest implementations
-    - The transition will be gradual — physical documents and digital credentials will **coexist for years**
+    - Signed data replaces pictures of documents.
+    - Central, federated and wallet models differ in privacy and recovery.
+    - The rules matter more than the technology.
+    - KYC duties beyond identification do not change.
 
 <div class="ek-next" markdown>
-[Identity Assurance Levels](identity-assurance-levels.md)
-[eIDAS & EU Digital Identity](eidas-eu-digital-identity.md)
-[India Stack](india-stack.md)
-[How Digital Identity Changes eKYC](digital-identity-impact-ekyc.md)
+[Assurance levels](identity-assurance-levels.md)
+[Identity wallets](identity-wallets.md)
+[Impact on eKYC](digital-identity-impact-ekyc.md)
+[Adoption by country](../00-foundations/ekyc-global-adoption.md)
 </div>
